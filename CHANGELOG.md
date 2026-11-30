@@ -3,9 +3,24 @@
 All notable changes to Movie Roulette Tuesday are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagged separately (`v1.0-tvos`, `v1.0.2-tvos`, `v1.1-tvos`).
+iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagged separately (`v1.0-tvos`, `v1.0.2-tvos`, `v1.1-tvos`, `v1.1.1-tvos`).
 
 ## [Unreleased]
+
+## [1.1.1] - 2026-11-29
+
+Apple TV, marketing version 1.1.1, build 15, live 2026-11-29, tip `738b69a3` on `release/tvos-1.1.1-b15` (version bump on top of `holiday/tvos-1.1.1` `79629a4`), tag [`v1.1.1-tvos`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.1.1-tvos). iPhone and iPad 1.1.1 (build 18) is in App Review and will be added here when it goes live.
+
+### Apple TV (build 15)
+
+#### Added
+
+- December holiday look, on from December 1 through January 1: a string of lights with gold trim around the wheel, a red holly pointer, and light snow on the Roulette screen. Spinning and outcomes are unchanged.
+- Settings > Holidays switch to turn the holiday look off at any time. Apple TV has no alternate icon.
+
+#### Tests
+
+- UI coverage for the holiday skin and the Holidays setting.
 
 ## [1.1] - 2026-11-19
 
