@@ -38,7 +38,7 @@ enum IntentRuntime {
     static var episodes: () -> [PodcastEpisode] = { EpisodeCacheReader.cachedEpisodes() }
     static var appleTrackIDs: () -> [String: Int] = { AppleEpisodeLinks.shared.trackIDs }
     static var defaults: () -> UserDefaults = { .standard }
-    static var canOpenURL: (URL) -> Bool = defaultCanOpen
+    static var canOpenURL: @MainActor (URL) -> Bool = defaultCanOpen
     static var openURL: (URL) async -> Bool = defaultOpen
 
     static func reset() {

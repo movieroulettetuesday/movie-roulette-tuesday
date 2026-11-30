@@ -335,7 +335,7 @@ struct OpenOnProviderIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let catalog = try await IntentCatalog.load()
         let movie = try IntentCatalog.movie(self.movie.id, in: catalog)
-        let choice = ProviderOpenPlan.choice(for: provider, movie: movie, canOpen: IntentRuntime.canOpenURL)
+        let choice = ProviderOpenPlan.choice(for: provider, movie: movie, canOpen: { IntentRuntime.canOpenURL($0) })
         guard !choice.urls.isEmpty else { throw IntentError.noProviderLink }
         let result = await ProviderOpening.openFirst(choice.urls)
         switch result {
