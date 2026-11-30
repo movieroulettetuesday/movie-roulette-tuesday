@@ -28,6 +28,12 @@ struct RouletteView: View {
     @State private var showingSettings = false
     @State private var suggestions = SuggestionController()
     @AppStorage(AppSettings.haptics) private var hapticsEnabled = true
+    @AppStorage(AppSettings.holidayTheme) private var holidayThemeOn = true
+    @AppStorage(AppSettings.holidayIconOfferedYear) private var holidayOfferedYear = 0
+    @AppStorage(AppSettings.holidayRevertAskedYear) private var holidayRevertAskedYear = 0
+    @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+    @State private var holidayPrompt: HolidayIconPrompt?
+    @State private var holidayInSeason = false
     @Environment(PersonalRatingsStore.self) private var personal
     @Environment(CommunityService.self) private var community
 
@@ -52,7 +58,34 @@ struct RouletteView: View {
             // Magic Tap (two-finger double tap) spins from anywhere on the screen.
             .accessibilityAction(.magicTap) { model.canStop ? model.stopEarly() : spinFromUser() }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay(alignment: .top) {
+                if holidaySkin.active {
+                    HolidaySnow(animate: holidaySkin.animate)
+                        .frame(height: 220)
+                        .ignoresSafeArea(edges: .top)
+                }
+            }
             .background { CleanProBackground() }
+            .onReceive(NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange)) { _ in
+                lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+            }
+            .onChange(of: scenePhase, initial: true) { _, phase in
+                if phase == .active { refreshHoliday() }
+            }
+            .alert(holidayPrompt == .offerClassicIcon ? "Switch back to the classic icon?" : "Try the holiday app icon?",
+                   isPresented: Binding(get: { holidayPrompt != nil }, set: { if !$0 { holidayPrompt = nil } })) {
+                if holidayPrompt == .offerClassicIcon {
+                    Button("Switch Back") { Task { await HolidayIcon.set(false) } }
+                    Button("Keep Holiday Icon", role: .cancel) {}
+                } else {
+                    Button("Use Holiday Icon") { Task { await HolidayIcon.set(true) } }
+                    Button("Not Now", role: .cancel) {}
+                }
+            } message: {
+                Text(holidayPrompt == .offerClassicIcon
+                     ? "The holidays are over. You can change the icon any time in Settings > Holidays."
+                     : "A festive icon for December. You can switch back any time in Settings > Holidays.")
+            }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -358,6 +391,9 @@ struct RouletteView: View {
             // relayout); rim, hub, shadow and pointer stay static.
             // Its own view, so `rotation` has its own observer (see SpinningWheel).
             SpinningWheel(model: model)
+                .overlay {
+                    if holidaySkin.active { HolidayWheelLights(animate: holidaySkin.animate) }
+                }
                 .contentShape(Circle())
                 .onTapGesture { spinFromUser() }  // idle only; the hub’s ■ stops a spin
                 // Cold-launch opening: fades/scales in with a small settle (identity afterwards).
@@ -365,9 +401,17 @@ struct RouletteView: View {
                 .padding(.top, pointer.height * 0.5)
 
             WheelPointer()
-                .fill(Color(hex: colorScheme == .dark ? CleanProColors.pointerDark : CleanProColors.pointerLight))
+                .fill(holidaySkin.active ? HolidayPalette.red
+                      : Color(hex: colorScheme == .dark ? CleanProColors.pointerDark : CleanProColors.pointerLight))
                 .frame(width: pointer.width, height: pointer.height)
                 .shadow(color: .black.opacity(colorScheme == .dark ? 0.4 : 0.18), radius: 3, y: 2)
+                .overlay(alignment: .top) {
+                    if holidaySkin.active {
+                        HollySprig()
+                            .frame(width: pointer.width * 0.9, height: pointer.width * 0.6)
+                            .offset(y: -pointer.width * 0.3)
+                    }
+                }
                 .allowsHitTesting(false)
         }
         .frame(width: diameter, height: CGFloat(RouletteLayout.wheelFrameHeight(forDiameter: Double(diameter))))
@@ -396,6 +440,31 @@ struct RouletteView: View {
             FileHandle.standardError.write(Data("MRT-HUB center=\(Int(rounded.x)),\(Int(rounded.y)) size=\(Int(size.rounded()))\n".utf8))
         }
         #endif
+    }
+
+    private var holidaySkin: HolidaySkin {
+        HolidaySkin.resolve(inSeason: holidayInSeason, themeOn: holidayThemeOn, reduceMotion: reduceMotion, lowPower: lowPower)
+    }
+
+    /// Re-checks the date on each foreground (the skin turns itself off on Jan 2) and shows
+    /// at most one icon prompt per season. In DEBUG the prompt needs `-MRTHolidayOffer`.
+    private func refreshHoliday() {
+        holidayInSeason = HolidaySeason.isActiveNow
+        #if DEBUG
+        guard ProcessInfo.processInfo.arguments.contains("-MRTHolidayOffer") else { return }
+        #endif
+        let now = HolidaySeason.now
+        let year = HolidaySeason.seasonYear(now)
+        let prompt = HolidayIconPrompt.next(inSeason: HolidaySeason.isActive(now), seasonYear: year,
+                                            usingHolidayIcon: HolidayIcon.isInUse, themeOn: holidayThemeOn,
+                                            offeredYear: holidayOfferedYear, revertAskedYear: holidayRevertAskedYear,
+                                            supportsIcons: HolidayIcon.isSupported)
+        switch prompt {
+        case .offerHolidayIcon: holidayOfferedYear = year
+        case .offerClassicIcon: holidayRevertAskedYear = year
+        case nil: break
+        }
+        holidayPrompt = prompt
     }
 
     private var statusLine: some View {
