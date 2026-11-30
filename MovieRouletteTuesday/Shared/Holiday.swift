@@ -146,6 +146,9 @@ struct HolidayWheelLights: View {
                 let r = d / 2 - WheelView.rimWidth(for: d) / 2
                 let c = CGPoint(x: size.width / 2, y: size.height / 2)
                 let bulb = d / 2 * 0.028
+                // Gold trim on the rim, under the bulbs (Android: 0.02r stroke).
+                gc.stroke(Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: r * 2, height: r * 2)),
+                          with: .color(HolidayPalette.gold), lineWidth: d / 2 * 0.02)
                 for (i, a) in HolidayLights.angles().enumerated() {
                     let rad = (a - 90) * .pi / 180
                     let p = CGPoint(x: c.x + r * cos(rad), y: c.y + r * sin(rad))
@@ -211,30 +214,5 @@ struct HollySprig: View {
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
-    }
-}
-
-/// Settings > Holidays: theme switch plus the opt-in app icon.
-struct HolidaySettingsSection: View {
-    @AppStorage(AppSettings.holidayTheme) private var themeOn = true
-    @State private var usingHolidayIcon = false
-
-    var body: some View {
-        Section {
-            Toggle(isOn: $themeOn) { SettingsRowLabel("Holiday theme", symbol: "snowflake") }
-                .accessibilityIdentifier("settings-holiday-theme")
-            if HolidayIcon.isSupported {
-                Toggle(isOn: Binding(get: { usingHolidayIcon }, set: { on in
-                    usingHolidayIcon = on
-                    Task { await HolidayIcon.set(on); usingHolidayIcon = HolidayIcon.isInUse }
-                })) { SettingsRowLabel("Holiday app icon", symbol: "app.gift.fill") }
-                    .accessibilityIdentifier("settings-holiday-icon")
-            }
-        } header: {
-            Text("Holidays")
-        } footer: {
-            Text("From Dec 1 through Jan 1 the wheel gets a string of lights and a little snow falls. It stays still when Reduce Motion or Low Power Mode is on. The holiday icon works any time of year.")
-        }
-        .onAppear { usingHolidayIcon = HolidayIcon.isInUse }
     }
 }
