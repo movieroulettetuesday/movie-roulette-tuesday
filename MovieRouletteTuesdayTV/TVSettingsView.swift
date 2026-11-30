@@ -9,6 +9,7 @@ struct TVSettingsView: View {
     var onBack: () -> Void
 
     @AppStorage(AppSettings.tickSound) private var tickSound = true
+    @AppStorage(HolidaySettings.theme) private var holidayThemeOn = true
     @Environment(\.colorScheme) private var scheme
     @Environment(\.openURL) private var openURL
     @FocusState private var soundFocused: Bool
@@ -84,6 +85,22 @@ struct TVSettingsView: View {
             .accessibilityValue(tickSound ? "On" : "Off")
             .accessibilityAddTraits(.isToggle)
             Text("A tick plays as each slice passes the pointer.")
+                .font(.system(size: 26))
+                .foregroundStyle(theme.secondary)
+            sectionLabel("HOLIDAYS")
+            Button { holidayThemeOn.toggle() } label: {
+                HStack {
+                    Text("Holiday theme")
+                        .font(.system(size: 36, weight: .semibold))
+                    Spacer()
+                    TVSwitch(on: holidayThemeOn)
+                }
+            }
+            .buttonStyle(TVRowButtonStyle())
+            .accessibilityIdentifier("tv.settings.holidayTheme")
+            .accessibilityValue(holidayThemeOn ? "On" : "Off")
+            .accessibilityAddTraits(.isToggle)
+            Text("Lights and snow on the wheel, Dec 1 to Jan 1.")
                 .font(.system(size: 26))
                 .foregroundStyle(theme.secondary)
             sectionLabel("FOLLOW THE SHOW")

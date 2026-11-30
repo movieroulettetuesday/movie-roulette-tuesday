@@ -25,6 +25,11 @@ struct TVRouletteView: View {
     @FocusState private var focus: Control?
     @FocusState private var providerFocus: Int?
     @State private var providerNote: String?
+    @AppStorage(HolidaySettings.theme) private var holidayThemeOn = true
+    @State private var holidayInSeason = false
+    private var holidaySkin: HolidaySkin {
+        HolidaySkin.resolve(inSeason: holidayInSeason, themeOn: holidayThemeOn, reduceMotion: reduceMotion)
+    }
 
     enum Control: Hashable { case spin, spinAgain, moviePage }
 
@@ -38,6 +43,12 @@ struct TVRouletteView: View {
     var body: some View {
         ZStack {
             TVBackground()
+            if holidaySkin.active {
+                HolidaySnow(animate: holidaySkin.animate)
+                    .frame(height: 420)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .ignoresSafeArea()
+            }
             content
             if model.reveal?.isJackpot == true {
                 ConfettiView(particleCount: 80)
@@ -65,6 +76,10 @@ struct TVRouletteView: View {
             if state == .loaded { focusPrimarySoon() }
         }
         .onPlayPauseCommand(perform: primaryAction)
+        // Re-check on each foreground: the skin turns itself off on Jan 2.
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active { holidayInSeason = HolidaySeason.isActiveNow }
+        }
         .onExitCommand(perform: exitAction)
         .onChange(of: model.reveal) { _, reveal in
             focus = reveal == nil ? Control.spin : Control.spinAgain
@@ -296,12 +311,23 @@ struct TVRouletteView: View {
         let pointer = RouletteLayout.pointerSize(forDiameter: Double(diameter))
         return ZStack(alignment: .top) {
             TVSpinningWheel(model: model)
+                .overlay {
+                    if holidaySkin.active { HolidayWheelLights(animate: holidaySkin.animate) }
+                }
                 .frame(width: diameter, height: diameter)
                 .padding(.top, pointer.height * 0.5)
             WheelPointer()
-                .fill(Color(hex: colorScheme == .dark ? CleanProColors.pointerDark : CleanProColors.pointerLight))
+                .fill(holidaySkin.active ? HolidayPalette.red
+                      : Color(hex: colorScheme == .dark ? CleanProColors.pointerDark : CleanProColors.pointerLight))
                 .frame(width: pointer.width, height: pointer.height)
                 .shadow(color: .black.opacity(0.4), radius: 3, y: 2)
+                .overlay(alignment: .top) {
+                    if holidaySkin.active {
+                        HollySprig()
+                            .frame(width: pointer.width * 0.9, height: pointer.width * 0.6)
+                            .offset(y: -pointer.width * 0.3)
+                    }
+                }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Roulette wheel")

@@ -107,4 +107,16 @@ final class TVRouletteUITests: XCTestCase {
         XCTAssertFalse(app.descendants(matching: .any)["tv.lastLanded"].exists, "a cancelled spin is not recorded")
         XCTAssertEqual(app.state, .runningForeground, "Menu during a spin does not leave the app")
     }
+
+    /// Holiday 1.1.1: the skin (lights, red pointer with holly, snow) with a pinned December date; spinning still works.
+    func test6HolidaySkinSpins() {
+        app.terminate()
+        app.launchArguments += ["-MRTHolidayDate", "2026-12-15"]
+        app.launch()
+        XCTAssertTrue(waitForFocus(spin, timeout: 20))
+        attachScreenshot("tv-roulette-holiday")
+        remote.press(.select)
+        XCTAssertTrue(spinAgain.waitForExistence(timeout: spinTimeout), "result appears with the holiday skin on")
+        attachScreenshot("tv-roulette-holiday-result")
+    }
 }

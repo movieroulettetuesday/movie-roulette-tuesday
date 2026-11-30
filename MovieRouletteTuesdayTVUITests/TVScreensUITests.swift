@@ -269,6 +269,7 @@ final class TVScreensUITests: XCTestCase {
         XCTAssertTrue(app.buttons["tv.settings.apple"].exists)
         XCTAssertTrue(app.buttons["tv.settings.spotify"].exists)
         XCTAssertTrue(app.buttons["tv.settings.suggest"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["tv.settings.holidayTheme"].exists)
         attach("tv-settings")
     }
 
