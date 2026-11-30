@@ -97,6 +97,9 @@
 		5F8571BF9A6EFCB3DCF2ABDE /* Community.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9B6C617D30A367A528980 /* Community.swift */; };
 		62C4DD3686F8E492C48AD666 /* NewEpisodeBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0783D57C066532E8F7B8B45C /* NewEpisodeBadge.swift */; };
 		64D354FF208027EF2D0F7203 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EC78ED88091FA572AD20406 /* AppSettings.swift */; };
+		7D11DA000000000000000002 /* Holiday.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D11DA000000000000000001 /* Holiday.swift */; };
+		7D11DA000000000000000004 /* HolidayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D11DA000000000000000003 /* HolidayTests.swift */; };
+		7D11DA000000000000000006 /* HolidayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D11DA000000000000000005 /* HolidayUITests.swift */; };
 		672473312590654CC24BE71F /* MovieRouletteTuesdayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9956B48DC29D6A503BF0222 /* MovieRouletteTuesdayApp.swift */; };
 		675E6F8D10737B4BF2035BB9 /* EpisodeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3DD92B98390366A61EC0CB /* EpisodeStore.swift */; };
 		6789E3B038667B93E6D065B5 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26917D893145E8DB74BD1E6F /* WidgetSnapshot.swift */; };
@@ -243,6 +246,9 @@
 		0CE8F9DDF791B61A2BADFBA6 /* WheelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelView.swift; sourceTree = "<group>"; };
 		0D3DD92B98390366A61EC0CB /* EpisodeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeStore.swift; sourceTree = "<group>"; };
 		0DFB8329CEE9F53C63EAE4F9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		7D11DA000000000000000001 /* Holiday.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Holiday.swift; sourceTree = "<group>"; };
+		7D11DA000000000000000003 /* HolidayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayTests.swift; sourceTree = "<group>"; };
+		7D11DA000000000000000005 /* HolidayUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayUITests.swift; sourceTree = "<group>"; };
 		0EC78ED88091FA572AD20406 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		11F758513FC3E5C240C02C1E /* SpinMovieRouletteIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinMovieRouletteIntent.swift; sourceTree = "<group>"; };
 		A11E110000000000000000A1 /* CatalogEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogEntities.swift; sourceTree = "<group>"; };
@@ -586,6 +592,7 @@
 				54C16BE2C569E84C3613C990 /* AppleEpisodeLinks.swift */,
 				9E25ECBF52E92B2653E19F04 /* AppRouter.swift */,
 				0EC78ED88091FA572AD20406 /* AppSettings.swift */,
+				7D11DA000000000000000001 /* Holiday.swift */,
 				5C9D0A7685F09A8A7B79AAED /* ArtworkImage.swift */,
 				9260DAC1F69FCBC65DE8899D /* ArtworkLoader.swift */,
 				861F94CB60FA3E429E13B19C /* Brand.swift */,
@@ -629,6 +636,7 @@
 				A9D4E2018B3C4F56A7E89001 /* ParamountProviderTests.swift */,
 				8C001CB2DEEC27D9D42625A9 /* PersonalRatingsTests.swift */,
 				F0A11A001122334455667703 /* ProviderLaunchingTests.swift */,
+				7D11DA000000000000000003 /* HolidayTests.swift */,
 				384E9A73BF374E767DFADDC5 /* QuickSpinTests.swift */,
 				B7D8079CF4BA2B6704A094AC /* RareOutcomeTests.swift */,
 				314659749C1F22CA3377B702 /* RemoteCatalogTests.swift */,
@@ -656,6 +664,7 @@
 				6973225CEBB21316B0E32CB1 /* SearchUITests.swift */,
 				B001D98B2461A325BE3AC4A3 /* NLSearchUITests.swift */,
 				C1EA11000000000000000001 /* ClearRatingUITests.swift */,
+				7D11DA000000000000000005 /* HolidayUITests.swift */,
 			);
 			path = MovieRouletteTuesdayUITests;
 			sourceTree = "<group>";
@@ -934,6 +943,7 @@
 				A9D4E2018B3C4F56A7E89002 /* ParamountProviderTests.swift in Sources */,
 				77C6CCE6E402D9916D2F6C4D /* PersonalRatingsTests.swift in Sources */,
 				F0A11A001122334455667704 /* ProviderLaunchingTests.swift in Sources */,
+				7D11DA000000000000000004 /* HolidayTests.swift in Sources */,
 				4B125919D8979A200BD95548 /* QuickSpinTests.swift in Sources */,
 				3D7B4C883B262CC895029351 /* RareOutcomeTests.swift in Sources */,
 				CEB12F7D4DF1865B33DA9A1B /* RemoteCatalogTests.swift in Sources */,
@@ -1034,6 +1044,7 @@
 				086F144875AA660BA8A40202 /* AppleEpisodeLinks.swift in Sources */,
 				1123EEBD6B6C22414DAF4CFB /* AppRouter.swift in Sources */,
 				64D354FF208027EF2D0F7203 /* AppSettings.swift in Sources */,
+				7D11DA000000000000000002 /* Holiday.swift in Sources */,
 				45AA58EE7E51F514DACF8E6E /* ArtworkImage.swift in Sources */,
 				8131ADAAF38796C6C8661C1F /* ArtworkLoader.swift in Sources */,
 				F7868260C9915C7C10B0E91B /* Brand.swift in Sources */,
@@ -1062,6 +1073,7 @@
 				A11E11000000000000000102 /* RevealScrollUITests.swift in Sources */,
 				2340DB379BA2AA5BA6ADDCD9 /* SearchUITests.swift in Sources */,
 				C1EA11000000000000000002 /* ClearRatingUITests.swift in Sources */,
+				7D11DA000000000000000006 /* HolidayUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1126,6 +1138,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Holiday";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = MovieRouletteTuesday/MovieRouletteTuesday.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -1162,6 +1175,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Holiday";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = MovieRouletteTuesday/MovieRouletteTuesday.entitlements;
 				CODE_SIGN_STYLE = Automatic;

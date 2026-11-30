@@ -43,6 +43,8 @@ struct SettingsSheet: View {
                     Text("Sound follows your Ring/Silent switch.")
                 }
 
+                HolidaySettingsSection()
+
                 Section {
                     Toggle(isOn: alertsBinding) {
                         SettingsRowLabel("New-episode alert", symbol: "bell.badge.fill")
