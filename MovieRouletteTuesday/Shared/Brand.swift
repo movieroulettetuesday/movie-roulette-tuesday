@@ -14,5 +14,4 @@ enum Brand {
     // tints, and progress bars in normal UI.
     static let accentTeal = Color("BrandTeal")
     static let accentPeach = Color("BrandPeach")
-    static let wheelRim = Color("WheelRim")
 }
