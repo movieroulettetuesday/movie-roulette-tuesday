@@ -19,6 +19,7 @@
 		E10000000000000000000004 /* TVMoviesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000004 /* TVMoviesView.swift */; };
 		E10000000000000000000005 /* TVMoviePageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000005 /* TVMoviePageView.swift */; };
 		E10000000000000000000006 /* TVStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000006 /* TVStatsView.swift */; };
+		7D11DA0000000000000000A2 /* TVHoliday.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D11DA0000000000000000A1 /* TVHoliday.swift */; };
 		E10000000000000000000007 /* TVSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000007 /* TVSettingsView.swift */; };
 		E10000000000000000000008 /* TVSuggestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000008 /* TVSuggestView.swift */; };
 		E10000000000000000000009 /* TVProviderLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000009 /* TVProviderLink.swift */; };
@@ -212,6 +213,7 @@
 		E20000000000000000000004 /* TVMoviesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVMoviesView.swift; sourceTree = "<group>"; };
 		E20000000000000000000005 /* TVMoviePageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVMoviePageView.swift; sourceTree = "<group>"; };
 		E20000000000000000000006 /* TVStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVStatsView.swift; sourceTree = "<group>"; };
+		7D11DA0000000000000000A1 /* TVHoliday.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVHoliday.swift; sourceTree = "<group>"; };
 		E20000000000000000000007 /* TVSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVSettingsView.swift; sourceTree = "<group>"; };
 		E20000000000000000000008 /* TVSuggestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVSuggestView.swift; sourceTree = "<group>"; };
 		E20000000000000000000009 /* TVProviderLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVProviderLink.swift; sourceTree = "<group>"; };
@@ -574,6 +576,7 @@
 				E20000000000000000000004 /* TVMoviesView.swift */,
 				E20000000000000000000005 /* TVMoviePageView.swift */,
 				E20000000000000000000006 /* TVStatsView.swift */,
+				7D11DA0000000000000000A1 /* TVHoliday.swift */,
 				E20000000000000000000007 /* TVSettingsView.swift */,
 				E20000000000000000000008 /* TVSuggestView.swift */,
 				E20000000000000000000009 /* TVProviderLink.swift */,
@@ -1045,6 +1048,7 @@
 				E10000000000000000000004 /* TVMoviesView.swift in Sources */,
 				E10000000000000000000005 /* TVMoviePageView.swift in Sources */,
 				E10000000000000000000006 /* TVStatsView.swift in Sources */,
+				7D11DA0000000000000000A2 /* TVHoliday.swift in Sources */,
 				E10000000000000000000007 /* TVSettingsView.swift in Sources */,
 				E10000000000000000000008 /* TVSuggestView.swift in Sources */,
 				E10000000000000000000009 /* TVProviderLink.swift in Sources */,
