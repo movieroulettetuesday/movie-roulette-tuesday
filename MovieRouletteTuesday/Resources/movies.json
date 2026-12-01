@@ -202,7 +202,8 @@
         "lord-of-illusions-1995",
         "willow-1988",
         "harlequin-1980",
-        "passengers-2016"
+        "passengers-2016",
+        "flight-of-the-navigator-1986"
       ]
     },
     {
@@ -20297,6 +20298,22 @@
           }
         ]
       }
+    },
+    {
+      "id": "flight-of-the-navigator-1986",
+      "title": "Flight of the Navigator",
+      "year": 1986,
+      "genre": "Sci-Fi",
+      "categories": [
+        "cat-scifi"
+      ],
+      "episodeIds": [
+        "Buzzsprout-20195670"
+      ],
+      "episodeTitle": "Flight of the Navigator",
+      "posterURL": null,
+      "isInfamous": false,
+      "hostRating": null
     }
   ]
 }
