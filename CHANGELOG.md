@@ -14,6 +14,8 @@ Planned 1.2 ("guide me"), iPhone and iPad first. Nothing here is released yet.
 #### Added
 
 - Taste model v2 groundwork (no screen uses it yet): the on-device model behind For you, Because you liked, films like this, Not for me, Reset My Taste, Letterboxd import, and Where to Watch rows with badges and no prices. It matches the shared reference with Android: all 140 shared cases pass (ranking 32, related 36, Spin for me 21, episodes 5, rows and reminders 17, reset 2, Letterboxd 2, offers 9, "why" line 16). Nothing leaves the device.
+- Design base: the shared style spec's colors (light and dark), spacing, corner radii and type ramp as code, glass buttons on iOS 26, and the poster and provider fallback tiles (category color plus the title's initial).
+- For You on the Movies tab: your top 10 with the first reason under each poster, then Because You Liked X. Long-press a poster for Watchlist, Not for Me (with Undo) or Why This?. Spins you keep (not re-spun) count toward your taste; worked out on your device, nothing is sent.
 
 #### Changed
 
