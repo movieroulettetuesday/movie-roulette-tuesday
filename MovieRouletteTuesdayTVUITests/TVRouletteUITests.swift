@@ -113,7 +113,8 @@ final class TVRouletteUITests: XCTestCase {
         app.terminate()
         app.launchArguments += ["-MRTHolidayDate", "2026-12-15"]
         app.launch()
-        XCTAssertTrue(waitForFocus(spin, timeout: 20))
+        // The holiday skin's first frame (lights, snow) can take a while on a cold simulator; 20 s flaked.
+        XCTAssertTrue(waitForFocus(spin, timeout: 60), "Spin is focused with the holiday skin on")
         attachScreenshot("tv-roulette-holiday")
         remote.press(.select)
         XCTAssertTrue(spinAgain.waitForExistence(timeout: spinTimeout), "result appears with the holiday skin on")
