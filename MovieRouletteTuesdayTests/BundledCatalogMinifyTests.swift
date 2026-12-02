@@ -1,5 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// Code audit item 6: the bundled movies.json is minified at build time; the readable copy stays in git.
 final class BundledCatalogMinifyTests: XCTestCase {
