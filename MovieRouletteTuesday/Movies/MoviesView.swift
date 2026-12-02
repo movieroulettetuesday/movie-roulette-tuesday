@@ -276,15 +276,18 @@ struct MoviesView: View {
 
     @ViewBuilder
     private var list: some View {
+        // One filter + search + sort pass per update, shared by the rows and
+        // the empty-state overlay (it used to run up to four times).
+        let rows = filtered
         ScrollViewReader { proxy in
             Group {
                 if isRegular {
-                    List(selection: $selectedMovieID) { nlChips; streamingChips; suggestSection; listSection }
+                    List(selection: $selectedMovieID) { nlChips; streamingChips; suggestSection; listSection(rows) }
                 } else {
-                    List { nlChips; streamingChips; suggestSection; listSection }
+                    List { nlChips; streamingChips; suggestSection; listSection(rows) }
                 }
             }
-            .overlay { emptyOverlay }
+            .overlay { emptyOverlay(isEmpty: catalog != nil && rows.isEmpty) }
             #if DEBUG
             .task { await DebugScroll.runIfRequested(proxy: proxy, ids: { filtered.map(\.id) }) }
             #endif
@@ -361,8 +364,7 @@ struct MoviesView: View {
         }
     }
 
-    private var listSection: some View {
-        let rows = filtered
+    private func listSection(_ rows: [Movie]) -> some View {
         let stats = self.stats
         return Section {
             ForEach(rows) { movie in
@@ -397,17 +399,17 @@ struct MoviesView: View {
     }
 
     @ViewBuilder
-    private var emptyOverlay: some View {
-            if catalog != nil, filtered.isEmpty, isSearching {
+    private func emptyOverlay(isEmpty: Bool) -> some View {
+            if isEmpty, isSearching {
                 ContentUnavailableView.search(text: query)
                     .accessibilityIdentifier("movies-search-empty")
-            } else if catalog != nil, filtered.isEmpty, listFilter == .all {
+            } else if isEmpty, listFilter == .all {
                 ContentUnavailableView(
                     "No Matches",
                     systemImage: "film",
                     description: Text("Try a different category or service filter.")
                 )
-            } else if catalog != nil, filtered.isEmpty, listFilter != .all {
+            } else if isEmpty, listFilter != .all {
                 ContentUnavailableView {
                     Label(emptyTitle, systemImage: emptySymbol)
                 } description: {

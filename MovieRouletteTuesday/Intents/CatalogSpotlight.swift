@@ -26,21 +26,22 @@ enum CatalogSpotlight {
 @available(iOS 18.0, *)
 private enum Indexer {
     static func write(catalog: MovieCatalog?, episodes: [PodcastEpisode]) async {
-        let index = CSSearchableIndex(name: CatalogSpotlight.indexName)
         if let catalog {
             let movies = SpotlightDonation.movieEntities(catalog: catalog, episodes: episodes)
-            await replace(movies, as: MovieEntity.self, in: index)
+            await replace(movies, as: MovieEntity.self)
         }
         let episodeEntities = SpotlightDonation.episodeEntities(episodes)
-        await replace(episodeEntities, as: EpisodeEntity.self, in: index)
+        await replace(episodeEntities, as: EpisodeEntity.self)
     }
 
     /// Deletes the previous donation of this type, then writes the public list.
     /// An empty list clears the type so a movie that left the catalog drops out.
-    private static func replace<Entity: IndexedEntity>(_ entities: [Entity], as type: Entity.Type, in index: CSSearchableIndex) async {
-        try? await index.deleteAppEntities(ofType: type)
+    /// Each call gets its own handle to the named index: `CSSearchableIndex`
+    /// isn't Sendable, so a handle is never reused after it is sent to an await.
+    private static func replace<Entity: IndexedEntity>(_ entities: [Entity], as type: Entity.Type) async {
+        try? await CSSearchableIndex(name: CatalogSpotlight.indexName).deleteAppEntities(ofType: type)
         guard !entities.isEmpty else { return }
-        try? await index.indexAppEntities(entities)
+        try? await CSSearchableIndex(name: CatalogSpotlight.indexName).indexAppEntities(entities)
     }
 }
 #endif
