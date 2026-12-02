@@ -29,6 +29,7 @@ Planned 1.2 ("guide me"), iPhone and iPad first. Nothing here is released yet.
 - The widget compiles only the 18 core files it uses.
 - Swift 6 readiness: `canOpenURL` stays on the main actor, and each Spotlight index await gets a fresh handle.
 - The core logic moved from `MovieRouletteTuesday/RouletteCore` into the local Swift package `MRTKit` (target `MRTCore`), the same package Apple TV uses. The app and widget link it; behavior is unchanged.
+- The bundled copy of `movies.json` is minified at build time (about 540 KB to about 300 KB). The readable file in git and the copy the app fetches from GitHub are unchanged.
 
 #### Removed
 
