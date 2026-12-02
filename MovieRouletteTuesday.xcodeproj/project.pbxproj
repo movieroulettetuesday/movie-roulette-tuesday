@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		06D7D89E5F752361DF2747D1 /* OnboardingFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 218A9E34BA2B4AC1EA50C97D /* OnboardingFlow.swift */; };
 		0E567A60F36F01E5C0D22675 /* PersonalizationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB1038CDC036ACDB79EB8E6 /* PersonalizationView.swift */; };
 		7BA994B3EF81CB9957FDA034 /* TasteInputsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA0A59AA6A298AB7E3803867 /* TasteInputsTests.swift */; };
 		FE6575A19587F4D3FECF68AE /* ForYouShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EF5A43ED3E9934406E702A /* ForYouShelf.swift */; };
@@ -175,6 +176,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		218A9E34BA2B4AC1EA50C97D /* OnboardingFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OnboardingFlow.swift"; sourceTree = "<group>"; };
 		DBB1038CDC036ACDB79EB8E6 /* PersonalizationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PersonalizationView.swift"; sourceTree = "<group>"; };
 		EA0A59AA6A298AB7E3803867 /* TasteInputsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TasteInputsTests.swift"; sourceTree = "<group>"; };
 		E1EF5A43ED3E9934406E702A /* ForYouShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ForYouShelf.swift"; sourceTree = "<group>"; };
@@ -473,6 +475,7 @@
 		7087312EC44A93884277A7AE /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				218A9E34BA2B4AC1EA50C97D /* OnboardingFlow.swift */,
 				893A600849144E065F01D49B /* TasteStore.swift */,
 				A2B189BA5CBFFC4CC1DC4178 /* DesignSystem.swift */,
 				86131A01751FE62686E80C33 /* AppCatalog.swift */,
@@ -841,6 +844,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				06D7D89E5F752361DF2747D1 /* OnboardingFlow.swift in Sources */,
 				0E567A60F36F01E5C0D22675 /* PersonalizationView.swift in Sources */,
 				FE6575A19587F4D3FECF68AE /* ForYouShelf.swift in Sources */,
 				B7322637B2BF55F62DDAD3E0 /* TasteStore.swift in Sources */,

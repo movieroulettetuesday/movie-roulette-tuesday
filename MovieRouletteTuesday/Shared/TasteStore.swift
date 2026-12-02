@@ -22,7 +22,13 @@ final class TasteStore {
         }
     }
 
-    static let shared = TasteStore(defaults: ProcessInfo.processInfo.arguments.contains("-uiTesting") ? nil : .standard)
+    static let shared = TasteStore(defaults: ProcessInfo.processInfo.arguments.contains("-MRTUITest") ? nil : .standard)
+
+    /// UI tests and debug launches (any `-MRT…` hook) skip onboarding unless `-MRTOnboarding` asks for it.
+    static var onboardingAllowed: Bool {
+        let args = ProcessInfo.processInfo.arguments
+        return args.contains("-MRTOnboarding") || !args.contains { $0.hasPrefix("-MRT") }
+    }
 
     func edit(_ body: (inout TasteLocalState) -> Void) {
         var s = local

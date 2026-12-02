@@ -52,6 +52,7 @@ struct MoviesView: View {
     @State private var taste = TasteStore.shared
     /// "Not for Me" Undo toast (mockup not-for-me.png).
     @State private var notForMeUndo: String?
+    @State private var showsPersonalize = false
 
     enum MovieSort: String, CaseIterable, Identifiable {
         case title, yearNewest, yearOldest, spins, availableFirst
@@ -362,6 +363,9 @@ struct MoviesView: View {
     @ViewBuilder
     private var forYouSection: some View {
         if let catalog, !isSearching, nlFilter == nil, categoryFilter == nil, listFilter == .all, !onMyServices {
+            if TasteStore.onboardingAllowed && TasteInputs.showsOnboardingCard(taste.local) {
+                personalizeCard
+            }
             ForYouShelf(
                 catalog: catalog,
                 shelf: taste.shelf(catalog: catalog, ratings: personal.ratings, recentSpins: history.results, services: myServices),
@@ -380,6 +384,29 @@ struct MoviesView: View {
                     withAnimation(DS.spring) { notForMeUndo = id }
                 }
             )
+        }
+    }
+
+    /// Existing users: a dismissible card that opens onboarding steps 1 and 2 (never interrupts).
+    private var personalizeCard: some View {
+        Section {
+            VStack(alignment: .leading, spacing: DS.Space.s) {
+                Text("Personalize for Me").font(.headline)
+                Text("Pick 3 movies you love and where you watch, and For You tunes to you. It stays on this device.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                HStack {
+                    Button("Personalize") { showsPersonalize = true }
+                        .dsPrimaryButton()
+                        .accessibilityIdentifier("personalize-card-open")
+                    Button("Not Now") { taste.edit { $0.onboardingDismissed = true } }
+                        .dsSecondaryButton()
+                        .accessibilityIdentifier("personalize-card-dismiss")
+                }
+            }
+            .padding(.vertical, DS.Space.xs)
+        }
+        .sheet(isPresented: $showsPersonalize) {
+            OnboardingFlow(catalog: catalog, startAtPicks: true) { _ in showsPersonalize = false }
         }
     }
 

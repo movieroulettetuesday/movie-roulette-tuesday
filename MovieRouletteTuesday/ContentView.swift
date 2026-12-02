@@ -7,6 +7,7 @@ struct ContentView: View {
 
     enum Tab: Hashable { case roulette, episodes, movies, stats }
     @State private var selectedTab: Tab = .roulette
+    @State private var taste = TasteStore.shared
     /// Movie id from an `mrt://movie/<id>` link, handed to the Movies tab.
     @State private var pendingMovieID: String?
     @State private var pendingEpisodeGUID: String?
@@ -88,6 +89,14 @@ struct ContentView: View {
         .task {
             // Warm the episode cache in parallel with roulette's catalog load.
             await episodes.load()
+        }
+        .fullScreenCover(isPresented: Binding(
+            get: { TasteStore.onboardingAllowed && TasteInputs.showsOnboardingSheet(taste.local) && roulette.catalog != nil },
+            set: { if !$0 { taste.edit { s in if !s.onboarded { s.onboardingDismissed = true } } } }
+        )) {
+            OnboardingFlow(catalog: roulette.catalog) { showForYou in
+                if showForYou { selectedTab = .movies }
+            }
         }
         .onOpenURL { url in handle(url) }
         // Siri "Open in App" and new-episode notification taps.
