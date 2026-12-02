@@ -549,15 +549,7 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/3XcvA3QElu0oqEO9xTVGsrKQQIe.jpg",
-      "related": [
-        {
-          "movieId": "race-with-the-devil-1975"
-        },
-        {
-          "movieId": "the-day-of-the-beast-1995"
-        }
-      ]
+      "posterPath": "/3XcvA3QElu0oqEO9xTVGsrKQQIe.jpg"
     },
     {
       "id": "shimmer-lake-2017",
@@ -849,12 +841,7 @@
           }
         ]
       },
-      "posterPath": "/4yFG6cSPaCaPhyJ1vtGOtMD1lgh.jpg",
-      "related": [
-        {
-          "movieId": "the-day-of-the-beast-1995"
-        }
-      ]
+      "posterPath": "/4yFG6cSPaCaPhyJ1vtGOtMD1lgh.jpg"
     },
     {
       "id": "marathon-man-1976",
@@ -1241,9 +1228,6 @@
       "related": [
         {
           "movieId": "the-black-phone-2021"
-        },
-        {
-          "movieId": "the-day-of-the-beast-1995"
         }
       ]
     },
@@ -2333,7 +2317,12 @@
           }
         ]
       },
-      "posterPath": "/wtfOW7fIxBZWY78rvUoPpWhMSiR.jpg"
+      "posterPath": "/wtfOW7fIxBZWY78rvUoPpWhMSiR.jpg",
+      "related": [
+        {
+          "movieId": "harvey-1950"
+        }
+      ]
     },
     {
       "id": "dream-a-little-dream-1989",
@@ -3298,12 +3287,7 @@
           }
         ]
       },
-      "posterPath": "/4GFPuL14eXi66V96xBWY73Y9PfR.jpg",
-      "related": [
-        {
-          "movieId": "the-day-of-the-beast-1995"
-        }
-      ]
+      "posterPath": "/4GFPuL14eXi66V96xBWY73Y9PfR.jpg"
     },
     {
       "id": "forgetting-sarah-marshall-2008",
@@ -4542,7 +4526,15 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/2UaQChRF3leBWlxYgVnUim7Conj.jpg"
+      "posterPath": "/2UaQChRF3leBWlxYgVnUim7Conj.jpg",
+      "related": [
+        {
+          "movieId": "the-texas-chainsaw-massacre-1974"
+        },
+        {
+          "movieId": "the-day-of-the-beast-1995"
+        }
+      ]
     },
     {
       "id": "talk-to-me-2022",
@@ -4860,12 +4852,7 @@
           }
         ]
       },
-      "posterPath": "/cQKyNm0Nz6KWiDBQF9w4aZAmOfC.jpg",
-      "related": [
-        {
-          "movieId": "return-of-the-living-dead-3-1993"
-        }
-      ]
+      "posterPath": "/cQKyNm0Nz6KWiDBQF9w4aZAmOfC.jpg"
     },
     {
       "id": "shaft-1971",
@@ -5097,7 +5084,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/ehGIDAMaYy6Eg0o8ga0oqflDjqW.jpg"
+      "posterPath": "/ehGIDAMaYy6Eg0o8ga0oqflDjqW.jpg",
+      "related": [
+        {
+          "movieId": "the-thing-1982"
+        }
+      ]
     },
     {
       "id": "violent-night-2022",
@@ -5199,7 +5191,12 @@
           }
         ]
       },
-      "posterPath": "/e8CpMgdyihz9Td7amQDqubPuzfN.jpg"
+      "posterPath": "/e8CpMgdyihz9Td7amQDqubPuzfN.jpg",
+      "related": [
+        {
+          "movieId": "the-day-of-the-beast-1995"
+        }
+      ]
     },
     {
       "id": "christmas-evil-1980",
@@ -5389,7 +5386,7 @@
       "posterPath": "/c3R6U8sOGoyY45Ovqho0DkqB5hK.jpg",
       "related": [
         {
-          "movieId": "the-day-of-the-beast-1995"
+          "movieId": "scream-1996"
         }
       ]
     },
@@ -6463,12 +6460,7 @@
           }
         ]
       },
-      "posterPath": "/2YztYilviFCYcEtDAnrOstUWGie.jpg",
-      "related": [
-        {
-          "movieId": "the-day-of-the-beast-1995"
-        }
-      ]
+      "posterPath": "/2YztYilviFCYcEtDAnrOstUWGie.jpg"
     },
     {
       "id": "romeo-plus-juliet-1996",
@@ -7229,7 +7221,15 @@
           }
         ]
       },
-      "posterPath": "/v0giIi4bTILVhNhJajet3WWY3FA.jpg"
+      "posterPath": "/v0giIi4bTILVhNhJajet3WWY3FA.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        },
+        {
+          "movieId": "no-country-for-old-men-2007"
+        }
+      ]
     },
     {
       "id": "diabolique-1955",
@@ -10108,9 +10108,6 @@
       "related": [
         {
           "movieId": "race-with-the-devil-1975"
-        },
-        {
-          "movieId": "return-of-the-living-dead-3-1993"
         }
       ]
     },
@@ -10440,7 +10437,7 @@
       "posterPath": "/kXGQqNHEYouprwKzZBxMMURpv0n.jpg",
       "related": [
         {
-          "movieId": "the-hitcher-1986"
+          "movieId": "scream-1996"
         }
       ]
     },
@@ -11041,6 +11038,9 @@
       "related": [
         {
           "movieId": "infinity-pool-2023"
+        },
+        {
+          "movieId": "antichrist-2009"
         }
       ]
     },
@@ -12998,6 +12998,9 @@
       "related": [
         {
           "movieId": "no-one-will-save-you-2023"
+        },
+        {
+          "movieId": "scream-1996"
         }
       ]
     },
@@ -13107,7 +13110,12 @@
           }
         ]
       },
-      "posterPath": "/wgVkkjigF31r1nZV80uV0xNIoun.jpg"
+      "posterPath": "/wgVkkjigF31r1nZV80uV0xNIoun.jpg",
+      "related": [
+        {
+          "movieId": "strawberry-mansion-2021"
+        }
+      ]
     },
     {
       "id": "the-adventures-of-buckaroo-banzai-across-the-8th-dimension-1984",
@@ -13513,12 +13521,7 @@
           }
         ]
       },
-      "posterPath": "/1mXhlQMnlfvJ2frxTjZSQNnA9Vp.jpg",
-      "related": [
-        {
-          "movieId": "scream-1996"
-        }
-      ]
+      "posterPath": "/1mXhlQMnlfvJ2frxTjZSQNnA9Vp.jpg"
     },
     {
       "id": "hanna-2011",
@@ -13824,7 +13827,10 @@
           "movieId": "infinity-pool-2023"
         },
         {
-          "movieId": "return-of-the-living-dead-3-1993"
+          "movieId": "martin-1977"
+        },
+        {
+          "movieId": "the-day-of-the-beast-1995"
         }
       ]
     },
@@ -14036,9 +14042,6 @@
       "related": [
         {
           "movieId": "martin-1977"
-        },
-        {
-          "movieId": "return-of-the-living-dead-3-1993"
         }
       ]
     },
@@ -15043,12 +15046,7 @@
           }
         ]
       },
-      "posterPath": "/7WkSCClUvcAq8JNEp4pM4A9hiDU.jpg",
-      "related": [
-        {
-          "movieId": "return-of-the-living-dead-3-1993"
-        }
-      ]
+      "posterPath": "/7WkSCClUvcAq8JNEp4pM4A9hiDU.jpg"
     },
     {
       "id": "high-fidelity-2000",
@@ -15621,6 +15619,9 @@
       "related": [
         {
           "movieId": "antichrist-2009"
+        },
+        {
+          "movieId": "the-day-of-the-beast-1995"
         }
       ]
     },
@@ -17651,7 +17652,12 @@
           }
         ]
       },
-      "posterPath": "/gCgt1WARPZaXnq523ySQEUKinCs.jpg"
+      "posterPath": "/gCgt1WARPZaXnq523ySQEUKinCs.jpg",
+      "related": [
+        {
+          "movieId": "the-day-of-the-beast-1995"
+        }
+      ]
     },
     {
       "id": "the-bird-with-the-crystal-plumage-1970",
@@ -18653,12 +18659,7 @@
           }
         ]
       },
-      "posterPath": "/pAIRGMIdN7ZdZhflazdV2ezuJ9f.jpg",
-      "related": [
-        {
-          "movieId": "the-day-of-the-beast-1995"
-        }
-      ]
+      "posterPath": "/pAIRGMIdN7ZdZhflazdV2ezuJ9f.jpg"
     },
     {
       "id": "harlequin-1980",
@@ -18713,7 +18714,12 @@
           }
         ]
       },
-      "posterPath": "/cpKPjzuACboHbH0BEJgPz4EaH6A.jpg"
+      "posterPath": "/cpKPjzuACboHbH0BEJgPz4EaH6A.jpg",
+      "related": [
+        {
+          "movieId": "lord-of-illusions-1995"
+        }
+      ]
     },
     {
       "id": "runaway-train-1985",
@@ -19196,7 +19202,12 @@
           }
         ]
       },
-      "posterPath": "/4ezD93ytLd8707j3Qvg53Mpz5ff.jpg"
+      "posterPath": "/4ezD93ytLd8707j3Qvg53Mpz5ff.jpg",
+      "related": [
+        {
+          "movieId": "prince-of-darkness-1987"
+        }
+      ]
     },
     {
       "id": "the-pirates-of-penzance-1983",
@@ -19289,6 +19300,9 @@
       "related": [
         {
           "movieId": "the-princess-bride-1987"
+        },
+        {
+          "movieId": "o-brother-where-art-thou-2000"
         }
       ]
     },
@@ -19568,7 +19582,7 @@
       "posterPath": "/lu4Eit7pR5I8hGHJmy3K9Re8FPo.jpg",
       "related": [
         {
-          "movieId": "night-of-the-living-dead-1990"
+          "movieId": "the-texas-chainsaw-massacre-1974"
         }
       ]
     },
@@ -20298,7 +20312,12 @@
           }
         ]
       },
-      "posterPath": "/jjcAOhtGuX4p8XvlVn1WXUT1jWi.jpg"
+      "posterPath": "/jjcAOhtGuX4p8XvlVn1WXUT1jWi.jpg",
+      "related": [
+        {
+          "movieId": "the-day-of-the-beast-1995"
+        }
+      ]
     },
     {
       "id": "the-devils-rain-1975",
