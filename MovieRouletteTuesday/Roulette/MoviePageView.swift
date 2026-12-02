@@ -353,8 +353,10 @@ struct WhereToWatchSection: View {
                 HStack(alignment: .top, spacing: 12) {
                     ForEach(shown, id: \.id) { p in
                         VStack(spacing: 2) {
-                            providerChip(p, row: id)
-                            if let url = offers[p.id] {
+                            // Shared rule (Android matches): your services and Free open the provider
+                            // ("Watch on X"); Stream rows link only the official offer page; Rent or Buy has no link.
+                            providerChip(p, row: id, opens: r.kind.opensProvider)
+                            if r.kind == .stream, let url = offers[p.id] {
                                 Link("Offer", destination: url)
                                     .font(.caption2.weight(.semibold))
                                     .accessibilityLabel("\(p.name) offer page")
@@ -371,7 +373,7 @@ struct WhereToWatchSection: View {
     /// Logo and name. A tappable chip when we have somewhere to send it;
     /// otherwise the same tile, with no action.
     @ViewBuilder
-    private func providerChip(_ provider: StreamingInfo.Provider, row: String) -> some View {
+    private func providerChip(_ provider: StreamingInfo.Provider, row: String, opens: Bool) -> some View {
         let destination = ProviderLaunching.destination(for: provider, movie: movie)
         let tile = VStack(spacing: 4) {
             ProviderLogo(provider: provider, size: 44)
@@ -382,7 +384,7 @@ struct WhereToWatchSection: View {
                 .multilineTextAlignment(.center)
                 .frame(width: 64)
         }
-        if destination.urls.isEmpty {
+        if !opens || destination.urls.isEmpty {
             tile.accessibilityElement(children: .combine)
         } else {
             Button {
