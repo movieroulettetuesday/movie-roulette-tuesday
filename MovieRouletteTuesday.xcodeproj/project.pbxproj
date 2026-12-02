@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7BA994B3EF81CB9957FDA034 /* TasteInputsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA0A59AA6A298AB7E3803867 /* TasteInputsTests.swift */; };
+		FE6575A19587F4D3FECF68AE /* ForYouShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EF5A43ED3E9934406E702A /* ForYouShelf.swift */; };
+		B7322637B2BF55F62DDAD3E0 /* TasteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 893A600849144E065F01D49B /* TasteStore.swift */; };
 		D4AF6C222B4EB75E5FB3E0EA /* DesignSpecTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54DF3FA20C166CC9D27A01C8 /* DesignSpecTests.swift */; };
 		28F2C906CF418EC39E476BAB /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B189BA5CBFFC4CC1DC4178 /* DesignSystem.swift */; };
 		530DD8DA81CF33F1729C1D7A /* MRTCore in Frameworks */ = {isa = PBXBuildFile; productRef = 84FD07CD78BC878750771A81 /* MRTCore */; };
@@ -170,6 +173,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		EA0A59AA6A298AB7E3803867 /* TasteInputsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TasteInputsTests.swift"; sourceTree = "<group>"; };
+		E1EF5A43ED3E9934406E702A /* ForYouShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ForYouShelf.swift"; sourceTree = "<group>"; };
+		893A600849144E065F01D49B /* TasteStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TasteStore.swift"; sourceTree = "<group>"; };
 		54DF3FA20C166CC9D27A01C8 /* DesignSpecTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DesignSpecTests.swift"; sourceTree = "<group>"; };
 		A2B189BA5CBFFC4CC1DC4178 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DesignSystem.swift"; sourceTree = "<group>"; };
 		09192A3760C26194EBBF8AA4 /* taste-v2 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "taste-v2"; sourceTree = "<group>"; };
@@ -464,6 +470,7 @@
 		7087312EC44A93884277A7AE /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				893A600849144E065F01D49B /* TasteStore.swift */,
 				A2B189BA5CBFFC4CC1DC4178 /* DesignSystem.swift */,
 				86131A01751FE62686E80C33 /* AppCatalog.swift */,
 				AA4E0D4BBCA956D405439F42 /* Appearance.swift */,
@@ -495,6 +502,7 @@
 		881F03B52209C743175B2D8A /* MovieRouletteTuesdayTests */ = {
 			isa = PBXGroup;
 			children = (
+				EA0A59AA6A298AB7E3803867 /* TasteInputsTests.swift */,
 				54DF3FA20C166CC9D27A01C8 /* DesignSpecTests.swift */,
 				A93EE80C9C6D6259A9D94FEE /* TasteCaseRunner.swift */,
 				0EEB242E90BB39F7A6AEF117 /* TasteModelCaseTests.swift */,
@@ -574,6 +582,7 @@
 		E3F0E02FD54C395A16F238D4 /* Movies */ = {
 			isa = PBXGroup;
 			children = (
+				E1EF5A43ED3E9934406E702A /* ForYouShelf.swift */,
 				D45556E0D190C544404C5AB4 /* MoviesView.swift */,
 			);
 			path = Movies;
@@ -831,6 +840,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7BA994B3EF81CB9957FDA034 /* TasteInputsTests.swift in Sources */,
 				D4AF6C222B4EB75E5FB3E0EA /* DesignSpecTests.swift in Sources */,
 				F2AE08ABDDC5C4E251898D84 /* TasteCaseRunner.swift in Sources */,
 				FDC547DBFE7A787E8A03E7DF /* TasteModelCaseTests.swift in Sources */,
@@ -875,6 +885,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FE6575A19587F4D3FECF68AE /* ForYouShelf.swift in Sources */,
+				B7322637B2BF55F62DDAD3E0 /* TasteStore.swift in Sources */,
 				28F2C906CF418EC39E476BAB /* DesignSystem.swift in Sources */,
 				85EA680C62A49EF3A555A2BC /* NLSearchChips.swift in Sources */,
 				1806D28C90D75215CBDA3E33 /* NLSearchParser.swift in Sources */,

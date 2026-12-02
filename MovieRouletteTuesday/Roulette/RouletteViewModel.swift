@@ -409,6 +409,8 @@ final class RouletteViewModel {
 
     /// Called from the reveal sheet: dismiss, then spin once the sheet is gone.
     func spinAgain() {
+        // Port decision 2: a re-spun pick is not kept.
+        TasteStore.shared.spinRespun()
         spinAgainRequested = true
         reveal = nil
     }
@@ -518,6 +520,7 @@ final class RouletteViewModel {
             isJackpot: isJackpot
         )
         revealCount += 1
+        TasteStore.shared.spinRevealed(movieId: movie.id, at: result.timestamp)
     }
 
     private func canAnimate(_ handoff: PendingSpin) -> Bool {

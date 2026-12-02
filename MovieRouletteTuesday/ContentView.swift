@@ -67,6 +67,12 @@ struct ContentView: View {
             // Load the catalog here, not only in RouletteView: a cold-launch deep link
             // (or a Movies-first launch) may never show the Roulette tab.
             await roulette.load()
+            // Port decision 3: set once on the first 1.2 launch, never recomputed.
+            TasteStore.shared.markExistingUserIfUnset(
+                ratings: PersonalRatingsStore.shared.ratings,
+                spinCount: roulette.history.totalSpins,
+                services: MyServices(serialized: UserDefaults.standard.string(forKey: MyServices.storageKey) ?? "")
+            )
             #if DEBUG
             if let id = DebugLaunch.revealMovieID {
                 splash?.skip()
@@ -91,6 +97,8 @@ struct ContentView: View {
             handle(url)
         }
         .onChange(of: selectedTab) { oldTab, newTab in
+            // Leaving the wheel keeps the revealed pick (port decision 2).
+            if oldTab == .roulette { TasteStore.shared.commitPending() }
             // Viewing the tab clears the badge; leaving it stamps "seen up to now".
             if newTab == .episodes || oldTab == .episodes { episodes.markViewed() }
         }

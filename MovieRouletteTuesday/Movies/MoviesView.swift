@@ -49,6 +49,9 @@ struct MoviesView: View {
     private var myServices: MyServices { MyServices(serialized: myServicesRaw) }
     private var hasStreamingData: Bool { catalog?.movies.contains { $0.streaming != nil } ?? false }
     @Environment(PersonalRatingsStore.self) private var personal
+    @State private var taste = TasteStore.shared
+    /// "Not for Me" Undo toast (mockup not-for-me.png).
+    @State private var notForMeUndo: String?
 
     enum MovieSort: String, CaseIterable, Identifiable {
         case title, yearNewest, yearOldest, spins, availableFirst
@@ -283,12 +286,13 @@ struct MoviesView: View {
         ScrollViewReader { proxy in
             Group {
                 if isRegular {
-                    List(selection: $selectedMovieID) { nlChips; streamingChips; suggestSection; listSection(rows) }
+                    List(selection: $selectedMovieID) { nlChips; streamingChips; forYouSection; suggestSection; listSection(rows) }
                 } else {
-                    List { nlChips; streamingChips; suggestSection; listSection(rows) }
+                    List { nlChips; streamingChips; forYouSection; suggestSection; listSection(rows) }
                 }
             }
             .overlay { emptyOverlay(isEmpty: catalog != nil && rows.isEmpty) }
+            .safeAreaInset(edge: .bottom) { notForMeToast }
             #if DEBUG
             .task { await DebugScroll.runIfRequested(proxy: proxy, ids: { filtered.map(\.id) }) }
             #endif
@@ -352,6 +356,60 @@ struct MoviesView: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
+    /// 1.2 For you shelf: only on the plain list (no search, filter or question).
+    @ViewBuilder
+    private var forYouSection: some View {
+        if let catalog, !isSearching, nlFilter == nil, categoryFilter == nil, listFilter == .all, !onMyServices {
+            ForYouShelf(
+                catalog: catalog,
+                shelf: taste.shelf(catalog: catalog, ratings: personal.ratings, recentSpins: history.results, services: myServices),
+                ratings: personal.ratings,
+                episodesByGUID: episodesByGUID,
+                open: openFromShelf,
+                toggleWatchlist: { id in
+                    personal.setStatus(personal.status(for: id) == .wantToWatch ? nil : .wantToWatch, for: id)
+                },
+                notForMe: { id in
+                    if !taste.isNotForMe(id) { taste.toggleNotForMe(id) }
+                    withAnimation(DS.spring) { notForMeUndo = id }
+                }
+            )
+        }
+    }
+
+    private func openFromShelf(_ id: String) {
+        if isRegular {
+            selectedMovieID = id
+            detailStack = DetailStack(movieID: id)
+        } else {
+            path.append(.movie(id))
+        }
+    }
+
+    @ViewBuilder
+    private var notForMeToast: some View {
+        if let id = notForMeUndo {
+            HStack {
+                Text("Hidden from For You").font(.subheadline)
+                Spacer()
+                Button("Undo") {
+                    taste.toggleNotForMe(id)
+                    withAnimation(DS.spring) { notForMeUndo = nil }
+                }
+                .font(.subheadline.weight(.semibold))
+                .accessibilityIdentifier("notforme-undo")
+            }
+            .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.m)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous))
+            .padding(.horizontal, DS.Space.l)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .task(id: id) {
+                try? await Task.sleep(for: .seconds(5))
+                if notForMeUndo == id { withAnimation(DS.spring) { notForMeUndo = nil } }
+            }
+        }
     }
 
     /// "Suggest a movie" entry (approved v4 mockup). Hidden while searching or
