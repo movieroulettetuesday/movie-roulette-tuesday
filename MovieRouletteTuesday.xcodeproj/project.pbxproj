@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4A0AC81767CC4D2BC4B05613 /* WhereToWatchRowsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F756FBAAAF6D706AD0CCD6B /* WhereToWatchRowsTests.swift */; };
 		03D5EC301F86D2FBC9C5A606 /* CatalogUpdate12Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C82F38A0BACBC40EB686FA1 /* CatalogUpdate12Tests.swift */; };
 		06D7D89E5F752361DF2747D1 /* OnboardingFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 218A9E34BA2B4AC1EA50C97D /* OnboardingFlow.swift */; };
 		0E567A60F36F01E5C0D22675 /* PersonalizationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB1038CDC036ACDB79EB8E6 /* PersonalizationView.swift */; };
@@ -177,6 +178,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		9F756FBAAAF6D706AD0CCD6B /* WhereToWatchRowsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WhereToWatchRowsTests.swift"; sourceTree = "<group>"; };
 		3C82F38A0BACBC40EB686FA1 /* CatalogUpdate12Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CatalogUpdate12Tests.swift"; sourceTree = "<group>"; };
 		218A9E34BA2B4AC1EA50C97D /* OnboardingFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OnboardingFlow.swift"; sourceTree = "<group>"; };
 		DBB1038CDC036ACDB79EB8E6 /* PersonalizationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PersonalizationView.swift"; sourceTree = "<group>"; };
@@ -510,6 +512,7 @@
 		881F03B52209C743175B2D8A /* MovieRouletteTuesdayTests */ = {
 			isa = PBXGroup;
 			children = (
+				9F756FBAAAF6D706AD0CCD6B /* WhereToWatchRowsTests.swift */,
 				3C82F38A0BACBC40EB686FA1 /* CatalogUpdate12Tests.swift */,
 				EA0A59AA6A298AB7E3803867 /* TasteInputsTests.swift */,
 				54DF3FA20C166CC9D27A01C8 /* DesignSpecTests.swift */,
@@ -803,6 +806,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4A0AC81767CC4D2BC4B05613 /* WhereToWatchRowsTests.swift in Sources */,
 				03D5EC301F86D2FBC9C5A606 /* CatalogUpdate12Tests.swift in Sources */,
 				7BA994B3EF81CB9957FDA034 /* TasteInputsTests.swift in Sources */,
 				D4AF6C222B4EB75E5FB3E0EA /* DesignSpecTests.swift in Sources */,

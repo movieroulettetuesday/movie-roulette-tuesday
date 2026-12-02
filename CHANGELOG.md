@@ -19,6 +19,7 @@ Planned 1.2 ("guide me"), iPhone and iPad first. Nothing here is released yet.
 - Settings › Personalization: Personalize for Me (off shows the show’s own order), My Services, the Not for Me list with Show Again, and Reset My Taste with a confirm (ratings stay). Long-press a For You poster for Mark Watched too; Not for Me shows a 4-second Undo toast.
 - Onboarding: new users see a welcome once on first launch (Spin the Wheel, or Personalize in 30 Seconds: pick 3 movies you love, then where you watch). Existing users are never interrupted; a dismissible Personalize for Me card on Movies opens the same two steps. Skip is always there.
 - Catalog update: real TMDB posters for 183 of 186 movies (the fallback tile covers the rest and any failed load), precomputed "films like this" for 56 movies (the overlap-only rule still covers every movie), and a hand-kept map of official provider pages (no tracking) for Where to Watch. All new fields are optional; older catalogs still load. Built by `tools/catalog-build/enrich-1.2.py` (TMDB token from the environment only).
+- Where to Watch badges: rows now go On Your Services, Free, Stream, then Rent or Buy, one tile per brand, with Your Service / Free with Ads / Rent or Buy badges (hidden when the data has no date; an as-of date when it is over 30 days old). Subscriptions you don't have get an Offer link to the provider's official page. No prices.
 
 #### Changed
 
