@@ -1,5 +1,6 @@
 import Foundation
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// Runs the shared taste-model case files (mrt-shared/personalization) against TasteModel.
 /// Pass = equal JSON with numbers within 1e-6. Untagged cases run with the shipped decisions;

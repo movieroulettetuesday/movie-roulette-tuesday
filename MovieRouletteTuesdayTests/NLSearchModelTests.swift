@@ -1,5 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// The search model with a STUBBED parser (no Foundation Model): gating,
 /// debounce outcome, timeouts, the list switch with handoff and bounce

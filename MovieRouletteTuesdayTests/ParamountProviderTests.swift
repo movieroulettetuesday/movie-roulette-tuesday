@@ -1,5 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 final class ParamountProviderTests: XCTestCase {
     private typealias P = StreamingInfo.Provider

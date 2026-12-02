@@ -1,5 +1,6 @@
 import AppIntents
 import SwiftUI
+import MRTCore
 
 /// "Hey Siri, spin Movie Roulette": one `QuickSpin`, recorded once, then the
 /// app opens and the wheel plays that same result. The v4 snippet is the

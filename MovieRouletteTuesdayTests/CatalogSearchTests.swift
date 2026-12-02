@@ -1,5 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// The shared search matcher: lists, the TV Search tab, and Siri all use it.
 final class CatalogSearchTests: XCTestCase {

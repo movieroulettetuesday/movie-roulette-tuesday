@@ -2,6 +2,7 @@ import AppIntents
 import CoreSpotlight
 import Foundation
 import UniformTypeIdentifiers
+import MRTCore
 
 /// A catalog movie Siri, Shortcuts, and Spotlight can name.
 ///

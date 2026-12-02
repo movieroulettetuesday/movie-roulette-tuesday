@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import MRTCore
 
 // December holiday skin (1.1.1). Shared values with Android: /workspace/mrt-shared/holiday/README.md
 // (bulb colors, 24 bulbs, 2.4 s twinkle, 36 flakes from seed 1225).

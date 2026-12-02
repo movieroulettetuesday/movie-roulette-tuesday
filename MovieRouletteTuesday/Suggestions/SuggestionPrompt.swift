@@ -1,4 +1,5 @@
 import Foundation
+import MRTCore
 
 enum SuggestionPrompt {
     /// Most recent distinct movie ids, newest first, up to `limit`. Sorted by timestamp, not array order.

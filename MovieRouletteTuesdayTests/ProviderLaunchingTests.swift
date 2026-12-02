@@ -1,5 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// Provider → scheme/host, in the spirit of ParamountProviderTests: the tap
 /// picks an app search when we know one, otherwise a web search, otherwise TMDB.

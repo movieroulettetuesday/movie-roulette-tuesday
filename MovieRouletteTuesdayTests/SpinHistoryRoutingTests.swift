@@ -1,6 +1,7 @@
 import XCTest
 import UserNotifications
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 final class SpinHistoryRoutingTests: XCTestCase {
     private let catalog = MovieCatalog(

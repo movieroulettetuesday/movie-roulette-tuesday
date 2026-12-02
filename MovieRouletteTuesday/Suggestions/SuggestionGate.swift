@@ -1,4 +1,5 @@
 import Foundation
+import MRTCore
 
 /// Whether the on-device Foundation Model can produce a suggestion.
 /// Independent of the Framework so it compiles and is testable on iOS 17.

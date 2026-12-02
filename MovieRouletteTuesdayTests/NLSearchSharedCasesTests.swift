@@ -1,5 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// The 43 shared cases in `mrt-shared/nl-search-test-cases.json` (a byte copy
 /// in Fixtures/). The model's parse is STUBBED: each case's stub parse is its

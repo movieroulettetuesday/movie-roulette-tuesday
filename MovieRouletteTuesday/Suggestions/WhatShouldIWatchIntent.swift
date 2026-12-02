@@ -1,5 +1,6 @@
 import AppIntents
 import SwiftUI
+import MRTCore
 
 /// "Pick a movie for me in Movie Roulette": one movie chosen on purpose, with
 /// facts from your own lists, or an offer to Spin when the on-device model

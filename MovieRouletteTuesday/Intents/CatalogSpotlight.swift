@@ -1,4 +1,5 @@
 import Foundation
+import MRTCore
 #if os(iOS)
 import AppIntents
 import CoreSpotlight

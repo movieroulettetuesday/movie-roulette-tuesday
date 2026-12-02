@@ -1,6 +1,6 @@
 # Catalog vector generator
 
-Regenerates the shared oracle vectors (`test-vectors/*.json` and `data/*.json`) by compiling this repo's `MovieRouletteTuesday/RouletteCore` sources unchanged and running them. Do not edit the generated JSON by hand.
+Regenerates the shared oracle vectors (`test-vectors/*.json` and `data/*.json`) by compiling this repo's `MRTKit/Sources/MRTCore` sources (formerly `MovieRouletteTuesday/RouletteCore`) unchanged and running them. Do not edit the generated JSON by hand.
 
 ## Run
 
@@ -10,7 +10,7 @@ On a Mac with Xcode, and not during an archive or a UI test lane:
 tools/vector-gen/gen-mac.sh <ios-checkout> <out/test-vectors>
 ```
 
-`<ios-checkout>` is a checkout of this repo whose `RouletteCore` and `MovieRouletteTuesday/Resources/movies.json` should be used. `<out/test-vectors>` is the directory for the seven vector JSON files. The three `data/` files are written beside that directory, in `../data`. A `build.log` is written beside the output directory.
+`<ios-checkout>` is a checkout of this repo whose `MRTKit/Sources/MRTCore` and `MovieRouletteTuesday/Resources/movies.json` should be used. `<out/test-vectors>` is the directory for the seven vector JSON files. The three `data/` files are written beside that directory, in `../data`. A `build.log` is written beside the output directory.
 
 ## Arguments and environment
 

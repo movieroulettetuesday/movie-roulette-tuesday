@@ -1,5 +1,6 @@
 import Foundation
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// Fixed catalog, episodes, ratings, and services for NL search `apply`
 /// tests. Small on purpose so every expected result is checked by hand.
