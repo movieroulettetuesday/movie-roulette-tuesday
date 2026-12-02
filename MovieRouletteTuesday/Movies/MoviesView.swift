@@ -53,6 +53,8 @@ struct MoviesView: View {
     /// "Not for Me" Undo toast (mockup not-for-me.png).
     @State private var notForMeUndo: String?
     @State private var showsPersonalize = false
+    /// Rate after watching (1.2): the movie just marked watched from For You.
+    @State private var rateAfter: String?
 
     enum MovieSort: String, CaseIterable, Identifiable {
         case title, yearNewest, yearOldest, spins, availableFirst
@@ -294,6 +296,9 @@ struct MoviesView: View {
             }
             .overlay { emptyOverlay(isEmpty: catalog != nil && rows.isEmpty) }
             .safeAreaInset(edge: .bottom) { notForMeToast }
+            .sheet(item: Binding(get: { rateAfter.flatMap { catalog?.movie(withId: $0) } }, set: { if $0 == nil { rateAfter = nil } })) { movie in
+                RateAfterWatchingSheet(movie: movie) { personal.setHalfStars($0, for: movie.id) }
+            }
             #if DEBUG
             .task { await DebugScroll.runIfRequested(proxy: proxy, ids: { filtered.map(\.id) }) }
             #endif
@@ -376,7 +381,10 @@ struct MoviesView: View {
                     personal.setStatus(personal.status(for: id) == .wantToWatch ? nil : .wantToWatch, for: id)
                 },
                 toggleWatched: { id in
-                    personal.setStatus(personal.status(for: id) == .watched ? nil : .watched, for: id)
+                    let old = personal.status(for: id)
+                    let new: WatchStatus? = old == .watched ? nil : .watched
+                    if RateAfterWatching.shouldPrompt(from: old, to: new, halfStars: personal.halfStars(for: id)) { rateAfter = id }
+                    personal.setStatus(new, for: id)
                 },
                 notForMe: { id in
                     if !taste.isNotForMe(id) { taste.toggleNotForMe(id) }

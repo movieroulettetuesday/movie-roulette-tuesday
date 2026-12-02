@@ -141,3 +141,10 @@ public enum TasteInputs {
         return TasteCatalog(movies: tm, episodeOrder: TasteCatalog.catalogEpisodeOrder(tm))
     }
 }
+
+/// 1.2 "rate after watching": ask for a rating when a movie becomes watched and has none yet.
+public enum RateAfterWatching {
+    public static func shouldPrompt(from old: WatchStatus?, to new: WatchStatus?, halfStars: Int?) -> Bool {
+        new == .watched && old != .watched && halfStars == nil
+    }
+}

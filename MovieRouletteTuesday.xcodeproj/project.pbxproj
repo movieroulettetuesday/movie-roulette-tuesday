@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		811388EF1A35B74D0B606059 /* RateAfterWatchingSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD96D600E674F481822130AF /* RateAfterWatchingSheet.swift */; };
 		168046F1D292A3505D52DD21 /* ShareTextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434F0377400D51790562B74C /* ShareTextTests.swift */; };
 		4A0AC81767CC4D2BC4B05613 /* WhereToWatchRowsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F756FBAAAF6D706AD0CCD6B /* WhereToWatchRowsTests.swift */; };
 		03D5EC301F86D2FBC9C5A606 /* CatalogUpdate12Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C82F38A0BACBC40EB686FA1 /* CatalogUpdate12Tests.swift */; };
@@ -178,6 +179,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		AD96D600E674F481822130AF /* RateAfterWatchingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RateAfterWatchingSheet.swift"; sourceTree = "<group>"; };
 		434F0377400D51790562B74C /* ShareTextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareTextTests.swift"; sourceTree = "<group>"; };
 		9F756FBAAAF6D706AD0CCD6B /* WhereToWatchRowsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WhereToWatchRowsTests.swift"; sourceTree = "<group>"; };
 		3C82F38A0BACBC40EB686FA1 /* CatalogUpdate12Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CatalogUpdate12Tests.swift"; sourceTree = "<group>"; };
@@ -481,6 +483,7 @@
 		7087312EC44A93884277A7AE /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				AD96D600E674F481822130AF /* RateAfterWatchingSheet.swift */,
 				218A9E34BA2B4AC1EA50C97D /* OnboardingFlow.swift */,
 				893A600849144E065F01D49B /* TasteStore.swift */,
 				A2B189BA5CBFFC4CC1DC4178 /* DesignSystem.swift */,
@@ -903,6 +906,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				811388EF1A35B74D0B606059 /* RateAfterWatchingSheet.swift in Sources */,
 				06D7D89E5F752361DF2747D1 /* OnboardingFlow.swift in Sources */,
 				0E567A60F36F01E5C0D22675 /* PersonalizationView.swift in Sources */,
 				FE6575A19587F4D3FECF68AE /* ForYouShelf.swift in Sources */,

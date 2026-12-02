@@ -27,10 +27,19 @@ struct MoviePageView: View {
     private var show: ShowInfo { catalog?.showInfo ?? .mrt }
     private var myRating: Int? { personal.halfStars(for: movie.id) }
 
+    /// Rate after watching (1.2): an inline "How was it?" line until a rating is set.
+    @State private var ratePrompt = false
+
     private var statusBinding: Binding<WatchStatus?> {
         Binding(
             get: { personal.status(for: movie.id) },
-            set: { personal.setStatus($0, for: movie.id) }
+            set: { new in
+                let old = personal.status(for: movie.id)
+                if RateAfterWatching.shouldPrompt(from: old, to: new, halfStars: personal.halfStars(for: movie.id)) {
+                    ratePrompt = true
+                }
+                personal.setStatus(new, for: movie.id)
+            }
         )
     }
 
@@ -136,6 +145,12 @@ struct MoviePageView: View {
                 ? "Saved on this device and shared anonymously with other listeners."
                 : "Saved on this device."
         ) {
+            if ratePrompt && myRating == nil {
+                Label("How was it? Rate it to tune For You.", systemImage: "star.bubble")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(DS.primary)
+                    .accessibilityIdentifier("rate-after-prompt")
+            }
             HStack {
                 Text("Your rating")
                 Spacer()

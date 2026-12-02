@@ -123,3 +123,13 @@ final class OnboardingInputsTests: XCTestCase {
         XCTAssertFalse(TasteInputs.showsOnboardingCard(s))
     }
 }
+
+final class RateAfterWatchingTests: XCTestCase {
+    func testPromptsOnlyWhenNewlyWatchedAndUnrated() {
+        XCTAssertTrue(RateAfterWatching.shouldPrompt(from: nil, to: .watched, halfStars: nil))
+        XCTAssertTrue(RateAfterWatching.shouldPrompt(from: .wantToWatch, to: .watched, halfStars: nil))
+        XCTAssertFalse(RateAfterWatching.shouldPrompt(from: .watched, to: .watched, halfStars: nil))
+        XCTAssertFalse(RateAfterWatching.shouldPrompt(from: nil, to: .watched, halfStars: 6))
+        XCTAssertFalse(RateAfterWatching.shouldPrompt(from: nil, to: .wantToWatch, halfStars: nil))
+    }
+}

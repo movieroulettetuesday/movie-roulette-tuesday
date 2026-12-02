@@ -15,6 +15,18 @@ final class HolidayUITests: XCTestCase {
         app.launch()
     }
 
+    /// Taps the switch and waits for its value to change. On iPad the first tap can land before
+    /// the row is hittable and is dropped, so retry once instead of reading the value immediately.
+    private func toggle(_ sw: XCUIElement, to value: String) {
+        for _ in 0..<3 {
+            sw.switches.firstMatch.exists ? sw.switches.firstMatch.tap() : sw.tap()
+            let changed = NSPredicate(format: "value == %@", value)
+            let result = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: changed, object: sw)], timeout: 3)
+            if result == .completed { return }
+        }
+        XCTAssertEqual(sw.value as? String, value)
+    }
+
     func testHolidaySettingsAndSpinInSeason() {
         launch(["-MRTAutoSpin", "1"])
         let status = app.staticTexts["roulette-status"]
@@ -28,10 +40,8 @@ final class HolidayUITests: XCTestCase {
         XCTAssertTrue(theme.waitForExistence(timeout: 5))
         XCTAssertEqual(theme.value as? String, "1")
         XCTAssertTrue(app.switches["settings-holiday-icon"].exists)
-        theme.switches.firstMatch.exists ? theme.switches.firstMatch.tap() : theme.tap()
-        XCTAssertEqual(theme.value as? String, "0")
-        theme.switches.firstMatch.exists ? theme.switches.firstMatch.tap() : theme.tap()
-        XCTAssertEqual(theme.value as? String, "1")
+        toggle(theme, to: "0")
+        toggle(theme, to: "1")
     }
 
     func testIconOfferShowsOncePerSeason() {
