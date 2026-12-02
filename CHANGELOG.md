@@ -7,6 +7,20 @@ iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagg
 
 ## [Unreleased]
 
+Planned 1.2 ("guide me"), iPhone and iPad first. Nothing here is released yet.
+
+### iPhone and iPad
+
+#### Changed
+
+- Movies list filters are computed once per update instead of on every redraw.
+- The widget compiles only the 18 core files it uses.
+- Swift 6 readiness: `canOpenURL` stays on the main actor, and each Spotlight index await gets a fresh handle.
+
+#### Removed
+
+- Dead code: `ValidatingCatalogSource`, `ratingRecordNames`, `wheelRim`.
+
 ## [1.1.1] - 2026-11-30
 
 Apple TV, marketing version 1.1.1, build 15, live 2026-11-29, tip `738b69a3` on `release/tvos-1.1.1-b15` (version bump on top of `holiday/tvos-1.1.1` `79629a4`), tag [`v1.1.1-tvos`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.1.1-tvos). iPhone and iPad, marketing version 1.1.1, build 18, live 2026-11-30, tip `e69dc569` on `release/1.1.1-b18` (version bump on top of `holiday/1.1.1` `98ab48e`), tag [`v1.1.1`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.1.1).
