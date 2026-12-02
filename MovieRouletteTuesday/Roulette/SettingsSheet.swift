@@ -70,10 +70,16 @@ struct SettingsSheet: View {
                         SettingsRowLabel("My services", symbol: "play.tv.fill")
                     }
                     .accessibilityIdentifier("settings-my-services")
+                    NavigationLink {
+                        PersonalizationView(movies: movies, categories: categories)
+                    } label: {
+                        SettingsRowLabel("Personalization", symbol: "sparkles")
+                    }
+                    .accessibilityIdentifier("settings-personalization")
                 } header: {
                     Text("Where to Watch")
                 } footer: {
-                    Text("Choose your streaming services to filter the Movies tab.")
+                    Text("Choose your streaming services to filter the Movies tab. Personalization tunes For You on your device.")
                 }
 
                 Section {
