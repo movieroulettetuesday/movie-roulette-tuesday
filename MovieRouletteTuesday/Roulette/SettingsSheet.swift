@@ -43,6 +43,8 @@ struct SettingsSheet: View {
                     Text("Sound follows your Ring/Silent switch.")
                 }
 
+                HolidaySettingsSection()
+
                 Section {
                     Toggle(isOn: alertsBinding) {
                         SettingsRowLabel("New-episode alert", symbol: "bell.badge.fill")
@@ -297,4 +299,29 @@ private struct TMDBMark: View {
 
 #Preview {
     SettingsSheet()
+}
+
+/// Settings > Holidays: theme switch plus the opt-in app icon.
+struct HolidaySettingsSection: View {
+    @AppStorage(AppSettings.holidayTheme) private var themeOn = true
+    @State private var usingHolidayIcon = false
+
+    var body: some View {
+        Section {
+            Toggle(isOn: $themeOn) { SettingsRowLabel("Holiday theme", symbol: "snowflake") }
+                .accessibilityIdentifier("settings-holiday-theme")
+            if HolidayIcon.isSupported {
+                Toggle(isOn: Binding(get: { usingHolidayIcon }, set: { on in
+                    usingHolidayIcon = on
+                    Task { await HolidayIcon.set(on); usingHolidayIcon = HolidayIcon.isInUse }
+                })) { SettingsRowLabel("Holiday app icon", symbol: "app.gift.fill") }
+                    .accessibilityIdentifier("settings-holiday-icon")
+            }
+        } header: {
+            Text("Holidays")
+        } footer: {
+            Text("From Dec 1 through Jan 1 the wheel gets a string of lights and a little snow falls. It stays still when Reduce Motion or Low Power Mode is on. The holiday icon works any time of year.")
+        }
+        .onAppear { usingHolidayIcon = HolidayIcon.isInUse }
+    }
 }

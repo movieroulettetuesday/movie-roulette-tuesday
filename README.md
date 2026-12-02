@@ -2,7 +2,7 @@
 
 iOS companion for [Movie Roulette Tuesday: The Podcast](https://podcasts.apple.com/us/podcast/movie-roulette-tuesday-the-podcast/id1666123849) — spin the wheel, browse every episode and film, track your spins and ratings on device, and vote in anonymous listener polls.
 
-**Current release:** [iPhone and iPad 1.1 (17)](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.1), on the App Store. Apple TV 1.1 (14) ships from [`feature/tvos`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/tree/feature/tvos) and is tagged separately as [v1.1-tvos](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.1-tvos). See [CHANGELOG.md](CHANGELOG.md) for what landed in 1.1.
+**Current release:** [iPhone and iPad 1.1.1 (18)](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.1.1) and Apple TV 1.1.1 (15), both on the App Store with the December holiday look. Apple TV ships from [`feature/tvos`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/tree/feature/tvos) and is tagged separately as [v1.1.1-tvos](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.1.1-tvos). See [CHANGELOG.md](CHANGELOG.md) for what landed in 1.1 and 1.1.1.
 
 Unzip, open `MovieRouletteTuesday.xcodeproj`, select an iPhone simulator, Run.
 

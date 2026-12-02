@@ -3,9 +3,36 @@
 All notable changes to Movie Roulette Tuesday are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagged separately (`v1.0-tvos`, `v1.0.2-tvos`, `v1.1-tvos`).
+iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagged separately (`v1.0-tvos`, `v1.0.2-tvos`, `v1.1-tvos`, `v1.1.1-tvos`); iPhone and iPad tags are `v1.0.2`, `v1.1`, `v1.1.1` and so on.
 
 ## [Unreleased]
+
+## [1.1.1] - 2026-11-30
+
+Apple TV, marketing version 1.1.1, build 15, live 2026-11-29, tip `738b69a3` on `release/tvos-1.1.1-b15` (version bump on top of `holiday/tvos-1.1.1` `79629a4`), tag [`v1.1.1-tvos`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.1.1-tvos). iPhone and iPad, marketing version 1.1.1, build 18, live 2026-11-30, tip `e69dc569` on `release/1.1.1-b18` (version bump on top of `holiday/1.1.1` `98ab48e`), tag [`v1.1.1`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.1.1).
+
+### iPhone and iPad (build 18)
+
+#### Added
+
+- December holiday look, on from December 1 through January 1: a string of lights with gold trim around the wheel, a red holly pointer, and light snow on the Roulette screen. Spinning and outcomes are unchanged.
+- Settings > Holidays switch to turn the holiday look off at any time.
+- Optional holiday app icon, offered once per season, with a prompt to switch back when the season ends.
+
+#### Tests
+
+- UI coverage for the holiday skin and the Holidays setting.
+
+### Apple TV (build 15)
+
+#### Added
+
+- December holiday look, on from December 1 through January 1: a string of lights with gold trim around the wheel, a red holly pointer, and light snow on the Roulette screen. Spinning and outcomes are unchanged.
+- Settings > Holidays switch to turn the holiday look off at any time. Apple TV has no alternate icon.
+
+#### Tests
+
+- UI coverage for the holiday skin and the Holidays setting.
 
 ## [1.1] - 2026-11-19
 
@@ -159,7 +186,8 @@ Apple TV 1.0, build 12, live 2026-11-03, tip `033a33d` on `feature/tvos`, tag `v
 - Times Spun no longer shows 0 on the Movie Page after a spin.
 - The About screen correctly identifies the official companion app from the hosts.
 
-[Unreleased]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.1...HEAD
+[Unreleased]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.1...v1.1.1
 [1.1]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.0.2...v1.1
 [1.0.2]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.0-rc1...v1.0.1
