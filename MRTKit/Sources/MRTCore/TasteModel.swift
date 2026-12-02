@@ -40,6 +40,7 @@ public struct TasteStreaming: Codable, Hashable, Sendable {
 public struct TasteRelatedRef: Codable, Hashable, Sendable {
     public var movieId: String?
     public var tmdbId: Int?
+    public init(movieId: String? = nil, tmdbId: Int? = nil) { self.movieId = movieId; self.tmdbId = tmdbId }
 }
 
 public struct TasteMovie: Codable, Hashable, Sendable {
