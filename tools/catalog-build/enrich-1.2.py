@@ -6,7 +6,7 @@ Token: env TMDB_API_TOKEN only (via streaming.api; never printed).
 Usage: enrich.py IN.json OUT.json
 """
 import json, os, sys
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.environ.get("MRT_CATALOG_TOOLS", "/workspace/mrt-catalog"))  # streaming.py (TMDB client)
 from streaming import api
 
 RELATED_MAX = 6
