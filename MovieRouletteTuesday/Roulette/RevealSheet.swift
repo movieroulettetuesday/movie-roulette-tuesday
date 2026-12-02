@@ -178,7 +178,7 @@ struct RevealSheet: View {
             ShareLink(
                 item: shareImage,
                 subject: Text(movie.title),
-                message: Text(verbatim: "Tonight’s Movie Roulette Tuesday spin: \(movie.title) (\(movie.year))"),
+                message: Text(verbatim: ShareText.spin(movie: movie, episodesByGUID: episodesByGUID)),
                 preview: SharePreview(movie.title, image: shareImage)
             ) {
                 Label("Share", systemImage: "square.and.arrow.up")
