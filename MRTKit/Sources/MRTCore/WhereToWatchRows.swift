@@ -14,6 +14,10 @@ public struct WhereToWatchRows: Equatable, Sendable {
             case .rentOrBuy: return "Rent or Buy"
             }
         }
+        /// Shared rule (Android matches): your services (including an owned free-only brand) and Free open
+        /// the provider ("Watch on X", app then web). Stream links only its official offer page. Rent or Buy: no link.
+        public var opensProvider: Bool { self == .yours || self == .free }
+
         /// Badge copy (Title Case; badges are labels).
         public var badge: String? {
             switch self {

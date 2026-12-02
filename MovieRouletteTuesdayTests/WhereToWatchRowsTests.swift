@@ -35,4 +35,15 @@ final class WhereToWatchRowsTests: XCTestCase {
         XCTAssertTrue(undated.rows.allSatisfy { $0.badge == nil })
         XCTAssertFalse(undated.rows.isEmpty, "rows are still listed")
     }
+
+    func testLinkRulePerRow() {
+        XCTAssertTrue(WhereToWatchRows.Kind.yours.opensProvider)
+        XCTAssertTrue(WhereToWatchRows.Kind.free.opensProvider)
+        XCTAssertFalse(WhereToWatchRows.Kind.stream.opensProvider)
+        XCTAssertFalse(WhereToWatchRows.Kind.rentOrBuy.opensProvider)
+        let w = WhereToWatchRows(movie: movie(updated: "2026-11-30"), services: MyServices(ids: [191]),
+                                 offerLinks: ["kanopy": "https://www.kanopy.com/", "apple tv": "https://tv.apple.com/"], today: day)
+        XCTAssertTrue(w.rows.filter { $0.kind != .stream }.allSatisfy { $0.tiles.allSatisfy { $0.offerURL == nil } },
+                      "offer links only on Stream rows")
+    }
 }
