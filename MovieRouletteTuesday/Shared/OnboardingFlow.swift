@@ -100,7 +100,7 @@ struct OnboardingFlow: View {
         } label: {
             VStack(alignment: .leading, spacing: DS.Space.xs) {
                 GeometryReader { g in
-                    PosterFallbackTile(title: movie.title, colorHex: colorHex(movie), width: g.size.width)
+                    MoviePoster(movie: movie, colorHex: colorHex(movie), width: g.size.width)
                 }
                 .aspectRatio(CGFloat(DesignSpec.posterAspect), contentMode: .fit)
                 .overlay {

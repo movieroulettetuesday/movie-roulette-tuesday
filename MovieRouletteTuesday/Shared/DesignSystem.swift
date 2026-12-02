@@ -129,3 +129,30 @@ struct ProviderFallbackTile: View {
             .accessibilityHidden(true)
     }
 }
+
+/// A movie's TMDB poster (w342) when the catalog has `posterPath`, else the spec fallback tile.
+/// The fallback also shows while loading and on failure, so a tile never goes blank.
+struct MoviePoster: View {
+    let movie: Movie
+    let colorHex: String
+    var width: CGFloat
+
+    var body: some View {
+        let fallback = PosterFallbackTile(title: movie.title, colorHex: colorHex, width: width)
+        if let url = movie.posterImageURL {
+            AsyncImage(url: url, transaction: Transaction(animation: .easeOut(duration: 0.2))) { phase in
+                if case .success(let image) = phase {
+                    image.resizable().aspectRatio(contentMode: .fill)
+                        .frame(width: width, height: width / CGFloat(DesignSpec.posterAspect))
+                        .clipShape(RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous))
+                        .accessibilityHidden(true)
+                } else {
+                    fallback
+                }
+            }
+            .frame(width: width, height: width / CGFloat(DesignSpec.posterAspect))
+        } else {
+            fallback
+        }
+    }
+}

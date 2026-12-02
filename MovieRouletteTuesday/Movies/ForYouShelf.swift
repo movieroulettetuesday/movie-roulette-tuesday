@@ -68,7 +68,7 @@ struct ForYouShelf: View {
         let caption = ranked.flatMap { TasteReasonText.first($0.reasons, lookup) }
         return Button { open(movie.id) } label: {
             VStack(alignment: .leading, spacing: DS.Space.xs) {
-                PosterFallbackTile(title: movie.title, colorHex: colorHex(movie), width: tileWidth)
+                MoviePoster(movie: movie, colorHex: colorHex(movie), width: tileWidth)
                     .overlay(alignment: .bottomLeading) {
                         if !movie.episodeIds.isEmpty {
                             Label("On the show", systemImage: "mic.fill")
@@ -140,7 +140,7 @@ private struct WhyThisSheet: View {
                     Section {
                         Button { open(movie.id) } label: {
                             HStack(spacing: DS.Space.m) {
-                                PosterFallbackTile(title: movie.title, colorHex: "#26343A", width: 48)
+                                MoviePoster(movie: movie, colorHex: "#26343A", width: 48)
                                 VStack(alignment: .leading) {
                                     Text(movie.title).font(.headline)
                                     Text("\(String(movie.year)) · \(movie.genre)").font(.subheadline).foregroundStyle(.secondary)

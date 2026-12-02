@@ -136,7 +136,7 @@ public enum TasteInputs {
                                           rent: s.rent.map { TasteProvider(name: $0.name) },
                                           buy: s.buy.map { TasteProvider(name: $0.name) })
                        },
-                       related: [])
+                       related: (m.related ?? []).map { TasteRelatedRef(movieId: $0.movieId, tmdbId: $0.tmdbId) })
         }
         return TasteCatalog(movies: tm, episodeOrder: TasteCatalog.catalogEpisodeOrder(tm))
     }

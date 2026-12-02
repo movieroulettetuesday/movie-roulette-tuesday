@@ -18,6 +18,7 @@ Planned 1.2 ("guide me"), iPhone and iPad first. Nothing here is released yet.
 - For You on the Movies tab: your top 10 with the first reason under each poster, then Because You Liked X. Long-press a poster for Watchlist, Not for Me (with Undo) or Why This?. Spins you keep (not re-spun) count toward your taste; worked out on your device, nothing is sent.
 - Settings › Personalization: Personalize for Me (off shows the show’s own order), My Services, the Not for Me list with Show Again, and Reset My Taste with a confirm (ratings stay). Long-press a For You poster for Mark Watched too; Not for Me shows a 4-second Undo toast.
 - Onboarding: new users see a welcome once on first launch (Spin the Wheel, or Personalize in 30 Seconds: pick 3 movies you love, then where you watch). Existing users are never interrupted; a dismissible Personalize for Me card on Movies opens the same two steps. Skip is always there.
+- Catalog update: real TMDB posters for 183 of 186 movies (the fallback tile covers the rest and any failed load), precomputed "films like this" for 58 movies (TMDB recommendations refreshed 2026-12-02) (the overlap-only rule still covers every movie), and a hand-kept map of official provider pages (no tracking) for Where to Watch. All new fields are optional; older catalogs still load. Built by `tools/catalog-build/enrich-1.2.py` (TMDB token from the environment only).
 
 #### Changed
 

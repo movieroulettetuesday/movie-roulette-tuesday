@@ -467,7 +467,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/aqhLeieyTpTUKPOfZ3jzo2La0Mq.jpg"
     },
     {
       "id": "guillermo-del-toro-s-pinocchio-2022",
@@ -506,7 +507,8 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/vx1u0uwxdlhV2MUzj4VlcMB0N6m.jpg"
     },
     {
       "id": "deadly-games-1989",
@@ -546,7 +548,8 @@
         ],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/3XcvA3QElu0oqEO9xTVGsrKQQIe.jpg"
     },
     {
       "id": "shimmer-lake-2017",
@@ -585,7 +588,8 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/bQHhpTHiys0CZRrdDRKvXBmM5KL.jpg"
     },
     {
       "id": "time-after-time-1979",
@@ -680,7 +684,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/A4SXZxQempzTUReRlQiFaYc6KaC.jpg"
     },
     {
       "id": "rolling-thunder-1977",
@@ -727,7 +732,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/9iZjVn6Q5FJa92SQLcFMrskpES9.jpg"
     },
     {
       "id": "the-banshees-of-inisherin-2022",
@@ -834,7 +840,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/4yFG6cSPaCaPhyJ1vtGOtMD1lgh.jpg"
     },
     {
       "id": "marathon-man-1976",
@@ -953,7 +960,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/uPNgubSiri2yvBQRPtP77ViYjN.jpg"
     },
     {
       "id": "three-oclock-high-1987",
@@ -1041,7 +1049,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/wwnIIgCTAb1JZD5txcQAAaesW7W.jpg"
     },
     {
       "id": "the-vanishing-1988",
@@ -1100,7 +1109,8 @@
             "priority": 13
           }
         ]
-      }
+      },
+      "posterPath": "/cyOC0KO1aMikFHPBnZ0OG63TLzO.jpg"
     },
     {
       "id": "what-ever-happened-to-baby-jane-1962",
@@ -1213,7 +1223,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/msGYzyWwtjAaA3DScdgmvJ5MReG.jpg",
+      "related": [
+        {
+          "movieId": "the-black-phone-2021"
+        }
+      ]
     },
     {
       "id": "the-grave-1996",
@@ -1357,7 +1373,8 @@
             "priority": 27
           }
         ]
-      }
+      },
+      "posterPath": "/zXX7uWgtrEujgDs6PAhDw7BRrzC.jpg"
     },
     {
       "id": "saturday-night-fever-1977",
@@ -1464,7 +1481,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/ylA7E5Md21aqgzxbwa2dFxX8LKV.jpg",
+      "related": [
+        {
+          "movieId": "the-red-shoes-1948"
+        }
+      ]
     },
     {
       "id": "thirteen-lives-2022",
@@ -1542,7 +1565,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/yi5KcJqFxy0D6yP8nCfcF8gJGg5.jpg"
     },
     {
       "id": "nocturnal-animals-2016",
@@ -1636,7 +1660,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/mdLDgQBD0va09npSQX5Zgo2evXM.jpg"
     },
     {
       "id": "the-whale-2022",
@@ -1736,7 +1761,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/jQ0gylJMxWSL490sy0RrPj1Lj7e.jpg"
     },
     {
       "id": "cry-baby-1990",
@@ -1825,7 +1851,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/u0TXhsAgkzLaLv9n8QnxWmZQAwT.jpg"
     },
     {
       "id": "the-tough-ones-1976",
@@ -1915,7 +1942,8 @@
             "priority": 27
           }
         ]
-      }
+      },
+      "posterPath": "/e3tyRaeZsX66e6LO5EanViBFJF.jpg"
     },
     {
       "id": "the-card-counter-2021",
@@ -2023,7 +2051,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/y5DNLVg0gPiGSkuK4yFc4fjQ42Q.jpg"
     },
     {
       "id": "my-man-godfrey-1936",
@@ -2287,7 +2316,13 @@
             "priority": 100
           }
         ]
-      }
+      },
+      "posterPath": "/wtfOW7fIxBZWY78rvUoPpWhMSiR.jpg",
+      "related": [
+        {
+          "movieId": "harvey-1950"
+        }
+      ]
     },
     {
       "id": "dream-a-little-dream-1989",
@@ -2413,7 +2448,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/h73heOhdqIV45m3t4vwV92pZXDP.jpg"
     },
     {
       "id": "purple-rain-1984",
@@ -2501,7 +2537,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/vkQmzaSuDj8QyXmwNhCceCAmwUe.jpg"
     },
     {
       "id": "death-of-a-salesman-1985",
@@ -2553,7 +2590,8 @@
             "priority": 27
           }
         ]
-      }
+      },
+      "posterPath": "/tIRmjfaLmVHjGFaIcNGD3hggvbO.jpg"
     },
     {
       "id": "tarantulas-the-deadly-cargo-1977",
@@ -2579,7 +2617,8 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/n04vtTIkY1YZfdbk50hvAXNZO8y.jpg"
     },
     {
       "id": "there-will-be-blood-2007",
@@ -2741,7 +2780,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/fa0RDkAlCec0STeMNAhPaF89q6U.jpg"
     },
     {
       "id": "national-lampoons-animal-house-1978",
@@ -2842,7 +2882,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/fWooBbipMRIKeSRhEzmeaDV0T8H.jpg"
     },
     {
       "id": "dungeons-and-dragons-honor-among-thieves-2023",
@@ -2979,7 +3020,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/v7UF7ypAqjsFZFdjksjQ7IUpXdn.jpg",
+      "related": [
+        {
+          "movieId": "willow-1988"
+        }
+      ]
     },
     {
       "id": "no-country-for-old-men-2007",
@@ -3124,7 +3171,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/6d5XOczc226jECq0LIX0siKtgHR.jpg"
     },
     {
       "id": "hereditary-2018",
@@ -3238,7 +3286,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/4GFPuL14eXi66V96xBWY73Y9PfR.jpg"
     },
     {
       "id": "forgetting-sarah-marshall-2008",
@@ -3327,7 +3376,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/d4elOzyhNWVlxpG7BwigrumkFTe.jpg"
     },
     {
       "id": "sisu-2022",
@@ -3436,7 +3486,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/xgb30M1wL4nibyFvlHh3w4XlDYq.jpg"
     },
     {
       "id": "hunt-for-the-wilderpeople-2016",
@@ -3592,7 +3643,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/hkmz9rxgcweizXNElozGeKwmAJE.jpg"
     },
     {
       "id": "impulse-1990",
@@ -3680,7 +3732,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/fYLlJy415AgnEG1XW9z6x65PzhL.jpg"
     },
     {
       "id": "white-noise-2022",
@@ -3719,7 +3772,8 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/kesxNdLZlmGoTRspDHU1WgdEuGw.jpg"
     },
     {
       "id": "the-fast-and-the-furious-2001",
@@ -3820,7 +3874,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/gqY0ITBgT7A82poL9jv851qdnIb.jpg",
+      "related": [
+        {
+          "movieId": "falling-down-1993"
+        }
+      ]
     },
     {
       "id": "cocaine-bear-2023",
@@ -3927,7 +3987,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/gOnmaxHo0412UVr1QM5Nekv1xPi.jpg"
     },
     {
       "id": "the-menu-2022",
@@ -4046,7 +4107,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/fPtUgMcLIboqlTlPrq0bQpKK8eq.jpg"
     },
     {
       "id": "the-imitation-game-2014",
@@ -4166,7 +4228,16 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/zSqJ1qFq8NXFfi7JeIYMlzyR0dx.jpg",
+      "related": [
+        {
+          "movieId": "pi-1998"
+        },
+        {
+          "movieId": "the-great-escape-1963"
+        }
+      ]
     },
     {
       "id": "the-black-phone-2021",
@@ -4273,7 +4344,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/p9ZUzCyy9wRTDuuQexkQ78R2BgF.jpg"
     },
     {
       "id": "possession-1981",
@@ -4418,7 +4490,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/A9bnRn05riOKWftvQlLKa2gl51n.jpg"
     },
     {
       "id": "martin-1977",
@@ -4452,7 +4525,16 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/2UaQChRF3leBWlxYgVnUim7Conj.jpg",
+      "related": [
+        {
+          "movieId": "the-texas-chainsaw-massacre-1974"
+        },
+        {
+          "movieId": "the-day-of-the-beast-1995"
+        }
+      ]
     },
     {
       "id": "talk-to-me-2022",
@@ -4661,7 +4743,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/cfSnKn8NDU3m8UxihjVcYprA0Aq.jpg"
     },
     {
       "id": "infinity-pool-2023",
@@ -4768,7 +4851,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/cQKyNm0Nz6KWiDBQF9w4aZAmOfC.jpg"
     },
     {
       "id": "shaft-1971",
@@ -4876,7 +4960,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/7PSuOC3HI6Alf9NIlXppaxyfqqB.jpg"
     },
     {
       "id": "out-of-sight-1998",
@@ -4964,7 +5049,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/v49q7AMR3pB4M762woWB1NYMCLF.jpg"
     },
     {
       "id": "no-one-will-save-you-2023",
@@ -4997,7 +5083,13 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/ehGIDAMaYy6Eg0o8ga0oqflDjqW.jpg",
+      "related": [
+        {
+          "movieId": "the-thing-1982"
+        }
+      ]
     },
     {
       "id": "violent-night-2022",
@@ -5098,7 +5190,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/e8CpMgdyihz9Td7amQDqubPuzfN.jpg",
+      "related": [
+        {
+          "movieId": "the-day-of-the-beast-1995"
+        }
+      ]
     },
     {
       "id": "christmas-evil-1980",
@@ -5284,7 +5382,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/c3R6U8sOGoyY45Ovqho0DkqB5hK.jpg",
+      "related": [
+        {
+          "movieId": "scream-1996"
+        }
+      ]
     },
     {
       "id": "come-and-see-1985",
@@ -5380,7 +5484,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/qNbMsKVzigERgJUbwf8pKyZogpb.jpg",
+      "related": [
+        {
+          "movieId": "inglourious-basterds-2009"
+        }
+      ]
     },
     {
       "id": "war-of-the-roses-1980",
@@ -5469,7 +5579,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/9VWwYsuXhRImUtrJGvN6bYJB2He.jpg"
     },
     {
       "id": "threads-1984",
@@ -5698,7 +5809,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/qOwJDktKNt6SPZBbp3x42dgikvC.jpg"
     },
     {
       "id": "her-2013",
@@ -5793,7 +5905,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg"
     },
     {
       "id": "harvey-1950",
@@ -5881,7 +5994,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/dgd82hYmpiXDM1G867HqNaWe8wj.jpg",
+      "related": [
+        {
+          "movieId": "my-man-godfrey-1936"
+        }
+      ]
     },
     {
       "id": "deadly-friend-1986",
@@ -5982,7 +6101,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/tyQlJZkHCY69MR6TzLqSrfRHAPc.jpg"
     },
     {
       "id": "whiplash-2014",
@@ -6095,7 +6215,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+      "related": [
+        {
+          "movieId": "shaft-1971"
+        }
+      ]
     },
     {
       "id": "mad-max-fury-road-2015",
@@ -6196,7 +6322,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg"
     },
     {
       "id": "vanishing-point-1971",
@@ -6222,7 +6349,16 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/1ThnpFx2G2HPhecvODGFEQxfOpO.jpg",
+      "related": [
+        {
+          "movieId": "the-fast-and-the-furious-2001"
+        },
+        {
+          "movieId": "taxi-driver-1976"
+        }
+      ]
     },
     {
       "id": "o-brother-where-art-thou-2000",
@@ -6323,7 +6459,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/2YztYilviFCYcEtDAnrOstUWGie.jpg"
     },
     {
       "id": "romeo-plus-juliet-1996",
@@ -6436,7 +6573,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/dJCDUkXhfRdc4q8e4VCKEBbqzBT.jpg"
     },
     {
       "id": "the-crow-1994",
@@ -6568,7 +6706,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/rMMB3v6jYHjsvXRNJYESacoTD7j.jpg"
     },
     {
       "id": "pi-1998",
@@ -6695,7 +6834,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/fJA22FjlAW8rzrOw9Mwanl6oTc9.jpg"
     },
     {
       "id": "what-dreams-may-come-1998",
@@ -6784,7 +6924,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/78wCdphUzeb528wLZw2W0fn7yGB.jpg"
     },
     {
       "id": "the-peanut-butter-solution-1985",
@@ -6970,7 +7111,8 @@
             "priority": 100
           }
         ]
-      }
+      },
+      "posterPath": "/p2DgMuccpBd5VFQA87JSMeaXw7V.jpg"
     },
     {
       "id": "run-lola-run-1998",
@@ -7078,7 +7220,16 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/v0giIi4bTILVhNhJajet3WWY3FA.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        },
+        {
+          "movieId": "no-country-for-old-men-2007"
+        }
+      ]
     },
     {
       "id": "diabolique-1955",
@@ -7205,7 +7356,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/pNcwhz3Eyfn3KQ2XykTozbARMpr.jpg"
     },
     {
       "id": "night-watch-2004",
@@ -7293,7 +7445,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/mWdfItjr9tZtsSgjkqB8YhORF8T.jpg"
     },
     {
       "id": "rudy-1993",
@@ -7401,7 +7554,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/fAbfTCRpjHe2rprXBly55KL1dL9.jpg"
     },
     {
       "id": "cinderella-man-2005",
@@ -7489,7 +7643,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/wkeOjIcpuqLMW4GnVowlM9VI0JE.jpg"
     },
     {
       "id": "the-iron-claw-2023",
@@ -7589,7 +7744,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/sHGDxhb3nlFb0oI0AhKpbw7dczy.jpg"
     },
     {
       "id": "antichrist-2009",
@@ -7629,7 +7785,13 @@
         ],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/ge7zbYvpfsDP3luKi0iSpzOgncM.jpg",
+      "related": [
+        {
+          "movieId": "crash-1996"
+        }
+      ]
     },
     {
       "id": "gigli-2003",
@@ -7732,7 +7894,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/qOhAK3WDqdeVTIE59loXvEGU7Lu.jpg"
     },
     {
       "id": "the-split-1968",
@@ -7821,7 +7984,8 @@
             "priority": 27
           }
         ]
-      }
+      },
+      "posterPath": "/djvKlaid635GhsedLRE3QUxV6sB.jpg"
     },
     {
       "id": "the-manchurian-candidate-1962",
@@ -7947,7 +8111,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/fE0Yjnxnv9JPs11elXha4BEwKTR.jpg"
     },
     {
       "id": "the-founder-2016",
@@ -8042,7 +8207,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/8gLIksu5ggdfBL1UbeTeonHquxl.jpg",
+      "related": [
+        {
+          "movieId": "rudy-1993"
+        }
+      ]
     },
     {
       "id": "the-killers-1964",
@@ -8118,7 +8289,13 @@
             "priority": 27
           }
         ]
-      }
+      },
+      "posterPath": "/7IeXjRmUZ2pnSFMRh0ZXpu3Nkmn.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "slacker-1990",
@@ -8164,7 +8341,8 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/f7Iov2nd0XX9bp2laQEPYPEhisc.jpg"
     },
     {
       "id": "the-odd-couple-1968",
@@ -8272,7 +8450,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/d3dKPpzEi7WfgmoMnMwWyQnd2ja.jpg",
+      "related": [
+        {
+          "movieId": "harvey-1950"
+        }
+      ]
     },
     {
       "id": "night-shift-1982",
@@ -8386,7 +8570,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/iS78MFtMDwWDP748juZQBK57C9o.jpg"
     },
     {
       "id": "unbroken-2014",
@@ -8493,7 +8678,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/vAlHUjHwLWMV5mg4epGR9WSIfiy.jpg"
     },
     {
       "id": "master-and-commander-the-far-side-of-the-world-2003",
@@ -8582,7 +8768,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/7ZUHF6P0vcA5v1Gm8NbRYyd9w4N.jpg"
     },
     {
       "id": "frozen-2010",
@@ -8720,7 +8907,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/2J3URUnDrIpNvh0uVqINQvr4HhW.jpg"
     },
     {
       "id": "good-will-hunting-1997",
@@ -8882,7 +9070,16 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/z2FnLKpFi1HPO7BEJxdkv6hpJSU.jpg",
+      "related": [
+        {
+          "movieId": "pi-1998"
+        },
+        {
+          "movieId": "the-imitation-game-2014"
+        }
+      ]
     },
     {
       "id": "a-face-in-the-crowd-1957",
@@ -8990,7 +9187,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/bjPvs6MY6Rv0DIiJ9rgx2TMEkAk.jpg"
     },
     {
       "id": "murder-mystery-2019",
@@ -9029,7 +9227,13 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/bSMSO9xupd4R4vwTPqigHn2quLN.jpg",
+      "related": [
+        {
+          "movieId": "the-day-of-the-beast-1995"
+        }
+      ]
     },
     {
       "id": "the-ice-storm-1997",
@@ -9117,7 +9321,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/3a6uLta7K8Dzojps4RoJAPHD0km.jpg",
+      "related": [
+        {
+          "movieId": "nocturnal-animals-2016"
+        }
+      ]
     },
     {
       "id": "snowpiercer-2013",
@@ -9231,7 +9441,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/kw6YQudA0TMcNmGUGy5XIw7zbnV.jpg"
     },
     {
       "id": "the-cooler-2003",
@@ -9334,7 +9545,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/gq3cZxo7SS6HAXdaxObLIyw9N1r.jpg",
+      "related": [
+        {
+          "movieId": "the-card-counter-2021"
+        }
+      ]
     },
     {
       "id": "the-princess-bride-1987",
@@ -9441,7 +9658,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/2FC9L9MrjBoGHYjYZjdWQdopVYb.jpg"
     },
     {
       "id": "the-bodyguard-1992",
@@ -9529,7 +9747,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/ihWF0uY1xnKqw9YK7ZHNLUZOhcO.jpg"
     },
     {
       "id": "cemetery-man-1994",
@@ -9764,7 +9983,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/cI5AV3jCuxmoQp0N7Z16SI2b7Xk.jpg",
+      "related": [
+        {
+          "movieId": "return-of-the-living-dead-3-1993"
+        }
+      ]
     },
     {
       "id": "the-blob-1958",
@@ -9878,7 +10103,13 @@
             "priority": 13
           }
         ]
-      }
+      },
+      "posterPath": "/ctOwn1Ibg3SjDG4WulvFvSH0PRT.jpg",
+      "related": [
+        {
+          "movieId": "race-with-the-devil-1975"
+        }
+      ]
     },
     {
       "id": "ed-wood-1950",
@@ -9966,7 +10197,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/n8SrO3WbyuY2b6KazogqbQF348C.jpg"
     },
     {
       "id": "drive-in-massacre-1976",
@@ -10201,7 +10433,13 @@
             "priority": 342
           }
         ]
-      }
+      },
+      "posterPath": "/kXGQqNHEYouprwKzZBxMMURpv0n.jpg",
+      "related": [
+        {
+          "movieId": "scream-1996"
+        }
+      ]
     },
     {
       "id": "godzilla-minus-one-2023",
@@ -10308,7 +10546,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/2E2WTX0TJEflAged6kzErwqX1kt.jpg"
     },
     {
       "id": "poor-things-2023",
@@ -10409,7 +10648,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg"
     },
     {
       "id": "longlegs-2024",
@@ -10517,7 +10757,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/1EwNyiiNFd863H4e8nWEzutnZD7.jpg",
+      "related": [
+        {
+          "movieId": "scream-1996"
+        }
+      ]
     },
     {
       "id": "the-hitcher-1986",
@@ -10570,7 +10816,8 @@
         ],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/89giuiFssSVCUxkCP386v66cry8.jpg"
     },
     {
       "id": "coherence-2013",
@@ -10786,7 +11033,16 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/ezUtb9m5DeLwL2gxi4gktzNCvQv.jpg",
+      "related": [
+        {
+          "movieId": "infinity-pool-2023"
+        },
+        {
+          "movieId": "antichrist-2009"
+        }
+      ]
     },
     {
       "id": "the-phantom-carriage-1921",
@@ -10858,7 +11114,13 @@
             "priority": 13
           }
         ]
-      }
+      },
+      "posterPath": "/yGNekNFaI4SeyDO8C0BkRXM6Byu.jpg",
+      "related": [
+        {
+          "movieId": "antichrist-2009"
+        }
+      ]
     },
     {
       "id": "what-we-do-in-the-shadows-2014",
@@ -10922,7 +11184,16 @@
             "priority": 27
           }
         ]
-      }
+      },
+      "posterPath": "/a2rD3i3DBMeYbA34rBv6z3B9S3a.jpg",
+      "related": [
+        {
+          "movieId": "fright-night-1985"
+        },
+        {
+          "movieId": "night-of-the-living-dead-1990"
+        }
+      ]
     },
     {
       "id": "rebecca-2020",
@@ -10961,7 +11232,8 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/kGhllBArW7ImDycSMIG5bj6GEPL.jpg"
     },
     {
       "id": "defending-your-life-1991",
@@ -11049,7 +11321,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/flXJ4AnKYq8DH1f1TmQ4QrqSwsB.jpg",
+      "related": [
+        {
+          "movieId": "what-dreams-may-come-1998"
+        }
+      ]
     },
     {
       "id": "the-pursuit-of-happyness-2006",
@@ -11162,7 +11440,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/lBYOKAMcxIvuk9s9hMuecB9dPBV.jpg"
     },
     {
       "id": "mulholland-drive-2001",
@@ -11250,7 +11529,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/x7A59t6ySylr1L7aubOQEA480vM.jpg",
+      "related": [
+        {
+          "movieId": "memento-2000"
+        }
+      ]
     },
     {
       "id": "shine-1996",
@@ -11363,7 +11648,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/6uosW3xgGk2BnQVq84D3ix5FH2j.jpg"
     },
     {
       "id": "the-usual-suspects-1995",
@@ -11482,7 +11768,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/99X2SgyFunJFXGAYnDv3sb9pnUD.jpg"
     },
     {
       "id": "oldboy-2003",
@@ -11577,7 +11864,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/pWDtjs568ZfOTMbURQBYuT4Qxka.jpg",
+      "related": [
+        {
+          "movieId": "antichrist-2009"
+        }
+      ]
     },
     {
       "id": "brewsters-millions-1980",
@@ -11684,7 +11977,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/t4p8r8kfB2jHiK8J36XnfSP8cRO.jpg",
+      "related": [
+        {
+          "movieId": "the-odd-couple-1968"
+        }
+      ]
     },
     {
       "id": "the-house-of-the-devil-2009",
@@ -11864,7 +12163,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/4abKUbc9IbsndbaY1hacN1iPM0Y.jpg",
+      "related": [
+        {
+          "movieId": "prince-of-darkness-1987"
+        }
+      ]
     },
     {
       "id": "falling-down-1993",
@@ -11959,7 +12264,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/7ujqyF96Zg3rfrsh9M0cEF0Yzqj.jpg",
+      "related": [
+        {
+          "movieId": "the-fast-and-the-furious-2001"
+        }
+      ]
     },
     {
       "id": "scream-1996",
@@ -12145,7 +12456,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/lr9ZIrmuwVmZhpZuTCW8D9g0ZJe.jpg",
+      "related": [
+        {
+          "movieId": "longlegs-2024"
+        }
+      ]
     },
     {
       "id": "red-dawn-1984",
@@ -12302,7 +12619,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/a2GkHcioc2QEFJbQk1NTB85u3vD.jpg"
     },
     {
       "id": "the-man-who-shot-liberty-valance-1962",
@@ -12428,7 +12746,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/4C1R0LEivLjbv3swAzJfzh0tzXl.jpg"
     },
     {
       "id": "the-red-shoes-1948",
@@ -12572,7 +12891,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/vPvpBWFWDvEXuQBkoYgA6A89GVp.jpg"
     },
     {
       "id": "nope-2022",
@@ -12673,7 +12993,16 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/AcKVlWaNVVVFQwro3nLXqPljcYA.jpg",
+      "related": [
+        {
+          "movieId": "no-one-will-save-you-2023"
+        },
+        {
+          "movieId": "scream-1996"
+        }
+      ]
     },
     {
       "id": "beau-is-afraid-2023",
@@ -12780,7 +13109,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/wgVkkjigF31r1nZV80uV0xNIoun.jpg",
+      "related": [
+        {
+          "movieId": "strawberry-mansion-2021"
+        }
+      ]
     },
     {
       "id": "the-adventures-of-buckaroo-banzai-across-the-8th-dimension-1984",
@@ -12925,7 +13260,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/jWZh2ChereoxKgTl3AmSAKNpnmO.jpg"
     },
     {
       "id": "total-recall-1990",
@@ -13069,7 +13405,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/wVbeL6fkbTKSmNfalj4VoAUUqJv.jpg"
     },
     {
       "id": "final-destination-2000",
@@ -13183,7 +13520,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/1mXhlQMnlfvJ2frxTjZSQNnA9Vp.jpg"
     },
     {
       "id": "hanna-2011",
@@ -13278,7 +13616,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/6QDeHwBXDHbCbuzStgUpuUAqnap.jpg"
     },
     {
       "id": "three-billboards-outside-ebbing-missouri-2017",
@@ -13397,7 +13736,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/bRYLt8fV82tdVoDppSFTZIcJiLN.jpg"
     },
     {
       "id": "the-substance-2024",
@@ -13480,7 +13820,19 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/lqoMzCcZYEFK729d6qzt349fB4o.jpg",
+      "related": [
+        {
+          "movieId": "infinity-pool-2023"
+        },
+        {
+          "movieId": "martin-1977"
+        },
+        {
+          "movieId": "the-day-of-the-beast-1995"
+        }
+      ]
     },
     {
       "id": "the-fugitive-1993",
@@ -13575,7 +13927,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/b3rEtLKyOnF89mcK75GXDXdmOEf.jpg"
     },
     {
       "id": "fright-night-1985",
@@ -13684,7 +14037,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/euIh75MwNDrYkTEVSkw7VXWGXoE.jpg",
+      "related": [
+        {
+          "movieId": "martin-1977"
+        }
+      ]
     },
     {
       "id": "edge-of-tomorrow-2014",
@@ -13822,7 +14181,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/nBM9MMa2WCwvMG4IJ3eiGUdbPe6.jpg"
     },
     {
       "id": "the-trial-1962",
@@ -13936,7 +14296,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/4qDUe5HqB8pXNplSBlsoyVjNP3r.jpg"
     },
     {
       "id": "source-code-2011",
@@ -14074,7 +14435,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/nTr0lvAzeQmUjgSgDEHTJpnrxTz.jpg"
     },
     {
       "id": "weapons-2025",
@@ -14187,7 +14549,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg"
     },
     {
       "id": "enemy-2013",
@@ -14213,7 +14576,8 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/uRliduDz4zOiN8POcQsQI13Zlff.jpg"
     },
     {
       "id": "double-indemnity-1944",
@@ -14302,7 +14666,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/rVNYZZgfhwqVMMWlBmxOfWqnwCj.jpg"
     },
     {
       "id": "first-blood-1982",
@@ -14441,7 +14806,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/a9sa6ERZCpplbPEO7OMWE763CLD.jpg"
     },
     {
       "id": "the-shawshank-redemption-1994",
@@ -14561,7 +14927,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg"
     },
     {
       "id": "rock-and-rule-1983",
@@ -14594,7 +14961,8 @@
         ],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/aNCN8xBOaEccXS0V93RBdLDSqFh.jpg"
     },
     {
       "id": "night-of-the-living-dead-1990",
@@ -14677,7 +15045,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/7WkSCClUvcAq8JNEp4pM4A9hiDU.jpg"
     },
     {
       "id": "high-fidelity-2000",
@@ -14765,7 +15134,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/e2LZGB62GMhv3Fo8tDZjY87I81a.jpg"
     },
     {
       "id": "equilibrium-2002",
@@ -14866,7 +15236,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/yQuovle5Ov6q69XSdTNdH52eANc.jpg"
     },
     {
       "id": "popeye-1980",
@@ -14973,7 +15344,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/hCCp4pESgYY6uTFARYf4UYV1BdU.jpg"
     },
     {
       "id": "the-great-escape-1963",
@@ -15105,7 +15477,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/gBH4H8UMFxl139HaLz6lRuvsel8.jpg"
     },
     {
       "id": "the-count-of-monte-cristo-2002",
@@ -15207,7 +15580,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/ifMgDAUXVQLY4DeOu3VTTi55jSP.jpg",
+      "related": [
+        {
+          "movieId": "master-and-commander-the-far-side-of-the-world-2003"
+        }
+      ]
     },
     {
       "id": "malpertuis-1971",
@@ -15235,7 +15614,16 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/iDb2K01wbVSJZAf03VMVRcyRaYI.jpg",
+      "related": [
+        {
+          "movieId": "antichrist-2009"
+        },
+        {
+          "movieId": "the-day-of-the-beast-1995"
+        }
+      ]
     },
     {
       "id": "enter-the-void-2009",
@@ -15350,7 +15738,16 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/krKnsfvSJM1PL40tLicRhVQ6kuG.jpg",
+      "related": [
+        {
+          "movieId": "taxi-driver-1976"
+        },
+        {
+          "movieId": "the-crow-1994"
+        }
+      ]
     },
     {
       "id": "alice-1988",
@@ -15397,7 +15794,8 @@
         ],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/3EcTuXjJT6PnAcJDJYI4WbiupCV.jpg"
     },
     {
       "id": "the-fall-2008",
@@ -15475,7 +15873,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg"
     },
     {
       "id": "dog-day-afternoon-1975",
@@ -15577,7 +15976,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/mavrhr0ig2aCRR8d48yaxtD5aMQ.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "arsenic-and-old-lace-1944",
@@ -15666,7 +16071,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/xG1GEEQGgExKl0WT5sRo1Arst5D.jpg"
     },
     {
       "id": "dont-look-now-1973",
@@ -15780,7 +16186,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/ivWsU3QtcstImCTOjItsH0SAbNn.jpg",
+      "related": [
+        {
+          "movieId": "hereditary-2018"
+        }
+      ]
     },
     {
       "id": "inglourious-basterds-2009",
@@ -15883,7 +16295,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/aupnPtagH9JVBuMrGEanf4iqXEQ.jpg"
     },
     {
       "id": "kon-tiki-2012",
@@ -16015,7 +16428,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/tphF7lJZys5ij9BHivbxsqmPiOo.jpg"
     },
     {
       "id": "the-poseidon-adventure-1972",
@@ -16103,7 +16517,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/rKLuf43xJyLZ0eg57yKKXomMEr1.jpg",
+      "related": [
+        {
+          "movieId": "master-and-commander-the-far-side-of-the-world-2003"
+        }
+      ]
     },
     {
       "id": "leviathan-1989",
@@ -16192,7 +16612,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/extm7kFsxr0qMoi1G5F3w5Lwlt4.jpg"
     },
     {
       "id": "mirrormask-2005",
@@ -16313,7 +16734,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/itIJU3NKbdgScA1WPIxXzOlm0Uj.jpg",
+      "related": [
+        {
+          "movieId": "willow-1988"
+        }
+      ]
     },
     {
       "id": "memento-2000",
@@ -16499,7 +16926,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/nzlv62aC0octS5AklAiWpXLX9Z0.jpg"
     },
     {
       "id": "the-snake-pit-1948",
@@ -16594,7 +17022,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/wLO2TVjM4UUQUwOq7RqfS8PCdMC.jpg"
     },
     {
       "id": "project-hail-mary-2026",
@@ -16731,7 +17160,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg"
     },
     {
       "id": "strawberry-mansion-2021",
@@ -16925,7 +17355,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/xJtBlQIJaioDugwl5ZQbgrMRSi5.jpg"
     },
     {
       "id": "gladiator-2000",
@@ -17093,7 +17524,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg"
     },
     {
       "id": "groundhog-day-1993",
@@ -17219,7 +17651,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/gCgt1WARPZaXnq523ySQEUKinCs.jpg",
+      "related": [
+        {
+          "movieId": "the-day-of-the-beast-1995"
+        }
+      ]
     },
     {
       "id": "the-bird-with-the-crystal-plumage-1970",
@@ -17465,7 +17903,8 @@
             "priority": 100
           }
         ]
-      }
+      },
+      "posterPath": "/dpALRkwodEIT7TGX9SqTgwVNn0i.jpg"
     },
     {
       "id": "taxi-driver-1976",
@@ -17587,7 +18026,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/ekstpH614fwDX8DUln1a2Opz0N8.jpg",
+      "related": [
+        {
+          "movieId": "enter-the-void-2009"
+        }
+      ]
     },
     {
       "id": "excalibur-1981",
@@ -17682,7 +18127,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/cTWF6zkr5mUOnheowKODIijWYcN.jpg"
     },
     {
       "id": "black-narcissus-1947",
@@ -17820,7 +18266,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/jSbFWWbkUq5N5ikewJHNATcWnxS.jpg"
     },
     {
       "id": "tiptoes-2003",
@@ -17884,7 +18331,8 @@
             "priority": 27
           }
         ]
-      }
+      },
+      "posterPath": "/m609NhpkIUzAyIWgQYaaPSIsWFO.jpg"
     },
     {
       "id": "the-thing-1982",
@@ -17993,7 +18441,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg"
     },
     {
       "id": "lord-of-illusions-1995",
@@ -18096,7 +18545,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/8MZu8s01psozeTuD6OzstP4vSvM.jpg",
+      "related": [
+        {
+          "movieId": "harlequin-1980"
+        }
+      ]
     },
     {
       "id": "willow-1988",
@@ -18203,7 +18658,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/pAIRGMIdN7ZdZhflazdV2ezuJ9f.jpg"
     },
     {
       "id": "harlequin-1980",
@@ -18257,7 +18713,13 @@
             "priority": 13
           }
         ]
-      }
+      },
+      "posterPath": "/cpKPjzuACboHbH0BEJgPz4EaH6A.jpg",
+      "related": [
+        {
+          "movieId": "lord-of-illusions-1995"
+        }
+      ]
     },
     {
       "id": "runaway-train-1985",
@@ -18337,7 +18799,8 @@
             "priority": 27
           }
         ]
-      }
+      },
+      "posterPath": "/yEvMuhIdwPhhEtikAihxUTM1u75.jpg"
     },
     {
       "id": "the-texas-chainsaw-massacre-1974",
@@ -18529,7 +18992,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/mpgkRPH1GNkMCgdPk2OMyHzAks7.jpg",
+      "related": [
+        {
+          "movieId": "the-hitcher-1986"
+        }
+      ]
     },
     {
       "id": "the-alamo-2004",
@@ -18624,7 +19093,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/weHQHadXJLrmIvBXwZJsMgfJ6jJ.jpg"
     },
     {
       "id": "race-with-the-devil-1975",
@@ -18731,7 +19201,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/4ezD93ytLd8707j3Qvg53Mpz5ff.jpg",
+      "related": [
+        {
+          "movieId": "prince-of-darkness-1987"
+        }
+      ]
     },
     {
       "id": "the-pirates-of-penzance-1983",
@@ -18819,7 +19295,16 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/f2bvgBjzvTXU3qA1EWFhcNRb6Xv.jpg",
+      "related": [
+        {
+          "movieId": "the-princess-bride-1987"
+        },
+        {
+          "movieId": "o-brother-where-art-thou-2000"
+        }
+      ]
     },
     {
       "id": "crash-1996",
@@ -18845,7 +19330,8 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
+      },
+      "posterPath": "/gpai5oUFyFGLHOCsYTvVMqlbY7A.jpg"
     },
     {
       "id": "the-notebook-2004",
@@ -18946,7 +19432,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg"
     },
     {
       "id": "return-of-the-living-dead-3-1993",
@@ -19091,7 +19578,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/lu4Eit7pR5I8hGHJmy3K9Re8FPo.jpg",
+      "related": [
+        {
+          "movieId": "the-texas-chainsaw-massacre-1974"
+        }
+      ]
     },
     {
       "id": "palmer-rockeys-scarlet-warning-666-1982",
@@ -19248,7 +19741,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/rayAREIKtSinuov10GvrZHyXfXH.jpg"
     },
     {
       "id": "the-outsiders-1983",
@@ -19386,7 +19880,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/fWoauna09D6J1HsFwSlj32L2pOd.jpg"
     },
     {
       "id": "laura-1944",
@@ -19500,7 +19995,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/utpUn9TdBIx6x2QX91YhYzFZxg1.jpg"
     },
     {
       "id": "piranha-ii-the-spawning-1982",
@@ -19615,7 +20111,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/gOPhCh4Ko5crlsyQewPsq1sYLiA.jpg"
     },
     {
       "id": "passengers-2016",
@@ -19711,7 +20208,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/jK9S6HANSf2no64v1x1HxfcpmcA.jpg"
     },
     {
       "id": "prince-of-darkness-1987",
@@ -19813,7 +20311,13 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/jjcAOhtGuX4p8XvlVn1WXUT1jWi.jpg",
+      "related": [
+        {
+          "movieId": "the-day-of-the-beast-1995"
+        }
+      ]
     },
     {
       "id": "the-devils-rain-1975",
@@ -19970,7 +20474,16 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/855mdgEriehXBmjvG5n74CaAjTU.jpg",
+      "related": [
+        {
+          "movieId": "race-with-the-devil-1975"
+        },
+        {
+          "movieId": "the-day-of-the-beast-1995"
+        }
+      ]
     },
     {
       "id": "the-day-of-the-beast-1995",
@@ -20193,7 +20706,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/yEXhgACPIV4PmTgHT2HS3Ko2oS3.jpg"
     },
     {
       "id": "one-false-move-1991",
@@ -20297,7 +20811,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/x5xCkGw4jutMcc8nmWLKNzbDKht.jpg"
     },
     {
       "id": "flight-of-the-navigator-1986",
@@ -20315,5 +20830,27 @@
       "isInfamous": false,
       "hostRating": null
     }
-  ]
+  ],
+  "offerLinks": {
+    "amazon prime video": "https://www.primevideo.com/",
+    "amc+": "https://www.amcplus.com/",
+    "apple tv": "https://tv.apple.com/",
+    "arrow": "https://www.arrowvideochannel.com/",
+    "criterion channel": "https://www.criterionchannel.com/",
+    "disney plus": "https://www.disneyplus.com/",
+    "fandor": "https://www.fandor.com/",
+    "fubotv": "https://www.fubo.tv/",
+    "hbo max": "https://www.hbomax.com/",
+    "hulu": "https://www.hulu.com/",
+    "mgm plus": "https://www.mgmplus.com/",
+    "mubi": "https://mubi.com/",
+    "netflix": "https://www.netflix.com/signup",
+    "paramount plus": "https://www.paramountplus.com/",
+    "peacock": "https://www.peacocktv.com/",
+    "peacock premium plus": "https://www.peacocktv.com/",
+    "philo": "https://www.philo.com/",
+    "shudder": "https://www.shudder.com/",
+    "sundance now": "https://www.sundancenow.com/",
+    "youtube tv": "https://tv.youtube.com/"
+  }
 }

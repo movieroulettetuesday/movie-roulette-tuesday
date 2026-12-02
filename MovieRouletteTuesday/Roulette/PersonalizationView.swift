@@ -32,7 +32,7 @@ struct PersonalizationView: View {
                 }
                 ForEach(hidden) { movie in
                     HStack(spacing: DS.Space.m) {
-                        PosterFallbackTile(title: movie.title, colorHex: colorHex(movie), width: 32)
+                        MoviePoster(movie: movie, colorHex: colorHex(movie), width: 32)
                         VStack(alignment: .leading) {
                             Text(movie.title)
                             Text(String(movie.year)).font(.footnote).foregroundStyle(.secondary)

@@ -66,6 +66,10 @@ public struct Movie: Codable, Hashable, Identifiable, Sendable {
     /// Streaming providers, precomputed into movies.json (future feature;
     /// no UI yet). Optional and tolerant.
     public var streaming: StreamingInfo?
+    /// TMDB `poster_path` (1.2 catalog update), e.g. "/abc.jpg". nil shows the fallback tile.
+    public var posterPath: String?
+    /// Films like this, precomputed from TMDB recommendations (1.2 catalog update). nil: overlap only.
+    public var related: [MovieRelatedRef]?
 
     public init(
         id: String,
@@ -78,8 +82,12 @@ public struct Movie: Codable, Hashable, Identifiable, Sendable {
         posterURL: URL? = nil,
         hostRating: Double? = nil,
         tmdbId: Int? = nil,
-        streaming: StreamingInfo? = nil
+        streaming: StreamingInfo? = nil,
+        posterPath: String? = nil,
+        related: [MovieRelatedRef]? = nil
     ) {
+        self.posterPath = posterPath
+        self.related = related
         self.id = id
         self.title = title
         self.year = year
@@ -95,7 +103,7 @@ public struct Movie: Codable, Hashable, Identifiable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case id, title, year, genre, categories, episodeIds, episodeTitle, posterURL, hostRating
-        case tmdbId, streaming
+        case tmdbId, streaming, posterPath, related
     }
 
     public init(from decoder: Decoder) throws {
@@ -114,7 +122,23 @@ public struct Movie: Codable, Hashable, Identifiable, Sendable {
         // New optional fields never fail the catalog: a malformed value reads as nil.
         tmdbId = (try? c.decodeIfPresent(Int.self, forKey: .tmdbId)) ?? nil
         streaming = (try? c.decodeIfPresent(StreamingInfo.self, forKey: .streaming)) ?? nil
+        posterPath = (try? c.decodeIfPresent(String.self, forKey: .posterPath)) ?? nil
+        related = (try? c.decodeIfPresent([MovieRelatedRef].self, forKey: .related)) ?? nil
     }
+
+    public static let posterBase = "https://image.tmdb.org/t/p/w342"
+    /// TMDB poster image for `posterPath` (w342), or nil.
+    public var posterImageURL: URL? {
+        guard let posterPath, !posterPath.isEmpty else { return nil }
+        return URL(string: Self.posterBase + (posterPath.hasPrefix("/") ? posterPath : "/" + posterPath))
+    }
+}
+
+/// `{"movieId": ...}` (a catalog film) or `{"tmdbId": ...}` (off catalog; unused in 1.2).
+public struct MovieRelatedRef: Codable, Hashable, Sendable {
+    public var movieId: String?
+    public var tmdbId: Int?
+    public init(movieId: String? = nil, tmdbId: Int? = nil) { self.movieId = movieId; self.tmdbId = tmdbId }
 }
 
 /// Where a movie streams (TMDB watch/providers, data by JustWatch),
@@ -235,13 +259,17 @@ public struct MovieCatalog: Codable, Hashable, Sendable {
     public var show: ShowInfo?
     public var categories: [RouletteCategory]
     public var movies: [Movie]
+    /// Official provider pages by brand key (1.2 catalog update; no tracking). Empty: names only, no links.
+    public var offerLinks: [String: String]
 
     public init(
         schemaVersion: Int = 1,
         show: ShowInfo? = nil,
         categories: [RouletteCategory],
-        movies: [Movie]
+        movies: [Movie],
+        offerLinks: [String: String] = [:]
     ) {
+        self.offerLinks = offerLinks
         self.schemaVersion = schemaVersion
         self.show = show
         self.categories = categories
@@ -251,7 +279,7 @@ public struct MovieCatalog: Codable, Hashable, Sendable {
     public var showInfo: ShowInfo { show ?? .mrt }
 
     enum CodingKeys: String, CodingKey {
-        case schemaVersion, show, categories, movies
+        case schemaVersion, show, categories, movies, offerLinks
     }
 
     public init(from decoder: Decoder) throws {
@@ -260,6 +288,17 @@ public struct MovieCatalog: Codable, Hashable, Sendable {
         show = try c.decodeIfPresent(ShowInfo.self, forKey: .show)
         categories = try c.decode([RouletteCategory].self, forKey: .categories)
         movies = try c.decode([Movie].self, forKey: .movies)
+        let links = (try? c.decodeIfPresent([String: String].self, forKey: .offerLinks)) ?? nil
+        offerLinks = (links ?? [:]).filter { $0.key != "_note" && $0.value.hasPrefix("https://") }
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(schemaVersion, forKey: .schemaVersion)
+        try c.encodeIfPresent(show, forKey: .show)
+        try c.encode(categories, forKey: .categories)
+        try c.encode(movies, forKey: .movies)
+        if !offerLinks.isEmpty { try c.encode(offerLinks, forKey: .offerLinks) }
     }
 
     public func movie(withId id: String) -> Movie? {
