@@ -1,0 +1,611 @@
+{
+ "_note": "PROPOSED v2. Movies-tab rows: rows(catalog, state, nowDay, seed) -> ordered [{row, ...}]. The onboarding entry depends on Needs-OK #4. Also 'reminderCases': reminder(catalog, state, nowDay, upcoming, seed) -> {movieId, episodeDay, because} or null (ships in 1.3; the 'upcoming' data source is pending, Needs-OK #18).",
+ "version": 2,
+ "decisions": {
+  "onboardingExistingUsers": "card",
+  "rewatchDefault": false,
+  "includeOffCatalog": false
+ },
+ "constants": {
+  "HALF_LIFE_DAYS": 90.0,
+  "SMOOTHING_K": 1.0,
+  "COLD_START_SIGNALS": 3,
+  "W_TASTE": 1.5,
+  "W_AVAIL": 0.3,
+  "W_WATCHLIST": 0.5,
+  "W_RECENT": -0.5,
+  "W_PRIOR": 0.15,
+  "RECENT_SPIN_WINDOW": 10,
+  "REWATCH_MIN_HALF_STARS": 8,
+  "RELATED_LIMIT": 6,
+  "RELATED_MIN_ROW": 3,
+  "W_REL": 0.6,
+  "W_REL_TASTE": 0.4,
+  "TMDB_BOOST": 0.5,
+  "SPIN_FOR_ME_POOL": 12,
+  "EPISODE_LIMIT": 5,
+  "REMINDER_MIN_GAP_DAYS": 7,
+  "REMINDER_LEAD_DAYS": [
+   1,
+   4
+  ],
+  "STALE_AFTER_DAYS": 30,
+  "WHY_MAX_CHARS": 140
+ },
+ "fixture": {
+  "file": "fixture.json",
+  "sha256": "c06b38c72adfde901275ab5cca4d4af1f0d83211140ddf1ef476f0abbf74d3e1"
+ },
+ "reminderCases": [
+  {
+   "name": "watchlist movie 2-3 days out",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "lovedMovies": [
+     "deadly-games-1989",
+     "cry-baby-1990"
+    ],
+    "personal": {
+     "the-vanishing-1988": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix",
+     "Criterion Channel"
+    ],
+    "onboarded": true
+   },
+   "input": {
+    "upcoming": [
+     {
+      "movieId": "the-vanishing-1988",
+      "episodeDay": 203
+     },
+     {
+      "movieId": "shimmer-lake-2017",
+      "episodeDay": 202
+     },
+     {
+      "movieId": "the-whale-2022",
+      "episodeDay": 210
+     }
+    ]
+   },
+   "expected": {
+    "movieId": "shimmer-lake-2017",
+    "episodeDay": 202,
+    "because": "onWatchlist"
+   }
+  },
+  {
+   "name": "reminded 3 days ago -> null",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "lovedMovies": [
+     "deadly-games-1989",
+     "cry-baby-1990"
+    ],
+    "personal": {
+     "the-vanishing-1988": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix",
+     "Criterion Channel"
+    ],
+    "onboarded": true,
+    "lastReminderDay": 197
+   },
+   "input": {
+    "upcoming": [
+     {
+      "movieId": "the-vanishing-1988",
+      "episodeDay": 203
+     },
+     {
+      "movieId": "shimmer-lake-2017",
+      "episodeDay": 202
+     },
+     {
+      "movieId": "the-whale-2022",
+      "episodeDay": 210
+     }
+    ]
+   },
+   "expected": null
+  },
+  {
+   "name": "reminded 7 days ago -> allowed",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "lovedMovies": [
+     "deadly-games-1989",
+     "cry-baby-1990"
+    ],
+    "personal": {
+     "the-vanishing-1988": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix",
+     "Criterion Channel"
+    ],
+    "onboarded": true,
+    "lastReminderDay": 193
+   },
+   "input": {
+    "upcoming": [
+     {
+      "movieId": "the-vanishing-1988",
+      "episodeDay": 203
+     },
+     {
+      "movieId": "shimmer-lake-2017",
+      "episodeDay": 202
+     },
+     {
+      "movieId": "the-whale-2022",
+      "episodeDay": 210
+     }
+    ]
+   },
+   "expected": {
+    "movieId": "shimmer-lake-2017",
+    "episodeDay": 202,
+    "because": "onWatchlist"
+   }
+  },
+  {
+   "name": "episode 6 days out -> null",
+   "seed": 0,
+   "nowDay": 196,
+   "state": {
+    "lovedMovies": [
+     "deadly-games-1989",
+     "cry-baby-1990"
+    ],
+    "personal": {
+     "the-vanishing-1988": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix",
+     "Criterion Channel"
+    ],
+    "onboarded": true
+   },
+   "input": {
+    "upcoming": [
+     {
+      "movieId": "the-vanishing-1988",
+      "episodeDay": 203
+     },
+     {
+      "movieId": "shimmer-lake-2017",
+      "episodeDay": 202
+     },
+     {
+      "movieId": "the-whale-2022",
+      "episodeDay": 210
+     }
+    ]
+   },
+   "expected": null
+  },
+  {
+   "name": "not on watchlist but in top 12",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "upcoming": [
+     {
+      "movieId": "the-vanishing-1988",
+      "episodeDay": 203
+     },
+     {
+      "movieId": "shimmer-lake-2017",
+      "episodeDay": 202
+     },
+     {
+      "movieId": "the-whale-2022",
+      "episodeDay": 210
+     }
+    ]
+   },
+   "expected": {
+    "movieId": "shimmer-lake-2017",
+    "episodeDay": 202,
+    "because": "forYou"
+   }
+  },
+  {
+   "name": "watched movie never reminded",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "shimmer-lake-2017": {
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "status": "watched"
+     }
+    }
+   },
+   "input": {
+    "upcoming": [
+     {
+      "movieId": "the-vanishing-1988",
+      "episodeDay": 203
+     },
+     {
+      "movieId": "shimmer-lake-2017",
+      "episodeDay": 202
+     },
+     {
+      "movieId": "the-whale-2022",
+      "episodeDay": 210
+     }
+    ]
+   },
+   "expected": null
+  },
+  {
+   "name": "reminders switched off -> null",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "lovedMovies": [
+     "deadly-games-1989",
+     "cry-baby-1990"
+    ],
+    "personal": {
+     "the-vanishing-1988": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix",
+     "Criterion Channel"
+    ],
+    "onboarded": true,
+    "remindersOn": false
+   },
+   "input": {
+    "upcoming": [
+     {
+      "movieId": "the-vanishing-1988",
+      "episodeDay": 203
+     },
+     {
+      "movieId": "shimmer-lake-2017",
+      "episodeDay": 202
+     },
+     {
+      "movieId": "the-whale-2022",
+      "episodeDay": 210
+     }
+    ]
+   },
+   "expected": null
+  },
+  {
+   "name": "personalize off -> null",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "upcoming": [
+     {
+      "movieId": "the-vanishing-1988",
+      "episodeDay": 203
+     },
+     {
+      "movieId": "shimmer-lake-2017",
+      "episodeDay": 202
+     },
+     {
+      "movieId": "the-whale-2022",
+      "episodeDay": 210
+     }
+    ]
+   },
+   "expected": null
+  }
+ ],
+ "cases": [
+  {
+   "name": "new install, not onboarded",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {},
+   "expected": [
+    {
+     "row": "onboardingSheet"
+    },
+    {
+     "row": "forYou"
+    },
+    {
+     "row": "allMovies"
+    }
+   ]
+  },
+  {
+   "name": "existing user, not onboarded",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "existingUser": true
+   },
+   "expected": [
+    {
+     "row": "onboardingCard"
+    },
+    {
+     "row": "forYou"
+    },
+    {
+     "row": "allMovies"
+    }
+   ]
+  },
+  {
+   "name": "existing user dismissed the card",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "existingUser": true,
+    "onboardingDismissed": true
+   },
+   "expected": [
+    {
+     "row": "forYou"
+    },
+    {
+     "row": "allMovies"
+    }
+   ]
+  },
+  {
+   "name": "onboarded, 5-star rating, watchlist on services",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ],
+    "onboarded": true
+   },
+   "expected": [
+    {
+     "row": "forYou"
+    },
+    {
+     "row": "watchlistOnServices",
+     "count": 1
+    },
+    {
+     "row": "allMovies"
+    }
+   ]
+  },
+  {
+   "name": "onboarded with loved movies",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "lovedMovies": [
+     "deadly-games-1989",
+     "cry-baby-1990"
+    ],
+    "personal": {
+     "the-vanishing-1988": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix",
+     "Criterion Channel"
+    ],
+    "onboarded": true
+   },
+   "expected": [
+    {
+     "row": "forYou"
+    },
+    {
+     "row": "watchlistOnServices",
+     "count": 2
+    },
+    {
+     "row": "allMovies"
+    }
+   ]
+  },
+  {
+   "name": "onboarded, 5-star rating with a full 'films like' row",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "onboarded": true,
+    "services": [
+     "Hulu"
+    ],
+    "personal": {
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "deadly-games-1989": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    }
+   },
+   "expected": [
+    {
+     "row": "forYou"
+    },
+    {
+     "row": "becauseYouLiked",
+     "movieId": "the-banshees-of-inisherin-2022"
+    },
+    {
+     "row": "allMovies"
+    }
+   ]
+  },
+  {
+   "name": "personalize off",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ],
+    "onboarded": true
+   },
+   "expected": [
+    {
+     "row": "forYou"
+    },
+    {
+     "row": "allMovies"
+    }
+   ]
+  },
+  {
+   "name": "existing user, not onboarded, IF Needs-OK #4 flips to 'sheet'",
+   "decisions": {
+    "onboardingExistingUsers": "sheet"
+   },
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "existingUser": true
+   },
+   "expected": [
+    {
+     "row": "onboardingSheet"
+    },
+    {
+     "row": "forYou"
+    },
+    {
+     "row": "allMovies"
+    }
+   ]
+  },
+  {
+   "name": "existing user, not onboarded, IF Needs-OK #4 flips to 'none'",
+   "decisions": {
+    "onboardingExistingUsers": "none"
+   },
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "existingUser": true
+   },
+   "expected": [
+    {
+     "row": "forYou"
+    },
+    {
+     "row": "allMovies"
+    }
+   ]
+  }
+ ]
+}

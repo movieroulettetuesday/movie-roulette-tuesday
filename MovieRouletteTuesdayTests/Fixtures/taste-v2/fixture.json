@@ -1,0 +1,791 @@
+{
+ "_note": "Frozen v2 test fixture: the v1 14-movie catalog (unchanged fields), plus rent/buy, streaming.updated (two set stale, one removed on purpose), tmdbId, and hand-made related lists. 'related' and 'offCatalog' are fixture-only, not real TMDB output.",
+ "version": 2,
+ "movies": [
+  {
+   "id": "the-unbearable-weight-of-massive-talent-2022",
+   "title": "The Unbearable Weight of Massive Talent",
+   "year": 2022,
+   "genre": "Comedy",
+   "categories": [
+    "cat-dark-comedy"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12065131"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "updated": "2026-11-30",
+    "stream": [
+     {
+      "name": "fuboTV"
+     },
+     {
+      "name": "MovieSphere+ Amazon Channel"
+     }
+    ],
+    "free": [],
+    "rent": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     },
+     {
+      "name": "Spectrum On Demand"
+     },
+     {
+      "name": "Plex"
+     }
+    ],
+    "buy": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ]
+   },
+   "tmdbId": 648579
+  },
+  {
+   "id": "guillermo-del-toro-s-pinocchio-2022",
+   "title": "Guillermo del Toro’s Pinocchio",
+   "year": 2022,
+   "genre": "Fantasy",
+   "categories": [
+    "cat-scifi"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12065362"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "updated": "2026-11-30",
+    "stream": [
+     {
+      "name": "Netflix"
+     },
+     {
+      "name": "Netflix Standard with Ads"
+     }
+    ],
+    "free": [],
+    "rent": [],
+    "buy": []
+   },
+   "tmdbId": 555604
+  },
+  {
+   "id": "deadly-games-1989",
+   "title": "Deadly Games",
+   "year": 1989,
+   "genre": "Horror",
+   "categories": [
+    "cat-horror"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12096558"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "updated": "2026-11-30",
+    "stream": [
+     {
+      "name": "Philo"
+     }
+    ],
+    "free": [
+     {
+      "name": "Fawesome"
+     }
+    ],
+    "rent": [],
+    "buy": []
+   },
+   "tmdbId": 46959,
+   "related": [
+    {
+     "movieId": "the-vanishing-1988"
+    },
+    {
+     "tmdbId": 9552
+    },
+    {
+     "movieId": "cry-baby-1990"
+    }
+   ]
+  },
+  {
+   "id": "shimmer-lake-2017",
+   "title": "Shimmer Lake",
+   "year": 2017,
+   "genre": "Drama",
+   "categories": [
+    "cat-cult"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12096587"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "updated": "2026-11-30",
+    "stream": [
+     {
+      "name": "Netflix"
+     },
+     {
+      "name": "Netflix Standard with Ads"
+     }
+    ],
+    "free": [],
+    "rent": [],
+    "buy": []
+   },
+   "tmdbId": 457962
+  },
+  {
+   "id": "time-after-time-1979",
+   "title": "Time After Time",
+   "year": 1979,
+   "genre": "Sci-Fi",
+   "categories": [
+    "cat-scifi"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12096595"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "updated": "2026-11-30",
+    "stream": [],
+    "free": [
+     {
+      "name": "Hoopla"
+     }
+    ],
+    "rent": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ],
+    "buy": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ]
+   },
+   "tmdbId": 24750,
+   "related": [
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022"
+    },
+    {
+     "tmdbId": 1091
+    }
+   ]
+  },
+  {
+   "id": "rolling-thunder-1977",
+   "title": "Rolling Thunder",
+   "year": 1977,
+   "genre": "Action",
+   "categories": [
+    "cat-action"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12096601"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "updated": "2026-09-15",
+    "stream": [],
+    "free": [
+     {
+      "name": "Tubi TV"
+     }
+    ],
+    "rent": [
+     {
+      "name": "Fandango At Home"
+     }
+    ],
+    "buy": [
+     {
+      "name": "Fandango At Home"
+     }
+    ]
+   },
+   "tmdbId": 21948
+  },
+  {
+   "id": "the-banshees-of-inisherin-2022",
+   "title": "The Banshees of Inisherin",
+   "year": 2022,
+   "genre": "Comedy",
+   "categories": [
+    "cat-dark-comedy"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12096606"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "updated": "2026-11-30",
+    "stream": [
+     {
+      "name": "Hulu"
+     },
+     {
+      "name": "fuboTV"
+     },
+     {
+      "name": "YouTube TV"
+     },
+     {
+      "name": "FXNow"
+     }
+    ],
+    "free": [],
+    "rent": [
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ],
+    "buy": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ]
+   },
+   "tmdbId": 674324,
+   "related": [
+    {
+     "movieId": "the-whale-2022"
+    },
+    {
+     "movieId": "the-unbearable-weight-of-massive-talent-2022"
+    }
+   ]
+  },
+  {
+   "id": "marathon-man-1976",
+   "title": "Marathon Man",
+   "year": 1976,
+   "genre": "Thriller",
+   "categories": [
+    "cat-action"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12157952"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "updated": "2026-11-30",
+    "stream": [
+     {
+      "name": "fuboTV"
+     },
+     {
+      "name": "MGM+ Amazon Channel"
+     },
+     {
+      "name": "Philo"
+     },
+     {
+      "name": "MGM Plus Roku Premium Channel"
+     },
+     {
+      "name": "MGM Plus"
+     }
+    ],
+    "free": [],
+    "rent": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ],
+    "buy": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ]
+   },
+   "tmdbId": 10518,
+   "related": [
+    {
+     "movieId": "rolling-thunder-1977"
+    },
+    {
+     "movieId": "the-vanishing-1988"
+    },
+    {
+     "movieId": "nocturnal-animals-2016"
+    }
+   ]
+  },
+  {
+   "id": "the-vanishing-1988",
+   "title": "The Vanishing",
+   "year": 1988,
+   "genre": "Horror",
+   "categories": [
+    "cat-horror"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12237842"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "updated": "2026-11-30",
+    "stream": [
+     {
+      "name": "Criterion Channel"
+     }
+    ],
+    "free": [],
+    "rent": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     }
+    ],
+    "buy": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     }
+    ]
+   },
+   "tmdbId": 8740,
+   "related": [
+    {
+     "movieId": "deadly-games-1989"
+    },
+    {
+     "tmdbId": 11423
+    },
+    {
+     "movieId": "marathon-man-1976"
+    }
+   ]
+  },
+  {
+   "id": "saturday-night-fever-1977",
+   "title": "Saturday Night Fever",
+   "year": 1977,
+   "genre": "Musical",
+   "categories": [
+    "cat-criterion"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12471411"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "updated": "2026-11-30",
+    "stream": [],
+    "free": [
+     {
+      "name": "Kanopy"
+     },
+     {
+      "name": "Hoopla"
+     },
+     {
+      "name": "YouTube Free"
+     }
+    ],
+    "rent": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ],
+    "buy": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ]
+   },
+   "tmdbId": 11009
+  },
+  {
+   "id": "thirteen-lives-2022",
+   "title": "Thirteen Lives",
+   "year": 2022,
+   "genre": "Action",
+   "categories": [
+    "cat-action",
+    "cat-escape"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12519009"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "updated": "2026-11-30",
+    "stream": [
+     {
+      "name": "Amazon Prime Video"
+     },
+     {
+      "name": "Amazon Prime Video with Ads"
+     }
+    ],
+    "free": [
+     {
+      "name": "Amazon Prime Video Free with Ads"
+     },
+     {
+      "name": "Amazon MX Player"
+     }
+    ],
+    "rent": [],
+    "buy": [
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ]
+   },
+   "tmdbId": 698948
+  },
+  {
+   "id": "nocturnal-animals-2016",
+   "title": "Nocturnal Animals",
+   "year": 2016,
+   "genre": "Thriller",
+   "categories": [
+    "cat-prestige"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12569882"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "updated": "2026-11-30",
+    "stream": [],
+    "free": [],
+    "rent": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     },
+     {
+      "name": "FlixFling"
+     }
+    ],
+    "buy": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ]
+   },
+   "tmdbId": 340666
+  },
+  {
+   "id": "the-whale-2022",
+   "title": "The Whale",
+   "year": 2022,
+   "genre": "Drama",
+   "categories": [
+    "cat-prestige"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12624218"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "stream": [],
+    "free": [],
+    "rent": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     },
+     {
+      "name": "Spectrum On Demand"
+     },
+     {
+      "name": "Plex"
+     }
+    ],
+    "buy": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ]
+   },
+   "tmdbId": 785084
+  },
+  {
+   "id": "cry-baby-1990",
+   "title": "Cry-Baby",
+   "year": 1990,
+   "genre": "Romance",
+   "categories": [
+    "cat-cult",
+    "cat-love"
+   ],
+   "episodeIds": [
+    "Buzzsprout-12670073"
+   ],
+   "isInfamous": false,
+   "streaming": {
+    "updated": "2026-09-15",
+    "stream": [],
+    "free": [],
+    "rent": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ],
+    "buy": [
+     {
+      "name": "Amazon Video"
+     },
+     {
+      "name": "Apple TV Store"
+     },
+     {
+      "name": "Google Play Movies"
+     },
+     {
+      "name": "YouTube"
+     },
+     {
+      "name": "Fandango At Home"
+     }
+    ]
+   },
+   "tmdbId": 9768
+  }
+ ],
+ "episodeOrder": [
+  "Buzzsprout-12670073",
+  "Buzzsprout-12624218",
+  "Buzzsprout-12569882",
+  "Buzzsprout-12519009",
+  "Buzzsprout-12471411",
+  "Buzzsprout-12237842",
+  "Buzzsprout-12157952",
+  "Buzzsprout-12096606",
+  "Buzzsprout-12096601",
+  "Buzzsprout-12096595",
+  "Buzzsprout-12096587",
+  "Buzzsprout-12096558",
+  "Buzzsprout-12065362",
+  "Buzzsprout-12065131"
+ ],
+ "offCatalog": {
+  "tmdb:9552": {
+   "tmdbId": 9552,
+   "title": "The Exorcist III",
+   "year": 1990,
+   "genre": "Horror"
+  },
+  "tmdb:1091": {
+   "tmdbId": 1091,
+   "title": "The Thing",
+   "year": 1982,
+   "genre": "Horror"
+  },
+  "tmdb:11423": {
+   "tmdbId": 11423,
+   "title": "Memories of Murder",
+   "year": 2003,
+   "genre": "Thriller"
+  }
+ },
+ "offerLinks": {
+  "_note": "FIXTURE ONLY: placeholder URLs on offers.example. The real map (official sign-up or trial pages, no affiliate codes) is filled at catalog build after Matthew's OK.",
+  "netflix": "https://offers.example/netflix",
+  "hulu": "https://offers.example/hulu",
+  "amazon prime video": "https://offers.example/prime",
+  "criterion channel": "https://offers.example/criterion",
+  "philo": "https://offers.example/philo"
+ }
+}

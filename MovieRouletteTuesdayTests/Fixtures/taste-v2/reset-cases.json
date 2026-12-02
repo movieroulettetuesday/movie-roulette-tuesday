@@ -1,0 +1,121 @@
+{
+ "_note": "PROPOSED v2. reset_taste(state) -> new state. Clears lovedMovies, keptSpins and every notInterested flag (an entry left empty is removed). Keeps ratings, watched, watchlist, services, recentSpins, personalize and onboarding flags. Compare as JSON objects.",
+ "version": 2,
+ "decisions": {
+  "onboardingExistingUsers": "card",
+  "rewatchDefault": false,
+  "includeOffCatalog": false
+ },
+ "constants": {
+  "HALF_LIFE_DAYS": 90.0,
+  "SMOOTHING_K": 1.0,
+  "COLD_START_SIGNALS": 3,
+  "W_TASTE": 1.5,
+  "W_AVAIL": 0.3,
+  "W_WATCHLIST": 0.5,
+  "W_RECENT": -0.5,
+  "W_PRIOR": 0.15,
+  "RECENT_SPIN_WINDOW": 10,
+  "REWATCH_MIN_HALF_STARS": 8,
+  "RELATED_LIMIT": 6,
+  "RELATED_MIN_ROW": 3,
+  "W_REL": 0.6,
+  "W_REL_TASTE": 0.4,
+  "TMDB_BOOST": 0.5,
+  "SPIN_FOR_ME_POOL": 12,
+  "EPISODE_LIMIT": 5,
+  "REMINDER_MIN_GAP_DAYS": 7,
+  "REMINDER_LEAD_DAYS": [
+   1,
+   4
+  ],
+  "STALE_AFTER_DAYS": 30,
+  "WHY_MAX_CHARS": 140
+ },
+ "fixture": {
+  "file": "fixture.json",
+  "sha256": "c06b38c72adfde901275ab5cca4d4af1f0d83211140ddf1ef476f0abbf74d3e1"
+ },
+ "cases": [
+  {
+   "name": "full state",
+   "state": {
+    "lovedMovies": [
+     "deadly-games-1989",
+     "cry-baby-1990"
+    ],
+    "personal": {
+     "the-vanishing-1988": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "notInterested": true
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched",
+      "notInterested": true
+     }
+    },
+    "services": [
+     "Netflix",
+     "Criterion Channel"
+    ],
+    "onboarded": true,
+    "keptSpins": [
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "day": 150
+     }
+    ],
+    "recentSpins": [
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022"
+     }
+    ],
+    "personalize": true
+   },
+   "expected": {
+    "personal": {
+     "the-vanishing-1988": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix",
+     "Criterion Channel"
+    ],
+    "onboarded": true,
+    "recentSpins": [
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022"
+     }
+    ],
+    "personalize": true
+   }
+  },
+  {
+   "name": "nothing to reset",
+   "state": {
+    "services": [
+     "Hulu"
+    ]
+   },
+   "expected": {
+    "services": [
+     "Hulu"
+    ]
+   }
+  }
+ ]
+}
