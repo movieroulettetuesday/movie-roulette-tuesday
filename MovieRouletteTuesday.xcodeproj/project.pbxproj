@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		168046F1D292A3505D52DD21 /* ShareTextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434F0377400D51790562B74C /* ShareTextTests.swift */; };
 		4A0AC81767CC4D2BC4B05613 /* WhereToWatchRowsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F756FBAAAF6D706AD0CCD6B /* WhereToWatchRowsTests.swift */; };
 		03D5EC301F86D2FBC9C5A606 /* CatalogUpdate12Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C82F38A0BACBC40EB686FA1 /* CatalogUpdate12Tests.swift */; };
 		06D7D89E5F752361DF2747D1 /* OnboardingFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 218A9E34BA2B4AC1EA50C97D /* OnboardingFlow.swift */; };
@@ -178,6 +179,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		434F0377400D51790562B74C /* ShareTextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareTextTests.swift"; sourceTree = "<group>"; };
 		9F756FBAAAF6D706AD0CCD6B /* WhereToWatchRowsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WhereToWatchRowsTests.swift"; sourceTree = "<group>"; };
 		3C82F38A0BACBC40EB686FA1 /* CatalogUpdate12Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CatalogUpdate12Tests.swift"; sourceTree = "<group>"; };
 		218A9E34BA2B4AC1EA50C97D /* OnboardingFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OnboardingFlow.swift"; sourceTree = "<group>"; };
@@ -512,6 +514,7 @@
 		881F03B52209C743175B2D8A /* MovieRouletteTuesdayTests */ = {
 			isa = PBXGroup;
 			children = (
+				434F0377400D51790562B74C /* ShareTextTests.swift */,
 				9F756FBAAAF6D706AD0CCD6B /* WhereToWatchRowsTests.swift */,
 				3C82F38A0BACBC40EB686FA1 /* CatalogUpdate12Tests.swift */,
 				EA0A59AA6A298AB7E3803867 /* TasteInputsTests.swift */,
@@ -806,6 +809,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				168046F1D292A3505D52DD21 /* ShareTextTests.swift in Sources */,
 				4A0AC81767CC4D2BC4B05613 /* WhereToWatchRowsTests.swift in Sources */,
 				03D5EC301F86D2FBC9C5A606 /* CatalogUpdate12Tests.swift in Sources */,
 				7BA994B3EF81CB9957FDA034 /* TasteInputsTests.swift in Sources */,

@@ -478,8 +478,14 @@ struct RouletteView: View {
                 Text("Spinning…")
             } else if let category = model.lastCategory {
                 Text("Last landed on \(category.name)")
-            } else {
+            } else if let last = model.history.results.last,
+                      let category = model.catalog?.category(withId: last.categoryId) {
+                // Data nit: "Tap to spin" is only for someone who has never spun.
+                Text("Last landed on \(category.name)")
+            } else if model.history.totalSpins == 0 {
                 Text("Tap to spin: the wheel picks at random.")
+            } else {
+                Text(verbatim: " ")
             }
         }
         .font(.footnote.weight(.medium))

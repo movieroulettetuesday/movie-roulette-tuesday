@@ -360,7 +360,7 @@ struct WhereToWatchSection: View {
         let destination = ProviderLaunching.destination(for: provider, movie: movie)
         let tile = VStack(spacing: 4) {
             ProviderLogo(provider: provider, size: 44)
-            Text(provider.name)
+            Text(TextNits.clean(provider.name))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
