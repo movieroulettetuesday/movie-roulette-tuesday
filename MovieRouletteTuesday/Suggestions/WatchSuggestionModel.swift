@@ -1,4 +1,5 @@
 import Foundation
+import MRTCore
 
 #if canImport(FoundationModels)
 import FoundationModels

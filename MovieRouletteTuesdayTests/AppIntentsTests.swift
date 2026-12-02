@@ -1,5 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// Entities, queries, intent decisions, and the Siri-spin handoff.
 /// No Siri session and no network: stores are in memory or a temp file.

@@ -1,5 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// Deterministic NL search rules beyond the shared cases: AND with title,
 /// providers, ratings, watched status, toolbar AND, validation, chips, and

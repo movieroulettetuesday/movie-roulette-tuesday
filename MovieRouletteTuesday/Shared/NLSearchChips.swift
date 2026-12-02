@@ -1,4 +1,5 @@
 import SwiftUI
+import MRTCore
 
 /// Removable chips for a parsed NL search question. Same capsule style as the
 /// Movies "On my services" chips; stacked at accessibility text sizes.

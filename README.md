@@ -41,7 +41,7 @@ This app collects no personal data. No accounts, no analytics, no third-party se
 
 ## Project layout
 
-- `MovieRouletteTuesday/` — app (SwiftUI, iOS 17+, no third-party deps). Pure logic lives in `RouletteCore/` (also compiles on Linux for unit tests).
+- `MovieRouletteTuesday/` — app (SwiftUI, iOS 17+, no third-party deps). Pure logic lives in the local package `MRTKit/` (`MRTCore`, formerly `RouletteCore/`; also compiles on Linux). The app and widget link it.
 - `MovieRouletteTuesdayWidget/` — WidgetKit extension (App Group): Spin of the Day.
 - `MovieRouletteTuesdayTests/` — XCTest.
 - `CloudKit/` — `.ckdb` schema + `SCHEMA.md`.

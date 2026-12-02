@@ -2,6 +2,7 @@ import XCTest
 import SwiftUI
 import UIKit
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// Reveal sheet layout at the iPhone's 0.65 detent (1.0.1): with the catalog's longest
 /// titles (and their equally long "Discussed on …" lines) Spin again, Share and Movie page

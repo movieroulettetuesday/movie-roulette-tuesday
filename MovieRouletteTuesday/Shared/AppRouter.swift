@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import MRTCore
 
 /// One Siri spin that history already contains. The wheel plays this result
 /// and does not pick or record another one.

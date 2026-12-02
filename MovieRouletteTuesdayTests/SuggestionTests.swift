@@ -1,5 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// Gate, prompt, parsing, and fallback. No Apple Intelligence and no network.
 @MainActor

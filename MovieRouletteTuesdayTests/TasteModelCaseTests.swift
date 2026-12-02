@@ -1,6 +1,7 @@
 import CryptoKit
 import XCTest
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// Shared taste model v2 gate: every case file in mrt-shared/personalization (copied byte-for-byte into
 /// Fixtures/taste-v2 and checked against its SHA256SUMS) must pass, numbers within 1e-6.

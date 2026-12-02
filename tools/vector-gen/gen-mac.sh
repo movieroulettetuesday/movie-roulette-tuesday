@@ -4,7 +4,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 IOS="${1:?}"; OUT="${2:?}"
 G="${TMPDIR:-/tmp}/mrt-vector-gen-$$"
 rm -rf "$G"; mkdir -p "$G/Sources/MRTCore" "$G/Sources/VectorGen" "$OUT"
-cp "$IOS"/MovieRouletteTuesday/RouletteCore/*.swift "$G/Sources/MRTCore/"
+cp "$IOS"/MRTKit/Sources/MRTCore/*.swift "$G/Sources/MRTCore/"
 cp "$HERE/main.swift" "$G/Sources/VectorGen/main.swift"
 cat > "$G/Package.swift" <<'PKG'
 // swift-tools-version:5.9

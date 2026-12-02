@@ -2,6 +2,7 @@ import XCTest
 import SwiftUI
 import UIKit
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// Infamous Jackpot reveal title (1.0.1, option C): the gold banner is the navigation
 /// bar's principal item instead of a system-colored inline title. The sheet forces dark

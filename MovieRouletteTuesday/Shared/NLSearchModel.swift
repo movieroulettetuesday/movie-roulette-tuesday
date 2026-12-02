@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import MRTCore
 
 /// Turns a question into an `NLSearchFilter`. The live parser is the on-device
 /// Foundation Model (iOS 26+); tests and DEBUG UI tests inject a stub.

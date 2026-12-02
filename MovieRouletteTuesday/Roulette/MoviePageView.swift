@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import MRTCore
 
 /// Movie detail — catalog facts, linked episodes, local spin count.
 struct MoviePageView: View {

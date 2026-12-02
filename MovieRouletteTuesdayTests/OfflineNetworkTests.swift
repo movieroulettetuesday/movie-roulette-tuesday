@@ -1,5 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 /// Backlog item 6: offline, slow, timeout, and recovery for the four
 /// networked surfaces — without touching the host or simulator network

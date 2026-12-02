@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import MRTCore
 
 protocol SuggestionResponding: Sendable {
     /// Loads the model ahead of a tap. Not guaranteed under memory pressure.

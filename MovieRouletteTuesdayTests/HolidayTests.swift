@@ -1,5 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 final class HolidayTests: XCTestCase {
     private func date(_ y: Int, _ m: Int, _ d: Int, hour: Int = 12, tz: String = "America/New_York") -> (Date, Calendar) {

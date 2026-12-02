@@ -1,5 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
+@testable import MRTCore
 
 final class SpinTicksTests: XCTestCase {
     func testCurveEndpointsAndInverse() {
