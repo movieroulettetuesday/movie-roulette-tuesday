@@ -4551,25 +4551,12 @@
       "posterURL": null,
       "isInfamous": false,
       "hostRating": null,
-      "tmdbId": 1035088,
+      "tmdbId": 1008042,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
-        "link": "https://www.themoviedb.org/movie/1035088-pogovori-so-mnoy/watch?locale=US",
-        "stream": [
-          {
-            "id": 2036,
-            "name": "ALLBLK Apple TV channel",
-            "logo": "/hcx4wa1c29eqBHWzDbGJRBVNexh.png",
-            "priority": 184
-          },
-          {
-            "id": 2064,
-            "name": "ALLBLK Amazon channel ",
-            "logo": "/oDXxEOMxeZ3UBF1piIYn6zrWMqy.png",
-            "priority": 217
-          }
-        ],
+        "updated": "2026-12-02",
+        "link": "https://www.themoviedb.org/movie/1008042-talk-to-me/watch?locale=US",
+        "stream": [],
         "free": [],
         "rent": [
           {
@@ -4601,6 +4588,18 @@
             "name": "Fandango At Home",
             "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
             "priority": 43
+          },
+          {
+            "id": 486,
+            "name": "Spectrum On Demand",
+            "logo": "/6qPtM96UZkt3Bu4ZFPsDeHFWUZ2.png",
+            "priority": 125
+          },
+          {
+            "id": 538,
+            "name": "Plex",
+            "logo": "/blAEhvx3XX8sV0fFVFk88FFjubs.png",
+            "priority": 130
           }
         ],
         "buy": [
@@ -4635,7 +4634,8 @@
             "priority": 43
           }
         ]
-      }
+      },
+      "posterPath": "/kdPMUMJzyYAc4roD52qavX0nLIC.jpg"
     },
     {
       "id": "judge-dredd-1995",
@@ -20828,7 +20828,38 @@
       "episodeTitle": "Flight of the Navigator",
       "posterURL": null,
       "isInfamous": false,
-      "hostRating": null
+      "hostRating": null,
+      "tmdbId": 10122,
+      "streaming": {
+        "region": "US",
+        "updated": "2026-12-02",
+        "link": "https://www.themoviedb.org/movie/10122-flight-of-the-navigator/watch?locale=US",
+        "stream": [
+          {
+            "id": 337,
+            "name": "Disney Plus",
+            "logo": "/5eZ872CghnHFLB1j8grszbrx0dx.png",
+            "priority": 9
+          }
+        ],
+        "free": [],
+        "rent": [],
+        "buy": [
+          {
+            "id": 2,
+            "name": "Apple TV Store",
+            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+            "priority": 13
+          },
+          {
+            "id": 7,
+            "name": "Fandango At Home",
+            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+            "priority": 43
+          }
+        ]
+      },
+      "posterPath": "/tdRgQWMximj0tL6OWu9kRTtePmI.jpg"
     }
   ],
   "offerLinks": {
