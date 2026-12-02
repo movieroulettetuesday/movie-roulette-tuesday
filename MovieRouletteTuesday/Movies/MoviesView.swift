@@ -371,8 +371,12 @@ struct MoviesView: View {
                 toggleWatchlist: { id in
                     personal.setStatus(personal.status(for: id) == .wantToWatch ? nil : .wantToWatch, for: id)
                 },
+                toggleWatched: { id in
+                    personal.setStatus(personal.status(for: id) == .watched ? nil : .watched, for: id)
+                },
                 notForMe: { id in
                     if !taste.isNotForMe(id) { taste.toggleNotForMe(id) }
+                    if AppSettings.bool(AppSettings.haptics) { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
                     withAnimation(DS.spring) { notForMeUndo = id }
                 }
             )
@@ -392,7 +396,8 @@ struct MoviesView: View {
     private var notForMeToast: some View {
         if let id = notForMeUndo {
             HStack {
-                Text("Hidden from For You").font(.subheadline)
+                Text("Hidden. You won’t see \(Text(catalog?.movie(withId: id)?.title ?? "it").bold()) again.")
+                    .font(.subheadline)
                 Spacer()
                 Button("Undo") {
                     taste.toggleNotForMe(id)
@@ -406,7 +411,7 @@ struct MoviesView: View {
             .padding(.horizontal, DS.Space.l)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .task(id: id) {
-                try? await Task.sleep(for: .seconds(5))
+                try? await Task.sleep(for: .seconds(4))
                 if notForMeUndo == id { withAnimation(DS.spring) { notForMeUndo = nil } }
             }
         }

@@ -11,6 +11,7 @@ struct ForYouShelf: View {
     let episodesByGUID: [String: PodcastEpisode]
     var open: (String) -> Void
     var toggleWatchlist: (String) -> Void
+    var toggleWatched: (String) -> Void
     var notForMe: (String) -> Void
 
     @State private var whyFor: TasteRanked?
@@ -97,8 +98,10 @@ struct ForYouShelf: View {
             Button(onList ? "Remove from Watchlist" : "Add to Watchlist", systemImage: onList ? "bookmark.slash" : "bookmark") {
                 toggleWatchlist(movie.id)
             }
-            Button("Not for Me", systemImage: "hand.thumbsdown") { notForMe(movie.id) }
-            if let ranked { Button("Why This?", systemImage: "questionmark.circle") { whyFor = ranked } }
+            let watched = ratings.status(for: movie.id) == .watched
+            Button(watched ? "Mark Unwatched" : "Mark Watched", systemImage: "eye") { toggleWatched(movie.id) }
+            if let ranked { Button("Why This?", systemImage: "info.circle") { whyFor = ranked } }
+            Button("Not for Me", systemImage: "hand.thumbsdown", role: .destructive) { notForMe(movie.id) }
         }
     }
 
