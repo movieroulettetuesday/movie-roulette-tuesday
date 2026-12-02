@@ -20,6 +20,7 @@ Planned 1.2 ("guide me"), iPhone and iPad first. Nothing here is released yet.
 - Movies list filters are computed once per update instead of on every redraw.
 - The widget compiles only the 18 core files it uses.
 - Swift 6 readiness: `canOpenURL` stays on the main actor, and each Spotlight index await gets a fresh handle.
+- The core logic moved from `MovieRouletteTuesday/RouletteCore` into the local Swift package `MRTKit` (target `MRTCore`), the same package Apple TV uses. The app and widget link it; behavior is unchanged.
 
 #### Removed
 
