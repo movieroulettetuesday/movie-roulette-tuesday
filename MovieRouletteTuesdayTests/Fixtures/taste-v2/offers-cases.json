@@ -1,0 +1,374 @@
+{
+ "_note": "PROPOSED v2. offers(movie, services, today, offerLinks) -> {asOf, showAsOf, badgesHidden, rows:[{type, provider, badge, offerUrl?}]}. No prices anywhere. Types in order: included, free, stream, rent, buy; same-brand tiers collapse within a type (rent and buy count as one, rent checked first). A brand you have that is only listed as free becomes one 'included' row. offerLinks come from fixture.json (placeholder URLs).",
+ "version": 2,
+ "decisions": {
+  "onboardingExistingUsers": "card",
+  "rewatchDefault": false,
+  "includeOffCatalog": false
+ },
+ "constants": {
+  "HALF_LIFE_DAYS": 90.0,
+  "SMOOTHING_K": 1.0,
+  "COLD_START_SIGNALS": 3,
+  "W_TASTE": 1.5,
+  "W_AVAIL": 0.3,
+  "W_WATCHLIST": 0.5,
+  "W_RECENT": -0.5,
+  "W_PRIOR": 0.15,
+  "RECENT_SPIN_WINDOW": 10,
+  "REWATCH_MIN_HALF_STARS": 8,
+  "RELATED_LIMIT": 6,
+  "RELATED_MIN_ROW": 3,
+  "W_REL": 0.6,
+  "W_REL_TASTE": 0.4,
+  "TMDB_BOOST": 0.5,
+  "SPIN_FOR_ME_POOL": 12,
+  "EPISODE_LIMIT": 5,
+  "REMINDER_MIN_GAP_DAYS": 7,
+  "REMINDER_LEAD_DAYS": [
+   1,
+   4
+  ],
+  "STALE_AFTER_DAYS": 30,
+  "WHY_MAX_CHARS": 140
+ },
+ "fixture": {
+  "file": "fixture.json",
+  "sha256": "c06b38c72adfde901275ab5cca4d4af1f0d83211140ddf1ef476f0abbf74d3e1"
+ },
+ "cases": [
+  {
+   "name": "deadly-games-1989 / services ['Fawesome']",
+   "input": {
+    "movieId": "deadly-games-1989",
+    "services": [
+     "Fawesome"
+    ],
+    "today": "2026-12-01"
+   },
+   "expected": {
+    "asOf": "2026-11-30",
+    "showAsOf": false,
+    "badgesHidden": false,
+    "rows": [
+     {
+      "type": "included",
+      "provider": "Fawesome",
+      "badge": "yourService"
+     },
+     {
+      "type": "stream",
+      "provider": "Philo",
+      "badge": null,
+      "offerUrl": "https://offers.example/philo"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guillermo-del-toro-s-pinocchio-2022 / services ['Netflix']",
+   "input": {
+    "movieId": "guillermo-del-toro-s-pinocchio-2022",
+    "services": [
+     "Netflix"
+    ],
+    "today": "2026-12-01"
+   },
+   "expected": {
+    "asOf": "2026-11-30",
+    "showAsOf": false,
+    "badgesHidden": false,
+    "rows": [
+     {
+      "type": "included",
+      "provider": "Netflix",
+      "badge": "yourService"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guillermo-del-toro-s-pinocchio-2022 / services []",
+   "input": {
+    "movieId": "guillermo-del-toro-s-pinocchio-2022",
+    "services": [],
+    "today": "2026-12-01"
+   },
+   "expected": {
+    "asOf": "2026-11-30",
+    "showAsOf": false,
+    "badgesHidden": false,
+    "rows": [
+     {
+      "type": "stream",
+      "provider": "Netflix",
+      "badge": null,
+      "offerUrl": "https://offers.example/netflix"
+     }
+    ]
+   }
+  },
+  {
+   "name": "thirteen-lives-2022 / services ['Amazon Prime Video with Ads']",
+   "input": {
+    "movieId": "thirteen-lives-2022",
+    "services": [
+     "Amazon Prime Video with Ads"
+    ],
+    "today": "2026-12-01"
+   },
+   "expected": {
+    "asOf": "2026-11-30",
+    "showAsOf": false,
+    "badgesHidden": false,
+    "rows": [
+     {
+      "type": "included",
+      "provider": "Amazon Prime Video",
+      "badge": "yourService"
+     },
+     {
+      "type": "free",
+      "provider": "Amazon MX Player",
+      "badge": "freeWithAds"
+     },
+     {
+      "type": "buy",
+      "provider": "Apple TV Store",
+      "badge": "rentOrBuy"
+     },
+     {
+      "type": "buy",
+      "provider": "Google Play Movies",
+      "badge": "rentOrBuy"
+     },
+     {
+      "type": "buy",
+      "provider": "YouTube",
+      "badge": "rentOrBuy"
+     },
+     {
+      "type": "buy",
+      "provider": "Fandango At Home",
+      "badge": "rentOrBuy"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rolling-thunder-1977 / services []",
+   "input": {
+    "movieId": "rolling-thunder-1977",
+    "services": [],
+    "today": "2026-12-01"
+   },
+   "expected": {
+    "asOf": "2026-09-15",
+    "showAsOf": true,
+    "badgesHidden": false,
+    "rows": [
+     {
+      "type": "free",
+      "provider": "Tubi TV",
+      "badge": "freeWithAds"
+     },
+     {
+      "type": "rent",
+      "provider": "Fandango At Home",
+      "badge": "rentOrBuy"
+     }
+    ]
+   }
+  },
+  {
+   "name": "the-whale-2022 / services ['Hulu']",
+   "input": {
+    "movieId": "the-whale-2022",
+    "services": [
+     "Hulu"
+    ],
+    "today": "2026-12-01"
+   },
+   "expected": {
+    "asOf": null,
+    "showAsOf": false,
+    "badgesHidden": true,
+    "rows": [
+     {
+      "type": "rent",
+      "provider": "Amazon Video",
+      "badge": null
+     },
+     {
+      "type": "rent",
+      "provider": "Apple TV Store",
+      "badge": null
+     },
+     {
+      "type": "rent",
+      "provider": "Google Play Movies",
+      "badge": null
+     },
+     {
+      "type": "rent",
+      "provider": "YouTube",
+      "badge": null
+     },
+     {
+      "type": "rent",
+      "provider": "Fandango At Home",
+      "badge": null
+     },
+     {
+      "type": "rent",
+      "provider": "Spectrum On Demand",
+      "badge": null
+     },
+     {
+      "type": "rent",
+      "provider": "Plex",
+      "badge": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "the-banshees-of-inisherin-2022 / services ['Hulu']",
+   "input": {
+    "movieId": "the-banshees-of-inisherin-2022",
+    "services": [
+     "Hulu"
+    ],
+    "today": "2026-12-01"
+   },
+   "expected": {
+    "asOf": "2026-11-30",
+    "showAsOf": false,
+    "badgesHidden": false,
+    "rows": [
+     {
+      "type": "included",
+      "provider": "Hulu",
+      "badge": "yourService"
+     },
+     {
+      "type": "stream",
+      "provider": "fuboTV",
+      "badge": null
+     },
+     {
+      "type": "stream",
+      "provider": "YouTube TV",
+      "badge": null
+     },
+     {
+      "type": "stream",
+      "provider": "FXNow",
+      "badge": null
+     },
+     {
+      "type": "rent",
+      "provider": "Apple TV Store",
+      "badge": "rentOrBuy"
+     },
+     {
+      "type": "rent",
+      "provider": "Google Play Movies",
+      "badge": "rentOrBuy"
+     },
+     {
+      "type": "rent",
+      "provider": "YouTube",
+      "badge": "rentOrBuy"
+     },
+     {
+      "type": "rent",
+      "provider": "Fandango At Home",
+      "badge": "rentOrBuy"
+     },
+     {
+      "type": "buy",
+      "provider": "Amazon Video",
+      "badge": "rentOrBuy"
+     }
+    ]
+   }
+  },
+  {
+   "name": "nocturnal-animals-2016 / services []",
+   "input": {
+    "movieId": "nocturnal-animals-2016",
+    "services": [],
+    "today": "2026-12-01"
+   },
+   "expected": {
+    "asOf": "2026-11-30",
+    "showAsOf": false,
+    "badgesHidden": false,
+    "rows": [
+     {
+      "type": "rent",
+      "provider": "Amazon Video",
+      "badge": "rentOrBuy"
+     },
+     {
+      "type": "rent",
+      "provider": "Apple TV Store",
+      "badge": "rentOrBuy"
+     },
+     {
+      "type": "rent",
+      "provider": "Google Play Movies",
+      "badge": "rentOrBuy"
+     },
+     {
+      "type": "rent",
+      "provider": "YouTube",
+      "badge": "rentOrBuy"
+     },
+     {
+      "type": "rent",
+      "provider": "Fandango At Home",
+      "badge": "rentOrBuy"
+     },
+     {
+      "type": "rent",
+      "provider": "FlixFling",
+      "badge": "rentOrBuy"
+     }
+    ]
+   }
+  },
+  {
+   "name": "the-vanishing-1988 / services []",
+   "input": {
+    "movieId": "the-vanishing-1988",
+    "services": [],
+    "today": "2026-12-01"
+   },
+   "expected": {
+    "asOf": "2026-11-30",
+    "showAsOf": false,
+    "badgesHidden": false,
+    "rows": [
+     {
+      "type": "stream",
+      "provider": "Criterion Channel",
+      "badge": null,
+      "offerUrl": "https://offers.example/criterion"
+     },
+     {
+      "type": "rent",
+      "provider": "Amazon Video",
+      "badge": "rentOrBuy"
+     },
+     {
+      "type": "rent",
+      "provider": "Apple TV Store",
+      "badge": "rentOrBuy"
+     }
+    ]
+   }
+  }
+ ]
+}

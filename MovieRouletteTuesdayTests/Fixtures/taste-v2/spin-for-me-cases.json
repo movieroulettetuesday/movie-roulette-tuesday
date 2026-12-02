@@ -1,0 +1,713 @@
+{
+ "_note": "PROPOSED v2 (ships in 1.3). spin_for_me(catalog, state, nowDay, seed) -> {movieId, categoryId, poolSize} or null. Pool = top 12 For-you candidates minus the last 10 spins; weights 12..1; r = fnv1a('spinForMe:<seed>') mod sum. The wheel then lands on categoryId with the normal ball path.",
+ "version": 2,
+ "decisions": {
+  "onboardingExistingUsers": "card",
+  "rewatchDefault": false,
+  "includeOffCatalog": false
+ },
+ "constants": {
+  "HALF_LIFE_DAYS": 90.0,
+  "SMOOTHING_K": 1.0,
+  "COLD_START_SIGNALS": 3,
+  "W_TASTE": 1.5,
+  "W_AVAIL": 0.3,
+  "W_WATCHLIST": 0.5,
+  "W_RECENT": -0.5,
+  "W_PRIOR": 0.15,
+  "RECENT_SPIN_WINDOW": 10,
+  "REWATCH_MIN_HALF_STARS": 8,
+  "RELATED_LIMIT": 6,
+  "RELATED_MIN_ROW": 3,
+  "W_REL": 0.6,
+  "W_REL_TASTE": 0.4,
+  "TMDB_BOOST": 0.5,
+  "SPIN_FOR_ME_POOL": 12,
+  "EPISODE_LIMIT": 5,
+  "REMINDER_MIN_GAP_DAYS": 7,
+  "REMINDER_LEAD_DAYS": [
+   1,
+   4
+  ],
+  "STALE_AFTER_DAYS": 30,
+  "WHY_MAX_CHARS": 140
+ },
+ "fixture": {
+  "file": "fixture.json",
+  "sha256": "c06b38c72adfde901275ab5cca4d4af1f0d83211140ddf1ef476f0abbf74d3e1"
+ },
+ "cases": [
+  {
+   "name": "cold start",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {},
+   "expected": {
+    "movieId": "deadly-games-1989",
+    "categoryId": "cat-horror",
+    "poolSize": 12
+   }
+  },
+  {
+   "name": "cold start",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {},
+   "expected": {
+    "movieId": "thirteen-lives-2022",
+    "categoryId": "cat-action",
+    "poolSize": 12
+   }
+  },
+  {
+   "name": "cold start",
+   "seed": 42,
+   "nowDay": 200,
+   "state": {},
+   "expected": {
+    "movieId": "thirteen-lives-2022",
+    "categoryId": "cat-action",
+    "poolSize": 12
+   }
+  },
+  {
+   "name": "likes",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "expected": {
+    "movieId": "rolling-thunder-1977",
+    "categoryId": "cat-action",
+    "poolSize": 11
+   }
+  },
+  {
+   "name": "likes",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "expected": {
+    "movieId": "the-vanishing-1988",
+    "categoryId": "cat-horror",
+    "poolSize": 11
+   }
+  },
+  {
+   "name": "likes",
+   "seed": 42,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "expected": {
+    "movieId": "the-vanishing-1988",
+    "categoryId": "cat-horror",
+    "poolSize": 11
+   }
+  },
+  {
+   "name": "loved and watchlist",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "lovedMovies": [
+     "deadly-games-1989",
+     "cry-baby-1990"
+    ],
+    "personal": {
+     "the-vanishing-1988": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix",
+     "Criterion Channel"
+    ],
+    "onboarded": true
+   },
+   "expected": {
+    "movieId": "nocturnal-animals-2016",
+    "categoryId": "cat-prestige",
+    "poolSize": 12
+   }
+  },
+  {
+   "name": "loved and watchlist",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "lovedMovies": [
+     "deadly-games-1989",
+     "cry-baby-1990"
+    ],
+    "personal": {
+     "the-vanishing-1988": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix",
+     "Criterion Channel"
+    ],
+    "onboarded": true
+   },
+   "expected": {
+    "movieId": "the-vanishing-1988",
+    "categoryId": "cat-horror",
+    "poolSize": 12
+   }
+  },
+  {
+   "name": "loved and watchlist",
+   "seed": 42,
+   "nowDay": 200,
+   "state": {
+    "lovedMovies": [
+     "deadly-games-1989",
+     "cry-baby-1990"
+    ],
+    "personal": {
+     "the-vanishing-1988": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix",
+     "Criterion Channel"
+    ],
+    "onboarded": true
+   },
+   "expected": {
+    "movieId": "the-vanishing-1988",
+    "categoryId": "cat-horror",
+    "poolSize": 12
+   }
+  },
+  {
+   "name": "personalize off -> null (classic spin)",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "expected": null
+  },
+  {
+   "name": "personalize off -> null (classic spin)",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "expected": null
+  },
+  {
+   "name": "personalize off -> null (classic spin)",
+   "seed": 42,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "expected": null
+  },
+  {
+   "name": "last 10 spins are skipped",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ],
+    "recentSpins": [
+     {
+      "movieId": "the-vanishing-1988"
+     },
+     {
+      "movieId": "saturday-night-fever-1977"
+     },
+     {
+      "movieId": "thirteen-lives-2022"
+     },
+     {
+      "movieId": "nocturnal-animals-2016"
+     },
+     {
+      "movieId": "the-whale-2022"
+     },
+     {
+      "movieId": "cry-baby-1990"
+     }
+    ]
+   },
+   "expected": {
+    "movieId": "rolling-thunder-1977",
+    "categoryId": "cat-action",
+    "poolSize": 5
+   }
+  },
+  {
+   "name": "last 10 spins are skipped",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ],
+    "recentSpins": [
+     {
+      "movieId": "the-vanishing-1988"
+     },
+     {
+      "movieId": "saturday-night-fever-1977"
+     },
+     {
+      "movieId": "thirteen-lives-2022"
+     },
+     {
+      "movieId": "nocturnal-animals-2016"
+     },
+     {
+      "movieId": "the-whale-2022"
+     },
+     {
+      "movieId": "cry-baby-1990"
+     }
+    ]
+   },
+   "expected": {
+    "movieId": "time-after-time-1979",
+    "categoryId": "cat-scifi",
+    "poolSize": 5
+   }
+  },
+  {
+   "name": "last 10 spins are skipped",
+   "seed": 42,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ],
+    "recentSpins": [
+     {
+      "movieId": "the-vanishing-1988"
+     },
+     {
+      "movieId": "saturday-night-fever-1977"
+     },
+     {
+      "movieId": "thirteen-lives-2022"
+     },
+     {
+      "movieId": "nocturnal-animals-2016"
+     },
+     {
+      "movieId": "the-whale-2022"
+     },
+     {
+      "movieId": "cry-baby-1990"
+     }
+    ]
+   },
+   "expected": {
+    "movieId": "guillermo-del-toro-s-pinocchio-2022",
+    "categoryId": "cat-scifi",
+    "poolSize": 5
+   }
+  },
+  {
+   "name": "rewatch on adds 4+ star movies",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ],
+    "rewatch": true
+   },
+   "expected": {
+    "movieId": "shimmer-lake-2017",
+    "categoryId": "cat-cult",
+    "poolSize": 12
+   }
+  },
+  {
+   "name": "rewatch on adds 4+ star movies",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ],
+    "rewatch": true
+   },
+   "expected": {
+    "movieId": "deadly-games-1989",
+    "categoryId": "cat-horror",
+    "poolSize": 12
+   }
+  },
+  {
+   "name": "rewatch on adds 4+ star movies",
+   "seed": 42,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ],
+    "rewatch": true
+   },
+   "expected": {
+    "movieId": "deadly-games-1989",
+    "categoryId": "cat-horror",
+    "poolSize": 12
+   }
+  },
+  {
+   "name": "everything hidden -> null",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "notInterested": true
+     },
+     "guillermo-del-toro-s-pinocchio-2022": {
+      "notInterested": true
+     },
+     "deadly-games-1989": {
+      "notInterested": true
+     },
+     "shimmer-lake-2017": {
+      "notInterested": true
+     },
+     "time-after-time-1979": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "notInterested": true
+     },
+     "the-banshees-of-inisherin-2022": {
+      "notInterested": true
+     },
+     "marathon-man-1976": {
+      "notInterested": true
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "saturday-night-fever-1977": {
+      "notInterested": true
+     },
+     "thirteen-lives-2022": {
+      "notInterested": true
+     },
+     "nocturnal-animals-2016": {
+      "notInterested": true
+     },
+     "the-whale-2022": {
+      "notInterested": true
+     },
+     "cry-baby-1990": {
+      "notInterested": true
+     }
+    }
+   },
+   "expected": null
+  },
+  {
+   "name": "everything hidden -> null",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "notInterested": true
+     },
+     "guillermo-del-toro-s-pinocchio-2022": {
+      "notInterested": true
+     },
+     "deadly-games-1989": {
+      "notInterested": true
+     },
+     "shimmer-lake-2017": {
+      "notInterested": true
+     },
+     "time-after-time-1979": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "notInterested": true
+     },
+     "the-banshees-of-inisherin-2022": {
+      "notInterested": true
+     },
+     "marathon-man-1976": {
+      "notInterested": true
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "saturday-night-fever-1977": {
+      "notInterested": true
+     },
+     "thirteen-lives-2022": {
+      "notInterested": true
+     },
+     "nocturnal-animals-2016": {
+      "notInterested": true
+     },
+     "the-whale-2022": {
+      "notInterested": true
+     },
+     "cry-baby-1990": {
+      "notInterested": true
+     }
+    }
+   },
+   "expected": null
+  },
+  {
+   "name": "everything hidden -> null",
+   "seed": 42,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "notInterested": true
+     },
+     "guillermo-del-toro-s-pinocchio-2022": {
+      "notInterested": true
+     },
+     "deadly-games-1989": {
+      "notInterested": true
+     },
+     "shimmer-lake-2017": {
+      "notInterested": true
+     },
+     "time-after-time-1979": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "notInterested": true
+     },
+     "the-banshees-of-inisherin-2022": {
+      "notInterested": true
+     },
+     "marathon-man-1976": {
+      "notInterested": true
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "saturday-night-fever-1977": {
+      "notInterested": true
+     },
+     "thirteen-lives-2022": {
+      "notInterested": true
+     },
+     "nocturnal-animals-2016": {
+      "notInterested": true
+     },
+     "the-whale-2022": {
+      "notInterested": true
+     },
+     "cry-baby-1990": {
+      "notInterested": true
+     }
+    }
+   },
+   "expected": null
+  }
+ ]
+}
