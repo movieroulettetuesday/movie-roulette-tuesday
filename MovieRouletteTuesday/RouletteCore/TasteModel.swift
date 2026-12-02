@@ -52,9 +52,6 @@ public struct TasteMovie: Codable, Hashable, Sendable {
     public var isInfamous: Bool
     public var streaming: TasteStreaming?
     public var related: [TasteRelatedRef]
-    /// Optional show numbering (catalog 1.2 update); only used to order episodes.
-    public var season: Int?
-    public var episode: Int?
 
     public init(id: String, title: String, year: Int, genre: String, categories: [String] = [],
                 episodeIds: [String] = [], isInfamous: Bool = false, streaming: TasteStreaming? = nil,
@@ -63,7 +60,7 @@ public struct TasteMovie: Codable, Hashable, Sendable {
         self.episodeIds = episodeIds; self.isInfamous = isInfamous; self.streaming = streaming; self.related = related
     }
 
-    enum CodingKeys: String, CodingKey { case id, title, year, genre, categories, episodeIds, isInfamous, streaming, related, season, episode }
+    enum CodingKeys: String, CodingKey { case id, title, year, genre, categories, episodeIds, isInfamous, streaming, related }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id)
@@ -75,8 +72,6 @@ public struct TasteMovie: Codable, Hashable, Sendable {
         isInfamous = (try? c.decodeIfPresent(Bool.self, forKey: .isInfamous)) ?? false
         streaming = (try? c.decodeIfPresent(TasteStreaming.self, forKey: .streaming)) ?? nil
         related = (try? c.decodeIfPresent([TasteRelatedRef].self, forKey: .related)) ?? []
-        season = (try? c.decodeIfPresent(Int.self, forKey: .season)) ?? nil
-        episode = (try? c.decodeIfPresent(Int.self, forKey: .episode)) ?? nil
     }
 }
 
@@ -88,25 +83,15 @@ public struct TasteOffCatalogMovie: Codable, Hashable, Sendable {
 }
 
 public struct TasteCatalog: Codable, Sendable {
-    /// Port decision (Dec 1): the show prior's episode order comes from the shared catalog, not the live feed.
-    /// Newest first by season then episode when the catalog carries them (`season`/`episode` per movie),
-    /// else by the Buzzsprout guid number (Buzzsprout ids increase with publish order).
+    /// Shared rule (both apps, Dec 1): the show prior's episode order is the catalog's distinct
+    /// episodeIds sorted by the number after "Buzzsprout-", descending (newest first). Not the live feed.
     public static func catalogEpisodeOrder(_ movies: [TasteMovie]) -> [String] {
-        struct Key { let id: String; let season: Int; let episode: Int; let guid: Int }
-        var seen = Set<String>(), keys: [Key] = []
-        for m in movies {
-            for e in m.episodeIds where !seen.contains(e) {
-                seen.insert(e)
-                let guid = Int(e.split(separator: "-").last ?? "") ?? 0
-                keys.append(Key(id: e, season: m.season ?? -1, episode: m.episode ?? -1, guid: guid))
-            }
+        var seen = Set<String>(), ids: [String] = []
+        for m in movies { for e in m.episodeIds where seen.insert(e).inserted { ids.append(e) } }
+        func number(_ id: String) -> Int {
+            id.hasPrefix("Buzzsprout-") ? Int(id.dropFirst("Buzzsprout-".count)) ?? -1 : -1
         }
-        return keys.sorted {
-            if $0.season != $1.season { return $0.season > $1.season }
-            if $0.episode != $1.episode { return $0.episode > $1.episode }
-            if $0.guid != $1.guid { return $0.guid > $1.guid }
-            return $0.id < $1.id
-        }.map(\.id)
+        return ids.sorted { number($0) != number($1) ? number($0) > number($1) : $0 < $1 }
     }
 
     /// The bundled or cached movies.json, with the episode order derived from it.

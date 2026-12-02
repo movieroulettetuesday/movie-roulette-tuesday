@@ -59,13 +59,11 @@ final class TasteModelCaseTests: XCTestCase {
         XCTAssertEqual(ranked.count, 10, "cold start still fills the For you shelf")
     }
 
-    func testShowPriorEpisodeOrderComesFromTheCatalogNewestFirst() {
+    func testShowPriorEpisodeOrderIsBuzzsproutNumberDescending() {
         let a = TasteMovie(id: "a", title: "A", year: 1980, genre: "Drama", episodeIds: ["Buzzsprout-100"])
-        let b = TasteMovie(id: "b", title: "B", year: 1981, genre: "Drama", episodeIds: ["Buzzsprout-300"])
-        let c = TasteMovie(id: "c", title: "C", year: 1982, genre: "Drama", episodeIds: ["Buzzsprout-200", "Buzzsprout-300"])
-        XCTAssertEqual(TasteCatalog.catalogEpisodeOrder([a, b, c]), ["Buzzsprout-300", "Buzzsprout-200", "Buzzsprout-100"])
-        var s1 = a; s1.season = 4; s1.episode = 2
-        var s2 = b; s2.season = 3; s2.episode = 40
-        XCTAssertEqual(TasteCatalog.catalogEpisodeOrder([s2, s1]), ["Buzzsprout-100", "Buzzsprout-300"], "season, then episode, descending")
+        let b = TasteMovie(id: "b", title: "B", year: 1981, genre: "Drama", episodeIds: ["Buzzsprout-9000"])
+        let c = TasteMovie(id: "c", title: "C", year: 1982, genre: "Drama", episodeIds: ["Buzzsprout-200", "Buzzsprout-9000"])
+        XCTAssertEqual(TasteCatalog.catalogEpisodeOrder([a, b, c]), ["Buzzsprout-9000", "Buzzsprout-200", "Buzzsprout-100"],
+                       "distinct ids, numeric (not string) order, newest first")
     }
 }
