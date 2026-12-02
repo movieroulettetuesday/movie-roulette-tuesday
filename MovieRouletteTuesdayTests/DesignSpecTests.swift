@@ -21,7 +21,7 @@ final class DesignSpecTests: XCTestCase {
         XCTAssertEqual(DesignSpec.surfaceContainerHigh.dark, "#26343A")
         XCTAssertEqual(DesignSpec.spacing, [4, 8, 12, 16, 24, 32, 48])
         XCTAssertEqual([DesignSpec.radiusSmall, DesignSpec.radiusMedium, DesignSpec.radiusLarge], [8, 12, 20])
-        for role in [DesignSpec.primary, .onPrimary, .primaryStrong, .surface, .textPrimary, .textSecondary, .brass, .brassLight] {
+        for role in [DesignSpec.primary, DesignSpec.onPrimary, DesignSpec.primaryStrong, DesignSpec.surface, DesignSpec.textPrimary, DesignSpec.textSecondary, DesignSpec.brass, DesignSpec.brassLight] {
             XCTAssertNotNil(HexColor(role.light)); XCTAssertNotNil(HexColor(role.dark))
         }
     }
