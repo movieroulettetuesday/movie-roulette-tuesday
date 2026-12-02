@@ -102,3 +102,24 @@ final class TasteReasonTextTests: XCTestCase {
         XCTAssertEqual(TasteReasonText.first([.init(kind: "becauseYouLiked", movieId: "zz"), .init(kind: "onWatchlist")], look), "On your watchlist")
     }
 }
+
+final class OnboardingInputsTests: XCTestCase {
+    func testGridOrderNewestEpisodeFirst() {
+        let ms = [Movie(id: "a", title: "Zed", year: 1, genre: "g", episodeIds: ["Buzzsprout-9"]),
+                  Movie(id: "b", title: "Bee", year: 1, genre: "g"),
+                  Movie(id: "c", title: "Cee", year: 1, genre: "g", episodeIds: ["Buzzsprout-10", "Buzzsprout-2"]),
+                  Movie(id: "d", title: "Ant", year: 1, genre: "g")]
+        XCTAssertEqual(TasteInputs.onboardingOrder(ms).map(\.id), ["c", "a", "d", "b"])
+    }
+
+    func testSheetForNewUsersCardForExisting() {
+        var s = TasteLocalState()
+        XCTAssertFalse(TasteInputs.showsOnboardingSheet(s), "not before the flag is set")
+        s.existingUser = false
+        XCTAssertTrue(TasteInputs.showsOnboardingSheet(s)); XCTAssertFalse(TasteInputs.showsOnboardingCard(s))
+        s.existingUser = true
+        XCTAssertTrue(TasteInputs.showsOnboardingCard(s)); XCTAssertFalse(TasteInputs.showsOnboardingSheet(s))
+        s.onboardingDismissed = true
+        XCTAssertFalse(TasteInputs.showsOnboardingCard(s))
+    }
+}

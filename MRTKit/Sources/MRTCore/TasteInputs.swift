@@ -77,6 +77,27 @@ public enum TasteInputs {
         return (d.timeIntervalSince1970 / 86_400).rounded()
     }
 
+    /// Onboarding "Pick 3 movies you love" grid: newest episode first (Buzzsprout number, the same rule as
+    /// the episode order), then movies not on an episode yet, by title.
+    public static func onboardingOrder(_ movies: [Movie]) -> [Movie] {
+        func newest(_ m: Movie) -> Int {
+            m.episodeIds.map { $0.hasPrefix("Buzzsprout-") ? Int($0.dropFirst("Buzzsprout-".count)) ?? -1 : -1 }.max() ?? -1
+        }
+        return movies.sorted { a, b in
+            let na = newest(a), nb = newest(b)
+            if na != nb { return na > nb }
+            return a.title.localizedCaseInsensitiveCompare(b.title) == .orderedAscending
+        }
+    }
+
+    /// Whether the full-screen welcome shows (new users only, once); existing users get the Movies card.
+    public static func showsOnboardingSheet(_ local: TasteLocalState) -> Bool {
+        local.existingUser == false && !local.onboarded && !local.onboardingDismissed
+    }
+    public static func showsOnboardingCard(_ local: TasteLocalState) -> Bool {
+        local.existingUser == true && !local.onboarded && !local.onboardingDismissed
+    }
+
     /// Provider names for the user's chosen service ids, from the catalog's own provider lists.
     public static func serviceNames(_ services: MyServices, catalog: MovieCatalog) -> [String] {
         var names: [Int: String] = [:]

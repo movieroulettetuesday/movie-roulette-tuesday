@@ -17,6 +17,7 @@ Planned 1.2 ("guide me"), iPhone and iPad first. Nothing here is released yet.
 - Design base: the shared style spec's colors (light and dark), spacing, corner radii and type ramp as code, glass buttons on iOS 26, and the poster and provider fallback tiles (category color plus the title's initial).
 - For You on the Movies tab: your top 10 with the first reason under each poster, then Because You Liked X. Long-press a poster for Watchlist, Not for Me (with Undo) or Why This?. Spins you keep (not re-spun) count toward your taste; worked out on your device, nothing is sent.
 - Settings › Personalization: Personalize for Me (off shows the show’s own order), My Services, the Not for Me list with Show Again, and Reset My Taste with a confirm (ratings stay). Long-press a For You poster for Mark Watched too; Not for Me shows a 4-second Undo toast.
+- Onboarding: new users see a welcome once on first launch (Spin the Wheel, or Personalize in 30 Seconds: pick 3 movies you love, then where you watch). Existing users are never interrupted; a dismissible Personalize for Me card on Movies opens the same two steps. Skip is always there.
 
 #### Changed
 
