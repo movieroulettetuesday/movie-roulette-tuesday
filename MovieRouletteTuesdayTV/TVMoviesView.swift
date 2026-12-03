@@ -35,6 +35,9 @@ struct TVMoviesView: View {
     @Environment(PersonalRatingsStore.self) private var personal
     @State private var sort: Sort = .az
     @State private var filter: Filter = .all
+    @State private var taste = TasteStore.shared
+    @State private var notForMeUndo: String?
+    @AppStorage(MyServices.storageKey) private var myServicesRaw = ""
 
     private var theme: TVTheme { TVTheme(scheme: scheme) }
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 24), count: 4)
@@ -57,8 +60,61 @@ struct TVMoviesView: View {
         .padding(.horizontal, 80)
         .padding(.top, 12)
         .padding(.bottom, 8)
+        .overlay(alignment: .bottom) { notForMeToast }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.screen.movies")
+    }
+
+    /// 1.2 For You shelf: only on the unfiltered list (same rule as iOS).
+    @ViewBuilder
+    private var forYouSection: some View {
+        if let catalog, filter == .all {
+            TVForYouShelf(
+                catalog: catalog,
+                shelf: taste.shelf(catalog: catalog, ratings: personal.ratings, recentSpins: history.results,
+                                   services: MyServices(serialized: myServicesRaw)),
+                ratings: personal.ratings,
+                episodesByGUID: episodesByGUID,
+                open: onOpen,
+                toggleWatchlist: { id in
+                    personal.setStatus(personal.status(for: id) == .wantToWatch ? nil : .wantToWatch, for: id)
+                },
+                toggleWatched: { id in
+                    personal.setStatus(personal.status(for: id) == .watched ? nil : .watched, for: id)
+                },
+                notForMe: { id in
+                    if !taste.isNotForMe(id) { taste.toggleNotForMe(id) }
+                    withAnimation(DS.spring) { notForMeUndo = id }
+                }
+            )
+            .padding(.bottom, 12)
+        }
+    }
+
+    /// "Hidden" toast with Undo (6 s on Apple TV: focus has to travel to the button).
+    @ViewBuilder
+    private var notForMeToast: some View {
+        if let id = notForMeUndo {
+            HStack(spacing: 28) {
+                Text("Hidden. You won’t see \(Text(catalog?.movie(withId: id)?.title ?? "it").bold()) in For You again.")
+                    .font(.system(size: 28))
+                Button("Undo") {
+                    taste.toggleNotForMe(id)
+                    withAnimation(DS.spring) { notForMeUndo = nil }
+                }
+                .accessibilityIdentifier("tv.notforme.undo")
+            }
+            .padding(.horizontal, 36).padding(.vertical, 18)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous))
+            .padding(.bottom, 24)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("tv.notforme.toast")
+            .task(id: id) {
+                try? await Task.sleep(for: .seconds(6))
+                withAnimation(DS.spring) { if notForMeUndo == id { notForMeUndo = nil } }
+            }
+        }
     }
 
     @ViewBuilder
@@ -164,6 +220,7 @@ struct TVMoviesView: View {
         } else {
             VStack(spacing: 8) {
                 ScrollView {
+                    forYouSection
                     LazyVGrid(columns: columns, spacing: 24) {
                         ForEach(filtered) { movie in
                             Button { onOpen(movie) } label: {

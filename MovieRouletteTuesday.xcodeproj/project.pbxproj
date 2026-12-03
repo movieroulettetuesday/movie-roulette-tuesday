@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4FF4FED95CFFC922DC804E27 /* TVForYouShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A79B85196E23B0DA37E2BBB /* TVForYouShelf.swift */; };
 		1D01B5ED0D6DB323A65CEB20 /* TVHolidayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C759A1273C4D4CCC31B861 /* TVHolidayTests.swift */; };
 		A11TVB01 /* CatalogEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11TVF01 /* CatalogEntities.swift */; };
 		A11TVB02 /* ContentIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11TVF02 /* ContentIntents.swift */; };
@@ -248,6 +249,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0A79B85196E23B0DA37E2BBB /* TVForYouShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TVForYouShelf.swift"; sourceTree = "<group>"; };
 		C6C759A1273C4D4CCC31B861 /* TVHolidayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TVHolidayTests.swift"; sourceTree = "<group>"; };
 		A11TVF01 /* CatalogEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogEntities.swift; sourceTree = "<group>"; };
 		A11TVF02 /* ContentIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentIntents.swift; sourceTree = "<group>"; };
@@ -703,6 +705,7 @@
 		A4A76E22E48E61EC17001DCB /* MovieRouletteTuesdayTV */ = {
 			isa = PBXGroup;
 			children = (
+				0A79B85196E23B0DA37E2BBB /* TVForYouShelf.swift */,
 				A11TVG01 /* Intents */,
 				E20000000000000000000001 /* TVChrome.swift */,
 				E20000000000000000000002 /* TVEpisodesView.swift */,
@@ -1272,6 +1275,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4FF4FED95CFFC922DC804E27 /* TVForYouShelf.swift in Sources */,
 				A91AA77D5768A1B54F4DB3FF /* DesignSystem.swift in Sources */,
 				7EE5418EE8DCADAA26F321B6 /* TasteStore.swift in Sources */,
 				A11TVB01 /* CatalogEntities.swift in Sources */,
