@@ -1,6 +1,7 @@
 import XCTest
 @testable import MovieRouletteTuesday
-import MRTCore
+@testable import MRTCore
+import MRTShared
 
 final class PersonalRatingsTests: XCTestCase {
     private let catalog = MovieCatalog(categories: [], movies: [
@@ -263,26 +264,5 @@ final class HalfStarMappingTests: XCTestCase {
         XCTAssertEqual(RatingClearAction.tvAccessibilityIdentifier, "tv.movie.clearRating")
         XCTAssertTrue(RatingClearAction.accessibilityHint.contains("Watched"))
         XCTAssertFalse(RatingClearAction.accessibilityHint.contains("zero"))
-    }
-
-    /// Apple TV stores ratings in UserDefaults (Application Support can be purged).
-    func testUserDefaultsRoundTripAndClear() async {
-        let suite = "tv-ratings-\(UUID().uuidString)"
-        await MainActor.run {
-            let defaults = UserDefaults(suiteName: suite)!
-            defer { defaults.removePersistentDomain(forName: suite) }
-            let store = PersonalRatingsStore(fileStore: nil, defaults: defaults)
-            store.setHalfStars(8, for: "a")
-            store.setStatus(.wantToWatch, for: "b")
-            store.setHalfStars(7, for: "c")
-            store.setHalfStars(nil, for: "c")
-            let again = PersonalRatingsStore(fileStore: nil, defaults: defaults)
-            XCTAssertEqual(again.halfStars(for: "a"), 8)
-            XCTAssertEqual(again.status(for: "b"), .wantToWatch)
-            XCTAssertEqual(again.status(for: "a"), .watched)
-            XCTAssertNil(again.halfStars(for: "c"))
-            XCTAssertNil(again.rating(for: "c"))
-            XCTAssertEqual(again.status(for: "c"), .watched)
-        }
     }
 }

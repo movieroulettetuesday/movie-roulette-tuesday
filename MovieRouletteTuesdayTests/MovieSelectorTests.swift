@@ -1,6 +1,7 @@
 import XCTest
 @testable import MovieRouletteTuesday
-import MRTCore
+@testable import MRTCore
+import MRTShared
 
 final class MovieSelectorTests: XCTestCase {
     private let category = RouletteCategory(id: "cat", name: "Cat", colorHex: "#FF0000", movieIds: ["a", "b", "ghost"])

@@ -23,6 +23,10 @@ final class PersonalRatingsStore {
     #if os(tvOS)
     /// The store the TV UI and the App Intents share: UserDefaults, same key.
     static let shared = PersonalRatingsStore(fileStore: nil, defaults: .standard)
+    #else
+    /// The app's one ratings file. App Intents run in this process, so a Siri
+    /// change is the same store the screen is showing.
+    static let shared = PersonalRatingsStore()
     #endif
 
     /// Pass `fileStore: nil` for an in-memory store (previews).

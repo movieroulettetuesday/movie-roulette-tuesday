@@ -1,6 +1,7 @@
 import XCTest
 @testable import MovieRouletteTuesday
-import MRTCore
+@testable import MRTCore
+import MRTShared
 
 /// Edge cases found in the stability audit: empty inputs, zero votes,
 /// corrupted files, duplicate ids, and the spin-history cap.

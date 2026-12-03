@@ -1,0 +1,297 @@
+{
+ "_note": "PROPOSED v2. letterboxd_import(catalog, state, files) -> {personal, added, unmatched, skipped}. Input rows mimic Letterboxd's ratings.csv, watched.csv and watchlist.csv (Name, Year, Rating 0.5-5). Match: normalized title + exact year, else +/-1 year if exactly one hit. Ratings -> halfStars = round(rating*2) and watched; existing in-app values always win (Not for me included: such films get nothing and are listed in 'skipped' with reason notForMe); nothing else is imported.",
+ "version": 2,
+ "decisions": {
+  "onboardingExistingUsers": "card",
+  "rewatchDefault": false,
+  "includeOffCatalog": false
+ },
+ "constants": {
+  "HALF_LIFE_DAYS": 90.0,
+  "SMOOTHING_K": 1.0,
+  "COLD_START_SIGNALS": 3,
+  "W_TASTE": 1.5,
+  "W_AVAIL": 0.3,
+  "W_WATCHLIST": 0.5,
+  "W_RECENT": -0.5,
+  "W_PRIOR": 0.15,
+  "RECENT_SPIN_WINDOW": 10,
+  "REWATCH_MIN_HALF_STARS": 8,
+  "RELATED_LIMIT": 6,
+  "RELATED_MIN_ROW": 3,
+  "W_REL": 0.6,
+  "W_REL_TASTE": 0.4,
+  "TMDB_BOOST": 0.5,
+  "SPIN_FOR_ME_POOL": 12,
+  "EPISODE_LIMIT": 5,
+  "REMINDER_MIN_GAP_DAYS": 7,
+  "REMINDER_LEAD_DAYS": [
+   1,
+   4
+  ],
+  "STALE_AFTER_DAYS": 30,
+  "WHY_MAX_CHARS": 140
+ },
+ "fixture": {
+  "file": "fixture.json",
+  "sha256": "c06b38c72adfde901275ab5cca4d4af1f0d83211140ddf1ef476f0abbf74d3e1"
+ },
+ "cases": [
+  {
+   "name": "empty app",
+   "state": {},
+   "input": {
+    "ratings": [
+     {
+      "Name": "The Vanishing",
+      "Year": "1988",
+      "Rating": "4.5"
+     },
+     {
+      "Name": "Guillermo del Toro's Pinocchio",
+      "Year": "2022",
+      "Rating": "3.5"
+     },
+     {
+      "Name": "Marathon Man",
+      "Year": "1977",
+      "Rating": "5"
+     },
+     {
+      "Name": "Deadly Games",
+      "Year": "1989",
+      "Rating": "0.5"
+     },
+     {
+      "Name": "Paddington 2",
+      "Year": "2017",
+      "Rating": "5"
+     }
+    ],
+    "watched": [
+     {
+      "Name": "Cry Baby",
+      "Year": "1990"
+     },
+     {
+      "Name": "The Whale",
+      "Year": "2022"
+     },
+     {
+      "Name": "Saturday Night Fever",
+      "Year": "1999"
+     }
+    ],
+    "watchlist": [
+     {
+      "Name": "Thirteen Lives",
+      "Year": "2022"
+     },
+     {
+      "Name": "The Vanishing",
+      "Year": "1988"
+     },
+     {
+      "Name": "Banshees of Inisherin",
+      "Year": "2022"
+     },
+     {
+      "Name": "Shimmer Lake",
+      "Year": "2017"
+     }
+    ]
+   },
+   "expected": {
+    "personal": {
+     "the-vanishing-1988": {
+      "halfStars": 9,
+      "status": "watched"
+     },
+     "guillermo-del-toro-s-pinocchio-2022": {
+      "halfStars": 7,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "deadly-games-1989": {
+      "halfStars": 1,
+      "status": "watched"
+     },
+     "cry-baby-1990": {
+      "status": "watched"
+     },
+     "the-whale-2022": {
+      "status": "watched"
+     },
+     "thirteen-lives-2022": {
+      "status": "wantToWatch"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     }
+    },
+    "added": {
+     "halfStars": 4,
+     "watched": 6,
+     "wantToWatch": 3
+    },
+    "unmatched": [
+     {
+      "file": "ratings",
+      "Name": "Paddington 2",
+      "Year": 2017
+     },
+     {
+      "file": "watched",
+      "Name": "Saturday Night Fever",
+      "Year": 1999
+     }
+    ],
+    "skipped": []
+   }
+  },
+  {
+   "name": "existing app data wins",
+   "state": {
+    "personal": {
+     "the-vanishing-1988": {
+      "halfStars": 6,
+      "status": "watched"
+     },
+     "shimmer-lake-2017": {
+      "status": "watched"
+     },
+     "deadly-games-1989": {
+      "notInterested": true
+     }
+    }
+   },
+   "input": {
+    "ratings": [
+     {
+      "Name": "The Vanishing",
+      "Year": "1988",
+      "Rating": "4.5"
+     },
+     {
+      "Name": "Guillermo del Toro's Pinocchio",
+      "Year": "2022",
+      "Rating": "3.5"
+     },
+     {
+      "Name": "Marathon Man",
+      "Year": "1977",
+      "Rating": "5"
+     },
+     {
+      "Name": "Deadly Games",
+      "Year": "1989",
+      "Rating": "0.5"
+     },
+     {
+      "Name": "Paddington 2",
+      "Year": "2017",
+      "Rating": "5"
+     }
+    ],
+    "watched": [
+     {
+      "Name": "Cry Baby",
+      "Year": "1990"
+     },
+     {
+      "Name": "The Whale",
+      "Year": "2022"
+     },
+     {
+      "Name": "Saturday Night Fever",
+      "Year": "1999"
+     }
+    ],
+    "watchlist": [
+     {
+      "Name": "Thirteen Lives",
+      "Year": "2022"
+     },
+     {
+      "Name": "The Vanishing",
+      "Year": "1988"
+     },
+     {
+      "Name": "Banshees of Inisherin",
+      "Year": "2022"
+     },
+     {
+      "Name": "Shimmer Lake",
+      "Year": "2017"
+     }
+    ]
+   },
+   "expected": {
+    "personal": {
+     "the-vanishing-1988": {
+      "halfStars": 6,
+      "status": "watched"
+     },
+     "shimmer-lake-2017": {
+      "status": "watched"
+     },
+     "deadly-games-1989": {
+      "notInterested": true
+     },
+     "guillermo-del-toro-s-pinocchio-2022": {
+      "halfStars": 7,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "cry-baby-1990": {
+      "status": "watched"
+     },
+     "the-whale-2022": {
+      "status": "watched"
+     },
+     "thirteen-lives-2022": {
+      "status": "wantToWatch"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "status": "wantToWatch"
+     }
+    },
+    "added": {
+     "halfStars": 2,
+     "watched": 4,
+     "wantToWatch": 2
+    },
+    "unmatched": [
+     {
+      "file": "ratings",
+      "Name": "Paddington 2",
+      "Year": 2017
+     },
+     {
+      "file": "watched",
+      "Name": "Saturday Night Fever",
+      "Year": 1999
+     }
+    ],
+    "skipped": [
+     {
+      "file": "ratings",
+      "Name": "Deadly Games",
+      "Year": 1989,
+      "movieId": "deadly-games-1989",
+      "reason": "notForMe"
+     }
+    ]
+   }
+  }
+ ]
+}

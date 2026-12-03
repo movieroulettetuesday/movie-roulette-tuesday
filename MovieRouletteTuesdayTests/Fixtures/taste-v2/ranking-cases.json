@@ -1,0 +1,5374 @@
+{
+ "_note": "PROPOSED v2. 'For you' ranking: rank(catalog, state, nowDay, seed, limit=10). The first 20 cases are v1, unchanged. Same movieIds in the same order, same reasons; scores within 1e-6. Cases with 'decisions' apply only if that decision flips.",
+ "version": 2,
+ "decisions": {
+  "onboardingExistingUsers": "card",
+  "rewatchDefault": false,
+  "includeOffCatalog": false
+ },
+ "constants": {
+  "HALF_LIFE_DAYS": 90.0,
+  "SMOOTHING_K": 1.0,
+  "COLD_START_SIGNALS": 3,
+  "W_TASTE": 1.5,
+  "W_AVAIL": 0.3,
+  "W_WATCHLIST": 0.5,
+  "W_RECENT": -0.5,
+  "W_PRIOR": 0.15,
+  "RECENT_SPIN_WINDOW": 10,
+  "REWATCH_MIN_HALF_STARS": 8,
+  "RELATED_LIMIT": 6,
+  "RELATED_MIN_ROW": 3,
+  "W_REL": 0.6,
+  "W_REL_TASTE": 0.4,
+  "TMDB_BOOST": 0.5,
+  "SPIN_FOR_ME_POOL": 12,
+  "EPISODE_LIMIT": 5,
+  "REMINDER_MIN_GAP_DAYS": 7,
+  "REMINDER_LEAD_DAYS": [
+   1,
+   4
+  ],
+  "STALE_AFTER_DAYS": 30,
+  "WHY_MAX_CHARS": 140
+ },
+ "catalog": {
+  "movies": [
+   {
+    "id": "the-unbearable-weight-of-massive-talent-2022",
+    "title": "The Unbearable Weight of Massive Talent",
+    "year": 2022,
+    "genre": "Comedy",
+    "categories": [
+     "cat-dark-comedy"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12065131"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "updated": "2026-11-30",
+     "stream": [
+      {
+       "name": "fuboTV"
+      },
+      {
+       "name": "MovieSphere+ Amazon Channel"
+      }
+     ],
+     "free": [],
+     "rent": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      },
+      {
+       "name": "Spectrum On Demand"
+      },
+      {
+       "name": "Plex"
+      }
+     ],
+     "buy": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ]
+    },
+    "tmdbId": 648579
+   },
+   {
+    "id": "guillermo-del-toro-s-pinocchio-2022",
+    "title": "Guillermo del Toro’s Pinocchio",
+    "year": 2022,
+    "genre": "Fantasy",
+    "categories": [
+     "cat-scifi"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12065362"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "updated": "2026-11-30",
+     "stream": [
+      {
+       "name": "Netflix"
+      },
+      {
+       "name": "Netflix Standard with Ads"
+      }
+     ],
+     "free": [],
+     "rent": [],
+     "buy": []
+    },
+    "tmdbId": 555604
+   },
+   {
+    "id": "deadly-games-1989",
+    "title": "Deadly Games",
+    "year": 1989,
+    "genre": "Horror",
+    "categories": [
+     "cat-horror"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12096558"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "updated": "2026-11-30",
+     "stream": [
+      {
+       "name": "Philo"
+      }
+     ],
+     "free": [
+      {
+       "name": "Fawesome"
+      }
+     ],
+     "rent": [],
+     "buy": []
+    },
+    "tmdbId": 46959,
+    "related": [
+     {
+      "movieId": "the-vanishing-1988"
+     },
+     {
+      "tmdbId": 9552
+     },
+     {
+      "movieId": "cry-baby-1990"
+     }
+    ]
+   },
+   {
+    "id": "shimmer-lake-2017",
+    "title": "Shimmer Lake",
+    "year": 2017,
+    "genre": "Drama",
+    "categories": [
+     "cat-cult"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12096587"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "updated": "2026-11-30",
+     "stream": [
+      {
+       "name": "Netflix"
+      },
+      {
+       "name": "Netflix Standard with Ads"
+      }
+     ],
+     "free": [],
+     "rent": [],
+     "buy": []
+    },
+    "tmdbId": 457962
+   },
+   {
+    "id": "time-after-time-1979",
+    "title": "Time After Time",
+    "year": 1979,
+    "genre": "Sci-Fi",
+    "categories": [
+     "cat-scifi"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12096595"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "updated": "2026-11-30",
+     "stream": [],
+     "free": [
+      {
+       "name": "Hoopla"
+      }
+     ],
+     "rent": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ],
+     "buy": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ]
+    },
+    "tmdbId": 24750,
+    "related": [
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022"
+     },
+     {
+      "tmdbId": 1091
+     }
+    ]
+   },
+   {
+    "id": "rolling-thunder-1977",
+    "title": "Rolling Thunder",
+    "year": 1977,
+    "genre": "Action",
+    "categories": [
+     "cat-action"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12096601"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "updated": "2026-09-15",
+     "stream": [],
+     "free": [
+      {
+       "name": "Tubi TV"
+      }
+     ],
+     "rent": [
+      {
+       "name": "Fandango At Home"
+      }
+     ],
+     "buy": [
+      {
+       "name": "Fandango At Home"
+      }
+     ]
+    },
+    "tmdbId": 21948
+   },
+   {
+    "id": "the-banshees-of-inisherin-2022",
+    "title": "The Banshees of Inisherin",
+    "year": 2022,
+    "genre": "Comedy",
+    "categories": [
+     "cat-dark-comedy"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12096606"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "updated": "2026-11-30",
+     "stream": [
+      {
+       "name": "Hulu"
+      },
+      {
+       "name": "fuboTV"
+      },
+      {
+       "name": "YouTube TV"
+      },
+      {
+       "name": "FXNow"
+      }
+     ],
+     "free": [],
+     "rent": [
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ],
+     "buy": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ]
+    },
+    "tmdbId": 674324,
+    "related": [
+     {
+      "movieId": "the-whale-2022"
+     },
+     {
+      "movieId": "the-unbearable-weight-of-massive-talent-2022"
+     }
+    ]
+   },
+   {
+    "id": "marathon-man-1976",
+    "title": "Marathon Man",
+    "year": 1976,
+    "genre": "Thriller",
+    "categories": [
+     "cat-action"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12157952"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "updated": "2026-11-30",
+     "stream": [
+      {
+       "name": "fuboTV"
+      },
+      {
+       "name": "MGM+ Amazon Channel"
+      },
+      {
+       "name": "Philo"
+      },
+      {
+       "name": "MGM Plus Roku Premium Channel"
+      },
+      {
+       "name": "MGM Plus"
+      }
+     ],
+     "free": [],
+     "rent": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ],
+     "buy": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ]
+    },
+    "tmdbId": 10518,
+    "related": [
+     {
+      "movieId": "rolling-thunder-1977"
+     },
+     {
+      "movieId": "the-vanishing-1988"
+     },
+     {
+      "movieId": "nocturnal-animals-2016"
+     }
+    ]
+   },
+   {
+    "id": "the-vanishing-1988",
+    "title": "The Vanishing",
+    "year": 1988,
+    "genre": "Horror",
+    "categories": [
+     "cat-horror"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12237842"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "updated": "2026-11-30",
+     "stream": [
+      {
+       "name": "Criterion Channel"
+      }
+     ],
+     "free": [],
+     "rent": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      }
+     ],
+     "buy": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      }
+     ]
+    },
+    "tmdbId": 8740,
+    "related": [
+     {
+      "movieId": "deadly-games-1989"
+     },
+     {
+      "tmdbId": 11423
+     },
+     {
+      "movieId": "marathon-man-1976"
+     }
+    ]
+   },
+   {
+    "id": "saturday-night-fever-1977",
+    "title": "Saturday Night Fever",
+    "year": 1977,
+    "genre": "Musical",
+    "categories": [
+     "cat-criterion"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12471411"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "updated": "2026-11-30",
+     "stream": [],
+     "free": [
+      {
+       "name": "Kanopy"
+      },
+      {
+       "name": "Hoopla"
+      },
+      {
+       "name": "YouTube Free"
+      }
+     ],
+     "rent": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ],
+     "buy": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ]
+    },
+    "tmdbId": 11009
+   },
+   {
+    "id": "thirteen-lives-2022",
+    "title": "Thirteen Lives",
+    "year": 2022,
+    "genre": "Action",
+    "categories": [
+     "cat-action",
+     "cat-escape"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12519009"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "updated": "2026-11-30",
+     "stream": [
+      {
+       "name": "Amazon Prime Video"
+      },
+      {
+       "name": "Amazon Prime Video with Ads"
+      }
+     ],
+     "free": [
+      {
+       "name": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "name": "Amazon MX Player"
+      }
+     ],
+     "rent": [],
+     "buy": [
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ]
+    },
+    "tmdbId": 698948
+   },
+   {
+    "id": "nocturnal-animals-2016",
+    "title": "Nocturnal Animals",
+    "year": 2016,
+    "genre": "Thriller",
+    "categories": [
+     "cat-prestige"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12569882"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "updated": "2026-11-30",
+     "stream": [],
+     "free": [],
+     "rent": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      },
+      {
+       "name": "FlixFling"
+      }
+     ],
+     "buy": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ]
+    },
+    "tmdbId": 340666
+   },
+   {
+    "id": "the-whale-2022",
+    "title": "The Whale",
+    "year": 2022,
+    "genre": "Drama",
+    "categories": [
+     "cat-prestige"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12624218"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "stream": [],
+     "free": [],
+     "rent": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      },
+      {
+       "name": "Spectrum On Demand"
+      },
+      {
+       "name": "Plex"
+      }
+     ],
+     "buy": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ]
+    },
+    "tmdbId": 785084
+   },
+   {
+    "id": "cry-baby-1990",
+    "title": "Cry-Baby",
+    "year": 1990,
+    "genre": "Romance",
+    "categories": [
+     "cat-cult",
+     "cat-love"
+    ],
+    "episodeIds": [
+     "Buzzsprout-12670073"
+    ],
+    "isInfamous": false,
+    "streaming": {
+     "updated": "2026-09-15",
+     "stream": [],
+     "free": [],
+     "rent": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ],
+     "buy": [
+      {
+       "name": "Amazon Video"
+      },
+      {
+       "name": "Apple TV Store"
+      },
+      {
+       "name": "Google Play Movies"
+      },
+      {
+       "name": "YouTube"
+      },
+      {
+       "name": "Fandango At Home"
+      }
+     ]
+    },
+    "tmdbId": 9768
+   }
+  ],
+  "episodeOrder": [
+   "Buzzsprout-12670073",
+   "Buzzsprout-12624218",
+   "Buzzsprout-12569882",
+   "Buzzsprout-12519009",
+   "Buzzsprout-12471411",
+   "Buzzsprout-12237842",
+   "Buzzsprout-12157952",
+   "Buzzsprout-12096606",
+   "Buzzsprout-12096601",
+   "Buzzsprout-12096595",
+   "Buzzsprout-12096587",
+   "Buzzsprout-12096558",
+   "Buzzsprout-12065362",
+   "Buzzsprout-12065131"
+  ],
+  "offCatalog": {
+   "tmdb:9552": {
+    "tmdbId": 9552,
+    "title": "The Exorcist III",
+    "year": 1990,
+    "genre": "Horror"
+   },
+   "tmdb:1091": {
+    "tmdbId": 1091,
+    "title": "The Thing",
+    "year": 1982,
+    "genre": "Horror"
+   },
+   "tmdb:11423": {
+    "tmdbId": 11423,
+    "title": "Memories of Murder",
+    "year": 2003,
+    "genre": "Thriller"
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "cold start, nothing known",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {},
+   "expected": [
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.216346,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.213462,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.201923,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.199038,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.193269,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.15,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.147115,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.144231,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.135577,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.132692,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cold start, nothing known",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {},
+   "expected": [
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.216346,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.213462,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.201923,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.199038,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.193269,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.15,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.147115,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.144231,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.135577,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.132692,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "onboarding: 3 loved movies + services",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "lovedMovies": [
+     "the-unbearable-weight-of-massive-talent-2022",
+     "shimmer-lake-2017",
+     "cry-baby-1990"
+    ],
+    "services": [
+     "Netflix"
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.681971,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.545353,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.469792,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.297837,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.252564,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.109615,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.106731,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.10601,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.104567,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.033894,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "onboarding: 3 loved movies + services",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "lovedMovies": [
+     "the-unbearable-weight-of-massive-talent-2022",
+     "shimmer-lake-2017",
+     "cry-baby-1990"
+    ],
+    "services": [
+     "Netflix"
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.681971,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.545353,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.469792,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.297837,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.252564,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.109615,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.106731,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.10601,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.104567,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.033894,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "one 5-star rating",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "halfStars": 10,
+      "status": "watched"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.530368,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.30601,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.254674,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.230876,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.178846,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.170192,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.168029,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.163702,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.1125,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.108173,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "one 5-star rating",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "halfStars": 10,
+      "status": "watched"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.530368,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.30601,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.254674,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.230876,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.178846,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.170192,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.168029,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.163702,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.1125,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.108173,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "likes and dislikes",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "deadly-games-1989": {
+      "halfStars": 2,
+      "status": "watched"
+     },
+     "rolling-thunder-1977": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.774759,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.538908,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "rolling-thunder-1977"
+      },
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.284215,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.280609,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "rolling-thunder-1977"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.276282,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.233333,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.229728,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.0375,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.036058,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "shimmer-lake-2017",
+     "score": 0.030288,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096587"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "likes and dislikes",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "deadly-games-1989": {
+      "halfStars": 2,
+      "status": "watched"
+     },
+     "rolling-thunder-1977": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.774759,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.538908,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "rolling-thunder-1977"
+      },
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.284215,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.280609,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "rolling-thunder-1977"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.276282,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.233333,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.229728,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.0375,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.036058,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "shimmer-lake-2017",
+     "score": 0.030288,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096587"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "watchlist beats taste",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "halfStars": 9,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "status": "wantToWatch"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "marathon-man-1976",
+     "score": 1.008572,
+     "reasons": [
+      {
+       "kind": "onWatchlist"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    },
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.617686,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.433279,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.432907,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.291639,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.284428,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.257818,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.241953,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.219524,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.134135,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "watchlist beats taste",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "halfStars": 9,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "status": "wantToWatch"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "marathon-man-1976",
+     "score": 1.008572,
+     "reasons": [
+      {
+       "kind": "onWatchlist"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    },
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.617686,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.433279,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.432907,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.291639,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.284428,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.257818,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.241953,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.219524,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.134135,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "my services lift",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "fuboTV"
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.686031,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "onYourServices",
+       "provider": "fuboTV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.399519,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "fuboTV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.264343,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.206562,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.182764,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.178846,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.170192,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.168029,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.163702,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.1125,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "my services lift",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "fuboTV"
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.686031,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "onYourServices",
+       "provider": "fuboTV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.399519,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "fuboTV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.264343,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.206562,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.182764,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.178846,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.170192,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.168029,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.163702,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.1125,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "recent spins pushed down",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "guillermo-del-toro-s-pinocchio-2022": {
+      "halfStars": 9,
+      "status": "watched"
+     }
+    },
+    "recentSpins": [
+     {
+      "movieId": "time-after-time-1979"
+     },
+     {
+      "movieId": "the-banshees-of-inisherin-2022"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.288152,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.234054,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "the-unbearable-weight-of-massive-talent-2022",
+     "score": 0.208093,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065131"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.178846,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.170192,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.163702,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.1125,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.108173,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.101683,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.099519,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "recent spins pushed down",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "guillermo-del-toro-s-pinocchio-2022": {
+      "halfStars": 9,
+      "status": "watched"
+     }
+    },
+    "recentSpins": [
+     {
+      "movieId": "time-after-time-1979"
+     },
+     {
+      "movieId": "the-banshees-of-inisherin-2022"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.288152,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.234054,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "the-unbearable-weight-of-massive-talent-2022",
+     "score": 0.208093,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065131"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.178846,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.170192,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.163702,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.1125,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.108173,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.101683,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.099519,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "not interested is excluded",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "shimmer-lake-2017": {
+      "notInterested": true
+     },
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "halfStars": 10,
+      "status": "watched"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.642254,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.31234,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.250142,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.144231,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.138462,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.137019,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.134135,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.073558,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.067788,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.066346,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "not interested is excluded",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "shimmer-lake-2017": {
+      "notInterested": true
+     },
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "halfStars": 10,
+      "status": "watched"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.642254,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.31234,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.250142,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.144231,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.138462,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.137019,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.134135,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.073558,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.067788,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.066346,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "implicit kept spins decay",
+   "seed": 0,
+   "nowDay": 180,
+   "state": {
+    "keptSpins": [
+     {
+      "movieId": "the-vanishing-1988",
+      "day": 0
+     },
+     {
+      "movieId": "saturday-night-fever-1977",
+      "day": 170
+     }
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.348713,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.206622,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.20518,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.189348,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.145673,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.134507,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.123002,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.075,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.073558,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.072115,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "implicit kept spins decay",
+   "seed": 7,
+   "nowDay": 180,
+   "state": {
+    "keptSpins": [
+     {
+      "movieId": "the-vanishing-1988",
+      "day": 0
+     },
+     {
+      "movieId": "saturday-night-fever-1977",
+      "day": 170
+     }
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.348713,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.206622,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.20518,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.189348,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.145673,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.134507,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.123002,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.075,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.073558,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.072115,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rewatch mode includes 4+ star movies",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "rewatch": true,
+    "personal": {
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "halfStars": 9,
+      "status": "watched"
+     },
+     "guillermo-del-toro-s-pinocchio-2022": {
+      "halfStars": 6,
+      "status": "watched"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.46851,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "the-unbearable-weight-of-massive-talent-2022",
+     "score": 0.455529,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065131"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.288152,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.234054,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.178846,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.170192,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.168029,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.163702,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.1125,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.108173,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rewatch mode includes 4+ star movies",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "rewatch": true,
+    "personal": {
+     "the-unbearable-weight-of-massive-talent-2022": {
+      "halfStars": 9,
+      "status": "watched"
+     },
+     "guillermo-del-toro-s-pinocchio-2022": {
+      "halfStars": 6,
+      "status": "watched"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.46851,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "the-unbearable-weight-of-massive-talent-2022"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    },
+    {
+     "movieId": "the-unbearable-weight-of-massive-talent-2022",
+     "score": 0.455529,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065131"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.288152,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.234054,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.178846,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.170192,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.168029,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.163702,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.1125,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.108173,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "personalize off: no taste, no watchlist bonus, not for me still hidden",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "shimmer-lake-2017",
+     "score": 0.421154,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096587"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.415385,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.216346,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.213462,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.201923,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.199038,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.15,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.147115,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.144231,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.132692,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "personalize off: no taste, no watchlist bonus, not for me still hidden",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "shimmer-lake-2017",
+     "score": 0.421154,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096587"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.415385,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.216346,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.213462,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.201923,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.199038,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.15,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.147115,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.144231,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.132692,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "loved movies and watchlist",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "lovedMovies": [
+     "deadly-games-1989",
+     "cry-baby-1990"
+    ],
+    "personal": {
+     "the-vanishing-1988": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix",
+     "Criterion Channel"
+    ],
+    "onboarded": true
+   },
+   "expected": [
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 1.823638,
+     "reasons": [
+      {
+       "kind": "onWatchlist"
+      },
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "deadly-games-1989"
+      },
+      {
+       "kind": "onYourServices",
+       "provider": "Criterion Channel"
+      }
+     ]
+    },
+    {
+     "movieId": "shimmer-lake-2017",
+     "score": 1.407639,
+     "reasons": [
+      {
+       "kind": "onWatchlist"
+      },
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096587"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.328846,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.160497,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.159776,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.110337,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.109615,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.106731,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.10601,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.033173,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "loved movies and watchlist",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "lovedMovies": [
+     "deadly-games-1989",
+     "cry-baby-1990"
+    ],
+    "personal": {
+     "the-vanishing-1988": {
+      "status": "wantToWatch"
+     },
+     "shimmer-lake-2017": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix",
+     "Criterion Channel"
+    ],
+    "onboarded": true
+   },
+   "expected": [
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 1.823638,
+     "reasons": [
+      {
+       "kind": "onWatchlist"
+      },
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "deadly-games-1989"
+      },
+      {
+       "kind": "onYourServices",
+       "provider": "Criterion Channel"
+      }
+     ]
+    },
+    {
+     "movieId": "shimmer-lake-2017",
+     "score": 1.407639,
+     "reasons": [
+      {
+       "kind": "onWatchlist"
+      },
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096587"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.328846,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.160497,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.159776,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.110337,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.109615,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.106731,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.10601,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.033173,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rewatch key absent uses the default (off)",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 9,
+      "status": "watched"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.472836,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "deadly-games-1989"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.18101,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.178846,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.170192,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.168029,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.1125,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.110337,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.108173,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.099519,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    },
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.097356,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rewatch key absent uses the default (off)",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 9,
+      "status": "watched"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.472836,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "deadly-games-1989"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.18101,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.178846,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.170192,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.168029,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.1125,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.110337,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.108173,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.099519,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    },
+    {
+     "movieId": "the-banshees-of-inisherin-2022",
+     "score": 0.097356,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096606"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "owned brand listed only as free scores as on your services (Fawesome, Tubi TV)",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "services": [
+     "Fawesome",
+     "Tubi TV"
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.426923,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.418269,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.216346,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.213462,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.199038,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.15,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.147115,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.144231,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.135577,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.132692,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "owned brand listed only as free scores as on your services (Fawesome, Tubi TV)",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "services": [
+     "Fawesome",
+     "Tubi TV"
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.426923,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.418269,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.216346,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.213462,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.199038,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.15,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.147115,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.144231,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.135577,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.132692,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "plan-suffixed service matches its brand's stream row (Prime Video with Ads, Netflix Standard with Ads)",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "services": [
+     "Amazon Prime Video with Ads",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.441346,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Amazon Prime Video"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "shimmer-lake-2017",
+     "score": 0.421154,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096587"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.415385,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.213462,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.201923,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.199038,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.193269,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.15,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.147115,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.144231,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "plan-suffixed service matches its brand's stream row (Prime Video with Ads, Netflix Standard with Ads)",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "services": [
+     "Amazon Prime Video with Ads",
+     "Netflix Standard with Ads"
+    ]
+   },
+   "expected": [
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.441346,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Amazon Prime Video"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "shimmer-lake-2017",
+     "score": 0.421154,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096587"
+      }
+     ]
+    },
+    {
+     "movieId": "guillermo-del-toro-s-pinocchio-2022",
+     "score": 0.415385,
+     "reasons": [
+      {
+       "kind": "onYourServices",
+       "provider": "Netflix"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12065362"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.213462,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.201923,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.199038,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.193269,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.15,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.147115,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.144231,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rewatch key absent, IF Needs-OK #5 flips to on",
+   "decisions": {
+    "rewatchDefault": true
+   },
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 9,
+      "status": "watched"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.534856,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.472836,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "deadly-games-1989"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.18101,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.178846,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.170192,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.168029,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.1125,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.110337,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.108173,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.099519,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rewatch key absent, IF Needs-OK #5 flips to on",
+   "decisions": {
+    "rewatchDefault": true
+   },
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 9,
+      "status": "watched"
+     }
+    }
+   },
+   "expected": [
+    {
+     "movieId": "deadly-games-1989",
+     "score": 0.534856,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Fawesome"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096558"
+      }
+     ]
+    },
+    {
+     "movieId": "the-vanishing-1988",
+     "score": 0.472836,
+     "reasons": [
+      {
+       "kind": "becauseYouLiked",
+       "movieId": "deadly-games-1989"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12237842"
+      }
+     ]
+    },
+    {
+     "movieId": "thirteen-lives-2022",
+     "score": 0.18101,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Amazon Prime Video Free with Ads"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12519009"
+      }
+     ]
+    },
+    {
+     "movieId": "saturday-night-fever-1977",
+     "score": 0.178846,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Kanopy"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12471411"
+      }
+     ]
+    },
+    {
+     "movieId": "rolling-thunder-1977",
+     "score": 0.170192,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Tubi TV"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096601"
+      }
+     ]
+    },
+    {
+     "movieId": "time-after-time-1979",
+     "score": 0.168029,
+     "reasons": [
+      {
+       "kind": "freeOn",
+       "provider": "Hoopla"
+      },
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12096595"
+      }
+     ]
+    },
+    {
+     "movieId": "cry-baby-1990",
+     "score": 0.1125,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12670073"
+      }
+     ]
+    },
+    {
+     "movieId": "the-whale-2022",
+     "score": 0.110337,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12624218"
+      }
+     ]
+    },
+    {
+     "movieId": "nocturnal-animals-2016",
+     "score": 0.108173,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12569882"
+      }
+     ]
+    },
+    {
+     "movieId": "marathon-man-1976",
+     "score": 0.099519,
+     "reasons": [
+      {
+       "kind": "fromEpisode",
+       "episodeId": "Buzzsprout-12157952"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

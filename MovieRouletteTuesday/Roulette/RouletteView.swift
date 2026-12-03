@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import MRTCore
 import MRTShared
 
@@ -28,7 +29,14 @@ struct RouletteView: View {
     @State private var showingRules = false
     @State private var showingHistory = false
     @State private var showingSettings = false
+    @State private var suggestions = SuggestionController()
     @AppStorage(AppSettings.haptics) private var hapticsEnabled = true
+    @AppStorage(AppSettings.holidayTheme) private var holidayThemeOn = true
+    @AppStorage(AppSettings.holidayIconOfferedYear) private var holidayOfferedYear = 0
+    @AppStorage(AppSettings.holidayRevertAskedYear) private var holidayRevertAskedYear = 0
+    @State private var motion = HolidayMotion(lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled)
+    @State private var holidayPrompt: HolidayIconPrompt?
+    @State private var holidayInSeason = false
     @Environment(PersonalRatingsStore.self) private var personal
     @Environment(CommunityService.self) private var community
 
@@ -53,7 +61,42 @@ struct RouletteView: View {
             // Magic Tap (two-finger double tap) spins from anywhere on the screen.
             .accessibilityAction(.magicTap) { model.canStop ? model.stopEarly() : spinFromUser() }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay(alignment: .top) {
+                if holidaySkin.active {
+                    HolidaySnow(animate: holidaySkin.animate)
+                        .id(motion.resumeCount)
+                        .frame(height: 220)
+                        .ignoresSafeArea(edges: .top)
+                }
+            }
             .background { CleanProBackground() }
+            // Main thread, so the @State write is safe; iOS doesn't post this while we're suspended.
+            .onReceive(NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange)
+                .receive(on: DispatchQueue.main)) { _ in
+                motion.lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+            }
+            .onChange(of: scenePhase, initial: true) { _, phase in
+                if phase == .active {
+                    // Low Power Mode may have flipped while suspended (the notification is missed),
+                    // and a TimelineView can stay paused after a background trip: re-read and restart.
+                    motion.resume(lowPowerNow: ProcessInfo.processInfo.isLowPowerModeEnabled)
+                    refreshHoliday()
+                }
+            }
+            .alert(holidayPrompt == .offerClassicIcon ? "Switch back to the classic icon?" : "Try the holiday app icon?",
+                   isPresented: Binding(get: { holidayPrompt != nil }, set: { if !$0 { holidayPrompt = nil } })) {
+                if holidayPrompt == .offerClassicIcon {
+                    Button("Switch Back") { Task { await HolidayIcon.set(false) } }
+                    Button("Keep Holiday Icon", role: .cancel) {}
+                } else {
+                    Button("Use Holiday Icon") { Task { await HolidayIcon.set(true) } }
+                    Button("Not Now", role: .cancel) {}
+                }
+            } message: {
+                Text(holidayPrompt == .offerClassicIcon
+                     ? "The holidays are over. You can change the icon any time in Settings > Holidays."
+                     : "A festive icon for December. You can switch back any time in Settings > Holidays.")
+            }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -142,6 +185,21 @@ struct RouletteView: View {
             .onChange(of: model.revealCount) { _, _ in
                 subtitle = RouletteTaglines.random(excluding: subtitle)
             }
+            .task { suggestions.prewarm() }
+            .sheet(isPresented: $suggestions.presented) {
+                SuggestionSheet(
+                    controller: suggestions,
+                    catalog: model.catalog,
+                    onOpenMovie: { id in
+                        suggestions.dismiss()
+                        AppRouter.shared.open(.movie(id: id))
+                    },
+                    onSpinInstead: {
+                        suggestions.dismiss()
+                        spinFromUser()
+                    }
+                )
+            }
         }
     }
 
@@ -207,15 +265,23 @@ struct RouletteView: View {
             // hint (the wheel's soft shadow uses the gap above the hint).
             VStack(spacing: CGFloat(RouletteLayout.hintSpacing)) {
                 wheel(diameter: diameter)
-                statusLine
-                    .padding(.horizontal, 16)
-                    .background {
-                        GeometryReader { g in
-                            Color.clear
-                                .onAppear { hintHeight = g.size.height }
-                                .onChange(of: g.size.height) { _, h in hintHeight = h }
+                VStack(spacing: 10) {
+                    statusLine
+                    if suggestions.showsButton {
+                        PickForMeButton {
+                            Task { await suggestions.tap() }
                         }
+                        .disabled(!model.canSpin)
                     }
+                }
+                .padding(.horizontal, 16)
+                .background {
+                    GeometryReader { g in
+                        Color.clear
+                            .onAppear { hintHeight = g.size.height }
+                            .onChange(of: g.size.height) { _, h in hintHeight = h }
+                    }
+                }
             }
                 .offset(x: shift.width, y: shift.height)
                 .frame(width: slot.size.width, height: slot.size.height)
@@ -336,6 +402,9 @@ struct RouletteView: View {
             // relayout); rim, hub, shadow and pointer stay static.
             // Its own view, so `rotation` has its own observer (see SpinningWheel).
             SpinningWheel(model: model)
+                .overlay {
+                    if holidaySkin.active { HolidayWheelLights(animate: holidaySkin.animate).id(motion.resumeCount) }
+                }
                 .contentShape(Circle())
                 .onTapGesture { spinFromUser() }  // idle only; the hub’s ■ stops a spin
                 // Cold-launch opening: fades/scales in with a small settle (identity afterwards).
@@ -343,9 +412,17 @@ struct RouletteView: View {
                 .padding(.top, pointer.height * 0.5)
 
             WheelPointer()
-                .fill(Color(hex: colorScheme == .dark ? CleanProColors.pointerDark : CleanProColors.pointerLight))
+                .fill(holidaySkin.active ? HolidayPalette.red
+                      : Color(hex: colorScheme == .dark ? CleanProColors.pointerDark : CleanProColors.pointerLight))
                 .frame(width: pointer.width, height: pointer.height)
                 .shadow(color: .black.opacity(colorScheme == .dark ? 0.4 : 0.18), radius: 3, y: 2)
+                .overlay(alignment: .top) {
+                    if holidaySkin.active {
+                        HollySprig()
+                            .frame(width: pointer.width * 0.9, height: pointer.width * 0.6)
+                            .offset(y: -pointer.width * 0.3)
+                    }
+                }
                 .allowsHitTesting(false)
         }
         .frame(width: diameter, height: CGFloat(RouletteLayout.wheelFrameHeight(forDiameter: Double(diameter))))
@@ -376,6 +453,31 @@ struct RouletteView: View {
         #endif
     }
 
+    private var holidaySkin: HolidaySkin {
+        HolidaySkin.resolve(inSeason: holidayInSeason, themeOn: holidayThemeOn, reduceMotion: reduceMotion, lowPower: motion.lowPower)
+    }
+
+    /// Re-checks the date on each foreground (the skin turns itself off on Jan 2) and shows
+    /// at most one icon prompt per season. In DEBUG the prompt needs `-MRTHolidayOffer`.
+    private func refreshHoliday() {
+        holidayInSeason = HolidaySeason.isActiveNow
+        #if DEBUG
+        guard ProcessInfo.processInfo.arguments.contains("-MRTHolidayOffer") else { return }
+        #endif
+        let now = HolidaySeason.now
+        let year = HolidaySeason.seasonYear(now)
+        let prompt = HolidayIconPrompt.next(inSeason: HolidaySeason.isActive(now), seasonYear: year,
+                                            usingHolidayIcon: HolidayIcon.isInUse, themeOn: holidayThemeOn,
+                                            offeredYear: holidayOfferedYear, revertAskedYear: holidayRevertAskedYear,
+                                            supportsIcons: HolidayIcon.isSupported)
+        switch prompt {
+        case .offerHolidayIcon: holidayOfferedYear = year
+        case .offerClassicIcon: holidayRevertAskedYear = year
+        case nil: break
+        }
+        holidayPrompt = prompt
+    }
+
     private var statusLine: some View {
         Group {
             if let notice = model.notice {
@@ -386,13 +488,23 @@ struct RouletteView: View {
                 Text("Spinning…")
             } else if let category = model.lastCategory {
                 Text("Last landed on \(category.name)")
+            } else if let last = model.history.results.last,
+                      let category = model.catalog?.category(withId: last.categoryId) {
+                // Data nit: "Tap to spin" is only for someone who has never spun.
+                Text("Last landed on \(category.name)")
+            } else if model.history.totalSpins == 0 {
+                Text("Tap to spin: the wheel picks at random.")
             } else {
-                Text("Tap to spin")
+                Text(verbatim: " ")
             }
         }
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
         .multilineTextAlignment(.center)
+        // Static status, not a control. XCUI hit-area audits should skip this
+        // ("Hit area too small: Tap to spin" was a false positive on the hint).
+        .accessibilityIdentifier("roulette-status")
+        .accessibilityAddTraits(.updatesFrequently)
         // Fixed height per Dynamic Type size (one line, two at accessibility
         // sizes), so a longer status never resizes the wheel mid-spin.
         .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1, reservesSpace: true)

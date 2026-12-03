@@ -8,9 +8,13 @@ struct ContentView: View {
 
     enum Tab: Hashable { case roulette, episodes, movies, stats }
     @State private var selectedTab: Tab = .roulette
+    @State private var taste = TasteStore.shared
     /// Movie id from an `mrt://movie/<id>` link, handed to the Movies tab.
     @State private var pendingMovieID: String?
     @State private var pendingEpisodeGUID: String?
+    /// Movies and Episodes search text and NL chips, shared so a question can
+    /// hand off from one list to the other.
+    @State private var nlSearch = NLSearchModel()
     /// Cold-launch opening; a deep link or widget tap finishes it at once.
     @Environment(SplashState.self) private var splash: SplashState?
     @Environment(CommunityService.self) private var community
@@ -21,7 +25,13 @@ struct ContentView: View {
                 .tabItem { Label("Roulette", image: "roulette.wheel") }
                 .tag(Tab.roulette)
 
-            EpisodesView(store: episodes, catalog: roulette.catalog, pendingEpisodeGUID: $pendingEpisodeGUID)
+            EpisodesView(
+                store: episodes,
+                catalog: roulette.catalog,
+                nlSearch: nlSearch,
+                pendingEpisodeGUID: $pendingEpisodeGUID,
+                switchTab: switchSearchTab
+            )
                 .tabItem { Label("Episodes", systemImage: "mic") }
                 .tag(Tab.episodes)
                 // 0 hides the badge.
@@ -32,7 +42,9 @@ struct ContentView: View {
                 history: roulette.history,
                 episodesByGUID: episodes.episodesByGUID,
                 episodeStore: episodes,
-                pendingMovieID: $pendingMovieID
+                nlSearch: nlSearch,
+                pendingMovieID: $pendingMovieID,
+                switchTab: switchSearchTab
             )
             .tabItem { Label("Movies", systemImage: "film.stack") }
             .tag(Tab.movies)
@@ -57,6 +69,18 @@ struct ContentView: View {
             // Load the catalog here, not only in RouletteView: a cold-launch deep link
             // (or a Movies-first launch) may never show the Roulette tab.
             await roulette.load()
+            // Port decision 3: set once on the first 1.2 launch, never recomputed.
+            TasteStore.shared.markExistingUserIfUnset(
+                ratings: PersonalRatingsStore.shared.ratings,
+                spinCount: roulette.history.totalSpins,
+                services: MyServices(serialized: UserDefaults.standard.string(forKey: MyServices.storageKey) ?? "")
+            )
+            #if DEBUG
+            if let id = DebugLaunch.revealMovieID {
+                splash?.skip()
+                _ = roulette.installDebugReveal(movieId: id)
+            }
+            #endif
             // All listener ratings in one read, for the infamous jackpot weighting
             // (silent; cached values are used until it lands).
             Task { await community.refreshAllListenerRatings(movieIds: roulette.catalog?.movies.map(\.id) ?? []) }
@@ -67,6 +91,14 @@ struct ContentView: View {
             // Warm the episode cache in parallel with roulette's catalog load.
             await episodes.load()
         }
+        .fullScreenCover(isPresented: Binding(
+            get: { TasteStore.onboardingAllowed && TasteInputs.showsOnboardingSheet(taste.local) && roulette.catalog != nil },
+            set: { if !$0 { taste.edit { s in if !s.onboarded { s.onboardingDismissed = true } } } }
+        )) {
+            OnboardingFlow(catalog: roulette.catalog) { showForYou in
+                if showForYou { selectedTab = .movies }
+            }
+        }
         .onOpenURL { url in handle(url) }
         // Siri "Open in App" and new-episode notification taps.
         .onChange(of: AppRouter.shared.pendingURL, initial: true) { _, url in
@@ -75,8 +107,13 @@ struct ContentView: View {
             handle(url)
         }
         .onChange(of: selectedTab) { oldTab, newTab in
+            // Leaving the wheel keeps the revealed pick (port decision 2).
+            if oldTab == .roulette { TasteStore.shared.commitPending() }
             // Viewing the tab clears the badge; leaving it stamps "seen up to now".
             if newTab == .episodes || oldTab == .episodes { episodes.markViewed() }
+        }
+        .onChange(of: roulette.catalog) { _, catalog in
+            Task { await CatalogSpotlight.reindex(catalog: catalog, episodes: episodes.episodes) }
         }
         .onChange(of: episodes.lastFetchedAt) { _, _ in
             // New episodes arriving while the tab is on screen count as seen.
@@ -88,7 +125,13 @@ struct ContentView: View {
             Task { await community.refreshAllListenerRatings(movieIds: roulette.catalog?.movies.map(\.id) ?? []) }
             // Episodes already in the app never trigger a new-episode alert later.
             if NewEpisodeAlerts.isEnabled { NewEpisodeAlerts.markSeen(episodes.episodes) }
+            Task { await CatalogSpotlight.reindex(catalog: roulette.catalog, episodes: episodes.episodes) }
         }
+    }
+
+    /// A question that names the other list (NL search) moves there.
+    private func switchSearchTab(_ list: NLSearch.List) {
+        selectedTab = list == .movies ? .movies : .episodes
     }
 
     private func handle(_ url: URL) {

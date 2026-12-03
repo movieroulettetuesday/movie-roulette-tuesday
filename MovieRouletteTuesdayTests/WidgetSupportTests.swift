@@ -1,6 +1,7 @@
 import XCTest
 @testable import MovieRouletteTuesday
-import MRTCore
+@testable import MRTCore
+import MRTShared
 
 final class WidgetSupportTests: XCTestCase {
     private var utc: Calendar {

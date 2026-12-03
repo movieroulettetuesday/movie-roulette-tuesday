@@ -1,0 +1,2453 @@
+{
+ "_note": "PROPOSED v2. Films like X: related(catalog, state, movieId, nowDay, seed) -> {items (max 6), showRow (>= 3 items)}. Same items in order, same reasons; scores within 1e-6.",
+ "version": 2,
+ "decisions": {
+  "onboardingExistingUsers": "card",
+  "rewatchDefault": false,
+  "includeOffCatalog": false
+ },
+ "constants": {
+  "HALF_LIFE_DAYS": 90.0,
+  "SMOOTHING_K": 1.0,
+  "COLD_START_SIGNALS": 3,
+  "W_TASTE": 1.5,
+  "W_AVAIL": 0.3,
+  "W_WATCHLIST": 0.5,
+  "W_RECENT": -0.5,
+  "W_PRIOR": 0.15,
+  "RECENT_SPIN_WINDOW": 10,
+  "REWATCH_MIN_HALF_STARS": 8,
+  "RELATED_LIMIT": 6,
+  "RELATED_MIN_ROW": 3,
+  "W_REL": 0.6,
+  "W_REL_TASTE": 0.4,
+  "TMDB_BOOST": 0.5,
+  "SPIN_FOR_ME_POOL": 12,
+  "EPISODE_LIMIT": 5,
+  "REMINDER_MIN_GAP_DAYS": 7,
+  "REMINDER_LEAD_DAYS": [
+   1,
+   4
+  ],
+  "STALE_AFTER_DAYS": 30,
+  "WHY_MAX_CHARS": 140
+ },
+ "fixture": {
+  "file": "fixture.json",
+  "sha256": "c06b38c72adfde901275ab5cca4d4af1f0d83211140ddf1ef476f0abbf74d3e1"
+ },
+ "cases": [
+  {
+   "name": "like deadly-games-1989 / cold",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {},
+   "input": {
+    "movieId": "deadly-games-1989"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-vanishing-1988",
+      "score": 0.954231,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-horror"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12237842"
+       }
+      ]
+     },
+     {
+      "movieId": "cry-baby-1990",
+      "score": 0.36,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "deadly-games-1989"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12670073"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like deadly-games-1989 / cold",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {},
+   "input": {
+    "movieId": "deadly-games-1989"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-vanishing-1988",
+      "score": 0.954231,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-horror"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12237842"
+       }
+      ]
+     },
+     {
+      "movieId": "cry-baby-1990",
+      "score": 0.36,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "deadly-games-1989"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12670073"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like deadly-games-1989 / likes",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "deadly-games-1989"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-vanishing-1988",
+      "score": 1.233321,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-horror"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12237842"
+       }
+      ]
+     },
+     {
+      "movieId": "cry-baby-1990",
+      "score": 0.315,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "deadly-games-1989"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12670073"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like deadly-games-1989 / likes",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "deadly-games-1989"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-vanishing-1988",
+      "score": 1.233321,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-horror"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12237842"
+       }
+      ]
+     },
+     {
+      "movieId": "cry-baby-1990",
+      "score": 0.315,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "deadly-games-1989"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12670073"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like deadly-games-1989 / notForMe",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 9,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     }
+    }
+   },
+   "input": {
+    "movieId": "deadly-games-1989"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "cry-baby-1990",
+      "score": 0.33,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "deadly-games-1989"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12670073"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like deadly-games-1989 / notForMe",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 9,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     }
+    }
+   },
+   "input": {
+    "movieId": "deadly-games-1989"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "cry-baby-1990",
+      "score": 0.33,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "deadly-games-1989"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12670073"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like deadly-games-1989 / off",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "deadly-games-1989"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "cry-baby-1990",
+      "score": 0.5,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "deadly-games-1989"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12670073"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like deadly-games-1989 / off",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "deadly-games-1989"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "cry-baby-1990",
+      "score": 0.5,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "deadly-games-1989"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12670073"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like the-vanishing-1988 / cold",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {},
+   "input": {
+    "movieId": "the-vanishing-1988"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "deadly-games-1989",
+      "score": 0.977308,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-horror"
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Fawesome"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12096558"
+       }
+      ]
+     },
+     {
+      "movieId": "marathon-man-1976",
+      "score": 0.353077,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "the-vanishing-1988"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12157952"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like the-vanishing-1988 / cold",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {},
+   "input": {
+    "movieId": "the-vanishing-1988"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "deadly-games-1989",
+      "score": 0.977308,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-horror"
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Fawesome"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12096558"
+       }
+      ]
+     },
+     {
+      "movieId": "marathon-man-1976",
+      "score": 0.353077,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "the-vanishing-1988"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12157952"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like the-vanishing-1988 / likes",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "the-vanishing-1988"
+   },
+   "expected": {
+    "items": [],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like the-vanishing-1988 / likes",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "the-vanishing-1988"
+   },
+   "expected": {
+    "items": [],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like the-vanishing-1988 / notForMe",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 9,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     }
+    }
+   },
+   "input": {
+    "movieId": "the-vanishing-1988"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "marathon-man-1976",
+      "score": 0.326538,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "the-vanishing-1988"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12157952"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like the-vanishing-1988 / notForMe",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 9,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     }
+    }
+   },
+   "input": {
+    "movieId": "the-vanishing-1988"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "marathon-man-1976",
+      "score": 0.326538,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "the-vanishing-1988"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12157952"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like the-vanishing-1988 / off",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "the-vanishing-1988"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "marathon-man-1976",
+      "score": 0.5,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "the-vanishing-1988"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12157952"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like the-vanishing-1988 / off",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "the-vanishing-1988"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "marathon-man-1976",
+      "score": 0.5,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "the-vanishing-1988"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12157952"
+       }
+      ]
+     }
+    ],
+    "showRow": false
+   }
+  },
+  {
+   "name": "like the-banshees-of-inisherin-2022 / cold",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {},
+   "input": {
+    "movieId": "the-banshees-of-inisherin-2022"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-unbearable-weight-of-massive-talent-2022",
+      "score": 0.945,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-dark-comedy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065131"
+       }
+      ]
+     },
+     {
+      "movieId": "the-whale-2022",
+      "score": 0.558846,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12624218"
+       }
+      ]
+     },
+     {
+      "movieId": "thirteen-lives-2022",
+      "score": 0.259743,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Amazon Prime Video Free with Ads"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12519009"
+       }
+      ]
+     },
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.246154,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like the-banshees-of-inisherin-2022 / cold",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {},
+   "input": {
+    "movieId": "the-banshees-of-inisherin-2022"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-unbearable-weight-of-massive-talent-2022",
+      "score": 0.945,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-dark-comedy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065131"
+       }
+      ]
+     },
+     {
+      "movieId": "the-whale-2022",
+      "score": 0.558846,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12624218"
+       }
+      ]
+     },
+     {
+      "movieId": "thirteen-lives-2022",
+      "score": 0.259743,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Amazon Prime Video Free with Ads"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12519009"
+       }
+      ]
+     },
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.246154,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like the-banshees-of-inisherin-2022 / likes",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "the-banshees-of-inisherin-2022"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-unbearable-weight-of-massive-talent-2022",
+      "score": 0.671428,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-dark-comedy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065131"
+       }
+      ]
+     },
+     {
+      "movieId": "the-whale-2022",
+      "score": 0.434771,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12624218"
+       }
+      ]
+     },
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.251598,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "onYourServices",
+        "provider": "Netflix"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "movieId": "thirteen-lives-2022",
+      "score": 0.194263,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Amazon Prime Video Free with Ads"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12519009"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like the-banshees-of-inisherin-2022 / likes",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "the-banshees-of-inisherin-2022"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-unbearable-weight-of-massive-talent-2022",
+      "score": 0.671428,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-dark-comedy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065131"
+       }
+      ]
+     },
+     {
+      "movieId": "the-whale-2022",
+      "score": 0.434771,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12624218"
+       }
+      ]
+     },
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.251598,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "onYourServices",
+        "provider": "Netflix"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "movieId": "thirteen-lives-2022",
+      "score": 0.194263,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Amazon Prime Video Free with Ads"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12519009"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like the-banshees-of-inisherin-2022 / notForMe",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 9,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     }
+    }
+   },
+   "input": {
+    "movieId": "the-banshees-of-inisherin-2022"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-unbearable-weight-of-massive-talent-2022",
+      "score": 0.9225,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-dark-comedy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065131"
+       }
+      ]
+     },
+     {
+      "movieId": "the-whale-2022",
+      "score": 0.529423,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12624218"
+       }
+      ]
+     },
+     {
+      "movieId": "thirteen-lives-2022",
+      "score": 0.231474,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Amazon Prime Video Free with Ads"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12519009"
+       }
+      ]
+     },
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.223077,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like the-banshees-of-inisherin-2022 / notForMe",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 9,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     }
+    }
+   },
+   "input": {
+    "movieId": "the-banshees-of-inisherin-2022"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-unbearable-weight-of-massive-talent-2022",
+      "score": 0.9225,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-dark-comedy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065131"
+       }
+      ]
+     },
+     {
+      "movieId": "the-whale-2022",
+      "score": 0.529423,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12624218"
+       }
+      ]
+     },
+     {
+      "movieId": "thirteen-lives-2022",
+      "score": 0.231474,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Amazon Prime Video Free with Ads"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12519009"
+       }
+      ]
+     },
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.223077,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like the-banshees-of-inisherin-2022 / off",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "the-banshees-of-inisherin-2022"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-unbearable-weight-of-massive-talent-2022",
+      "score": 1.5,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-dark-comedy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065131"
+       }
+      ]
+     },
+     {
+      "movieId": "the-whale-2022",
+      "score": 0.833333,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12624218"
+       }
+      ]
+     },
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.333333,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "onYourServices",
+        "provider": "Netflix"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "movieId": "thirteen-lives-2022",
+      "score": 0.288675,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Amazon Prime Video Free with Ads"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12519009"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like the-banshees-of-inisherin-2022 / off",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "the-banshees-of-inisherin-2022"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-unbearable-weight-of-massive-talent-2022",
+      "score": 1.5,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-dark-comedy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065131"
+       }
+      ]
+     },
+     {
+      "movieId": "the-whale-2022",
+      "score": 0.833333,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12624218"
+       }
+      ]
+     },
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.333333,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "onYourServices",
+        "provider": "Netflix"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "movieId": "thirteen-lives-2022",
+      "score": 0.288675,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 2020
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Amazon Prime Video Free with Ads"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12519009"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like time-after-time-1979 / cold",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {},
+   "input": {
+    "movieId": "time-after-time-1979"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.546154,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-scifi"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "movieId": "saturday-night-fever-1977",
+      "score": 0.285385,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Kanopy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12471411"
+       }
+      ]
+     },
+     {
+      "movieId": "rolling-thunder-1977",
+      "score": 0.280769,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Tubi TV"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12096601"
+       }
+      ]
+     },
+     {
+      "movieId": "marathon-man-1976",
+      "score": 0.253077,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12157952"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like time-after-time-1979 / cold",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {},
+   "input": {
+    "movieId": "time-after-time-1979"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.546154,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-scifi"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "movieId": "saturday-night-fever-1977",
+      "score": 0.285385,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Kanopy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12471411"
+       }
+      ]
+     },
+     {
+      "movieId": "rolling-thunder-1977",
+      "score": 0.280769,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Tubi TV"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12096601"
+       }
+      ]
+     },
+     {
+      "movieId": "marathon-man-1976",
+      "score": 0.253077,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12157952"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like time-after-time-1979 / likes",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "time-after-time-1979"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.551598,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-scifi"
+       },
+       {
+        "kind": "onYourServices",
+        "provider": "Netflix"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "movieId": "rolling-thunder-1977",
+      "score": 0.34928,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Tubi TV"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12096601"
+       }
+      ]
+     },
+     {
+      "movieId": "saturday-night-fever-1977",
+      "score": 0.29714,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Kanopy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12471411"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like time-after-time-1979 / likes",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "time-after-time-1979"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.551598,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-scifi"
+       },
+       {
+        "kind": "onYourServices",
+        "provider": "Netflix"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "movieId": "rolling-thunder-1977",
+      "score": 0.34928,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Tubi TV"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12096601"
+       }
+      ]
+     },
+     {
+      "movieId": "saturday-night-fever-1977",
+      "score": 0.29714,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Kanopy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12471411"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like time-after-time-1979 / notForMe",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 9,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     }
+    }
+   },
+   "input": {
+    "movieId": "time-after-time-1979"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.523077,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-scifi"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "movieId": "saturday-night-fever-1977",
+      "score": 0.257692,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Kanopy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12471411"
+       }
+      ]
+     },
+     {
+      "movieId": "rolling-thunder-1977",
+      "score": 0.255385,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Tubi TV"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12096601"
+       }
+      ]
+     },
+     {
+      "movieId": "marathon-man-1976",
+      "score": 0.226538,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12157952"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like time-after-time-1979 / notForMe",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 9,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     }
+    }
+   },
+   "input": {
+    "movieId": "time-after-time-1979"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.523077,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-scifi"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "movieId": "saturday-night-fever-1977",
+      "score": 0.257692,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Kanopy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12471411"
+       }
+      ]
+     },
+     {
+      "movieId": "rolling-thunder-1977",
+      "score": 0.255385,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Tubi TV"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12096601"
+       }
+      ]
+     },
+     {
+      "movieId": "marathon-man-1976",
+      "score": 0.226538,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12157952"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like time-after-time-1979 / off",
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "time-after-time-1979"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.833333,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-scifi"
+       },
+       {
+        "kind": "onYourServices",
+        "provider": "Netflix"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "movieId": "rolling-thunder-1977",
+      "score": 0.333333,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Tubi TV"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12096601"
+       }
+      ]
+     },
+     {
+      "movieId": "marathon-man-1976",
+      "score": 0.333333,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12157952"
+       }
+      ]
+     },
+     {
+      "movieId": "saturday-night-fever-1977",
+      "score": 0.333333,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Kanopy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12471411"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like time-after-time-1979 / off",
+   "seed": 7,
+   "nowDay": 200,
+   "state": {
+    "personalize": false,
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-vanishing-1988": {
+      "notInterested": true
+     },
+     "rolling-thunder-1977": {
+      "status": "wantToWatch"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "time-after-time-1979"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.833333,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-scifi"
+       },
+       {
+        "kind": "onYourServices",
+        "provider": "Netflix"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "movieId": "saturday-night-fever-1977",
+      "score": 0.333333,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Kanopy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12471411"
+       }
+      ]
+     },
+     {
+      "movieId": "marathon-man-1976",
+      "score": 0.333333,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12157952"
+       }
+      ]
+     },
+     {
+      "movieId": "rolling-thunder-1977",
+      "score": 0.333333,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Tubi TV"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12096601"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like deadly-games-1989 / cold, IF Needs-OK #6 flips (outside films)",
+   "decisions": {
+    "includeOffCatalog": true
+   },
+   "seed": 0,
+   "nowDay": 200,
+   "state": {},
+   "input": {
+    "movieId": "deadly-games-1989"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-vanishing-1988",
+      "score": 0.954231,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-horror"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12237842"
+       }
+      ]
+     },
+     {
+      "tmdbId": 9552,
+      "title": "The Exorcist III",
+      "year": 1990,
+      "score": 0.544949,
+      "reasons": [
+       {
+        "kind": "notOnShowYet"
+       }
+      ]
+     },
+     {
+      "movieId": "cry-baby-1990",
+      "score": 0.36,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "deadly-games-1989"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12670073"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like deadly-games-1989 / likes, IF Needs-OK #6 flips (outside films)",
+   "decisions": {
+    "includeOffCatalog": true
+   },
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "deadly-games-1989"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "the-vanishing-1988",
+      "score": 1.233321,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-horror"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12237842"
+       }
+      ]
+     },
+     {
+      "tmdbId": 9552,
+      "title": "The Exorcist III",
+      "year": 1990,
+      "score": 0.675492,
+      "reasons": [
+       {
+        "kind": "notOnShowYet"
+       }
+      ]
+     },
+     {
+      "movieId": "cry-baby-1990",
+      "score": 0.315,
+      "reasons": [
+       {
+        "kind": "recommendedWith",
+        "movieId": "deadly-games-1989"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12670073"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like time-after-time-1979 / cold, IF Needs-OK #6 flips (outside films)",
+   "decisions": {
+    "includeOffCatalog": true
+   },
+   "seed": 0,
+   "nowDay": 200,
+   "state": {},
+   "input": {
+    "movieId": "time-after-time-1979"
+   },
+   "expected": {
+    "items": [
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.546154,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-scifi"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "tmdbId": 1091,
+      "title": "The Thing",
+      "year": 1982,
+      "score": 0.3,
+      "reasons": [
+       {
+        "kind": "notOnShowYet"
+       }
+      ]
+     },
+     {
+      "movieId": "saturday-night-fever-1977",
+      "score": 0.285385,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Kanopy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12471411"
+       }
+      ]
+     },
+     {
+      "movieId": "rolling-thunder-1977",
+      "score": 0.280769,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Tubi TV"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12096601"
+       }
+      ]
+     },
+     {
+      "movieId": "marathon-man-1976",
+      "score": 0.253077,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12157952"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  },
+  {
+   "name": "like time-after-time-1979 / likes, IF Needs-OK #6 flips (outside films)",
+   "decisions": {
+    "includeOffCatalog": true
+   },
+   "seed": 0,
+   "nowDay": 200,
+   "state": {
+    "personal": {
+     "deadly-games-1989": {
+      "halfStars": 10,
+      "status": "watched"
+     },
+     "the-banshees-of-inisherin-2022": {
+      "halfStars": 3,
+      "status": "watched"
+     },
+     "marathon-man-1976": {
+      "halfStars": 8,
+      "status": "watched"
+     }
+    },
+    "services": [
+     "Netflix"
+    ]
+   },
+   "input": {
+    "movieId": "time-after-time-1979"
+   },
+   "expected": {
+    "items": [
+     {
+      "tmdbId": 1091,
+      "title": "The Thing",
+      "year": 1982,
+      "score": 0.561086,
+      "reasons": [
+       {
+        "kind": "notOnShowYet"
+       }
+      ]
+     },
+     {
+      "movieId": "guillermo-del-toro-s-pinocchio-2022",
+      "score": 0.551598,
+      "reasons": [
+       {
+        "kind": "sameCategory",
+        "categoryId": "cat-scifi"
+       },
+       {
+        "kind": "onYourServices",
+        "provider": "Netflix"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12065362"
+       }
+      ]
+     },
+     {
+      "movieId": "rolling-thunder-1977",
+      "score": 0.34928,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Tubi TV"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12096601"
+       }
+      ]
+     },
+     {
+      "movieId": "saturday-night-fever-1977",
+      "score": 0.29714,
+      "reasons": [
+       {
+        "kind": "sameDecade",
+        "decade": 1970
+       },
+       {
+        "kind": "freeOn",
+        "provider": "Kanopy"
+       },
+       {
+        "kind": "fromEpisode",
+        "episodeId": "Buzzsprout-12471411"
+       }
+      ]
+     }
+    ],
+    "showRow": true
+   }
+  }
+ ]
+}

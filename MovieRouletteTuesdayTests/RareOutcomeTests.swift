@@ -1,7 +1,7 @@
 import XCTest
-import MRTShared
 @testable import MovieRouletteTuesday
-import MRTCore
+@testable import MRTCore
+import MRTShared
 
 final class RareOutcomeTests: XCTestCase {
     private let policy = RareOutcomePolicy.default

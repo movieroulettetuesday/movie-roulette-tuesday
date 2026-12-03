@@ -1,6 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
-import MRTCore
+@testable import MRTCore
 import MRTShared
 
 final class CatalogTests: XCTestCase {

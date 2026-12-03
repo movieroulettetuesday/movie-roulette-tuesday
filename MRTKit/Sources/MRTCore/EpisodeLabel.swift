@@ -27,6 +27,10 @@ public enum EpisodeLabel {
         for movie: Movie,
         episodesByGUID: [String: PodcastEpisode] = [:]
     ) -> String {
+        TextNits.clean(rawDiscussedText(for: movie, episodesByGUID: episodesByGUID))
+    }
+
+    static func rawDiscussedText(for movie: Movie, episodesByGUID: [String: PodcastEpisode]) -> String {
         let ids = movie.episodeIds
         guard !ids.isEmpty else { return "Not discussed on the show yet" }
 
