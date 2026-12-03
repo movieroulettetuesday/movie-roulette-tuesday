@@ -94,4 +94,18 @@ final class HolidayTests: XCTestCase {
             }
         }
     }
+
+    /// 1.1.1 freeze: Low Power Mode flipped off while the app was suspended, the notification was missed,
+    /// the stale flag kept the TimelineViews paused. Returning to the foreground must re-read it and restart.
+    func testResumeClearsStaleLowPowerAndRestartsAnimations() {
+        var motion = HolidayMotion(lowPower: true)
+        XCTAssertFalse(HolidaySkin.resolve(inSeason: true, themeOn: true, reduceMotion: false, lowPower: motion.lowPower).animate)
+        let before = motion.resumeCount
+        motion.resume(lowPowerNow: false)   // Low Power Mode went off while suspended
+        XCTAssertFalse(motion.lowPower)
+        XCTAssertNotEqual(motion.resumeCount, before, "timelines must be rebuilt on every resume")
+        XCTAssertTrue(HolidaySkin.resolve(inSeason: true, themeOn: true, reduceMotion: false, lowPower: motion.lowPower).animate)
+        motion.resume(lowPowerNow: true)    // and it stays honest the other way
+        XCTAssertFalse(HolidaySkin.resolve(inSeason: true, themeOn: true, reduceMotion: false, lowPower: motion.lowPower).animate)
+    }
 }

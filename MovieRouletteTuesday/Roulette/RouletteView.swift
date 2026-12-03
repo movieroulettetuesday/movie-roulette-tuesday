@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import MRTCore
 
 struct RouletteView: View {
@@ -32,7 +33,7 @@ struct RouletteView: View {
     @AppStorage(AppSettings.holidayTheme) private var holidayThemeOn = true
     @AppStorage(AppSettings.holidayIconOfferedYear) private var holidayOfferedYear = 0
     @AppStorage(AppSettings.holidayRevertAskedYear) private var holidayRevertAskedYear = 0
-    @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+    @State private var motion = HolidayMotion(lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled)
     @State private var holidayPrompt: HolidayIconPrompt?
     @State private var holidayInSeason = false
     @Environment(PersonalRatingsStore.self) private var personal
@@ -62,16 +63,24 @@ struct RouletteView: View {
             .overlay(alignment: .top) {
                 if holidaySkin.active {
                     HolidaySnow(animate: holidaySkin.animate)
+                        .id(motion.resumeCount)
                         .frame(height: 220)
                         .ignoresSafeArea(edges: .top)
                 }
             }
             .background { CleanProBackground() }
-            .onReceive(NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange)) { _ in
-                lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+            // Main thread, so the @State write is safe; iOS doesn't post this while we're suspended.
+            .onReceive(NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange)
+                .receive(on: DispatchQueue.main)) { _ in
+                motion.lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
             }
             .onChange(of: scenePhase, initial: true) { _, phase in
-                if phase == .active { refreshHoliday() }
+                if phase == .active {
+                    // Low Power Mode may have flipped while suspended (the notification is missed),
+                    // and a TimelineView can stay paused after a background trip: re-read and restart.
+                    motion.resume(lowPowerNow: ProcessInfo.processInfo.isLowPowerModeEnabled)
+                    refreshHoliday()
+                }
             }
             .alert(holidayPrompt == .offerClassicIcon ? "Switch back to the classic icon?" : "Try the holiday app icon?",
                    isPresented: Binding(get: { holidayPrompt != nil }, set: { if !$0 { holidayPrompt = nil } })) {
@@ -393,7 +402,7 @@ struct RouletteView: View {
             // Its own view, so `rotation` has its own observer (see SpinningWheel).
             SpinningWheel(model: model)
                 .overlay {
-                    if holidaySkin.active { HolidayWheelLights(animate: holidaySkin.animate) }
+                    if holidaySkin.active { HolidayWheelLights(animate: holidaySkin.animate).id(motion.resumeCount) }
                 }
                 .contentShape(Circle())
                 .onTapGesture { spinFromUser() }  // idle only; the hub’s ■ stops a spin
@@ -444,7 +453,7 @@ struct RouletteView: View {
     }
 
     private var holidaySkin: HolidaySkin {
-        HolidaySkin.resolve(inSeason: holidayInSeason, themeOn: holidayThemeOn, reduceMotion: reduceMotion, lowPower: lowPower)
+        HolidaySkin.resolve(inSeason: holidayInSeason, themeOn: holidayThemeOn, reduceMotion: reduceMotion, lowPower: motion.lowPower)
     }
 
     /// Re-checks the date on each foreground (the skin turns itself off on Jan 2) and shows
