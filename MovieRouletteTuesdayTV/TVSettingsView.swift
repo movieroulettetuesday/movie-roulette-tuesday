@@ -127,6 +127,27 @@ struct TVSettingsView: View {
                     .font(.system(size: 26))
                     .foregroundStyle(.orange)
             }
+            sectionLabel("CREDITS")
+            // TMDB attribution (TMDB API terms): posters and streaming availability.
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 16) {
+                    Text("TMDB")
+                        .font(.system(size: 26, weight: .heavy, design: .rounded))
+                        .foregroundStyle(LinearGradient(colors: [Color(hex: "#90CEA1"), Color(hex: "#01B4E4")],
+                                                        startPoint: .leading, endPoint: .trailing))
+                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .background(Color(hex: "#0D253F"), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .accessibilityLabel("TMDB logo")
+                    Text("The Movie Database (TMDB)")
+                        .font(.system(size: 30, weight: .semibold))
+                        .foregroundStyle(theme.text)
+                }
+                Text(StreamingCatalog.tmdbNotice + " " + StreamingCatalog.attribution + ".")
+                    .font(.system(size: 24))
+                    .foregroundStyle(theme.secondary)
+                    .accessibilityIdentifier("tv.settings.tmdbNotice")
+            }
+            .accessibilityElement(children: .combine)
             Text("Appearance follows your Apple TV’s Light/Dark setting.")
                 .font(.system(size: 26))
                 .foregroundStyle(theme.secondary)

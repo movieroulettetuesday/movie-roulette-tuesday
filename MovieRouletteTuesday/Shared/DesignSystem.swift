@@ -63,7 +63,7 @@ extension View {
 
     /// Primary action: prominent glass on iOS 26+, bordered prominent before.
     @ViewBuilder func dsPrimaryButton() -> some View {
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, tvOS 26.0, *) {
             buttonStyle(.glassProminent).tint(DS.primaryStrong)
         } else {
             buttonStyle(.borderedProminent).buttonBorderShape(.capsule).tint(DS.primaryStrong)
@@ -72,7 +72,7 @@ extension View {
 
     /// Secondary action: glass on iOS 26+, bordered before.
     @ViewBuilder func dsSecondaryButton() -> some View {
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, tvOS 26.0, *) {
             buttonStyle(.glass).tint(DS.primary)
         } else {
             buttonStyle(.bordered).buttonBorderShape(.capsule).tint(DS.primary)

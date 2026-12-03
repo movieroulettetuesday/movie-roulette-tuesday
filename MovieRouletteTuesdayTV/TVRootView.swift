@@ -54,6 +54,12 @@ struct TVRootView: View {
         .task {
             if let url = AppRouter.shared.pendingURL { open(url) }
             await roulette.load()
+            // Port decision 3 (same as iOS): set once on the first 1.2 launch, never recomputed.
+            TasteStore.shared.markExistingUserIfUnset(
+                ratings: PersonalRatingsStore.shared.ratings,
+                spinCount: roulette.history.totalSpins,
+                services: MyServices(serialized: UserDefaults.standard.string(forKey: MyServices.storageKey) ?? "")
+            )
             await roulette.refreshRemoteCatalog()
             await episodes.load()
             await community.refreshAccountStatus()
@@ -65,7 +71,9 @@ struct TVRootView: View {
             Task { await community.refreshAllListenerRatings(movieIds: ids) }
             publishShelf()
         }
-        .onChange(of: tab) { _, new in
+        .onChange(of: tab) { old, new in
+            // Leaving the wheel keeps the pending pick (port decision 2).
+            if old == .roulette { TasteStore.shared.commitPending() }
             if new == .episodes { episodes.markViewed() }
         }
         .onChange(of: episodes.episodes.count) { _, _ in

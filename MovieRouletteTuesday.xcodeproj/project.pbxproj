@@ -173,6 +173,8 @@
 		A11E11000000000000000102 /* RevealScrollUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E11000000000000000101 /* RevealScrollUITests.swift */; };
 		2340DB379BA2AA5BA6ADDCD9 /* SearchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6973225CEBB21316B0E32CB1 /* SearchUITests.swift */; };
 		7D11DA000000000000000006 /* HolidayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D11DA000000000000000005 /* HolidayUITests.swift */; };
+		7EE5418EE8DCADAA26F321B6 /* TasteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 893A600849144E065F01D49B /* TasteStore.swift */; };
+		A91AA77D5768A1B54F4DB3FF /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B189BA5CBFFC4CC1DC4178 /* DesignSystem.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1270,6 +1272,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A91AA77D5768A1B54F4DB3FF /* DesignSystem.swift in Sources */,
+				7EE5418EE8DCADAA26F321B6 /* TasteStore.swift in Sources */,
 				A11TVB01 /* CatalogEntities.swift in Sources */,
 				A11TVB02 /* ContentIntents.swift in Sources */,
 				A11TVB03 /* IntentActions.swift in Sources */,

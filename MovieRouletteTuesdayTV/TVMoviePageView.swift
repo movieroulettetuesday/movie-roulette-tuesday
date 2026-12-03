@@ -22,6 +22,9 @@ struct TVMoviePageView: View {
     @State private var savedNote: String?
 
     private var theme: TVTheme { TVTheme(scheme: scheme) }
+    private var posterHex: String {
+        movie.categories.lazy.compactMap { catalog?.category(withId: $0)?.displayHex }.first ?? "#26343A"
+    }
     private var providers: [StreamingInfo.Provider] {
         TVProviderLaunching.tiles(for: movie, includeRentals: true, limit: 6)
     }
@@ -37,6 +40,10 @@ struct TVMoviePageView: View {
         VStack(alignment: .leading, spacing: 18) {
             TVBackHeader(title: breadcrumb, action: onBack)
             HStack(alignment: .top, spacing: 56) {
+                // 1.2 posters: TMDB art when the catalog has posterPath, else the fallback tile.
+                MoviePoster(movie: movie, colorHex: posterHex, width: 260)
+                    .dsHeroShadow()
+                    .accessibilityIdentifier("tv.movie.poster")
                 leftColumn
                 rightColumn
                     .frame(width: 520)
