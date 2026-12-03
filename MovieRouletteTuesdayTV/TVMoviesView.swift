@@ -37,6 +37,7 @@ struct TVMoviesView: View {
     @State private var filter: Filter = .all
     @State private var taste = TasteStore.shared
     @State private var notForMeUndo: String?
+    @State private var showsPersonalize = false
     @AppStorage(MyServices.storageKey) private var myServicesRaw = ""
 
     private var theme: TVTheme { TVTheme(scheme: scheme) }
@@ -69,6 +70,14 @@ struct TVMoviesView: View {
     @ViewBuilder
     private var forYouSection: some View {
         if let catalog, filter == .all {
+            if TasteStore.onboardingAllowed && TasteInputs.showsOnboardingCard(taste.local) {
+                TVPersonalizeCard(open: { showsPersonalize = true },
+                                  dismiss: { taste.edit { $0.onboardingDismissed = true } })
+                    .padding(.bottom, 8)
+                    .fullScreenCover(isPresented: $showsPersonalize) {
+                        TVOnboardingView(catalog: catalog, startAtPicks: true) { _ in showsPersonalize = false }
+                    }
+            }
             TVForYouShelf(
                 catalog: catalog,
                 shelf: taste.shelf(catalog: catalog, ratings: personal.ratings, recentSpins: history.results,

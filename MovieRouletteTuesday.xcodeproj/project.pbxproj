@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8A78019A57BF1F8D6A4FBD60 /* TVOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7D5D2641A777C9D375FF88 /* TVOnboardingView.swift */; };
 		E180B7D94094BE1BF66CF1FE /* TVPersonalizationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEB79C3EDBE9E36C61D87059 /* TVPersonalizationView.swift */; };
 		4FF4FED95CFFC922DC804E27 /* TVForYouShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A79B85196E23B0DA37E2BBB /* TVForYouShelf.swift */; };
 		1D01B5ED0D6DB323A65CEB20 /* TVHolidayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C759A1273C4D4CCC31B861 /* TVHolidayTests.swift */; };
@@ -250,6 +251,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		DD7D5D2641A777C9D375FF88 /* TVOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TVOnboardingView.swift"; sourceTree = "<group>"; };
 		FEB79C3EDBE9E36C61D87059 /* TVPersonalizationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TVPersonalizationView.swift"; sourceTree = "<group>"; };
 		0A79B85196E23B0DA37E2BBB /* TVForYouShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TVForYouShelf.swift"; sourceTree = "<group>"; };
 		C6C759A1273C4D4CCC31B861 /* TVHolidayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TVHolidayTests.swift"; sourceTree = "<group>"; };
@@ -707,6 +709,7 @@
 		A4A76E22E48E61EC17001DCB /* MovieRouletteTuesdayTV */ = {
 			isa = PBXGroup;
 			children = (
+				DD7D5D2641A777C9D375FF88 /* TVOnboardingView.swift */,
 				FEB79C3EDBE9E36C61D87059 /* TVPersonalizationView.swift */,
 				0A79B85196E23B0DA37E2BBB /* TVForYouShelf.swift */,
 				A11TVG01 /* Intents */,
@@ -1278,6 +1281,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8A78019A57BF1F8D6A4FBD60 /* TVOnboardingView.swift in Sources */,
 				E180B7D94094BE1BF66CF1FE /* TVPersonalizationView.swift in Sources */,
 				4FF4FED95CFFC922DC804E27 /* TVForYouShelf.swift in Sources */,
 				A91AA77D5768A1B54F4DB3FF /* DesignSystem.swift in Sources */,

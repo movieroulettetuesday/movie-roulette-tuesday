@@ -25,6 +25,7 @@ struct TVRootView: View {
     @State private var showsSuggest: Bool
     /// Search text, kept here so it survives opening a result and coming back.
     @State private var searchQuery = ""
+    @State private var taste = TasteStore.shared
 
     init(roulette: RouletteViewModel, episodes: EpisodeStore) {
         self.roulette = roulette
@@ -46,6 +47,15 @@ struct TVRootView: View {
                 detail(page)
             } else {
                 tabs
+            }
+        }
+        // 1.2 onboarding: new installs only, once, after the catalog loads (UI tests opt in with -MRTOnboarding).
+        .fullScreenCover(isPresented: Binding(
+            get: { TasteStore.onboardingAllowed && TasteInputs.showsOnboardingSheet(taste.local) && roulette.catalog != nil },
+            set: { if !$0 { taste.edit { s in if !s.onboarded { s.onboardingDismissed = true } } } }
+        )) {
+            TVOnboardingView(catalog: roulette.catalog) { showForYou in
+                if showForYou { tab = .movies }
             }
         }
         .onOpenURL(perform: open)
