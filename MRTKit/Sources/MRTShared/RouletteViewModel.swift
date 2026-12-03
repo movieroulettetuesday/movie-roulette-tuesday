@@ -173,10 +173,6 @@ public final class RouletteViewModel {
 
     /// In-flight catalog load, shared so ContentView and RouletteView never load twice.
     @ObservationIgnored private var catalogLoadTask: Task<Void, Never>?
-    /// A Siri spin waiting until the wheel is idle and the catalog is loaded.
-    @ObservationIgnored private var queuedHandoff: PendingSpin?
-    /// The Siri spin currently animating. Finish uses it instead of rolling again.
-    @ObservationIgnored private var activeHandoff: PendingSpin?
 
     /// Loads the catalog once. Safe to call from several views at the same time:
     /// later callers await the in-flight load. After a failure the next call retries.
