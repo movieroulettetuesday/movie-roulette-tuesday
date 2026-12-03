@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1D01B5ED0D6DB323A65CEB20 /* TVHolidayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C759A1273C4D4CCC31B861 /* TVHolidayTests.swift */; };
 		A11TVB01 /* CatalogEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11TVF01 /* CatalogEntities.swift */; };
 		A11TVB02 /* ContentIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11TVF02 /* ContentIntents.swift */; };
 		A11TVB03 /* IntentActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11TVF03 /* IntentActions.swift */; };
@@ -245,6 +246,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C6C759A1273C4D4CCC31B861 /* TVHolidayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TVHolidayTests.swift"; sourceTree = "<group>"; };
 		A11TVF01 /* CatalogEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogEntities.swift; sourceTree = "<group>"; };
 		A11TVF02 /* ContentIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentIntents.swift; sourceTree = "<group>"; };
 		A11TVF03 /* IntentActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentActions.swift; sourceTree = "<group>"; };
@@ -803,6 +805,7 @@
 		A11TVT00000000000000000A /* MovieRouletteTuesdayTVTests */ = {
 			isa = PBXGroup;
 			children = (
+				C6C759A1273C4D4CCC31B861 /* TVHolidayTests.swift */,
 				A11TVT000000000000000001 /* TVIntentsTests.swift */,
 			);
 			path = MovieRouletteTuesdayTVTests;
@@ -1389,6 +1392,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1D01B5ED0D6DB323A65CEB20 /* TVHolidayTests.swift in Sources */,
 				A11TVT000000000000000009 /* TVIntentsTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

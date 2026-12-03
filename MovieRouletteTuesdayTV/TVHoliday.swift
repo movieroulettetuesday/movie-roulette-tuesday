@@ -118,6 +118,15 @@ struct HolidaySkin: Equatable {
     }
 }
 
+/// A token that restarts the holiday animations. A pausable TimelineView can stay paused after
+/// a trip to the background (the 1.1.1 freeze), so every return to the foreground bumps
+/// `resumeCount`, which the snow and wheel lights use as their `.id`. Apple TV has no Low Power
+/// Mode, so unlike iOS `HolidayMotion` there is no power flag to re-read.
+struct HolidayMotion: Equatable {
+    private(set) var resumeCount = 0
+    mutating func resume() { resumeCount += 1 }
+}
+
 /// String of lights around the wheel rim. Static layer: it doesn't rotate with the face.
 struct HolidayWheelLights: View {
     let animate: Bool
