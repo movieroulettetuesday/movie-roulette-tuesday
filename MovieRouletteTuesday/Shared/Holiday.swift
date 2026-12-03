@@ -133,6 +133,19 @@ struct HolidaySkin: Equatable {
     }
 }
 
+/// Low Power Mode as the holiday skin last saw it, plus a token that restarts the animations.
+/// The system doesn't post the power-state notification to a suspended app, so a flip while we were
+/// in the background left `lowPower` stale (true) and the TimelineViews paused for good (1.1.1 freeze).
+/// Every return to the foreground re-reads the flag and bumps `resumeCount` (used as the views' `.id`).
+struct HolidayMotion: Equatable {
+    var lowPower: Bool
+    private(set) var resumeCount = 0
+    mutating func resume(lowPowerNow: Bool) {
+        lowPower = lowPowerNow
+        resumeCount += 1
+    }
+}
+
 /// String of lights around the wheel rim. Static layer: it doesn't rotate with the face.
 struct HolidayWheelLights: View {
     let animate: Bool
