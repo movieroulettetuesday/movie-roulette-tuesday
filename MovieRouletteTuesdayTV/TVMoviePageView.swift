@@ -140,20 +140,6 @@ struct TVMoviePageView: View {
             } else {
                 ForEach(rows, id: \.kind) { r in
                     HStack(alignment: .center, spacing: 18) {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(r.kind.title)
-                                .font(.system(size: 24, weight: .semibold))
-                                .foregroundStyle(theme.text)
-                            if let badge = r.badge {
-                                Text(badge)
-                                    .font(.system(size: 18, weight: .bold))
-                                    .foregroundStyle(r.kind == .yours ? DS.onPrimary : theme.text)
-                                    .padding(.horizontal, 10).padding(.vertical, 3)
-                                    .background(Capsule().fill(r.kind == .yours ? DS.primaryStrong : theme.cardAlt))
-                                    .accessibilityIdentifier("tv.movie.badge.\(r.kind.rawValue)")
-                            }
-                        }
-                        .frame(width: 190, alignment: .leading)
                         ForEach(rowTiles(r), id: \.id) { provider in
                             if opens(r.kind) && firstKind[provider.id] == r.kind {
                                 TVProviderButton(provider: provider, movie: movie, side: 92) { launch in
@@ -167,7 +153,24 @@ struct TVMoviePageView: View {
                                 TVProviderStaticTile(provider: provider, movie: movie, side: 92)
                             }
                         }
+                        // Label trails the tiles so the first tile stays at the left edge, above
+                        // star 1 (Down from the initial focus reaches the rating card).
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(r.kind.title)
+                                .font(.system(size: 24, weight: .semibold))
+                                .foregroundStyle(theme.text)
+                            if let badge = r.badge {
+                                Text(badge)
+                                    .font(.system(size: 18, weight: .bold))
+                                    .foregroundStyle(r.kind == .yours ? DS.onPrimary : theme.text)
+                                    .padding(.horizontal, 10).padding(.vertical, 3)
+                                    .background(Capsule().fill(r.kind == .yours ? DS.primaryStrong : theme.cardAlt))
+                                    .accessibilityIdentifier("tv.movie.badge.\(r.kind.rawValue)")
+                            }
+                        }
+                        .frame(width: 230, alignment: .leading)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("tv.movie.row.\(r.kind.rawValue)")
                 }
