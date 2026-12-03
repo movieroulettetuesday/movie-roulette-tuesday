@@ -13,6 +13,7 @@ struct TVRootView: View {
         case episode(String)
         case movie(String, breadcrumb: String)
         case settings
+        case personalization
     }
 
     let roulette: RouletteViewModel
@@ -222,7 +223,11 @@ struct TVRootView: View {
                     .task { await roulette.load() }
             }
         case .settings:
-            TVSettingsView(onSuggest: { showsSuggest = true }, onBack: pop)
+            TVSettingsView(onSuggest: { showsSuggest = true },
+                           onPersonalization: { pages.append(.personalization) },
+                           onBack: pop)
+        case .personalization:
+            TVPersonalizationView(catalog: roulette.catalog, onBack: pop)
         }
     }
 
@@ -285,6 +290,7 @@ struct TVRootView: View {
         if let index = args.firstIndex(of: "-MRTOpenEpisode"), args.indices.contains(index + 1) {
             return [.episode(args[index + 1])]
         }
+        if args.contains("-MRTOpenPersonalization") { return [.settings, .personalization] }
         return []
     }
 }
