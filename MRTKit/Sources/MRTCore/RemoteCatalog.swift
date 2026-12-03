@@ -50,15 +50,6 @@ public enum CatalogValidator {
     }
 }
 
-/// Wraps any source and rejects catalogs that fail `CatalogValidator`.
-public struct ValidatingCatalogSource<Base: MovieCatalogSource>: MovieCatalogSource {
-    public let base: Base
-    public init(_ base: Base) { self.base = base }
-    public func loadCatalog() async throws -> MovieCatalog {
-        try CatalogValidator.validate(await base.loadCatalog())
-    }
-}
-
 // MARK: - On-device cache
 
 /// The last good remote `movies.json`, stored as the raw bytes that passed

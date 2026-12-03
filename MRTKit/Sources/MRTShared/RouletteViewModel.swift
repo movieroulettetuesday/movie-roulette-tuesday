@@ -10,13 +10,21 @@ public struct RouletteSideEffects: Sendable {
     public var catalogUpdated: @MainActor @Sendable () -> Void
     /// A spin landed and was recorded in the history.
     public var spinRecorded: @MainActor @Sendable (_ movie: Movie, _ category: RouletteCategory, _ date: Date) -> Void
+    /// The reveal sheet is showing a fresh pick (taste model: a possible kept spin).
+    public var spinRevealed: @MainActor @Sendable (_ movieId: String, _ date: Date) -> Void
+    /// "Spin again" from the reveal: the pending pick is not kept.
+    public var spinRespun: @MainActor @Sendable () -> Void
 
     public init(
         catalogUpdated: @escaping @MainActor @Sendable () -> Void = {},
-        spinRecorded: @escaping @MainActor @Sendable (_ movie: Movie, _ category: RouletteCategory, _ date: Date) -> Void = { _, _, _ in }
+        spinRecorded: @escaping @MainActor @Sendable (_ movie: Movie, _ category: RouletteCategory, _ date: Date) -> Void = { _, _, _ in },
+        spinRevealed: @escaping @MainActor @Sendable (_ movieId: String, _ date: Date) -> Void = { _, _ in },
+        spinRespun: @escaping @MainActor @Sendable () -> Void = {}
     ) {
         self.catalogUpdated = catalogUpdated
         self.spinRecorded = spinRecorded
+        self.spinRevealed = spinRevealed
+        self.spinRespun = spinRespun
     }
 
     /// No side effects (previews, tests, tvOS).
@@ -118,6 +126,10 @@ public final class RouletteViewModel {
     @ObservationIgnored private var cancelRequested = false
     /// The single pending automatic re-spin (never more than one).
     @ObservationIgnored private var forcedRespinTask: Task<Void, Never>?
+    /// A Siri spin waiting until the wheel is idle and the catalog is loaded.
+    @ObservationIgnored private var queuedHandoff: PendingSpin?
+    /// The Siri spin currently animating. Finish uses it instead of rolling again.
+    @ObservationIgnored private var activeHandoff: PendingSpin?
     /// DEBUG stress runs: very short spins (unless `stressRealTiming`), no forced-respin pause.
     @ObservationIgnored private var stressMode = false
     /// DEBUG stress runs with the real, full-length clip-timed spins.
@@ -161,10 +173,6 @@ public final class RouletteViewModel {
 
     /// In-flight catalog load, shared so ContentView and RouletteView never load twice.
     @ObservationIgnored private var catalogLoadTask: Task<Void, Never>?
-    /// A Siri spin waiting until the wheel is idle and the catalog is loaded.
-    @ObservationIgnored private var queuedHandoff: PendingSpin?
-    /// The Siri spin currently animating. Finish uses it instead of rolling again.
-    @ObservationIgnored private var activeHandoff: PendingSpin?
 
     /// Loads the catalog once. Safe to call from several views at the same time:
     /// later callers await the in-flight load. After a failure the next call retries.
@@ -466,6 +474,8 @@ public final class RouletteViewModel {
 
     /// Called from the reveal sheet: dismiss, then spin once the sheet is gone.
     public func spinAgain() {
+        // Port decision 2: a re-spun pick is not kept.
+        sideEffects.spinRespun()
         spinAgainRequested = true
         reveal = nil
     }
@@ -578,7 +588,30 @@ public final class RouletteViewModel {
             isJackpot: isJackpot
         )
         revealCount += 1
+        sideEffects.spinRevealed(movie.id, result.timestamp)
     }
+
+    /// DEBUG-only: present the reveal sheet for a catalog movie without spinning
+    /// (UI tests). No history is written.
+    #if DEBUG
+    @discardableResult
+    public func installDebugReveal(movieId: String, jackpot: Bool = false) -> Bool {
+        guard let catalog, let movie = catalog.movie(withId: movieId) else { return false }
+        let category = movie.categories.compactMap { catalog.category(withId: $0) }.first
+            ?? catalog.categories.first
+        guard let category else { return false }
+        if jackpot { notice = "Infamous Jackpot!" }
+        reveal = Reveal(
+            id: UUID(),
+            movie: movie,
+            category: category,
+            spinCount: max(1, history.stats.spinCount(forMovie: movie.id)),
+            isJackpot: jackpot
+        )
+        revealCount += 1
+        return true
+    }
+    #endif
 
     private func canAnimate(_ handoff: PendingSpin) -> Bool {
         guard let catalog,

@@ -22,8 +22,26 @@ struct TVMoviePageView: View {
     @State private var savedNote: String?
 
     private var theme: TVTheme { TVTheme(scheme: scheme) }
+    private var posterHex: String {
+        movie.categories.lazy.compactMap { catalog?.category(withId: $0)?.displayHex }.first ?? "#26343A"
+    }
+    @AppStorage(MyServices.storageKey) private var myServicesRaw = ""
+    /// 1.2 Where to Watch rows (shared rule with iOS/Android): On Your Services, Free, Stream, then
+    /// Rent or Buy, one tile per brand, with badges. No prices.
+    private var built: WhereToWatchRows {
+        WhereToWatchRows(movie: movie, services: MyServices(serialized: myServicesRaw), offerLinks: catalog?.offerLinks ?? [:])
+    }
+    private func rowTiles(_ r: WhereToWatchRows.Row) -> [StreamingInfo.Provider] {
+        Array(StreamingCatalog.collapsingParamountPlusDuplicates(r.tiles.map(\.provider)).prefix(6))
+    }
+    /// Rows whose tiles open the provider app. Apple TV can't show web pages, so a Stream row
+    /// (a service you don't have) opens the app to subscribe instead of the official offer page.
+    /// Rent or Buy has no link (shared rule).
+    private func opens(_ kind: WhereToWatchRows.Kind) -> Bool { kind != .rentOrBuy }
+    /// Focusable tiles in row order (the movie page's first focus).
     private var providers: [StreamingInfo.Provider] {
-        TVProviderLaunching.tiles(for: movie, includeRentals: true, limit: 6)
+        var seen = Set<Int>()
+        return built.rows.filter { opens($0.kind) }.flatMap(rowTiles).filter { seen.insert($0.id).inserted }
     }
     private var episode: PodcastEpisode? {
         movie.episodeIds.compactMap { episodesByGUID[$0] }.first
@@ -37,6 +55,10 @@ struct TVMoviePageView: View {
         VStack(alignment: .leading, spacing: 18) {
             TVBackHeader(title: breadcrumb, action: onBack)
             HStack(alignment: .top, spacing: 56) {
+                // 1.2 posters: TMDB art when the catalog has posterPath, else the fallback tile.
+                MoviePoster(movie: movie, colorHex: posterHex, width: 260)
+                    .dsHeroShadow()
+                    .accessibilityIdentifier("tv.movie.poster")
                 leftColumn
                 rightColumn
                     .frame(width: 520)
@@ -102,35 +124,66 @@ struct TVMoviePageView: View {
     }
 
     private var whereToWatch: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Where to watch")
+        let display = WhereToWatchDisplay(movie: movie)
+        let rows = built.rows
+        let firstKind = Dictionary(rows.filter { opens($0.kind) }.flatMap { r in rowTiles(r).map { ($0.id, r.kind) } },
+                                   uniquingKeysWith: { a, _ in a })
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("Where to watch · \(display.region)")
                 .font(.system(size: 30, weight: .semibold))
                 .foregroundStyle(theme.secondary)
-            if providers.isEmpty {
+            if display.showsEmptyMessage || rows.isEmpty {
                 Text(WhereToWatchDisplay.emptyMessage)
                     .font(.system(size: 28))
                     .foregroundStyle(theme.secondary)
                     .accessibilityIdentifier("tv.movie.streamingEmpty")
             } else {
-                HStack(spacing: 18) {
-                    ForEach(providers, id: \.id) { provider in
-                        TVProviderButton(provider: provider, movie: movie, side: 118) { launch in
-                            providerNote = launch.hint
-                            TVOpen.first(of: launch.urls, with: openURL, failure: "Couldn’t open \(launch.appName).") {
-                                providerNote = $0
+                ForEach(rows, id: \.kind) { r in
+                    HStack(alignment: .center, spacing: 18) {
+                        ForEach(rowTiles(r), id: \.id) { provider in
+                            if opens(r.kind) && firstKind[provider.id] == r.kind {
+                                TVProviderButton(provider: provider, movie: movie, side: 92) { launch in
+                                    providerNote = launch.hint
+                                    TVOpen.first(of: launch.urls, with: openURL, failure: "Couldn’t open \(launch.appName).") {
+                                        providerNote = $0
+                                    }
+                                }
+                                .focused($providerFocus, equals: provider.id)
+                            } else {
+                                TVProviderStaticTile(provider: provider, movie: movie, side: 92)
                             }
                         }
-                        .focused($providerFocus, equals: provider.id)
+                        // Label trails the tiles so the first tile stays at the left edge, above
+                        // star 1 (Down from the initial focus reaches the rating card).
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(r.kind.title)
+                                .font(.system(size: 24, weight: .semibold))
+                                .foregroundStyle(theme.text)
+                            if let badge = r.badge {
+                                Text(badge)
+                                    .font(.system(size: 18, weight: .bold))
+                                    .foregroundStyle(r.kind == .yours ? DS.onPrimary : theme.text)
+                                    .padding(.horizontal, 10).padding(.vertical, 3)
+                                    .background(Capsule().fill(r.kind == .yours ? DS.primaryStrong : theme.cardAlt))
+                                    .accessibilityIdentifier("tv.movie.badge.\(r.kind.rawValue)")
+                            }
+                        }
+                        .frame(width: 230, alignment: .leading)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("tv.movie.row.\(r.kind.rawValue)")
                 }
                 .focusSection()
-                Text(providerCaption)
-                    .font(.system(size: 26, weight: .medium))
+                Text([providerCaption, display.footer, built.staleAsOf.map { "Badges as of \($0)" }]
+                        .compactMap { $0 }.joined(separator: " · "))
+                    .font(.system(size: 22, weight: .medium))
                     .foregroundStyle(theme.secondary)
+                    .lineLimit(2)
                     .accessibilityIdentifier("tv.movie.providerHint")
             }
         }
-        .padding(.top, 8)
+        .padding(.top, 4)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.movie.whereToWatch")
         .onChange(of: providerFocus) { _, id in

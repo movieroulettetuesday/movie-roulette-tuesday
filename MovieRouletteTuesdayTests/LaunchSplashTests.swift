@@ -1,6 +1,7 @@
 import XCTest
 @testable import MovieRouletteTuesday
-import MRTCore
+@testable import MRTCore
+import MRTShared
 
 /// The storyboard badge and the SwiftUI cover's first frame must agree exactly,
 /// and the curves must start at the launch frame and end at the real screen.

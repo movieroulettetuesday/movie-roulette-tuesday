@@ -218,3 +218,27 @@ struct TVProviderButton: View {
         .accessibilityIdentifier("tv.provider.\(provider.id)")
     }
 }
+
+/// The same provider tile with no action (a Rent or Buy row: the shared rule gives it no link).
+struct TVProviderStaticTile: View {
+    let provider: StreamingInfo.Provider
+    let movie: Movie
+    var side: CGFloat = 92
+
+    var body: some View {
+        let launch = TVProviderLaunching.launch(for: provider, movie: movie)
+        Text(launch.shortName)
+            .font(.system(size: launch.shortName.count > 8 ? 18 : 22, weight: .heavy))
+            .foregroundStyle(launch.foreground)
+            .multilineTextAlignment(.center)
+            .minimumScaleFactor(0.6)
+            .lineLimit(2)
+            .padding(6)
+            .frame(width: side, height: side)
+            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(launch.background))
+            .opacity(0.85)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(launch.appName)
+            .accessibilityIdentifier("tv.provider.static.\(provider.id)")
+    }
+}

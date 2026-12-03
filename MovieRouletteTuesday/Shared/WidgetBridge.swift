@@ -44,13 +44,16 @@ enum WidgetBridge {
 }
 
 extension RouletteSideEffects {
-    /// The iOS app's Roulette hooks: keep the widget's snapshot and timelines current.
-    static var widgetBridge: RouletteSideEffects {
+    /// The iOS app's Roulette hooks: keep the widget's snapshot and timelines
+    /// current, and feed kept spins to the taste model.
+    static var iOSApp: RouletteSideEffects {
         RouletteSideEffects(
             catalogUpdated: { WidgetBridge.catalogUpdated() },
             spinRecorded: { movie, category, date in
                 WidgetBridge.publishSpin(movie: movie, category: category, at: date)
-            }
+            },
+            spinRevealed: { movieId, date in TasteStore.shared.spinRevealed(movieId: movieId, at: date) },
+            spinRespun: { TasteStore.shared.spinRespun() }
         )
     }
 }

@@ -27,6 +27,7 @@ struct TVRouletteView: View {
     @State private var providerNote: String?
     @AppStorage(HolidaySettings.theme) private var holidayThemeOn = true
     @State private var holidayInSeason = false
+    @State private var motion = HolidayMotion()
     private var holidaySkin: HolidaySkin {
         HolidaySkin.resolve(inSeason: holidayInSeason, themeOn: holidayThemeOn, reduceMotion: reduceMotion)
     }
@@ -45,6 +46,7 @@ struct TVRouletteView: View {
             TVBackground()
             if holidaySkin.active {
                 HolidaySnow(animate: holidaySkin.animate)
+                    .id(motion.resumeCount)
                     .frame(height: 420)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                     .ignoresSafeArea()
@@ -78,7 +80,11 @@ struct TVRouletteView: View {
         .onPlayPauseCommand(perform: primaryAction)
         // Re-check on each foreground: the skin turns itself off on Jan 2.
         .onChange(of: scenePhase, initial: true) { _, phase in
-            if phase == .active { holidayInSeason = HolidaySeason.isActiveNow }
+            if phase == .active {
+                // A TimelineView can stay paused after a background trip: rebuild the animations.
+                motion.resume()
+                holidayInSeason = HolidaySeason.isActiveNow
+            }
         }
         .onExitCommand(perform: exitAction)
         .onChange(of: model.reveal) { _, reveal in
@@ -312,7 +318,7 @@ struct TVRouletteView: View {
         return ZStack(alignment: .top) {
             TVSpinningWheel(model: model)
                 .overlay {
-                    if holidaySkin.active { HolidayWheelLights(animate: holidaySkin.animate) }
+                    if holidaySkin.active { HolidayWheelLights(animate: holidaySkin.animate).id(motion.resumeCount) }
                 }
                 .frame(width: diameter, height: diameter)
                 .padding(.top, pointer.height * 0.5)

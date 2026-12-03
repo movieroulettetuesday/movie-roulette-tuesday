@@ -18,7 +18,7 @@ struct MovieRouletteTuesdayApp: App {
         #if DEBUG
         UITestRatingSeed.applyIfRequested()
         #endif
-        _personal = State(initialValue: PersonalRatingsStore())
+        _personal = State(initialValue: PersonalRatingsStore.shared)
         let history = SpinHistoryStore.shared
         UNUserNotificationCenter.current().delegate = NotificationRouter.shared
         _episodes = State(initialValue: EpisodeStore())
@@ -28,7 +28,7 @@ struct MovieRouletteTuesdayApp: App {
             catalogSource: AppCatalog.localSource(),
             catalogRefresher: AppCatalog.refresher(),
             history: history,
-            sideEffects: .widgetBridge,
+            sideEffects: .iOSApp,
             listenerAverages: { [weak community] in community?.listenerAverages ?? [:] }
         ))
         #if DEBUG

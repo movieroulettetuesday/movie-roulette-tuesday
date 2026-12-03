@@ -1,0 +1,103 @@
+import Foundation
+import Observation
+import MRTCore
+import MRTShared
+
+/// App-side owner of `TasteLocalState` (UserDefaults JSON) and the For you shelf inputs.
+/// Ranking runs on device from the shared taste model; nothing is sent anywhere.
+@MainActor
+@Observable
+final class TasteStore {
+    private(set) var local: TasteLocalState
+    @ObservationIgnored private var tracker = KeptSpinTracker()
+    private let defaults: UserDefaults?
+
+    /// Pass `nil` for an in-memory store (previews, UI tests).
+    init(defaults: UserDefaults? = .standard) {
+        self.defaults = defaults
+        if let data = defaults?.data(forKey: TasteLocalState.storageKey),
+           let s = try? JSONDecoder().decode(TasteLocalState.self, from: data) {
+            local = s
+        } else {
+            local = TasteLocalState()
+        }
+    }
+
+    static let shared = TasteStore(defaults: ProcessInfo.processInfo.arguments.contains("-MRTUITest") ? nil : .standard)
+
+    /// UI tests and debug launches (any `-MRT…` hook) skip onboarding unless `-MRTOnboarding` asks for it.
+    static var onboardingAllowed: Bool {
+        let args = ProcessInfo.processInfo.arguments
+        return args.contains("-MRTOnboarding") || !args.contains { $0.hasPrefix("-MRT") }
+    }
+
+    func edit(_ body: (inout TasteLocalState) -> Void) {
+        var s = local
+        body(&s)
+        guard s != local else { return }
+        local = s
+        if let data = try? JSONEncoder().encode(s) { defaults?.set(data, forKey: TasteLocalState.storageKey) }
+    }
+
+    /// Port decision 3, called once the stores have loaded on launch.
+    func markExistingUserIfUnset(ratings: PersonalRatings, spinCount: Int, services: MyServices) {
+        edit { $0.markExistingUserIfUnset(ratings: ratings, spinCount: spinCount, services: services) }
+    }
+
+    func isNotForMe(_ id: String) -> Bool { local.notForMe.contains(id) }
+    func toggleNotForMe(_ id: String) { edit { $0.toggleNotForMe(id) } }
+
+    // MARK: Kept spins (port decision 2)
+
+    func spinRevealed(movieId: String, at date: Date = Date()) {
+        commitPending()
+        tracker.revealed(movieId: movieId, day: TasteInputs.dayNumber(date))
+    }
+    func spinRespun() { tracker.respun() }
+    /// Leaving the wheel (or a fresh spin) keeps the pending pick.
+    func commitPending() {
+        guard let kept = tracker.keep() else { return }
+        edit {
+            $0.keptSpins.append(kept)
+            if $0.keptSpins.count > TasteInputs.maxKeptSpins { $0.keptSpins.removeFirst($0.keptSpins.count - TasteInputs.maxKeptSpins) }
+        }
+    }
+
+    // MARK: Shelf
+
+    struct Shelf: Equatable {
+        var forYou: [TasteRanked] = []
+        var anchorId: String?
+        var related: [String] = []
+    }
+
+    @ObservationIgnored private var cacheKey: String?
+    @ObservationIgnored private var cached = Shelf()
+
+    func shelf(catalog: MovieCatalog, ratings: PersonalRatings, recentSpins: [SpinResult], services: MyServices,
+               now: Date = Date()) -> Shelf {
+        let day = TasteInputs.dayNumber(now)
+        let key = "\(catalog.movies.count)|\(ratings.entries.count)|\(ratings.entries.values.map(\.updatedAt).max()?.timeIntervalSince1970 ?? 0)|\(recentSpins.last?.id.uuidString ?? "")|\(services.ids.sorted())|\(local.hashKey)|\(day)"
+        if key == cacheKey { return cached }
+        let tc = TasteInputs.catalog(catalog)
+        let st = TasteInputs.state(local: local, ratings: ratings, recentSpins: recentSpins,
+                                   serviceNames: TasteInputs.serviceNames(services, catalog: catalog), now: now)
+        var shelf = Shelf(forYou: TasteModel.rank(tc, st, nowDay: day))
+        if let a = TasteModel.becauseYouLikedAnchor(tc, st, nowDay: day) {
+            let rel = TasteModel.related(tc, st, movieId: a, nowDay: day)
+            if rel.showRow {
+                shelf.anchorId = a
+                shelf.related = rel.items.compactMap(\.movieId)
+            }
+        }
+        cacheKey = key
+        cached = shelf
+        return shelf
+    }
+}
+
+private extension TasteLocalState {
+    var hashKey: String {
+        (try? String(decoding: JSONEncoder().encode(self), as: UTF8.self)) ?? ""
+    }
+}

@@ -9,8 +9,12 @@ struct MoviesView: View {
     /// Feed store, for show artwork and for loading an episode opened from a
     /// movie page before the feed has arrived.
     var episodeStore: EpisodeStore? = nil
+    /// Search text and NL chips (shared with Episodes for the list switch).
+    @Bindable var nlSearch: NLSearchModel
     /// Set by a deep link (`mrt://movie/<id>`); consumed once the catalog is loaded.
     var pendingMovieID: Binding<String?> = .constant(nil)
+    /// Selects the other tab when a question names it.
+    var switchTab: (NLSearch.List) -> Void = { _ in }
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -23,6 +27,10 @@ struct MoviesView: View {
     /// Episodes pushed in the split view's detail column, tagged with the movie
     /// they belong to: selecting another movie starts a fresh detail stack.
     @State private var detailStack = DetailStack()
+    /// Last natural-language handoff this list has reset for.
+    @State private var handledNLReset = 0
+    /// iPhone only: activate the search after a handoff so the moved query shows.
+    @State private var revealMovedQuery = false
 
     private struct DetailStack: Equatable {
         var movieID: String?
@@ -30,7 +38,9 @@ struct MoviesView: View {
     }
 
     private var showArtworkURL: URL? { episodeStore?.showArtworkURL }
-    @State private var query = ""
+    private var query: String { nlSearch.movies.query }
+    /// Active NL parse for the current text; nil means keyword search.
+    private var nlFilter: NLSearchFilter? { isSearching ? nlSearch.movies.filter : nil }
     @State private var showsSuggest = false
     @State private var categoryFilter: String? = nil  // category id
     @State private var sort: MovieSort = .title
@@ -40,6 +50,12 @@ struct MoviesView: View {
     private var myServices: MyServices { MyServices(serialized: myServicesRaw) }
     private var hasStreamingData: Bool { catalog?.movies.contains { $0.streaming != nil } ?? false }
     @Environment(PersonalRatingsStore.self) private var personal
+    @State private var taste = TasteStore.shared
+    /// "Not for Me" Undo toast (mockup not-for-me.png).
+    @State private var notForMeUndo: String?
+    @State private var showsPersonalize = false
+    /// Rate after watching (1.2): the movie just marked watched from For You.
+    @State private var rateAfter: String?
 
     enum MovieSort: String, CaseIterable, Identifiable {
         case title, yearNewest, yearOldest, spins, availableFirst
@@ -68,13 +84,21 @@ struct MoviesView: View {
         if onMyServices {
             list = StreamingCatalog.filter(list, services: services)
         }
-        if !query.isEmpty {
-            let q = query.lowercased()
-            list = list.filter {
-                $0.title.lowercased().contains(q)
-                || $0.genre.lowercased().contains(q)
-                || ($0.episodeTitle?.lowercased().contains(q) ?? false)
-            }
+        // Shared 1.1 matcher (same as Siri and the Episodes list).
+        var ranks: [String: CatalogSearch.Rank] = [:]
+        if let nlFilter {
+            // A parsed question: hard filters AND the toolbar above, CatalogSearch
+            // only for title / S#E# (never with an empty query).
+            let result = NLSearch.apply(
+                nlFilter, toMovies: list, catalog: catalog, ratings: personal.ratings,
+                services: services, episodesByGUID: episodesByGUID
+            )
+            list = result.movies
+            ranks = result.ranks
+        } else if isSearching {
+            let hits = CatalogSearch.movies(list, matching: query, catalog: catalog, episodesByGUID: episodesByGUID)
+            ranks = Dictionary(hits.map { ($0.movie.id, $0.rank) }, uniquingKeysWith: { first, _ in first })
+            list = hits.map(\.movie)
         }
         switch sort {
         case .title: list.sort { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
@@ -91,10 +115,32 @@ struct MoviesView: View {
             list.sort { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
             list = StreamingCatalog.availableFirst(list, services: services)
         }
+        if !ranks.isEmpty {
+            // Best match first (title, then episode, year, genre or category,
+            // then provider); the chosen sort orders movies within a rank.
+            list = list.enumerated().sorted { lhs, rhs in
+                let left = ranks[lhs.element.id] ?? .provider
+                let right = ranks[rhs.element.id] ?? .provider
+                if left != right { return left < right }
+                return lhs.offset < rhs.offset
+            }.map(\.element)
+        }
         return list
     }
 
+    private var isSearching: Bool { !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
     private var isRegular: Bool { horizontalSizeClass == .regular }
+
+    private func consumeNLReset() {
+        let token = nlSearch.movies.resetToken
+        guard token != handledNLReset else { return }
+        handledNLReset = token
+        revealMovedQuery = !isRegular
+        selectedMovieID = nil
+        detailStack = DetailStack()
+        path = []
+    }
 
     var body: some View {
         Group {
@@ -127,6 +173,9 @@ struct MoviesView: View {
                     sidebarContent
                         .navigationDestination(for: MoviesRoute.self) { destination(for: $0) }
                 }
+                // A handoff rebuilds the stack so it opens at its root, even when
+                // the pop happened while this tab was off screen.
+                .id(handledNLReset)
             }
         }
         .onChange(of: isRegular) { _, regular in
@@ -146,6 +195,9 @@ struct MoviesView: View {
         .onChange(of: pendingMovieID.wrappedValue) { _, _ in consumePendingLink() }
         .onChange(of: catalog?.movies.count) { _, _ in consumePendingLink() }
         .onAppear { consumePendingLink() }
+        // A question handed off from Episodes: open the list at its root.
+        .onAppear { consumeNLReset() }
+        .onChange(of: nlSearch.movies.resetToken) { _, _ in consumeNLReset() }
     }
 
     private var sidebarContent: some View {
@@ -159,7 +211,24 @@ struct MoviesView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .cleanProListScreen()
         .navigationTitle("Movies")
-        .searchable(text: $query, prompt: "Title, genre, episode")
+        .searchable(text: $nlSearch.movies.query, isPresented: $nlSearch.movies.searchPresented, prompt: Text("Title, year, S4E39, service"))
+        // iPhone: after a handoff the field would sit collapsed under the large
+        // title, hiding the moved query. Activate the search once the rebuilt
+        // stack is on screen. iPad's sidebar field is always visible; unchanged.
+        .task(id: handledNLReset) {
+            guard revealMovedQuery else { return }
+            revealMovedQuery = false
+            try? await Task.sleep(for: .milliseconds(300))
+            nlSearch.movies.searchPresented = true
+        }
+        .task(id: nlSearch.movies.query) {
+            nlSearch.queryChanged(.movies, titles: catalog?.movies.map(\.title) ?? [])
+            guard nlSearch.isEnabled, isSearching else { return }
+            try? await Task.sleep(for: NLSearchModel.debounce)
+            guard !Task.isCancelled else { return }
+            await nlSearch.parse(.movies, catalog: catalog, switchTab: switchTab)
+        }
+        .onAppear { nlSearch.prewarm() }
         .toolbar { toolbar }
         .sheet(isPresented: $showsSuggest) {
             SuggestMovieSheet(categories: catalog?.categories ?? [])
@@ -215,18 +284,35 @@ struct MoviesView: View {
 
     @ViewBuilder
     private var list: some View {
+        // One filter + search + sort pass per update, shared by the rows and
+        // the empty-state overlay (it used to run up to four times).
+        let rows = filtered
         ScrollViewReader { proxy in
             Group {
                 if isRegular {
-                    List(selection: $selectedMovieID) { streamingChips; suggestSection; listSection }
+                    List(selection: $selectedMovieID) { nlChips; streamingChips; forYouSection; suggestSection; listSection(rows) }
                 } else {
-                    List { streamingChips; suggestSection; listSection }
+                    List { nlChips; streamingChips; forYouSection; suggestSection; listSection(rows) }
                 }
             }
-            .overlay { emptyOverlay }
+            .overlay { emptyOverlay(isEmpty: catalog != nil && rows.isEmpty) }
+            .safeAreaInset(edge: .bottom) { notForMeToast }
+            .sheet(item: Binding(get: { rateAfter.flatMap { catalog?.movie(withId: $0) } }, set: { if $0 == nil { rateAfter = nil } })) { movie in
+                RateAfterWatchingSheet(movie: movie) { personal.setHalfStars($0, for: movie.id) }
+            }
             #if DEBUG
             .task { await DebugScroll.runIfRequested(proxy: proxy, ids: { filtered.map(\.id) }) }
             #endif
+        }
+    }
+
+    /// Removable chips from a parsed question (NL search), above the service chips.
+    @ViewBuilder
+    private var nlChips: some View {
+        if nlFilter != nil {
+            NLSearchChipsSection(chips: nlSearch.chips(.movies, catalog: catalog)) { field in
+                nlSearch.removeChip(field, from: .movies, catalog: catalog)
+            }
         }
     }
 
@@ -279,19 +365,106 @@ struct MoviesView: View {
         .accessibilityAddTraits(on ? .isSelected : [])
     }
 
+    /// 1.2 For you shelf: only on the plain list (no search, filter or question).
+    @ViewBuilder
+    private var forYouSection: some View {
+        if let catalog, !isSearching, nlFilter == nil, categoryFilter == nil, listFilter == .all, !onMyServices {
+            if TasteStore.onboardingAllowed && TasteInputs.showsOnboardingCard(taste.local) {
+                personalizeCard
+            }
+            ForYouShelf(
+                catalog: catalog,
+                shelf: taste.shelf(catalog: catalog, ratings: personal.ratings, recentSpins: history.results, services: myServices),
+                ratings: personal.ratings,
+                episodesByGUID: episodesByGUID,
+                open: openFromShelf,
+                toggleWatchlist: { id in
+                    personal.setStatus(personal.status(for: id) == .wantToWatch ? nil : .wantToWatch, for: id)
+                },
+                toggleWatched: { id in
+                    let old = personal.status(for: id)
+                    let new: WatchStatus? = old == .watched ? nil : .watched
+                    if RateAfterWatching.shouldPrompt(from: old, to: new, halfStars: personal.halfStars(for: id)) { rateAfter = id }
+                    personal.setStatus(new, for: id)
+                },
+                notForMe: { id in
+                    if !taste.isNotForMe(id) { taste.toggleNotForMe(id) }
+                    if AppSettings.bool(AppSettings.haptics) { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+                    withAnimation(DS.spring) { notForMeUndo = id }
+                }
+            )
+        }
+    }
+
+    /// Existing users: a dismissible card that opens onboarding steps 1 and 2 (never interrupts).
+    private var personalizeCard: some View {
+        Section {
+            VStack(alignment: .leading, spacing: DS.Space.s) {
+                Text("Personalize for Me").font(.headline)
+                Text("Pick 3 movies you love and where you watch, and For You tunes to you. It stays on this device.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                HStack {
+                    Button("Personalize") { showsPersonalize = true }
+                        .dsPrimaryButton()
+                        .accessibilityIdentifier("personalize-card-open")
+                    Button("Not Now") { taste.edit { $0.onboardingDismissed = true } }
+                        .dsSecondaryButton()
+                        .accessibilityIdentifier("personalize-card-dismiss")
+                }
+            }
+            .padding(.vertical, DS.Space.xs)
+        }
+        .sheet(isPresented: $showsPersonalize) {
+            OnboardingFlow(catalog: catalog, startAtPicks: true) { _ in showsPersonalize = false }
+        }
+    }
+
+    private func openFromShelf(_ id: String) {
+        if isRegular {
+            selectedMovieID = id
+            detailStack = DetailStack(movieID: id)
+        } else {
+            path.append(.movie(id))
+        }
+    }
+
+    @ViewBuilder
+    private var notForMeToast: some View {
+        if let id = notForMeUndo {
+            HStack {
+                Text("Hidden. You won’t see \(Text(catalog?.movie(withId: id)?.title ?? "it").bold()) again.")
+                    .font(.subheadline)
+                Spacer()
+                Button("Undo") {
+                    taste.toggleNotForMe(id)
+                    withAnimation(DS.spring) { notForMeUndo = nil }
+                }
+                .font(.subheadline.weight(.semibold))
+                .accessibilityIdentifier("notforme-undo")
+            }
+            .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.m)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous))
+            .padding(.horizontal, DS.Space.l)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .task(id: id) {
+                try? await Task.sleep(for: .seconds(4))
+                if notForMeUndo == id { withAnimation(DS.spring) { notForMeUndo = nil } }
+            }
+        }
+    }
+
     /// "Suggest a movie" entry (approved v4 mockup). Hidden while searching or
     /// filtering so results stay on top.
     @ViewBuilder
     private var suggestSection: some View {
-        if query.isEmpty && categoryFilter == nil && listFilter == .all && !onMyServices {
+        if !isSearching && categoryFilter == nil && listFilter == .all && !onMyServices {
             Section {
                 SuggestMovieRow { showsSuggest = true }
             }
         }
     }
 
-    private var listSection: some View {
-        let rows = filtered
+    private func listSection(_ rows: [Movie]) -> some View {
         let stats = self.stats
         return Section {
             ForEach(rows) { movie in
@@ -307,31 +480,36 @@ struct MoviesView: View {
                 )
                 // Value-based: selects in the split view (String selection),
                 // pushes a route in the stack.
-                if isRegular {
-                    NavigationLink(value: movie.id) { row }
-                } else {
-                    NavigationLink(value: MoviesRoute.movie(movie.id)) { row }
+                Group {
+                    if isRegular {
+                        NavigationLink(value: movie.id) { row }
+                    } else {
+                        NavigationLink(value: MoviesRoute.movie(movie.id)) { row }
+                    }
                 }
+                .accessibilityIdentifier("movie-row-\(movie.id)")
             }
         } footer: {
                 let total = catalog?.movies.count ?? 0
                 Text(listFilter == .all
                      ? "\(rows.count) of \(total) movies"
                      : "\(rows.count) of \(total) movies · \(listFilter.label)")
+                .accessibilityIdentifier("movies-count")
         }
     }
 
     @ViewBuilder
-    private var emptyOverlay: some View {
-            if catalog != nil, filtered.isEmpty, !query.isEmpty {
+    private func emptyOverlay(isEmpty: Bool) -> some View {
+            if isEmpty, isSearching {
                 ContentUnavailableView.search(text: query)
-            } else if catalog != nil, filtered.isEmpty, listFilter == .all {
+                    .accessibilityIdentifier("movies-search-empty")
+            } else if isEmpty, listFilter == .all {
                 ContentUnavailableView(
                     "No Matches",
                     systemImage: "film",
                     description: Text("Try a different category or service filter.")
                 )
-            } else if catalog != nil, filtered.isEmpty, listFilter != .all {
+            } else if isEmpty, listFilter != .all {
                 ContentUnavailableView {
                     Label(emptyTitle, systemImage: emptySymbol)
                 } description: {
@@ -554,7 +732,11 @@ struct LinkedEpisodeView: View {
 }
 
 #Preview {
-    MoviesView(catalog: nil, history: SpinHistoryStore(fileStore: nil))
+    MoviesView(
+        catalog: nil,
+        history: SpinHistoryStore(fileStore: nil),
+        nlSearch: NLSearchModel(availability: { .unavailable }, makeParser: { nil })
+    )
         .environment(PersonalRatingsStore(fileStore: nil))
         .environment(SpinHistoryStore(fileStore: nil))
         .environment(CommunityService.preview())

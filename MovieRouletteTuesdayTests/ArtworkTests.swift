@@ -1,6 +1,7 @@
 import XCTest
 @testable import MovieRouletteTuesday
-import MRTCore
+@testable import MRTCore
+import MRTShared
 
 final class ArtworkTests: XCTestCase {
     private let showArt = URL(string: "https://storage.buzzsprout.com/0ivqancdb8l9ww2mlieeag1x8bdr?.jpg")!

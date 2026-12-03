@@ -1,6 +1,6 @@
 import XCTest
 @testable import MovieRouletteTuesday
-import MRTCore
+@testable import MRTCore
 import MRTShared
 
 /// The spin is timed to Walter's recording: speed follows the click rate,

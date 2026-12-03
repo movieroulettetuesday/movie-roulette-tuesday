@@ -28,10 +28,19 @@ struct MoviePageView: View {
     private var show: ShowInfo { catalog?.showInfo ?? .mrt }
     private var myRating: Int? { personal.halfStars(for: movie.id) }
 
+    /// Rate after watching (1.2): an inline "How was it?" line until a rating is set.
+    @State private var ratePrompt = false
+
     private var statusBinding: Binding<WatchStatus?> {
         Binding(
             get: { personal.status(for: movie.id) },
-            set: { personal.setStatus($0, for: movie.id) }
+            set: { new in
+                let old = personal.status(for: movie.id)
+                if RateAfterWatching.shouldPrompt(from: old, to: new, halfStars: personal.halfStars(for: movie.id)) {
+                    ratePrompt = true
+                }
+                personal.setStatus(new, for: movie.id)
+            }
         )
     }
 
@@ -42,7 +51,7 @@ struct MoviePageView: View {
 
                 episodesSection
 
-                WhereToWatchSection(movie: movie)
+                WhereToWatchSection(movie: movie, offerLinks: catalog?.offerLinks ?? [:])
 
                 yourTake
 
@@ -82,6 +91,8 @@ struct MoviePageView: View {
         }
         .navigationTitle(movie.title)
         .navigationBarTitleDisplayMode(.inline)
+        .catalogEntity(.movie, id: movie.id, title: movie.title)
+        .accessibilityIdentifier("movie-page")
     }
 
     /// Blurred artwork wash behind the header. Decoded at 40 pt (about 120 px),
@@ -135,6 +146,12 @@ struct MoviePageView: View {
                 ? "Saved on this device and shared anonymously with other listeners."
                 : "Saved on this device."
         ) {
+            if ratePrompt && myRating == nil {
+                Label("How was it? Rate it to tune For You.", systemImage: "star.bubble")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(DS.primary)
+                    .accessibilityIdentifier("rate-after-prompt")
+            }
             HStack {
                 Text("Your rating")
                 Spacer()
@@ -188,6 +205,7 @@ struct MoviePageView: View {
                     .font(.largeTitle.bold())
                     .multilineTextAlignment(.center)
                     .textSelection(.enabled)
+                    .accessibilityIdentifier("movie-page-title")
                 Text(verbatim: catalog?.subtitle(for: movie) ?? "\(movie.year) · \(movie.genre)")
                     .font(.headline)
                     .foregroundStyle(.secondary)
@@ -271,6 +289,8 @@ struct MoviePageView: View {
 /// does not try another URL.
 struct WhereToWatchSection: View {
     let movie: Movie
+    /// Official provider pages from the catalog (1.2). Empty: provider names only, no Offer links.
+    var offerLinks: [String: String] = [:]
     @AppStorage(MyServices.storageKey) private var myServicesRaw = ""
     @Environment(\.openURL) private var openURL
 
@@ -278,16 +298,15 @@ struct WhereToWatchSection: View {
     private var display: WhereToWatchDisplay { WhereToWatchDisplay(movie: movie) }
 
     var body: some View {
-        let streaming = movie.streaming ?? StreamingInfo()
-        CleanProSection("Where to Watch · \(display.region)", footer: display.footer) {
+        let built = WhereToWatchRows(movie: movie, services: services, offerLinks: offerLinks)
+        let footer = [display.footer, built.staleAsOf.map { "Badges as of \($0)" }].compactMap { $0 }.joined(separator: " · ")
+        CleanProSection("Where to Watch · \(display.region)", footer: footer.isEmpty ? nil : footer) {
             if display.showsEmptyMessage {
                 Text(WhereToWatchDisplay.emptyMessage)
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier("streaming-empty")
             } else {
-                row("Stream", streaming.stream, id: "stream")
-                row("Free", streaming.free, id: "free")
-                row("Rent or buy", StreamingCatalog.rentOrBuy(streaming), id: "rent-buy")
+                ForEach(built.rows, id: \.kind) { r in row(r) }
             }
             if let link = display.link {
                 Link(destination: link) {
@@ -303,51 +322,70 @@ struct WhereToWatchSection: View {
         .accessibilityIdentifier("where-to-watch")
     }
 
+    /// Row ids kept from 1.1 for UI tests: stream / free / rent-buy, plus "yours".
+    private func rowID(_ kind: WhereToWatchRows.Kind) -> String {
+        switch kind {
+        case .yours: return "yours"
+        case .free: return "free"
+        case .stream: return "stream"
+        case .rentOrBuy: return "rent-buy"
+        }
+    }
+
     @ViewBuilder
-    private func row(_ title: String, _ providers: [StreamingInfo.Provider], id: String) -> some View {
-        let shown = StreamingCatalog.collapsingParamountPlusDuplicates(providers)
-        if !shown.isEmpty {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    Text(title).font(.body.weight(.semibold))
-                    Spacer()
-                    // Any Paramount+ tier the user saved still marks the row,
-                    // even though the row shows a single Paramount+ logo.
-                    if providers.contains(where: { services.contains($0.id) }) {
-                        Text("Your service")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 10).padding(.vertical, 4)
-                            .background(Brand.tealDark, in: Capsule())
-                    }
+    private func row(_ r: WhereToWatchRows.Row) -> some View {
+        let id = rowID(r.kind)
+        let shown = StreamingCatalog.collapsingParamountPlusDuplicates(r.tiles.map(\.provider))
+        let offers = Dictionary(r.tiles.compactMap { t in t.offerURL.map { (t.provider.id, $0) } }, uniquingKeysWith: { a, _ in a })
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(r.kind.title).font(.body.weight(.semibold))
+                Spacer()
+                if let badge = r.badge {
+                    Text(badge)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(r.kind == .yours ? Color.white : Color.primary)
+                        .padding(.horizontal, 10).padding(.vertical, 4)
+                        .background(r.kind == .yours ? AnyShapeStyle(Brand.tealDark) : AnyShapeStyle(.thinMaterial), in: Capsule())
+                        .accessibilityIdentifier("streaming-badge-\(id)")
                 }
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(alignment: .top, spacing: 12) {
-                        ForEach(shown, id: \.id) { p in
-                            providerChip(p, row: id)
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(shown, id: \.id) { p in
+                        VStack(spacing: 2) {
+                            // Shared rule (Android matches): your services and Free open the provider
+                            // ("Watch on X"); Stream rows link only the official offer page; Rent or Buy has no link.
+                            providerChip(p, row: id, opens: r.kind.opensProvider)
+                            if r.kind == .stream, let url = offers[p.id] {
+                                Link("Offer", destination: url)
+                                    .font(.caption2.weight(.semibold))
+                                    .accessibilityLabel("\(p.name) offer page")
+                                    .accessibilityIdentifier("streaming-offer-\(p.id)")
+                            }
                         }
                     }
                 }
             }
-            .accessibilityIdentifier("streaming-\(id)")
         }
+        .accessibilityIdentifier("streaming-\(id)")
     }
 
     /// Logo and name. A tappable chip when we have somewhere to send it;
     /// otherwise the same tile, with no action.
     @ViewBuilder
-    private func providerChip(_ provider: StreamingInfo.Provider, row: String) -> some View {
+    private func providerChip(_ provider: StreamingInfo.Provider, row: String, opens: Bool) -> some View {
         let destination = ProviderLaunching.destination(for: provider, movie: movie)
         let tile = VStack(spacing: 4) {
             ProviderLogo(provider: provider, size: 44)
-            Text(provider.name)
+            Text(TextNits.clean(provider.name))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
                 .multilineTextAlignment(.center)
                 .frame(width: 64)
         }
-        if destination.urls.isEmpty {
+        if !opens || destination.urls.isEmpty {
             tile.accessibilityElement(children: .combine)
         } else {
             Button {

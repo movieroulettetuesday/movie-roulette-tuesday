@@ -1,0 +1,1061 @@
+{
+ "_note": "PROPOSED v2. validate_why(text, ctx, bannedPatterns) -> {ok, rule}. bannedPatterns = ../wsiw/banned-phrases.json 'patterns' (case-insensitive). Rules run in this order and the first failure is reported: length, oneSentence, emoji, allCaps, bannedPhrase, money, provider, otherTitle, number. A rejected line is hidden; the fixed reasons always show.",
+ "version": 2,
+ "decisions": {
+  "onboardingExistingUsers": "card",
+  "rewatchDefault": false,
+  "includeOffCatalog": false
+ },
+ "constants": {
+  "HALF_LIFE_DAYS": 90.0,
+  "SMOOTHING_K": 1.0,
+  "COLD_START_SIGNALS": 3,
+  "W_TASTE": 1.5,
+  "W_AVAIL": 0.3,
+  "W_WATCHLIST": 0.5,
+  "W_RECENT": -0.5,
+  "W_PRIOR": 0.15,
+  "RECENT_SPIN_WINDOW": 10,
+  "REWATCH_MIN_HALF_STARS": 8,
+  "RELATED_LIMIT": 6,
+  "RELATED_MIN_ROW": 3,
+  "W_REL": 0.6,
+  "W_REL_TASTE": 0.4,
+  "TMDB_BOOST": 0.5,
+  "SPIN_FOR_ME_POOL": 12,
+  "EPISODE_LIMIT": 5,
+  "REMINDER_MIN_GAP_DAYS": 7,
+  "REMINDER_LEAD_DAYS": [
+   1,
+   4
+  ],
+  "STALE_AFTER_DAYS": 30,
+  "WHY_MAX_CHARS": 140
+ },
+ "fixture": {
+  "file": "fixture.json",
+  "sha256": "c06b38c72adfde901275ab5cca4d4af1f0d83211140ddf1ef476f0abbf74d3e1"
+ },
+ "bannedPhrases": {
+  "file": "../wsiw/banned-phrases.json",
+  "sha256": "d81bb59f17c4fe6b62d9efafa4b037d73508adf7f89330de48445ef7c4bd0082"
+ },
+ "cases": [
+  {
+   "name": "ok: mood line",
+   "input": {
+    "text": "A tense, slow-burn mystery with a chilling final act.",
+    "ctx": {
+     "movie": {
+      "title": "The Vanishing",
+      "year": 1988
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": true,
+    "rule": null
+   }
+  },
+  {
+   "name": "ok: names the anchor movie",
+   "input": {
+    "text": "Shares the cold, creeping dread of Deadly Games.",
+    "ctx": {
+     "movie": {
+      "title": "The Vanishing",
+      "year": 1988
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ],
+     "anchor": {
+      "title": "Deadly Games",
+      "year": 1989
+     }
+    }
+   },
+   "expected": {
+    "ok": true,
+    "rule": null
+   }
+  },
+  {
+   "name": "ok: decade of the movie",
+   "input": {
+    "text": "A grimy 1970s revenge story that never lets up.",
+    "ctx": {
+     "movie": {
+      "title": "Rolling Thunder",
+      "year": 1977
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": true,
+    "rule": null
+   }
+  },
+  {
+   "name": "ok: own year",
+   "input": {
+    "text": "A loud 1990 musical that winks at every teen-movie trope.",
+    "ctx": {
+     "movie": {
+      "title": "Cry-Baby",
+      "year": 1990
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": true,
+    "rule": null
+   }
+  },
+  {
+   "name": "length",
+   "input": {
+    "text": "A very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very long line.",
+    "ctx": {
+     "movie": {
+      "title": "The Vanishing",
+      "year": 1988
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": false,
+    "rule": "length"
+   }
+  },
+  {
+   "name": "two sentences",
+   "input": {
+    "text": "Dark and moody. It sticks with you.",
+    "ctx": {
+     "movie": {
+      "title": "The Vanishing",
+      "year": 1988
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": false,
+    "rule": "oneSentence"
+   }
+  },
+  {
+   "name": "emoji",
+   "input": {
+    "text": "Pure chaos from start to finish 🎬",
+    "ctx": {
+     "movie": {
+      "title": "The Unbearable Weight of Massive Talent",
+      "year": 2022
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": false,
+    "rule": "emoji"
+   }
+  },
+  {
+   "name": "all caps",
+   "input": {
+    "text": "An INSANE ride from start to finish.",
+    "ctx": {
+     "movie": {
+      "title": "The Unbearable Weight of Massive Talent",
+      "year": 2022
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": false,
+    "rule": "allCaps"
+   }
+  },
+  {
+   "name": "banned: rated (mockup v1 copy)",
+   "input": {
+    "text": "Another slow-burn Horror pick from the same era as the ones you rated highest.",
+    "ctx": {
+     "movie": {
+      "title": "The Vanishing",
+      "year": 1988
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ],
+     "anchor": {
+      "title": "Deadly Games",
+      "year": 1989
+     }
+    }
+   },
+   "expected": {
+    "ok": false,
+    "rule": "bannedPhrase"
+   }
+  },
+  {
+   "name": "banned: streaming",
+   "input": {
+    "text": "Streaming tonight and perfect for families.",
+    "ctx": {
+     "movie": {
+      "title": "Guillermo del Toro’s Pinocchio",
+      "year": 2022
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": false,
+    "rule": "bannedPhrase"
+   }
+  },
+  {
+   "name": "banned: favourite",
+   "input": {
+    "text": "A favourite for anyone who loves a dance floor.",
+    "ctx": {
+     "movie": {
+      "title": "Saturday Night Fever",
+      "year": 1977
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": false,
+    "rule": "bannedPhrase"
+   }
+  },
+  {
+   "name": "money: rental",
+   "input": {
+    "text": "Worth the rental for the dentist scene alone.",
+    "ctx": {
+     "movie": {
+      "title": "Marathon Man",
+      "year": 1976
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": false,
+    "rule": "money"
+   }
+  },
+  {
+   "name": "provider name",
+   "input": {
+    "text": "Perfect for a Philo night in.",
+    "ctx": {
+     "movie": {
+      "title": "The Banshees of Inisherin",
+      "year": 2022
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": false,
+    "rule": "provider"
+   }
+  },
+  {
+   "name": "other catalog title",
+   "input": {
+    "text": "Like Marathon Man, but stranger and colder.",
+    "ctx": {
+     "movie": {
+      "title": "The Vanishing",
+      "year": 1988
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": false,
+    "rule": "otherTitle"
+   }
+  },
+  {
+   "name": "number not allowed",
+   "input": {
+    "text": "One of 3 Dutch thrillers the show loves.",
+    "ctx": {
+     "movie": {
+      "title": "The Vanishing",
+      "year": 1988
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": false,
+    "rule": "number"
+   }
+  },
+  {
+   "name": "wrong decade",
+   "input": {
+    "text": "A 1980s revenge story that never lets up.",
+    "ctx": {
+     "movie": {
+      "title": "Rolling Thunder",
+      "year": 1977
+     },
+     "catalogTitles": [
+      "The Unbearable Weight of Massive Talent",
+      "Guillermo del Toro’s Pinocchio",
+      "Deadly Games",
+      "Shimmer Lake",
+      "Time After Time",
+      "Rolling Thunder",
+      "The Banshees of Inisherin",
+      "Marathon Man",
+      "The Vanishing",
+      "Saturday Night Fever",
+      "Thirteen Lives",
+      "Nocturnal Animals",
+      "The Whale",
+      "Cry-Baby"
+     ],
+     "providers": [
+      "Amazon MX Player",
+      "Amazon Prime Video",
+      "Amazon Prime Video Free with Ads",
+      "Amazon Prime Video with Ads",
+      "Amazon Video",
+      "Apple TV Store",
+      "Criterion Channel",
+      "FXNow",
+      "Fandango At Home",
+      "Fawesome",
+      "FlixFling",
+      "Google Play Movies",
+      "Hoopla",
+      "Hulu",
+      "Kanopy",
+      "MGM Plus",
+      "MGM Plus Roku Premium Channel",
+      "MGM+ Amazon Channel",
+      "MovieSphere+ Amazon Channel",
+      "Netflix",
+      "Netflix Standard with Ads",
+      "Philo",
+      "Plex",
+      "Spectrum On Demand",
+      "Tubi TV",
+      "YouTube",
+      "YouTube Free",
+      "YouTube TV",
+      "fuboTV"
+     ]
+    }
+   },
+   "expected": {
+    "ok": false,
+    "rule": "number"
+   }
+  }
+ ]
+}

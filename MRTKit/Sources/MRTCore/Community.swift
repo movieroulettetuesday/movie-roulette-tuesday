@@ -409,7 +409,6 @@ public actor InMemoryCommunityStore: CommunityStore {
 
     public func setCurrentUser(_ user: String?) { currentUser = user }
     public var voteRecordNames: [String] { votes.keys.sorted() }
-    public var ratingRecordNames: [String] { ratings.keys.sorted() }
 
     /// Seed data for previews (other listeners).
     public func seedVotes(pollId: String, options: [String]) {

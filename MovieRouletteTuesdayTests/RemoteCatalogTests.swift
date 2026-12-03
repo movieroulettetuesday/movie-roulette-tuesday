@@ -1,6 +1,7 @@
 import XCTest
 @testable import MovieRouletteTuesday
-import MRTCore
+@testable import MRTCore
+import MRTShared
 #if canImport(FoundationNetworking)
 import FoundationNetworking
 #endif

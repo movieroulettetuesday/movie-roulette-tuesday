@@ -49,7 +49,7 @@ struct MovieRouletteTuesdayTVApp: App {
             catalogSource: AppCatalog.localSource(),
             catalogRefresher: AppCatalog.refresher(),
             history: history,
-            sideEffects: .none,
+            sideEffects: .tvApp,
             listenerAverages: { [weak community] in community?.listenerAverages ?? [:] }
         ))
         // Intents must write the same UserDefaults history and ratings the UI shows.
@@ -82,5 +82,15 @@ struct MovieRouletteTuesdayTVApp: App {
                 .environment(community)
                 .environment(roulette.history)
         }
+    }
+}
+
+extension RouletteSideEffects {
+    /// Apple TV hooks: no widget; kept spins feed the on-device taste model (For You).
+    static var tvApp: RouletteSideEffects {
+        RouletteSideEffects(
+            spinRevealed: { movieId, date in TasteStore.shared.spinRevealed(movieId: movieId, at: date) },
+            spinRespun: { TasteStore.shared.spinRespun() }
+        )
     }
 }

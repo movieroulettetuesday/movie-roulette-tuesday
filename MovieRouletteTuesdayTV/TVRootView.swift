@@ -13,6 +13,7 @@ struct TVRootView: View {
         case episode(String)
         case movie(String, breadcrumb: String)
         case settings
+        case personalization
     }
 
     let roulette: RouletteViewModel
@@ -24,6 +25,7 @@ struct TVRootView: View {
     @State private var showsSuggest: Bool
     /// Search text, kept here so it survives opening a result and coming back.
     @State private var searchQuery = ""
+    @State private var taste = TasteStore.shared
 
     init(roulette: RouletteViewModel, episodes: EpisodeStore) {
         self.roulette = roulette
@@ -47,6 +49,15 @@ struct TVRootView: View {
                 tabs
             }
         }
+        // 1.2 onboarding: new installs only, once, after the catalog loads (UI tests opt in with -MRTOnboarding).
+        .fullScreenCover(isPresented: Binding(
+            get: { TasteStore.onboardingAllowed && TasteInputs.showsOnboardingSheet(taste.local) && roulette.catalog != nil },
+            set: { if !$0 { taste.edit { s in if !s.onboarded { s.onboardingDismissed = true } } } }
+        )) {
+            TVOnboardingView(catalog: roulette.catalog) { showForYou in
+                if showForYou { tab = .movies }
+            }
+        }
         .onOpenURL(perform: open)
         .onChange(of: AppRouter.shared.pendingURL) { _, url in
             if let url { open(url) }
@@ -54,6 +65,12 @@ struct TVRootView: View {
         .task {
             if let url = AppRouter.shared.pendingURL { open(url) }
             await roulette.load()
+            // Port decision 3 (same as iOS): set once on the first 1.2 launch, never recomputed.
+            TasteStore.shared.markExistingUserIfUnset(
+                ratings: PersonalRatingsStore.shared.ratings,
+                spinCount: roulette.history.totalSpins,
+                services: MyServices(serialized: UserDefaults.standard.string(forKey: MyServices.storageKey) ?? "")
+            )
             await roulette.refreshRemoteCatalog()
             await episodes.load()
             await community.refreshAccountStatus()
@@ -65,7 +82,9 @@ struct TVRootView: View {
             Task { await community.refreshAllListenerRatings(movieIds: ids) }
             publishShelf()
         }
-        .onChange(of: tab) { _, new in
+        .onChange(of: tab) { old, new in
+            // Leaving the wheel keeps the pending pick (port decision 2).
+            if old == .roulette { TasteStore.shared.commitPending() }
             if new == .episodes { episodes.markViewed() }
         }
         .onChange(of: episodes.episodes.count) { _, _ in
@@ -214,7 +233,11 @@ struct TVRootView: View {
                     .task { await roulette.load() }
             }
         case .settings:
-            TVSettingsView(onSuggest: { showsSuggest = true }, onBack: pop)
+            TVSettingsView(onSuggest: { showsSuggest = true },
+                           onPersonalization: { pages.append(.personalization) },
+                           onBack: pop)
+        case .personalization:
+            TVPersonalizationView(catalog: roulette.catalog, onBack: pop)
         }
     }
 
@@ -277,6 +300,7 @@ struct TVRootView: View {
         if let index = args.firstIndex(of: "-MRTOpenEpisode"), args.indices.contains(index + 1) {
             return [.episode(args[index + 1])]
         }
+        if args.contains("-MRTOpenPersonalization") { return [.settings, .personalization] }
         return []
     }
 }

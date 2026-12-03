@@ -2,7 +2,7 @@ import XCTest
 import SwiftUI
 import UIKit
 @testable import MovieRouletteTuesday
-import MRTCore
+@testable import MRTCore
 import MRTShared
 
 /// Infamous Jackpot reveal title (1.0.1, option C): the gold banner is the navigation

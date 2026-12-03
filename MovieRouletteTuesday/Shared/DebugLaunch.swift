@@ -42,6 +42,15 @@ enum DebugLaunch {
     /// `-MRTShowRules`: opens the House Rules sheet on launch (screenshots).
     static var showsRules: Bool { ProcessInfo.processInfo.arguments.contains("-MRTShowRules") }
 
+    /// `-MRTRevealMovie <id>`: presents the wheel reveal sheet for that catalog
+    /// movie after the catalog loads (UI tests of long titles at large text).
+    /// Original case kept.
+    static var revealMovieID: String? {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-MRTRevealMovie"), args.indices.contains(i + 1) else { return nil }
+        return args[i + 1]
+    }
+
     /// `-MRTHubPressed`: draws the hub spin button in its pressed state (screenshots).
     static var hubPressed: Bool { ProcessInfo.processInfo.arguments.contains("-MRTHubPressed") }
 
@@ -51,6 +60,90 @@ enum DebugLaunch {
     static var splashHold: Double { value(for: "-MRTSplashHold").flatMap(Double.init) ?? 0 }
     static var splashReduceMotion: Bool { ProcessInfo.processInfo.arguments.contains("-MRTSplashReduceMotion") }
     static var noSplash: Bool { ProcessInfo.processInfo.arguments.contains("-MRTNoSplash") }
+
+    /// `-MRTSuggestionGate available|unavailable|notReady` forces the step-2
+    /// availability gate so UI tests don't need Apple Intelligence.
+    static var suggestionStatus: SuggestionModelStatus? {
+        switch value(for: "-MRTSuggestionGate") {
+        case "available": return .available
+        case "unavailable": return .unavailable
+        case "notready": return .temporarilyUnavailable
+        default: return nil
+        }
+    }
+
+    /// `-MRTNLSearchGate available|unavailable|notready` forces the NL search
+    /// availability gate so UI tests don't need Apple Intelligence.
+    static var nlSearchStatus: SuggestionModelStatus? {
+        switch value(for: "-MRTNLSearchGate") {
+        case "available": return .available
+        case "unavailable": return .unavailable
+        case "notready": return .temporarilyUnavailable
+        default: return nil
+        }
+    }
+
+    /// `MRT_NL_STUBS` in the launch environment: a JSON object mapping a
+    /// question to its parsed filter (shared-schema keys). Stands in for the
+    /// on-device model in UI tests; an unknown question parses to nothing.
+    static var nlSearchStub: StubNLSearchParser? {
+        guard let json = ProcessInfo.processInfo.environment["MRT_NL_STUBS"], !json.isEmpty,
+              let table = try? JSONDecoder().decode([String: NLSearchFilter].self, from: Data(json.utf8))
+        else { return nil }
+        return StubNLSearchParser(table)
+    }
+
+    /// UI-test stand-in for the on-device model (no Apple Intelligence needed).
+    /// `MRT_SUGGESTION_MOVIE <id>` (or `-MRTSuggestionMovie <id>`) puts that
+    /// movie first in the list and answers pick 1; `MRT_SUGGESTION_VIBE` is the
+    /// vibe it answers (default "cult"). `MRT_SUGGESTION_FORCE timeout|invalid`
+    /// makes it never answer in time, or answer a number outside the list, so
+    /// the app's own pick shows. The facts always come from the app's real lists.
+    /// `MRT_SUGGESTION_TIMEOUT_MS <ms>` replaces the 2.5 s cap for that launch, so
+    /// a UI test can hold the loading card (with `timeout`) long enough to check it.
+    static var suggestionStubbed: Bool {
+        let env = ProcessInfo.processInfo.environment
+        return env["MRT_SUGGESTION_MOVIE"].map { !$0.isEmpty } == true
+            || env["MRT_SUGGESTION_FORCE"].map { !$0.isEmpty } == true
+            || ProcessInfo.processInfo.arguments.contains("-MRTSuggestionMovie")
+    }
+
+    @MainActor
+    static func suggestionStub(rows: [PickMovie]) -> DebugSuggestionStub? {
+        guard suggestionStubbed else { return nil }
+        let env = ProcessInfo.processInfo.environment
+        let args = ProcessInfo.processInfo.arguments
+        let id = env["MRT_SUGGESTION_MOVIE"].flatMap { $0.isEmpty ? nil : $0 }
+            ?? argumentValue(for: "-MRTSuggestionMovie", in: args, joiningUntilNextFlag: false)
+        let vibe = env["MRT_SUGGESTION_VIBE"].flatMap { $0.isEmpty ? nil : $0 } ?? PickVibe.cult.rawValue
+        let force = env["MRT_SUGGESTION_FORCE"].flatMap { $0.isEmpty ? nil : $0.lowercased() }
+        if let ms = env["MRT_SUGGESTION_TIMEOUT_MS"].flatMap(Int.init), ms > 0 {
+            SuggestionGenerator.timeout = .milliseconds(ms)
+        }
+        return DebugSuggestionStub(movie: id.flatMap { id in rows.first { $0.id == id } }, vibe: vibe, force: force)
+    }
+
+    /// Raw (not lowercased) launch-argument value. When `joiningUntilNextFlag`
+    /// is true, consecutive tokens up to the next `-` flag are joined — XCTest
+    /// has been seen to split a why-string on spaces and apostrophes.
+    private static func argumentValue(for flag: String, in args: [String], joiningUntilNextFlag: Bool) -> String? {
+        guard let i = args.firstIndex(of: flag), args.indices.contains(i + 1) else { return nil }
+        if !joiningUntilNextFlag { return args[i + 1] }
+        var parts: [String] = []
+        var index = i + 1
+        while index < args.endIndex {
+            let token = args[index]
+            if token.hasPrefix("-"), !token.hasPrefix("- "), token.count > 1,
+               token.dropFirst().first?.isLetter == true,
+               token != "-" {
+                break
+            }
+            parts.append(token)
+            index += 1
+        }
+        let joined = parts.joined(separator: " ").trimmingCharacters(in: .whitespaces)
+        return joined.isEmpty ? nil : joined
+    }
 
     static func applyRequestedOrientation() {
         let mask: UIInterfaceOrientationMask
@@ -147,6 +240,31 @@ enum UITestRatingSeed {
             index = args.index(after: index)
         }
         return out
+    }
+}
+#endif
+
+#if DEBUG
+struct DebugSuggestionStub: SuggestionResponding {
+    var movie: PickMovie?
+    var vibe: String
+    var force: String?
+
+    func candidates(from list: [PickMovie]) -> [PickMovie] {
+        guard let movie else { return list }
+        return Array(([movie] + list.filter { $0.id != movie.id }).prefix(PickCandidates.cap))
+    }
+
+    func pick(prompt: String) async throws -> RawPick {
+        switch force {
+        case "timeout":
+            try await Task.sleep(for: .seconds(30))
+            return RawPick(pick: 1, vibe: vibe)
+        case "invalid":
+            return RawPick(pick: 99, vibe: vibe)
+        default:
+            return RawPick(pick: 1, vibe: vibe)
+        }
     }
 }
 #endif

@@ -6,6 +6,7 @@ import MRTShared
 /// Spin sound, Apple Podcasts, Spotify, and Suggest. Appearance follows the system.
 struct TVSettingsView: View {
     var onSuggest: () -> Void
+    var onPersonalization: () -> Void = {}
     var onBack: () -> Void
 
     @AppStorage(AppSettings.tickSound) private var tickSound = true
@@ -24,7 +25,7 @@ struct TVSettingsView: View {
             HStack(alignment: .top, spacing: 72) {
                 brand
                     .frame(width: 420)
-                form
+                ScrollView { form.padding(.vertical, 12) }
             }
             Spacer(minLength: 0)
             Text("MENU Back to Stats")
@@ -103,6 +104,18 @@ struct TVSettingsView: View {
             Text("Lights and snow on the wheel, Dec 1 to Jan 1.")
                 .font(.system(size: 26))
                 .foregroundStyle(theme.secondary)
+            sectionLabel("FOR YOU")
+            Button(action: onPersonalization) {
+                HStack {
+                    Text("Personalization")
+                        .font(.system(size: 36, weight: .semibold))
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 22, weight: .bold))
+                }
+            }
+            .buttonStyle(TVRowButtonStyle())
+            .accessibilityIdentifier("tv.settings.personalization")
             sectionLabel("FOLLOW THE SHOW")
             linkRow("Apple Podcasts", symbol: "apple.logo", tint: Color(hex: "#9B4DE0"), url: PodcastLinks.appleShow(show: show), id: "tv.settings.apple")
             linkRow("Spotify", symbol: "waveform", tint: Color(hex: "#1DB954"), url: PodcastLinks.spotifyShow(show: show), id: "tv.settings.spotify")
@@ -127,6 +140,27 @@ struct TVSettingsView: View {
                     .font(.system(size: 26))
                     .foregroundStyle(.orange)
             }
+            sectionLabel("CREDITS")
+            // TMDB attribution (TMDB API terms): posters and streaming availability.
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 16) {
+                    Text("TMDB")
+                        .font(.system(size: 26, weight: .heavy, design: .rounded))
+                        .foregroundStyle(LinearGradient(colors: [Color(hex: "#90CEA1"), Color(hex: "#01B4E4")],
+                                                        startPoint: .leading, endPoint: .trailing))
+                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .background(Color(hex: "#0D253F"), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .accessibilityLabel("TMDB logo")
+                    Text("The Movie Database (TMDB)")
+                        .font(.system(size: 30, weight: .semibold))
+                        .foregroundStyle(theme.text)
+                }
+                Text(StreamingCatalog.tmdbNotice + " " + StreamingCatalog.attribution + ".")
+                    .font(.system(size: 24))
+                    .foregroundStyle(theme.secondary)
+                    .accessibilityIdentifier("tv.settings.tmdbNotice")
+            }
+            .accessibilityElement(children: .combine)
             Text("Appearance follows your Apple TV’s Light/Dark setting.")
                 .font(.system(size: 26))
                 .foregroundStyle(theme.secondary)
