@@ -38,6 +38,7 @@ struct TVMoviesView: View {
     @State private var taste = TasteStore.shared
     @State private var notForMeUndo: String?
     @State private var showsPersonalize = false
+    @State private var rateAfter: String?
     @AppStorage(MyServices.storageKey) private var myServicesRaw = ""
 
     private var theme: TVTheme { TVTheme(scheme: scheme) }
@@ -89,7 +90,10 @@ struct TVMoviesView: View {
                     personal.setStatus(personal.status(for: id) == .wantToWatch ? nil : .wantToWatch, for: id)
                 },
                 toggleWatched: { id in
-                    personal.setStatus(personal.status(for: id) == .watched ? nil : .watched, for: id)
+                    let old = personal.status(for: id)
+                    let new: WatchStatus? = old == .watched ? nil : .watched
+                    if RateAfterWatching.shouldPrompt(from: old, to: new, halfStars: personal.halfStars(for: id)) { rateAfter = id }
+                    personal.setStatus(new, for: id)
                 },
                 notForMe: { id in
                     if !taste.isNotForMe(id) { taste.toggleNotForMe(id) }
@@ -97,6 +101,12 @@ struct TVMoviesView: View {
                 }
             )
             .padding(.bottom, 12)
+            .sheet(item: Binding(get: { rateAfter.flatMap { catalog.movie(withId: $0) } },
+                                 set: { if $0 == nil { rateAfter = nil } })) { movie in
+                TVRateAfterWatchingView(movie: movie,
+                                        save: { personal.setHalfStars($0, for: movie.id) },
+                                        close: { rateAfter = nil })
+            }
         }
     }
 

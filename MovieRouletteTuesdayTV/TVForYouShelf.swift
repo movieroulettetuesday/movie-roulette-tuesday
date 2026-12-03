@@ -212,3 +212,48 @@ private struct TVWhyThisView: View {
 extension TasteRanked: @retroactive Identifiable {
     public var id: String { movieId }
 }
+
+/// "How was it?" after Mark Watched on an unrated movie (1.2 rate after watching, approved
+/// mockup rate-after-watching.png adapted to the remote): Select a star to save, or Not Now.
+/// Saved on this Apple TV only; it tunes For You.
+struct TVRateAfterWatchingView: View {
+    let movie: Movie
+    var save: (_ halfStars: Int) -> Void
+    var close: () -> Void
+
+    @Environment(\.colorScheme) private var scheme
+    @FocusState private var focused: Int?
+
+    var body: some View {
+        let theme = TVTheme(scheme: scheme)
+        VStack(spacing: 30) {
+            Text("How Was \(movie.title)?")
+                .font(.system(size: 56, weight: .bold))
+                .foregroundStyle(theme.text)
+                .multilineTextAlignment(.center)
+            Text("Your rating tunes For You. It stays on this Apple TV.")
+                .font(.system(size: 28))
+                .foregroundStyle(theme.secondary)
+            HStack(spacing: 18) {
+                ForEach(1...5, id: \.self) { star in
+                    Button { save(star * 2); close() } label: {
+                        Image(systemName: star <= (focused ?? 0) ? "star.fill" : "star")
+                            .font(.system(size: 64))
+                            .foregroundStyle(star <= (focused ?? 0) ? Brand.jackpotGold : theme.secondary)
+                            .frame(width: 96, height: 96)
+                    }
+                    .buttonStyle(TVPlainButtonStyle())
+                    .focused($focused, equals: star)
+                    .accessibilityLabel("\(star) \(star == 1 ? "star" : "stars")")
+                    .accessibilityIdentifier("tv.rateAfter.star.\(star)")
+                }
+            }
+            .focusSection()
+            Button("Not Now", action: close)
+                .accessibilityIdentifier("tv.rateAfter.notNow")
+        }
+        .padding(80)
+        .onExitCommand(perform: close)
+        .accessibilityIdentifier("tv.rateAfter")
+    }
+}
