@@ -3,12 +3,16 @@ import MRTCore
 import MRTShared
 
 /// Settings > Personalization (approved mockup not-for-me.png): the shared "Personalize for Me" switch,
-/// My Services, the Not for Me list with Show Again, and Reset My Taste (with a confirm).
+/// My Services, Import from Letterboxd (1.2 parity), the Not for Me list with Show Again, and Reset My
+/// Taste (with a confirm).
 struct PersonalizationView: View {
     var movies: [Movie]
     var categories: [RouletteCategory]
     @State private var taste = TasteStore.shared
     @State private var confirmsReset = false
+    @Environment(PersonalRatingsStore.self) private var personal
+    @State private var picksLetterboxd = false
+    @State private var letterboxdReport: LetterboxdReport?
 
     var body: some View {
         List {
@@ -25,6 +29,25 @@ struct PersonalizationView: View {
                 } label: {
                     Text("My Services")
                 }
+            }
+            Section {
+                Button { picksLetterboxd = true } label: {
+                    HStack {
+                        SettingsRowLabel("Import from Letterboxd", symbol: "square.and.arrow.down")
+                            .foregroundStyle(.primary)
+                        Spacer(minLength: DS.Space.s)
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                            .accessibilityHidden(true)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("settings-letterboxd-import")
+            } header: {
+                Text("Import")
+            } footer: {
+                Text("Your Letterboxd ratings, watched and watchlist fill in For You. Only movies on the show are added, and nothing you already set is changed.")
             }
             Section {
                 let hidden = taste.local.notForMe.compactMap { id in movies.first { $0.id == id } }
@@ -57,11 +80,25 @@ struct PersonalizationView: View {
             }
         }
         .navigationTitle("Personalization")
+        .fileImporter(isPresented: $picksLetterboxd, allowedContentTypes: LetterboxdImporter.contentTypes,
+                      allowsMultipleSelection: true) { result in
+            guard case .success(let urls) = result, !urls.isEmpty else { return }
+            importLetterboxd(LetterboxdCSV.texts(fromFiles: LetterboxdImporter.read(urls)))
+        }
+        .sheet(item: $letterboxdReport) { LetterboxdReportSheet(report: $0) }
+        #if DEBUG
+        .task { if let texts = DebugLaunch.letterboxdSample(movies) { importLetterboxd(texts) } }
+        #endif
         .confirmationDialog("Reset your taste?", isPresented: $confirmsReset, titleVisibility: .visible) {
             Button("Reset My Taste", role: .destructive) { taste.edit { $0.resetTaste() } }
         } message: {
             Text("This clears loved picks, kept spins and Not for Me. Your ratings, watchlist and spin history stay.")
         }
+    }
+
+    private func importLetterboxd(_ texts: [LetterboxdCSV.Kind: String]) {
+        let catalog = MovieCatalog(categories: categories, movies: movies)
+        letterboxdReport = LetterboxdImporter.run(texts: texts, catalog: catalog, personal: personal, taste: taste)
     }
 
     private func colorHex(_ movie: Movie) -> String {

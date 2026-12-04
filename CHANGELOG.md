@@ -24,6 +24,9 @@ Planned 1.2 ("guide me"), iPhone and iPad first. Nothing here is released yet.
 - Share with episode: sharing a spin now names the episode that covered the movie and links its public page (tracking parameters removed).
 - Data nits (shared with Android): one tile per brand in each Where to Watch row (one Prime tile), no double spaces in episode labels or provider names, and "Tap to spin" only until your first spin (after that the wheel shows where it last landed).
 - Rate after watching: marking an unrated movie watched asks how it was (a short sheet from For You, an inline line on the movie page). Ratings stay on this device and tune For You.
+- Rewatch Favorites (parity with Android): See All on the For You header opens the full For You page with New to Me (up to 40 picks) and Rewatch Favorites (movies you've watched and rated 4 stars or more, with your rating and where it streams, your services first; no prices). On iPad the page opens in the detail column.
+- If You Like This (parity with Android): up to 6 movies from the catalog on movie pages (after the ratings, before Categories) and episode pages (after Movie Discussed and the poll, before Listen), subtitle "Similar genre, era and themes". Shown with 1 or more matches; not repeated on an episode opened from a movie page.
+- Letterboxd import (parity with Android, iPhone and iPad only): Settings › Personalization › Import from Letterboxd reads the export ZIP or its ratings.csv, watched.csv and watchlist.csv on the device, adds only movies on the show, never changes what you already set or anything marked Not for Me, and shows what was added and what isn't on the show yet. Re-running adds nothing; nothing is sent.
 
 #### Changed
 
@@ -36,6 +39,13 @@ Planned 1.2 ("guide me"), iPhone and iPad first. Nothing here is released yet.
 #### Removed
 
 - Dead code: `ValidatingCatalogSource`, `ratingRecordNames`, `wheelRim`.
+
+### Apple TV
+
+#### Added
+
+- Rewatch Favorites: a See All button on the For You header opens the full For You page with New to Me and Rewatch Favorites, the same rules as iPhone, iPad and Android.
+- If You Like This: up to 6 movies on movie pages and episode pages, subtitle "Similar genre, era and themes", shown with 1 or more matches. The movie page now scrolls so the row fits below the ratings (focus moving Down scrolls it into view). Letterboxd import stays on iPhone and iPad.
 
 ## [1.1.1] - 2026-11-30
 

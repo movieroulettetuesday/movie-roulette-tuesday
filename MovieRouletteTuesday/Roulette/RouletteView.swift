@@ -469,7 +469,9 @@ struct RouletteView: View {
         let prompt = HolidayIconPrompt.next(inSeason: HolidaySeason.isActive(now), seasonYear: year,
                                             usingHolidayIcon: HolidayIcon.isInUse, themeOn: holidayThemeOn,
                                             offeredYear: holidayOfferedYear, revertAskedYear: holidayRevertAskedYear,
-                                            supportsIcons: HolidayIcon.isSupported)
+                                            supportsIcons: HolidayIcon.isSupported,
+                                            onboardingPending: HolidayIconPrompt.onboardingPending(
+                                                TasteStore.shared.local, onboardingAllowed: TasteStore.onboardingAllowed))
         switch prompt {
         case .offerHolidayIcon: holidayOfferedYear = year
         case .offerClassicIcon: holidayRevertAskedYear = year

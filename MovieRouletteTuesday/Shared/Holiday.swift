@@ -49,9 +49,12 @@ enum HolidayIconPrompt: Equatable {
     case offerHolidayIcon
     case offerClassicIcon
 
+    /// `onboardingPending`: first-launch onboarding hasn't been finished or skipped yet. Onboarding
+    /// always wins; the offer waits for a later foreground (an alert would dismiss the onboarding cover).
     static func next(inSeason: Bool, seasonYear: Int, usingHolidayIcon: Bool, themeOn: Bool,
-                     offeredYear: Int, revertAskedYear: Int, supportsIcons: Bool) -> HolidayIconPrompt? {
-        guard supportsIcons else { return nil }
+                     offeredYear: Int, revertAskedYear: Int, supportsIcons: Bool,
+                     onboardingPending: Bool = false) -> HolidayIconPrompt? {
+        guard supportsIcons, !onboardingPending else { return nil }
         if inSeason {
             guard themeOn, !usingHolidayIcon, offeredYear != seasonYear else { return nil }
             return .offerHolidayIcon
@@ -59,6 +62,12 @@ enum HolidayIconPrompt: Equatable {
         // After the season: ask once whether to go back to the classic icon.
         guard usingHolidayIcon, revertAskedYear != seasonYear else { return nil }
         return .offerClassicIcon
+    }
+
+    /// Onboarding may still be shown: not finished or skipped, and not (yet) known to be an existing
+    /// user. Includes the moment before `existingUser` is set on the first launch.
+    static func onboardingPending(_ local: TasteLocalState, onboardingAllowed: Bool) -> Bool {
+        onboardingAllowed && local.existingUser != true && !local.onboarded && !local.onboardingDismissed
     }
 }
 

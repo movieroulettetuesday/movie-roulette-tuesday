@@ -97,6 +97,8 @@ public enum MoviePageContext: Sendable, CaseIterable {
 public enum MoviesRoute: Hashable, Sendable {
     case movie(String)
     case episode(String)
+    /// The full For You page (1.2), opened from See All on the shelf.
+    case forYou
 
     public var movieID: String? {
         if case .movie(let id) = self { return id }

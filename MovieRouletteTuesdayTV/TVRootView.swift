@@ -14,6 +14,8 @@ struct TVRootView: View {
         case movie(String, breadcrumb: String)
         case settings
         case personalization
+        /// 1.2 parity: the full For You page (See All on the Movies shelf).
+        case forYou(rewatch: Bool)
     }
 
     let roulette: RouletteViewModel
@@ -167,7 +169,8 @@ struct TVRootView: View {
             episodesByGUID: episodes.episodesByGUID,
             showArtworkURL: episodes.showArtworkURL,
             onOpen: { openMovie($0, breadcrumb: "Movies") },
-            onRetry: { Task { await roulette.load() } }
+            onRetry: { Task { await roulette.load() } },
+            onSeeAll: { pages.append(.forYou(rewatch: false)) }
         )
     }
 
@@ -195,7 +198,10 @@ struct TVRootView: View {
                     catalog: roulette.catalog,
                     showArtworkURL: episodes.showArtworkURL,
                     showsNew: TVFormat.showsNewBadge(episode, in: episodes.episodes),
+                    // Skipped when this episode was opened from a movie page (same rule as iPhone).
+                    showsRelated: !openedFromMoviePage,
                     onOpenMovie: { openMovie($0, breadcrumb: "Episodes") },
+                    onOpenRelated: { openMovie($0, breadcrumb: episode.title) },
                     onBack: pop
                 )
             } else if case .failed(let message) = episodes.loadState, episodes.episodes.isEmpty {
@@ -218,6 +224,7 @@ struct TVRootView: View {
                     episodesByGUID: episodes.episodesByGUID,
                     breadcrumb: breadcrumb,
                     onSuggest: { showsSuggest = true },
+                    onOpenRelated: { openMovie($0, breadcrumb: movie.title) },
                     onBack: pop
                 )
             } else if case .failed(let message) = roulette.loadState {
@@ -238,11 +245,26 @@ struct TVRootView: View {
                            onBack: pop)
         case .personalization:
             TVPersonalizationView(catalog: roulette.catalog, onBack: pop)
+        case .forYou(let rewatch):
+            if let catalog = roulette.catalog {
+                TVForYouPageView(catalog: catalog, history: roulette.history, episodesByGUID: episodes.episodesByGUID,
+                                 initialTab: rewatch ? .rewatch : .newToMe,
+                                 onOpen: { openMovie($0, breadcrumb: "For You") }, onBack: pop)
+            } else {
+                TVStatusView(title: "Loading movies…", systemImage: "film")
+                    .task { await roulette.load() }
+            }
         }
     }
 
     private func openMovie(_ movie: Movie, breadcrumb: String) {
         pages.append(.movie(movie.id, breadcrumb: breadcrumb))
+    }
+
+    /// The page under the current one is a movie page.
+    private var openedFromMoviePage: Bool {
+        guard pages.count >= 2, case .movie = pages[pages.count - 2] else { return false }
+        return true
     }
 
     private func pop() {
@@ -301,6 +323,7 @@ struct TVRootView: View {
             return [.episode(args[index + 1])]
         }
         if args.contains("-MRTOpenPersonalization") { return [.settings, .personalization] }
+        if args.contains("-MRTOpenForYou") { return [.forYou(rewatch: args.contains("-MRTRewatch"))] }
         return []
     }
 }

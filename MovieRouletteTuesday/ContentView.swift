@@ -70,11 +70,13 @@ struct ContentView: View {
             // (or a Movies-first launch) may never show the Roulette tab.
             await roulette.load()
             // Port decision 3: set once on the first 1.2 launch, never recomputed.
+            var spinCount = roulette.history.totalSpins
+            var services = MyServices(serialized: UserDefaults.standard.string(forKey: MyServices.storageKey) ?? "")
+            #if DEBUG
+            if DebugLaunch.freshInstall { spinCount = 0; services = MyServices(serialized: "") }
+            #endif
             TasteStore.shared.markExistingUserIfUnset(
-                ratings: PersonalRatingsStore.shared.ratings,
-                spinCount: roulette.history.totalSpins,
-                services: MyServices(serialized: UserDefaults.standard.string(forKey: MyServices.storageKey) ?? "")
-            )
+                ratings: PersonalRatingsStore.shared.ratings, spinCount: spinCount, services: services)
             #if DEBUG
             if let id = DebugLaunch.revealMovieID {
                 splash?.skip()
@@ -93,7 +95,9 @@ struct ContentView: View {
         }
         .fullScreenCover(isPresented: Binding(
             get: { TasteStore.onboardingAllowed && TasteInputs.showsOnboardingSheet(taste.local) && roulette.catalog != nil },
-            set: { if !$0 { taste.edit { s in if !s.onboarded { s.onboardingDismissed = true } } } }
+            // Only OnboardingFlow's own buttons record finished/skipped. A system dismissal (e.g. an
+            // alert presented elsewhere) must never mark onboarding as seen; the cover just comes back.
+            set: { _ in }
         )) {
             OnboardingFlow(catalog: roulette.catalog) { showForYou in
                 if showForYou { selectedTab = .movies }

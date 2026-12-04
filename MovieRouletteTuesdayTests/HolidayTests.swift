@@ -59,6 +59,30 @@ final class HolidayTests: XCTestCase {
         XCTAssertNil(next(inSeason: true, holiday: false, supports: false))
     }
 
+    /// Release first launch in December: onboarding wins, the icon offer waits until it's finished or skipped.
+    func testIconOfferWaitsForOnboarding() {
+        func prompt(pending: Bool, inSeason: Bool = true, holiday: Bool = false) -> HolidayIconPrompt? {
+            HolidayIconPrompt.next(inSeason: inSeason, seasonYear: 2026, usingHolidayIcon: holiday, themeOn: true,
+                                   offeredYear: 0, revertAskedYear: 0, supportsIcons: true, onboardingPending: pending)
+        }
+        XCTAssertNil(prompt(pending: true))
+        XCTAssertNil(prompt(pending: true, inSeason: false, holiday: true))
+        XCTAssertEqual(prompt(pending: false), .offerHolidayIcon)
+        XCTAssertEqual(prompt(pending: false, inSeason: false, holiday: true), .offerClassicIcon)
+
+        var fresh = TasteLocalState()
+        XCTAssertTrue(HolidayIconPrompt.onboardingPending(fresh, onboardingAllowed: true), "before existingUser is set")
+        fresh.existingUser = false
+        XCTAssertTrue(HolidayIconPrompt.onboardingPending(fresh, onboardingAllowed: true), "new install, onboarding showing")
+        XCTAssertFalse(HolidayIconPrompt.onboardingPending(fresh, onboardingAllowed: false), "onboarding off (UI tests)")
+        var skipped = fresh; skipped.onboardingDismissed = true
+        XCTAssertFalse(HolidayIconPrompt.onboardingPending(skipped, onboardingAllowed: true))
+        var done = fresh; done.onboarded = true
+        XCTAssertFalse(HolidayIconPrompt.onboardingPending(done, onboardingAllowed: true))
+        var existing = TasteLocalState(); existing.existingUser = true
+        XCTAssertFalse(HolidayIconPrompt.onboardingPending(existing, onboardingAllowed: true), "existing users get a card, not the cover")
+    }
+
     func testSkinIsStillUnderReduceMotionOrLowPower() {
         XCTAssertEqual(HolidaySkin.resolve(inSeason: true, themeOn: true, reduceMotion: false, lowPower: false), HolidaySkin(active: true, animate: true))
         XCTAssertEqual(HolidaySkin.resolve(inSeason: true, themeOn: true, reduceMotion: true, lowPower: false), HolidaySkin(active: true, animate: false))

@@ -93,6 +93,18 @@ final class PersonalRatingsStore {
         persist()
     }
 
+    /// Letterboxd import: fills gaps from the shared result in one write.
+    /// Returns how many movies changed (0 on a re-run).
+    @discardableResult
+    func importLetterboxd(_ result: LetterboxdImportResult) -> Int {
+        var copy = ratings
+        let n = copy.applyLetterboxd(result)
+        guard n > 0 else { return 0 }
+        ratings = copy
+        persist()
+        return n
+    }
+
     private func persist() {
         if let defaults {
             do {
