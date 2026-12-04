@@ -86,6 +86,8 @@ struct ForYouShelf: View {
                             Label("On the show", systemImage: "mic.fill")
                                 .font(.caption2.weight(.medium))
                                 .labelStyle(.titleAndIcon)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
                                 .padding(.horizontal, DS.Space.s).padding(.vertical, 2)
                                 .background(.black.opacity(0.55), in: Capsule())
                                 .foregroundStyle(.white)
