@@ -156,7 +156,7 @@ public enum LetterboxdCSV {
 
 /// The import report (Android `LetterboxdReport`, Apple title case and
 /// "iPhone"/"iPad" in the footnote).
-public struct LetterboxdReport: Equatable, Sendable {
+public struct LetterboxdReport: Equatable, Identifiable, Sendable {
     public static let unmatchedCap = 50
     public static let noFilesTitle = "Nothing to Import"
     public static let title = "Letterboxd Import"
@@ -171,6 +171,8 @@ public struct LetterboxdReport: Equatable, Sendable {
     public var skippedNotForMe: Int
     /// "Name (Year)", distinct, in file order.
     public var notOnShow: [String]
+    /// A fresh id per import, so the same counts twice still present the sheet.
+    public let id = UUID()
 
     public static let empty = LetterboxdReport(noFiles: true, ratings: 0, watched: 0, watchlist: 0, skippedNotForMe: 0, notOnShow: [])
 

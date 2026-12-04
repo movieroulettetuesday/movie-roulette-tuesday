@@ -35,10 +35,6 @@ enum LetterboxdImporter {
     }
 }
 
-extension LetterboxdReport: Identifiable {
-    public var id: String { "\(noFiles)|\(ratings)|\(watched)|\(watchlist)|\(skippedNotForMe)|\(notOnShow.count)" }
-}
-
 struct LetterboxdReportSheet: View {
     let report: LetterboxdReport
     @Environment(\.dismiss) private var dismiss
