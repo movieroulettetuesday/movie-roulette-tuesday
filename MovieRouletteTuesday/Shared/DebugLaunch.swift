@@ -193,6 +193,13 @@ enum DebugScroll {
         log("MRT-SCROLL done rows=\(rows.count) passes=\(passes)")
     }
 
+
+    private static func log(_ line: String) {
+        FileHandle.standardError.write(Data((line + "\n").utf8))
+    }
+}
+
+extension DebugLaunch {
     /// `-MRTLetterboxdSample`: runs the Letterboxd import once on Settings ›
     /// Personalization with a small export built from the first catalog movies
     /// plus one film that isn't on the show (the system picker can't be driven
@@ -213,11 +220,7 @@ enum DebugScroll {
         for m in picks.dropFirst(2) { watchlist += "2026-12-01,\(q(m.title)),\(m.year),https://boxd.it/z\n" }
         return [.ratings: "\u{FEFF}" + ratings, .watchlist: watchlist]
     }
-    private static var letterboxdSampleUsed = false
-
-    private static func log(_ line: String) {
-        FileHandle.standardError.write(Data((line + "\n").utf8))
-    }
+    static var letterboxdSampleUsed = false
 }
 
 /// DEBUG-only ratings fixture for UI tests. `-MRTUITest` deletes the on-device
