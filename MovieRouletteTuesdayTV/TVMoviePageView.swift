@@ -11,6 +11,8 @@ struct TVMoviePageView: View {
     let episodesByGUID: [String: PodcastEpisode]
     var breadcrumb: String
     var onSuggest: () -> Void
+    /// Opens a movie from If You Like This (1.2 parity).
+    var onOpenRelated: (Movie) -> Void = { _ in }
     var onBack: () -> Void
 
     @Environment(\.colorScheme) private var scheme
@@ -52,22 +54,28 @@ struct TVMoviePageView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            TVBackHeader(title: breadcrumb, action: onBack)
-            HStack(alignment: .top, spacing: 56) {
-                // 1.2 posters: TMDB art when the catalog has posterPath, else the fallback tile.
-                MoviePoster(movie: movie, colorHex: posterHex, width: 260)
-                    .dsHeroShadow()
-                    .accessibilityIdentifier("tv.movie.poster")
-                leftColumn
-                rightColumn
-                    .frame(width: 520)
+        // 1.2 parity: the page scrolls so If You Like This can sit below the ratings; focus moving
+        // Down from the rating cards scrolls it into view.
+        ScrollView(.vertical) {
+            VStack(alignment: .leading, spacing: 18) {
+                TVBackHeader(title: breadcrumb, action: onBack)
+                HStack(alignment: .top, spacing: 56) {
+                    // 1.2 posters: TMDB art when the catalog has posterPath, else the fallback tile.
+                    MoviePoster(movie: movie, colorHex: posterHex, width: 260)
+                        .dsHeroShadow()
+                        .accessibilityIdentifier("tv.movie.poster")
+                    leftColumn
+                    rightColumn
+                        .frame(width: 520)
+                }
+                TVIfYouLikeThisRow(movieId: movie.id, catalog: catalog, onOpen: onOpenRelated)
+                    .padding(.top, 24)
             }
-            Spacer(minLength: 0)
+            .padding(.horizontal, 80)
+            .padding(.top, 28)
+            .padding(.bottom, 48)
         }
-        .padding(.horizontal, 80)
-        .padding(.top, 28)
-        .padding(.bottom, 24)
+        .scrollClipDisabled()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.screen.movie")
         .defaultFocus($providerFocus, providers.first?.id)

@@ -12,6 +12,8 @@ struct TVMoviesView: View {
     let showArtworkURL: URL?
     var onOpen: (Movie) -> Void
     var onRetry: () -> Void
+    /// See All on the For You shelf (1.2 parity).
+    var onSeeAll: () -> Void = {}
 
     enum Sort: String, CaseIterable, Identifiable {
         case az, za, newest, oldest, mostSpun
@@ -86,6 +88,7 @@ struct TVMoviesView: View {
                 ratings: personal.ratings,
                 episodesByGUID: episodesByGUID,
                 open: onOpen,
+                seeAll: onSeeAll,
                 toggleWatchlist: { id in
                     personal.setStatus(personal.status(for: id) == .wantToWatch ? nil : .wantToWatch, for: id)
                 },

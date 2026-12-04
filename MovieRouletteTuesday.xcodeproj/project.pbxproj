@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6AAFE6AF061AB23F856806F2 /* TVParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F548C97CA19D864FDDF40293 /* TVParityUITests.swift */; };
+		D202B57124417052AAEC840C /* TVParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB970B2365F8E0FF3A9C8040 /* TVParityTests.swift */; };
 		DC6EAF920FDC08B7C01C97C8 /* ParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99FE3812F47B4A17C1CBEE1E /* ParityUITests.swift */; };
 		5549FAA3A3122371893B3054 /* ParityFeaturesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F005DD41ED679AE3A903CADF /* ParityFeaturesTests.swift */; };
 		15F39046E2BEF5EC33576EEF /* LetterboxdReportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C298F94DD802CECA8CD533 /* LetterboxdReportSheet.swift */; };
@@ -256,6 +258,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		F548C97CA19D864FDDF40293 /* TVParityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TVParityUITests.swift"; sourceTree = "<group>"; };
+		BB970B2365F8E0FF3A9C8040 /* TVParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TVParityTests.swift"; sourceTree = "<group>"; };
 		99FE3812F47B4A17C1CBEE1E /* ParityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParityUITests.swift"; sourceTree = "<group>"; };
 		F005DD41ED679AE3A903CADF /* ParityFeaturesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParityFeaturesTests.swift"; sourceTree = "<group>"; };
 		F3C298F94DD802CECA8CD533 /* LetterboxdReportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LetterboxdReportSheet.swift"; sourceTree = "<group>"; };
@@ -754,6 +758,7 @@
 		A9AC0BCB46E8F057E1CAF264 /* MovieRouletteTuesdayTVUITests */ = {
 			isa = PBXGroup;
 			children = (
+				F548C97CA19D864FDDF40293 /* TVParityUITests.swift */,
 				E2000000000000000000000C /* TVScreensUITests.swift */,
 				CEC803B0E7D8A8A0470F2A74 /* TVRouletteUITests.swift */,
 			);
@@ -831,6 +836,7 @@
 		A11TVT00000000000000000A /* MovieRouletteTuesdayTVTests */ = {
 			isa = PBXGroup;
 			children = (
+				BB970B2365F8E0FF3A9C8040 /* TVParityTests.swift */,
 				C6C759A1273C4D4CCC31B861 /* TVHolidayTests.swift */,
 				A11TVT000000000000000001 /* TVIntentsTests.swift */,
 			);
@@ -1338,6 +1344,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6AAFE6AF061AB23F856806F2 /* TVParityUITests.swift in Sources */,
 				E1000000000000000000000C /* TVScreensUITests.swift in Sources */,
 				14F5A0A9E5E244300E356896 /* TVRouletteUITests.swift in Sources */,
 			);
@@ -1428,6 +1435,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D202B57124417052AAEC840C /* TVParityTests.swift in Sources */,
 				1D01B5ED0D6DB323A65CEB20 /* TVHolidayTests.swift in Sources */,
 				A11TVT000000000000000009 /* TVIntentsTests.swift in Sources */,
 			);

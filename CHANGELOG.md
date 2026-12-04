@@ -40,6 +40,13 @@ Planned 1.2 ("guide me"), iPhone and iPad first. Nothing here is released yet.
 
 - Dead code: `ValidatingCatalogSource`, `ratingRecordNames`, `wheelRim`.
 
+### Apple TV
+
+#### Added
+
+- Rewatch Favorites: a See All button on the For You header opens the full For You page with New to Me and Rewatch Favorites, the same rules as iPhone, iPad and Android.
+- If You Like This: up to 6 movies on movie pages and episode pages, subtitle "Similar genre, era and themes", shown with 1 or more matches. The movie page now scrolls so the row fits below the ratings (focus moving Down scrolls it into view). Letterboxd import stays on iPhone and iPad.
+
 ## [1.1.1] - 2026-11-30
 
 Apple TV, marketing version 1.1.1, build 15, live 2026-11-29, tip `738b69a3` on `release/tvos-1.1.1-b15` (version bump on top of `holiday/tvos-1.1.1` `79629a4`), tag [`v1.1.1-tvos`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.1.1-tvos). iPhone and iPad, marketing version 1.1.1, build 18, live 2026-11-30, tip `e69dc569` on `release/1.1.1-b18` (version bump on top of `holiday/1.1.1` `98ab48e`), tag [`v1.1.1`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.1.1).

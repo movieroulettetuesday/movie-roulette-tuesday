@@ -8,7 +8,10 @@ struct TVEpisodeDetailView: View {
     let catalog: MovieCatalog?
     let showArtworkURL: URL?
     var showsNew = false
+    /// If You Like This (1.2 parity): off when this episode was opened from a movie page.
+    var showsRelated = true
     var onOpenMovie: (Movie) -> Void
+    var onOpenRelated: (Movie) -> Void = { _ in }
     var onBack: () -> Void
 
     @Environment(\.colorScheme) private var scheme
@@ -23,28 +26,33 @@ struct TVEpisodeDetailView: View {
     private var apple: AppleEpisodeLinks { .shared }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 28) {
-            TVBackHeader(title: "Episodes", action: onBack)
-            HStack(alignment: .center, spacing: 72) {
-                ArtworkImage(
-                    urls: ArtworkResolver.candidates(for: episode, showArtwork: showArtworkURL),
-                    pointSize: 560,
-                    cornerRadius: 36,
-                    placeholderSymbol: "mic"
-                )
-                .frame(width: 520, height: 520)
-                .shadow(color: .black.opacity(0.35), radius: 24, y: 14)
-                details
+        ScrollView(.vertical) {
+            VStack(alignment: .leading, spacing: 28) {
+                TVBackHeader(title: "Episodes", action: onBack)
+                HStack(alignment: .center, spacing: 72) {
+                    ArtworkImage(
+                        urls: ArtworkResolver.candidates(for: episode, showArtwork: showArtworkURL),
+                        pointSize: 560,
+                        cornerRadius: 36,
+                        placeholderSymbol: "mic"
+                    )
+                    .frame(width: 520, height: 520)
+                    .shadow(color: .black.opacity(0.35), radius: 24, y: 14)
+                    details
+                }
+                if showsRelated, let movie {
+                    TVIfYouLikeThisRow(movieId: movie.id, catalog: catalog, onOpen: onOpenRelated)
+                }
+                Text("MENU Back to Episodes")
+                    .font(.system(size: 26))
+                    .foregroundStyle(theme.secondary)
+                    .frame(maxWidth: .infinity)
             }
-            Spacer(minLength: 0)
-            Text("MENU Back to Episodes")
-                .font(.system(size: 26))
-                .foregroundStyle(theme.secondary)
-                .frame(maxWidth: .infinity)
+            .padding(.horizontal, 80)
+            .padding(.top, 36)
+            .padding(.bottom, 28)
         }
-        .padding(.horizontal, 80)
-        .padding(.top, 36)
-        .padding(.bottom, 28)
+        .scrollClipDisabled()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.screen.episode")
         .defaultFocus($focus, .listen)

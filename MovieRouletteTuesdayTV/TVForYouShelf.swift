@@ -12,6 +12,8 @@ struct TVForYouShelf: View {
     let ratings: PersonalRatings
     let episodesByGUID: [String: PodcastEpisode]
     var open: (Movie) -> Void
+    /// "See All" on the For You header opens the full For You page (1.2 parity).
+    var seeAll: (() -> Void)? = nil
     var toggleWatchlist: (String) -> Void
     var toggleWatched: (String) -> Void
     var notForMe: (String) -> Void
@@ -26,7 +28,7 @@ struct TVForYouShelf: View {
         VStack(alignment: .leading, spacing: 28) {
             if !shelf.forYou.isEmpty {
                 section(title: "For You", subtitle: "Picked from your ratings and the show’s latest episodes",
-                        items: shelf.forYou.prefix(10).map { ($0.movieId, Optional($0)) }, id: "tv.foryou")
+                        items: shelf.forYou.prefix(10).map { ($0.movieId, Optional($0)) }, id: "tv.foryou", seeAll: seeAll)
             }
             if let anchor = shelf.anchorId, let title = catalog.movie(withId: anchor)?.title, !shelf.related.isEmpty {
                 section(title: "Because You Liked \(title)", subtitle: nil,
@@ -42,8 +44,35 @@ struct TVForYouShelf: View {
         }
     }
 
-    private func section(title: String, subtitle: String?, items: [(String, TasteRanked?)], id: String) -> some View {
+    private func section(title: String, subtitle: String?, items: [(String, TasteRanked?)], id: String,
+                         seeAll: (() -> Void)? = nil) -> some View {
         VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .bottom, spacing: 24) {
+                header(title: title, subtitle: subtitle)
+                Spacer(minLength: 0)
+                if let seeAll {
+                    Button("See All", action: seeAll)
+                        .font(.system(size: 26, weight: .semibold))
+                        .accessibilityIdentifier("tv.foryou.seeAll")
+                }
+            }
+            .focusSection()
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(alignment: .top, spacing: 36) {
+                    ForEach(items, id: \.0) { movieId, ranked in
+                        if let movie = catalog.movie(withId: movieId) { tile(movie, ranked) }
+                    }
+                }
+                .padding(.vertical, 24)
+                .padding(.horizontal, 8)
+            }
+            .focusSection()
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(id)
+    }
+
+    private func header(title: String, subtitle: String?) -> some View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
                     .font(.system(size: 38, weight: .bold))
@@ -61,19 +90,6 @@ struct TVForYouShelf: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
-            ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(alignment: .top, spacing: 36) {
-                    ForEach(items, id: \.0) { movieId, ranked in
-                        if let movie = catalog.movie(withId: movieId) { tile(movie, ranked) }
-                    }
-                }
-                .padding(.vertical, 24)
-                .padding(.horizontal, 8)
-            }
-            .focusSection()
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier(id)
     }
 
     private func tile(_ movie: Movie, _ ranked: TasteRanked?) -> some View {
@@ -96,11 +112,15 @@ struct TVForYouShelf: View {
         }
     }
 
-    private func colorHex(_ movie: Movie) -> String {
-        movie.categories.lazy.compactMap { id in catalog.categories.first { $0.id == id }?.displayHex }.first ?? "#26343A"
+    private func colorHex(_ movie: Movie) -> String { Self.colorHex(movie, catalog: catalog) }
+
+    static func colorHex(_ movie: Movie, catalog: MovieCatalog?) -> String {
+        movie.categories.lazy.compactMap { id in catalog?.categories.first { $0.id == id }?.displayHex }.first ?? "#26343A"
     }
 
-    private var lookup: TasteReasonText.Lookup {
+    private var lookup: TasteReasonText.Lookup { Self.lookup(catalog: catalog, ratings: ratings, episodesByGUID: episodesByGUID) }
+
+    static func lookup(catalog: MovieCatalog, ratings: PersonalRatings, episodesByGUID: [String: PodcastEpisode]) -> TasteReasonText.Lookup {
         let titles = Dictionary(catalog.movies.map { ($0.id, $0.title) }, uniquingKeysWith: { a, _ in a })
         let stars = Dictionary(ratings.entries.compactMap { k, v in v.halfStars.map { (k, $0) } }, uniquingKeysWith: { a, _ in a })
         let cats = Dictionary(catalog.categories.map { ($0.id, $0.name) }, uniquingKeysWith: { a, _ in a })
@@ -109,12 +129,186 @@ struct TVForYouShelf: View {
     }
 }
 
-/// Poster, "On the show" tag, title and an optional reason line. Grows on focus.
+/// 1.2 parity: the full For You page on Apple TV (approved mockups tv-for-you-shelf / tv-rewatch),
+/// opened from See All. "New to Me" (up to 40) and "Rewatch Favorites" (watched, rated 4 stars or
+/// more, with your rating and where it streams). Same rules as iPhone and Android.
+struct TVForYouPageView: View {
+    let catalog: MovieCatalog
+    let history: SpinHistoryStore
+    let episodesByGUID: [String: PodcastEpisode]
+    var initialTab: ForYouTab = .newToMe
+    var onOpen: (Movie) -> Void
+    var onBack: () -> Void
+
+    enum ForYouTab: String, CaseIterable, Identifiable {
+        case newToMe, rewatch
+        var id: String { rawValue }
+        var title: String { self == .newToMe ? "New to Me" : "Rewatch Favorites" }
+        var subtitle: String {
+            self == .newToMe ? "Movies you haven’t seen, picked from your taste" : "Movies you’ve watched and rated 4 stars or more"
+        }
+        var emptyText: String {
+            self == .newToMe ? "Rate a few movies and For You fills in." : "Rate a movie 4 stars or more and it’ll wait for you here."
+        }
+    }
+
+    @Environment(\.colorScheme) private var scheme
+    @Environment(PersonalRatingsStore.self) private var personal
+    @State private var taste = TasteStore.shared
+    @AppStorage(MyServices.storageKey) private var myServicesRaw = ""
+    @State private var tab: ForYouTab?
+    @FocusState private var focusedTab: ForYouTab?
+
+    private var theme: TVTheme { TVTheme(scheme: scheme) }
+    private var current: ForYouTab { tab ?? initialTab }
+    private let columns = Array(repeating: GridItem(.fixed(TVForYouShelf.tileWidth), spacing: 56, alignment: .top), count: 6)
+
+    var body: some View {
+        let services = MyServices(serialized: myServicesRaw)
+        let page = taste.page(catalog: catalog, ratings: personal.ratings, recentSpins: history.results, services: services)
+        let items = current == .newToMe ? page.newToMe : page.rewatch
+        let names = TasteInputs.serviceNames(services, catalog: catalog)
+        ScrollView(.vertical) {
+            VStack(alignment: .leading, spacing: 22) {
+                TVBackHeader(title: "Movies", action: onBack)
+                Text("For You")
+                    .font(.system(size: 64, weight: .bold))
+                    .foregroundStyle(theme.text)
+                    .accessibilityAddTraits(.isHeader)
+                HStack(spacing: 20) {
+                    ForEach(ForYouTab.allCases) { t in
+                        Button { tab = t } label: { Text(t.title) }
+                            .buttonStyle(TVPillButtonStyle(primary: current == t, width: t == .newToMe ? 300 : 400, height: 80))
+                            .focused($focusedTab, equals: t)
+                            .accessibilityIdentifier("tv.foryouPage.tab.\(t.rawValue)")
+                            .accessibilityAddTraits(current == t ? .isSelected : [])
+                    }
+                }
+                .focusSection()
+                Text(current.subtitle)
+                    .font(.system(size: 28))
+                    .foregroundStyle(theme.secondary)
+                    .accessibilityIdentifier("tv.foryouPage.subtitle")
+                if items.isEmpty {
+                    VStack(spacing: 20) {
+                        Image(systemName: current == .newToMe ? "sparkles" : "star.fill")
+                            .font(.system(size: 44))
+                            .foregroundStyle(Brand.jackpotGold)
+                            .frame(width: 96, height: 96)
+                            .background(Brand.jackpotGold.opacity(0.16), in: Circle())
+                        Text(current.emptyText)
+                            .font(.system(size: 32))
+                            .foregroundStyle(theme.text)
+                            .multilineTextAlignment(.center)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 80)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("tv.foryouPage.empty")
+                } else {
+                    LazyVGrid(columns: columns, alignment: .leading, spacing: 44) {
+                        ForEach(items) { ranked in
+                            if let movie = catalog.movie(withId: ranked.movieId) {
+                                tile(movie, ranked, services: names)
+                            }
+                        }
+                    }
+                    .padding(.vertical, 20)
+                    .focusSection()
+                    .accessibilityIdentifier("tv.foryouPage.grid")
+                }
+            }
+            .padding(.horizontal, 80)
+            .padding(.top, 28)
+            .padding(.bottom, 60)
+        }
+        .scrollClipDisabled()
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("tv.screen.foryou")
+        .defaultFocus($focusedTab, initialTab)
+        .onExitCommand(perform: onBack)
+    }
+
+    private func tile(_ movie: Movie, _ ranked: TasteRanked, services: [String]) -> some View {
+        let rewatch = current == .rewatch
+        let halfStars = personal.halfStars(for: movie.id)
+        let line = rewatch
+            ? ForYouPage.whereLine(movie, services: services)
+            : TasteReasonText.first(ranked.reasons, TVForYouShelf.lookup(catalog: catalog, ratings: personal.ratings, episodesByGUID: episodesByGUID))
+        return Button { onOpen(movie) } label: {
+            TVPosterTile(movie: movie, colorHex: TVForYouShelf.colorHex(movie, catalog: catalog), caption: line,
+                         width: TVForYouShelf.tileWidth, rewatchHalfStars: rewatch ? (halfStars ?? 0) : nil)
+        }
+        .buttonStyle(TVPlainButtonStyle())
+        .accessibilityLabel([movie.title, String(movie.year),
+                             rewatch ? halfStars.map { "You rated \(HalfStars.stars($0).formatted()) stars" } : nil,
+                             line].compactMap { $0 }.joined(separator: ", "))
+        .accessibilityIdentifier("tv.foryouPage.\(movie.id)")
+    }
+}
+
+/// 1.2 parity: "If You Like This" on the Apple TV movie and episode pages (approved mockup
+/// tv-if-you-like). Up to 6 catalog movies, shown with 1 or more.
+struct TVIfYouLikeThisRow: View {
+    let movieId: String
+    let catalog: MovieCatalog?
+    var onOpen: (Movie) -> Void
+
+    @Environment(\.colorScheme) private var scheme
+    @Environment(PersonalRatingsStore.self) private var personal
+    @State private var taste = TasteStore.shared
+    @AppStorage(MyServices.storageKey) private var myServicesRaw = ""
+
+    var body: some View {
+        let theme = TVTheme(scheme: scheme)
+        let ids = catalog.map {
+            taste.related(to: movieId, catalog: $0, ratings: personal.ratings, services: MyServices(serialized: myServicesRaw))
+        } ?? []
+        let movies = ids.compactMap { catalog?.movie(withId: $0) }
+        if !movies.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(IfYouLikeThis.title)
+                        .font(.system(size: 38, weight: .bold))
+                        .foregroundStyle(theme.text)
+                    Text(IfYouLikeThis.subtitle)
+                        .font(.system(size: 24))
+                        .foregroundStyle(theme.secondary)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    LazyHStack(alignment: .top, spacing: 36) {
+                        ForEach(movies) { movie in
+                            Button { onOpen(movie) } label: {
+                                TVPosterTile(movie: movie, colorHex: TVForYouShelf.colorHex(movie, catalog: catalog),
+                                             caption: String(movie.year), width: TVForYouShelf.tileWidth)
+                            }
+                            .buttonStyle(TVPlainButtonStyle())
+                            .accessibilityLabel("\(movie.title), \(String(movie.year))")
+                            .accessibilityIdentifier("tv.related.\(movie.id)")
+                        }
+                    }
+                    .padding(.vertical, 24)
+                    .padding(.horizontal, 8)
+                }
+                .scrollClipDisabled()
+                .focusSection()
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("tv.related")
+        }
+    }
+}
+
+/// Poster, "On the show" tag (or "Rewatch"), title and an optional reason line. Grows on focus.
 struct TVPosterTile: View {
     let movie: Movie
     let colorHex: String
     var caption: String?
     var width: CGFloat
+    /// Rewatch Favorites: shows the "Rewatch" tag and "You rated" stars.
+    var rewatchHalfStars: Int? = nil
 
     @Environment(\.isFocused) private var isFocused
     @Environment(\.colorScheme) private var scheme
@@ -124,8 +318,9 @@ struct TVPosterTile: View {
         VStack(alignment: .leading, spacing: 10) {
             MoviePoster(movie: movie, colorHex: colorHex, width: width)
                 .overlay(alignment: .bottomLeading) {
-                    if !movie.episodeIds.isEmpty {
-                        Label("On the show", systemImage: "mic.fill")
+                    if rewatchHalfStars != nil || !movie.episodeIds.isEmpty {
+                        Label(rewatchHalfStars != nil ? "Rewatch" : "On the show",
+                              systemImage: rewatchHalfStars != nil ? "arrow.counterclockwise" : "mic.fill")
                             .font(.system(size: 18, weight: .semibold))
                             .padding(.horizontal, 10).padding(.vertical, 4)
                             .background(.black.opacity(0.6), in: Capsule())
@@ -143,6 +338,20 @@ struct TVPosterTile: View {
                 .font(.system(size: 24, weight: .semibold))
                 .foregroundStyle(theme.text)
                 .lineLimit(1)
+            if let half = rewatchHalfStars, half > 0 {
+                HStack(spacing: 8) {
+                    Text("You rated").font(.system(size: 20)).foregroundStyle(theme.secondary)
+                    HStack(spacing: 2) {
+                        ForEach(1...5, id: \.self) { star in
+                            let fill = HalfStars.fill(star: star, halfStars: half)
+                            Image(systemName: fill >= 1 ? "star.fill" : (fill > 0 ? "star.leadinghalf.filled" : "star"))
+                                .foregroundStyle(fill > 0 ? Brand.jackpotGold : theme.secondary.opacity(0.5))
+                        }
+                    }
+                    .font(.system(size: 16))
+                }
+                .accessibilityHidden(true)
+            }
             if let caption {
                 Text(caption)
                     .font(.system(size: 20))
