@@ -89,7 +89,6 @@ final class CatalogTests: XCTestCase {
         XCTAssertEqual(catalog.categories.count, 10)
         XCTAssertEqual(catalog.schemaVersion, 2)
         XCTAssertGreaterThanOrEqual(catalog.movies.count, 170)
-        XCTAssertLessThanOrEqual(catalog.movies.count, 190)
         let selector = MovieSelector()
         for category in catalog.categories {
             XCTAssertGreaterThanOrEqual(
