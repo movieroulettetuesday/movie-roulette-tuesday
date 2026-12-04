@@ -18,6 +18,9 @@ public struct ForYouPage: Equatable, Sendable {
                              nowDay: Double, seed: Int = 0) -> ForYouPage {
         var rewatchState = state
         rewatchState.rewatch = true
+        // Onboarding picks ("we won't suggest them back") are excluded from suggestions, not from
+        // Rewatch Favorites: once watched and rated 4 stars or more they belong here like any other.
+        rewatchState.lovedMovies = nil
         let rewatch = TasteModel.rank(catalog, rewatchState, nowDay: nowDay, seed: seed, limit: max(catalog.movies.count, 1))
             .filter { isRewatchFavorite($0.movieId, ratings: ratings) }
         return ForYouPage(newToMe: TasteModel.rank(catalog, state, nowDay: nowDay, seed: seed, limit: pageLimit),
