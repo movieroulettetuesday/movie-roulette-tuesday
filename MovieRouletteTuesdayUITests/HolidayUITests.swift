@@ -60,7 +60,7 @@ final class HolidayUITests: XCTestCase {
     /// Release path (`-MRTHolidayOffer` turns the offer on, as Release does): on a fresh December install
     /// onboarding shows and stays up; the icon offer waits and appears on the next foreground after Skip.
     func testOnboardingWinsOverIconOfferOnFirstLaunch() {
-        launch(["-MRTUITest", "-MRTOnboarding", "-MRTHolidayOffer", "-holiday.iconOfferedYear", "0"])
+        launch(["-MRTUITest", "-MRTFreshInstall", "-MRTOnboarding", "-MRTHolidayOffer", "-holiday.iconOfferedYear", "0"])
         let personalize = app.buttons["onboarding-personalize"]
         XCTAssertTrue(personalize.waitForExistence(timeout: 15), "onboarding on a fresh install")
         let offer = app.alerts["Try the holiday app icon?"]
