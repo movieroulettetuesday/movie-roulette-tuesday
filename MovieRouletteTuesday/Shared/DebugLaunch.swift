@@ -194,9 +194,34 @@ enum DebugScroll {
         log("MRT-SCROLL done rows=\(rows.count) passes=\(passes)")
     }
 
+
     private static func log(_ line: String) {
         FileHandle.standardError.write(Data((line + "\n").utf8))
     }
+}
+
+extension DebugLaunch {
+    /// `-MRTLetterboxdSample`: runs the Letterboxd import once on Settings ›
+    /// Personalization with a small export built from the first catalog movies
+    /// plus one film that isn't on the show (the system picker can't be driven
+    /// from UI tests). `-MRTLetterboxdSample bad` imports a non-Letterboxd file.
+    static func letterboxdSample(_ movies: [Movie]) -> [LetterboxdCSV.Kind: String]? {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-MRTLetterboxdSample"), !letterboxdSampleUsed else { return nil }
+        letterboxdSampleUsed = true
+        if args.indices.contains(i + 1), args[i + 1] == "bad" {
+            return LetterboxdCSV.texts(fromFiles: [("diary.csv", Data("Date,Name\n".utf8))])
+        }
+        func q(_ s: String) -> String { "\"" + s.replacingOccurrences(of: "\"", with: "\"\"") + "\"" }
+        let picks = Array(movies.prefix(3))
+        var ratings = "Date,Name,Year,Letterboxd URI,Rating\r\n"
+        for m in picks.prefix(2) { ratings += "2026-12-01,\(q(m.title)),\(m.year),https://boxd.it/x,4.5\r\n" }
+        ratings += "2026-12-01,\"Not On The Show, Really\",1999,https://boxd.it/y,3\r\n"
+        var watchlist = "Date,Name,Year,Letterboxd URI\n"
+        for m in picks.dropFirst(2) { watchlist += "2026-12-01,\(q(m.title)),\(m.year),https://boxd.it/z\n" }
+        return [.ratings: "\u{FEFF}" + ratings, .watchlist: watchlist]
+    }
+    static var letterboxdSampleUsed = false
 }
 
 /// DEBUG-only ratings fixture for UI tests. `-MRTUITest` deletes the on-device

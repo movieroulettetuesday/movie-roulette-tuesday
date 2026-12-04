@@ -102,6 +102,9 @@ struct SpinHistoryView: View {
             } else {
                 ContentUnavailableView("Movie Not Found", systemImage: "film")
             }
+        case .forYou:
+            // Only the Movies tab opens the For You page.
+            EmptyView()
         }
     }
 
