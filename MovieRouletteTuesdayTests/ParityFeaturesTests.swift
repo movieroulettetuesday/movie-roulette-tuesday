@@ -14,9 +14,10 @@ final class ParityFeaturesTests: XCTestCase {
          movie("m4", "Delta", 2012), movie("m5", "Epsilon", 1985), movie("m6", "Zeta", 2020, "Comedy")]
     }
 
-    private func page(_ ratings: PersonalRatings, notForMe: [String] = []) -> ForYouPage {
+    private func page(_ ratings: PersonalRatings, notForMe: [String] = [], loved: [String] = []) -> ForYouPage {
         var local = TasteLocalState()
         local.notForMe = notForMe
+        local.lovedMovies = loved
         let catalog = MovieCatalog(categories: [], movies: movies)
         let st = TasteInputs.state(local: local, ratings: ratings, recentSpins: [], serviceNames: [], now: Date())
         return ForYouPage.build(TasteInputs.catalog(catalog), st, ratings: ratings, nowDay: 20_000)
@@ -36,6 +37,19 @@ final class ParityFeaturesTests: XCTestCase {
         XCTAssertFalse(p.newToMe.contains { ["m1", "m2", "m3", "m5"].contains($0.movieId) }, "New to Me hides watched and Not for Me")
         XCTAssertTrue(ForYouPage.isRewatchFavorite("m2", ratings: r))
         XCTAssertFalse(ForYouPage.isRewatchFavorite("m3", ratings: r))
+    }
+
+    /// Matthew, Dec 4: onboarding picks show in Rewatch Favorites once rated 4 stars or more.
+    func testOnboardingPicksRatedFourStarsOrMoreAreRewatchFavorites() {
+        var r = PersonalRatings()
+        r.setHalfStars(10, for: "m1")   // picked in onboarding, rated 5 stars
+        r.setHalfStars(8, for: "m2")    // picked, rated 4 stars
+        r.setHalfStars(7, for: "m3")    // picked, rated 3.5 stars: not a favorite
+        r.setHalfStars(9, for: "m4")    // not picked, rated 4.5 stars
+        let p = page(r, loved: ["m1", "m2", "m3", "m5"])
+        XCTAssertEqual(Set(p.rewatch.map(\.movieId)), ["m1", "m2", "m4"])
+        XCTAssertFalse(p.newToMe.contains { ["m1", "m2", "m3", "m5"].contains($0.movieId) },
+                       "New to Me still never suggests onboarding picks back")
     }
 
     func testRewatchRequiresWatchedStatus() {
