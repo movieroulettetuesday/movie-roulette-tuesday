@@ -55,6 +55,8 @@ struct MoviesView: View {
     @State private var showsPersonalize = false
     /// Rate after watching (1.2): the movie just marked watched from For You.
     @State private var rateAfter: String?
+    /// iPad: the For You page is showing in the detail column (no movie selected).
+    @State private var showsForYouPage = false
 
     enum MovieSort: String, CaseIterable, Identifiable {
         case title, yearNewest, yearOldest, spins, availableFirst
@@ -152,6 +154,8 @@ struct MoviesView: View {
                         Group {
                             if let id = selectedMovieID, let movie = catalog?.movie(withId: id) {
                                 detail(for: movie)
+                            } else if showsForYouPage, let catalog {
+                                forYouPage(catalog)
                             } else {
                                 ContentUnavailableView(
                                     "Pick a Movie",
@@ -183,14 +187,23 @@ struct MoviesView: View {
                 if let id = state.selectedMovieID {
                     selectedMovieID = id
                     detailStack = DetailStack(movieID: id, routes: state.detailPath)
+                } else if let page = path.firstIndex(of: .forYou) {
+                    // The For You page moves to the detail column with whatever was above it.
+                    selectedMovieID = nil
+                    showsForYouPage = true
+                    detailStack = DetailStack(movieID: nil, routes: Array(path[(page + 1)...]))
                 }
             } else {
-                path = MoviesNavigation.compactPath(from: .init(
-                    selectedMovieID: selectedMovieID,
-                    detailPath: detailStack.movieID == selectedMovieID ? detailStack.routes : []
-                ))
+                let detail = detailStack.movieID == selectedMovieID ? detailStack.routes : []
+                if selectedMovieID == nil, showsForYouPage {
+                    path = [.forYou] + detail
+                } else {
+                    path = MoviesNavigation.compactPath(from: .init(selectedMovieID: selectedMovieID, detailPath: detail))
+                }
             }
         }
+        // Picking a movie in the sidebar replaces the For You page.
+        .onChange(of: selectedMovieID) { _, id in if id != nil { showsForYouPage = false } }
         .onChange(of: pendingMovieID.wrappedValue) { _, _ in consumePendingLink() }
         .onChange(of: catalog?.movies.count) { _, _ in consumePendingLink() }
         .onAppear { consumePendingLink() }
@@ -264,6 +277,23 @@ struct MoviesView: View {
             }
         case .episode(let guid):
             LinkedEpisodeView(guid: guid, store: episodeStore, catalog: catalog)
+        case .forYou:
+            if let catalog { forYouPage(catalog) }
+        }
+    }
+
+    private func forYouPage(_ catalog: MovieCatalog) -> some View {
+        ForYouPageView(catalog: catalog, history: history, episodesByGUID: episodesByGUID)
+    }
+
+    /// "See All" on the For You shelf: pushed on iPhone, the detail column on iPad.
+    private func openForYouPage() {
+        if isRegular {
+            selectedMovieID = nil
+            detailStack = DetailStack()
+            showsForYouPage = true
+        } else if path.last != .forYou {
+            path.append(.forYou)
         }
     }
 
@@ -377,6 +407,7 @@ struct MoviesView: View {
                 ratings: personal.ratings,
                 episodesByGUID: episodesByGUID,
                 open: openFromShelf,
+                seeAll: openForYouPage,
                 toggleWatchlist: { id in
                     personal.setStatus(personal.status(for: id) == .wantToWatch ? nil : .wantToWatch, for: id)
                 },

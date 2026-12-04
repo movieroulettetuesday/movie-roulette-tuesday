@@ -100,6 +100,9 @@ struct RevealSheet: View {
             } else {
                 ContentUnavailableView("Episode Not Found", systemImage: "mic.slash")
             }
+        case .forYou:
+            // Only the Movies tab opens the For You page.
+            EmptyView()
         }
     }
 

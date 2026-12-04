@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DC6EAF920FDC08B7C01C97C8 /* ParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99FE3812F47B4A17C1CBEE1E /* ParityUITests.swift */; };
+		5549FAA3A3122371893B3054 /* ParityFeaturesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F005DD41ED679AE3A903CADF /* ParityFeaturesTests.swift */; };
+		15F39046E2BEF5EC33576EEF /* LetterboxdReportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C298F94DD802CECA8CD533 /* LetterboxdReportSheet.swift */; };
+		8B72EEF357223CA90FBE7E30 /* IfYouLikeThisSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8FB505C9C0E8D987355540 /* IfYouLikeThisSection.swift */; };
+		A36D5C854F2EBFD4C352EEF8 /* ForYouPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81C47CA794D5C0291A5EAA69 /* ForYouPageView.swift */; };
 		811388EF1A35B74D0B606059 /* RateAfterWatchingSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD96D600E674F481822130AF /* RateAfterWatchingSheet.swift */; };
 		168046F1D292A3505D52DD21 /* ShareTextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434F0377400D51790562B74C /* ShareTextTests.swift */; };
 		4A0AC81767CC4D2BC4B05613 /* WhereToWatchRowsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F756FBAAAF6D706AD0CCD6B /* WhereToWatchRowsTests.swift */; };
@@ -179,6 +184,11 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		99FE3812F47B4A17C1CBEE1E /* ParityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParityUITests.swift"; sourceTree = "<group>"; };
+		F005DD41ED679AE3A903CADF /* ParityFeaturesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParityFeaturesTests.swift"; sourceTree = "<group>"; };
+		F3C298F94DD802CECA8CD533 /* LetterboxdReportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LetterboxdReportSheet.swift"; sourceTree = "<group>"; };
+		AB8FB505C9C0E8D987355540 /* IfYouLikeThisSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IfYouLikeThisSection.swift"; sourceTree = "<group>"; };
+		81C47CA794D5C0291A5EAA69 /* ForYouPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ForYouPageView.swift"; sourceTree = "<group>"; };
 		AD96D600E674F481822130AF /* RateAfterWatchingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RateAfterWatchingSheet.swift"; sourceTree = "<group>"; };
 		434F0377400D51790562B74C /* ShareTextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareTextTests.swift"; sourceTree = "<group>"; };
 		9F756FBAAAF6D706AD0CCD6B /* WhereToWatchRowsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WhereToWatchRowsTests.swift"; sourceTree = "<group>"; };
@@ -411,6 +421,7 @@
 		51B992FC37D13839621A6491 /* Roulette */ = {
 			isa = PBXGroup;
 			children = (
+				F3C298F94DD802CECA8CD533 /* LetterboxdReportSheet.swift */,
 				DBB1038CDC036ACDB79EB8E6 /* PersonalizationView.swift */,
 				606D45B78ACF499D53FDEAD9 /* ConfettiView.swift */,
 				43EBE058D2E1C40C4FAA453D /* HubSpinButton.swift */,
@@ -517,6 +528,7 @@
 		881F03B52209C743175B2D8A /* MovieRouletteTuesdayTests */ = {
 			isa = PBXGroup;
 			children = (
+				F005DD41ED679AE3A903CADF /* ParityFeaturesTests.swift */,
 				434F0377400D51790562B74C /* ShareTextTests.swift */,
 				9F756FBAAAF6D706AD0CCD6B /* WhereToWatchRowsTests.swift */,
 				3C82F38A0BACBC40EB686FA1 /* CatalogUpdate12Tests.swift */,
@@ -566,6 +578,7 @@
 		C1EA1100000000000000000D /* MovieRouletteTuesdayUITests */ = {
 			isa = PBXGroup;
 			children = (
+				99FE3812F47B4A17C1CBEE1E /* ParityUITests.swift */,
 				A11E110000000000000000D1 /* AppIntentsUITests.swift */,
 				A11E110000000000000000E9 /* SuggestionUITests.swift */,
 				A11E11000000000000000101 /* RevealScrollUITests.swift */,
@@ -600,6 +613,8 @@
 		E3F0E02FD54C395A16F238D4 /* Movies */ = {
 			isa = PBXGroup;
 			children = (
+				AB8FB505C9C0E8D987355540 /* IfYouLikeThisSection.swift */,
+				81C47CA794D5C0291A5EAA69 /* ForYouPageView.swift */,
 				E1EF5A43ED3E9934406E702A /* ForYouShelf.swift */,
 				D45556E0D190C544404C5AB4 /* MoviesView.swift */,
 			);
@@ -858,6 +873,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5549FAA3A3122371893B3054 /* ParityFeaturesTests.swift in Sources */,
 				168046F1D292A3505D52DD21 /* ShareTextTests.swift in Sources */,
 				4A0AC81767CC4D2BC4B05613 /* WhereToWatchRowsTests.swift in Sources */,
 				03D5EC301F86D2FBC9C5A606 /* CatalogUpdate12Tests.swift in Sources */,
@@ -906,6 +922,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				15F39046E2BEF5EC33576EEF /* LetterboxdReportSheet.swift in Sources */,
+				8B72EEF357223CA90FBE7E30 /* IfYouLikeThisSection.swift in Sources */,
+				A36D5C854F2EBFD4C352EEF8 /* ForYouPageView.swift in Sources */,
 				811388EF1A35B74D0B606059 /* RateAfterWatchingSheet.swift in Sources */,
 				06D7D89E5F752361DF2747D1 /* OnboardingFlow.swift in Sources */,
 				0E567A60F36F01E5C0D22675 /* PersonalizationView.swift in Sources */,
@@ -981,6 +1000,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DC6EAF920FDC08B7C01C97C8 /* ParityUITests.swift in Sources */,
 				3D9801E14AAD1629D2343051 /* NLSearchUITests.swift in Sources */,
 				A11E110000000000000000D2 /* AppIntentsUITests.swift in Sources */,
 				A11E110000000000000000F9 /* SuggestionUITests.swift in Sources */,

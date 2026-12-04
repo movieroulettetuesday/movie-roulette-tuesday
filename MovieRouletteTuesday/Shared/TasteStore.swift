@@ -93,6 +93,52 @@ final class TasteStore {
         cached = shelf
         return shelf
     }
+
+    // MARK: For You page and If You Like This (1.2 parity)
+
+    @ObservationIgnored private var pageKey: String?
+    @ObservationIgnored private var cachedPage = ForYouPage()
+    @ObservationIgnored private var relatedKey: String?
+    @ObservationIgnored private var cachedRelated: [String: [String]] = [:]
+
+    private func inputsKey(_ catalog: MovieCatalog, _ ratings: PersonalRatings, _ services: MyServices, _ day: Double) -> String {
+        "\(catalog.movies.count)|\(ratings.entries.count)|\(ratings.entries.values.map(\.updatedAt).max()?.timeIntervalSince1970 ?? 0)|\(services.ids.sorted())|\(local.hashKey)|\(day)"
+    }
+
+    /// The full For You page: New to Me (up to 40) and Rewatch Favorites.
+    func page(catalog: MovieCatalog, ratings: PersonalRatings, recentSpins: [SpinResult], services: MyServices,
+              now: Date = Date()) -> ForYouPage {
+        let day = TasteInputs.dayNumber(now)
+        let key = inputsKey(catalog, ratings, services, day) + "|\(recentSpins.last?.id.uuidString ?? "")"
+        if key == pageKey { return cachedPage }
+        let st = TasteInputs.state(local: local, ratings: ratings, recentSpins: recentSpins,
+                                   serviceNames: TasteInputs.serviceNames(services, catalog: catalog), now: now)
+        cachedPage = ForYouPage.build(TasteInputs.catalog(catalog), st, ratings: ratings, nowDay: day)
+        pageKey = key
+        return cachedPage
+    }
+
+    /// Letterboxd import (1.2): the shared fill-only match against the catalog,
+    /// with Not for Me respected. Nothing is written here; the caller applies
+    /// the result to `PersonalRatingsStore` in one save.
+    func letterboxdImport(catalog: MovieCatalog, ratings: PersonalRatings, files: LetterboxdFiles) -> LetterboxdImportResult {
+        let st = TasteInputs.state(local: local, ratings: ratings, recentSpins: [], serviceNames: [], now: Date())
+        return TasteModel.letterboxdImport(TasteInputs.catalog(catalog), st, files: files)
+    }
+
+    /// "If You Like This" for one movie: up to 6 catalog movie ids, shown with 1 or more.
+    func related(to movieId: String, catalog: MovieCatalog, ratings: PersonalRatings, services: MyServices,
+                 now: Date = Date()) -> [String] {
+        let day = TasteInputs.dayNumber(now)
+        let key = inputsKey(catalog, ratings, services, day)
+        if key != relatedKey { cachedRelated = [:]; relatedKey = key }
+        if let hit = cachedRelated[movieId] { return hit }
+        let st = TasteInputs.state(local: local, ratings: ratings, recentSpins: [],
+                                   serviceNames: TasteInputs.serviceNames(services, catalog: catalog), now: now)
+        let ids = IfYouLikeThis.movieIds(TasteInputs.catalog(catalog), st, movieId: movieId, nowDay: day)
+        cachedRelated[movieId] = ids
+        return ids
+    }
 }
 
 private extension TasteLocalState {

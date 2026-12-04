@@ -69,6 +69,11 @@ struct EpisodeDetailView: View {
 
                 EpisodePollSection(poll: community.poll(forEpisode: episode.guid, show: show))
 
+                // Skipped when pushed from a movie page (that page already shows it).
+                if showsFilmLink, let movie {
+                    IfYouLikeThisSection(movieId: movie.id, catalog: catalog, showArtworkURL: showArtworkURL)
+                }
+
                 ListenCard(episode: episode, show: show)
             }
             .padding(.horizontal, 20)
