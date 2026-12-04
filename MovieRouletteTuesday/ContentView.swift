@@ -92,7 +92,9 @@ struct ContentView: View {
         }
         .fullScreenCover(isPresented: Binding(
             get: { TasteStore.onboardingAllowed && TasteInputs.showsOnboardingSheet(taste.local) && roulette.catalog != nil },
-            set: { if !$0 { taste.edit { s in if !s.onboarded { s.onboardingDismissed = true } } } }
+            // Only OnboardingFlow's own buttons record finished/skipped. A system dismissal (e.g. an
+            // alert presented elsewhere) must never mark onboarding as seen; the cover just comes back.
+            set: { _ in }
         )) {
             OnboardingFlow(catalog: roulette.catalog) { showForYou in
                 if showForYou { selectedTab = .movies }
