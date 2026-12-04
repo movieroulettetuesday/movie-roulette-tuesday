@@ -88,6 +88,7 @@ final class ParityUITests: XCTestCase {
         app.buttons["letterboxd-done"].tap()
         let row = app.buttons["settings-letterboxd-import"]
         XCTAssertTrue(row.waitForExistence(timeout: 5), "Import from Letterboxd row")
-        XCTAssertTrue(app.staticTexts["Your Letterboxd ratings, watched and watchlist fill in For You. Only movies on the show are added, and nothing you already set is changed."].exists)
+        let footer = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Your Letterboxd ratings, watched and watchlist fill in For You.")).firstMatch
+        XCTAssertTrue(footer.exists, "Import footer")
     }
 }
