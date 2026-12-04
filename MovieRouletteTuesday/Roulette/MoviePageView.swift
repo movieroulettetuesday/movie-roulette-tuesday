@@ -56,6 +56,8 @@ struct MoviePageView: View {
 
                 ListenerRatingSection(movieId: movie.id, myRating: myRating)
 
+                IfYouLikeThisSection(movieId: movie.id, catalog: catalog, showArtworkURL: showArtworkURL, context: context)
+
                 CleanProSection("Categories") {
                     ForEach(movie.categories, id: \.self) { id in
                         let cat = catalog?.category(withId: id)

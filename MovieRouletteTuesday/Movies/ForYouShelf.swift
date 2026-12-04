@@ -10,6 +10,8 @@ struct ForYouShelf: View {
     let ratings: PersonalRatings
     let episodesByGUID: [String: PodcastEpisode]
     var open: (String) -> Void
+    /// "See All" on the For You header opens the full For You page (1.2 parity).
+    var seeAll: (() -> Void)? = nil
     var toggleWatchlist: (String) -> Void
     var toggleWatched: (String) -> Void
     var notForMe: (String) -> Void
@@ -22,7 +24,7 @@ struct ForYouShelf: View {
             Section {
                 row(shelf.forYou.map { ($0.movieId, $0) })
             } header: {
-                header("For You", subtitle: "Picked from your ratings and the show’s latest episodes")
+                header("For You", subtitle: "Picked from your ratings and the show’s latest episodes", seeAll: seeAll)
             }
             .sheet(item: $whyFor) { item in
                 WhyThisSheet(catalog: catalog, item: item, lookup: lookup, open: { whyFor = nil; open($0) },
@@ -40,15 +42,25 @@ struct ForYouShelf: View {
         }
     }
 
-    private func header(_ title: String, subtitle: String?) -> some View {
+    private func header(_ title: String, subtitle: String?, seeAll: (() -> Void)? = nil) -> some View {
         VStack(alignment: .leading, spacing: DS.Space.xs) {
-            Text(title).font(.title3.weight(.semibold)).foregroundStyle(.primary).textCase(nil)
+            HStack(alignment: .firstTextBaseline) {
+                Text(title).font(.title3.weight(.semibold)).foregroundStyle(.primary).textCase(nil)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: DS.Space.s)
+                if let seeAll {
+                    Button("See All", action: seeAll)
+                        .font(.subheadline)
+                        .textCase(nil)
+                        .buttonStyle(.borderless)
+                        .accessibilityIdentifier("foryou-see-all")
+                }
+            }
             if let subtitle {
                 Text(subtitle).font(.footnote).foregroundStyle(.secondary).textCase(nil)
             }
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
+        .accessibilityElement(children: .contain)
     }
 
     private func row(_ items: [(String, TasteRanked?)]) -> some View {
@@ -105,11 +117,18 @@ struct ForYouShelf: View {
         }
     }
 
-    private func colorHex(_ movie: Movie) -> String {
-        movie.categories.lazy.compactMap { id in catalog.categories.first { $0.id == id }?.displayHex }.first ?? "#26343A"
+    private func colorHex(_ movie: Movie) -> String { Self.colorHex(movie, catalog: catalog) }
+
+    /// Poster fallback colour: the movie's first category colour.
+    static func colorHex(_ movie: Movie, catalog: MovieCatalog?) -> String {
+        movie.categories.lazy.compactMap { id in catalog?.categories.first { $0.id == id }?.displayHex }.first ?? "#26343A"
     }
 
     private var lookup: TasteReasonText.Lookup {
+        Self.lookup(catalog: catalog, ratings: ratings, episodesByGUID: episodesByGUID)
+    }
+
+    static func lookup(catalog: MovieCatalog, ratings: PersonalRatings, episodesByGUID: [String: PodcastEpisode]) -> TasteReasonText.Lookup {
         let titles = Dictionary(catalog.movies.map { ($0.id, $0.title) }, uniquingKeysWith: { a, _ in a })
         let stars = Dictionary(ratings.entries.compactMap { k, v in v.halfStars.map { (k, $0) } }, uniquingKeysWith: { a, _ in a })
         let cats = Dictionary(catalog.categories.map { ($0.id, $0.name) }, uniquingKeysWith: { a, _ in a })
