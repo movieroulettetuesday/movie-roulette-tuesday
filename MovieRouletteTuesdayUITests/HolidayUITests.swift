@@ -56,4 +56,26 @@ final class HolidayUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["roulette-status"].waitForExistence(timeout: 15))
         XCTAssertFalse(app.alerts["Try the holiday app icon?"].waitForExistence(timeout: 3))
     }
+
+    /// Release path (`-MRTHolidayOffer` turns the offer on, as Release does): on a fresh December install
+    /// onboarding shows and stays up; the icon offer waits and appears on the next foreground after Skip.
+    func testOnboardingWinsOverIconOfferOnFirstLaunch() {
+        launch(["-MRTUITest", "-MRTFreshInstall", "-MRTOnboarding", "-MRTHolidayOffer", "-holiday.iconOfferedYear", "0"])
+        let personalize = app.buttons["onboarding-personalize"]
+        XCTAssertTrue(personalize.waitForExistence(timeout: 15), "onboarding on a fresh install")
+        let offer = app.alerts["Try the holiday app icon?"]
+        XCTAssertFalse(offer.waitForExistence(timeout: 4), "icon offer waits for onboarding")
+        XCTAssertTrue(personalize.exists, "onboarding still showing")
+
+        personalize.tap()
+        let skip = app.buttons["onboarding-skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 5))
+        skip.tap()
+        XCTAssertFalse(offer.waitForExistence(timeout: 2), "no offer until the next foreground")
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        app.activate()
+        XCTAssertTrue(offer.waitForExistence(timeout: 10), "offer appears once onboarding is skipped")
+        offer.buttons["Not Now"].tap()
+    }
 }

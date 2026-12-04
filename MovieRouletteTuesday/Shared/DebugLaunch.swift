@@ -38,6 +38,9 @@ enum DebugLaunch {
 
     /// `-MRTShowHistory`: opens the Spin History sheet on launch (screenshots, UI tests).
     static var showsHistory: Bool { ProcessInfo.processInfo.arguments.contains("-MRTShowHistory") }
+    /// `-MRTFreshInstall` (with `-MRTUITest`): ignore spin history and services left on the simulator
+    /// by earlier tests, so the launch counts as a new install for the onboarding decision.
+    static var freshInstall: Bool { ProcessInfo.processInfo.arguments.contains("-MRTFreshInstall") }
 
     /// `-MRTShowRules`: opens the House Rules sheet on launch (screenshots).
     static var showsRules: Bool { ProcessInfo.processInfo.arguments.contains("-MRTShowRules") }
