@@ -16,7 +16,7 @@
 <li><strong>Buzzsprout</strong> (rss.buzzsprout.com, storage.buzzsprout.com): to download the podcast's public RSS feed and episode artwork.</li>
 <li><strong>Apple iTunes Lookup API</strong>: to look up the podcast's public listing. The only thing sent is the show's ID, never anything about you.</li>
 <li><strong>GitHub</strong> (raw.githubusercontent.com): to download the public movie catalog (movies.json), including where each movie is streaming.</li>
-<li><strong>TMDB</strong> (image.tmdb.org): to show streaming-service logos. The app sends no personal data. TMDB's servers only see your IP address, as with any web request.</li>
+<li><strong>TMDB</strong> (image.tmdb.org): to show movie posters and streaming-service logos. The app sends no personal data. TMDB's servers only see your IP address, as with any web request.</li>
 <li><strong>Apple CloudKit (public database)</strong>: for community polls, movie ratings, and movie suggestions.
 <ul>
 <li><strong>Polls and ratings:</strong> when you vote or rate, the app stores the poll and option you chose, or the movie and your half-star rating (sharing your ratings is off by default), together with a <strong>SHA-256 hash</strong> of your iCloud user record ID. The hash stops duplicate votes. Your raw iCloud ID is never stored, and no profile is built. These records are stored without your name, email, or Apple ID, and we can't see any of those.</li>
