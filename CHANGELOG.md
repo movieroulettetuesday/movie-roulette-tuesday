@@ -3,28 +3,30 @@
 All notable changes to Movie Roulette Tuesday are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagged separately (`v1.0-tvos`, `v1.0.2-tvos`, `v1.1-tvos`, `v1.1.1-tvos`); iPhone and iPad tags are `v1.0.2`, `v1.1`, `v1.1.1` and so on.
+iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagged separately (`v1.0-tvos`, `v1.0.2-tvos`, `v1.1-tvos`, `v1.1.1-tvos`, `v1.2-tvos`); iPhone and iPad tags are `v1.0.2`, `v1.1`, `v1.1.1`, `v1.2` and so on.
 
 ## [Unreleased]
 
-Planned 1.2 ("guide me"), iPhone and iPad first. Nothing here is released yet.
+## [1.2] - 2026-12-05
 
-### iPhone and iPad
+Apple TV, marketing version 1.2, build 18, live 2026-12-04 (from 3:23 PM ET), tip `3b829255` on `release/tvos-1.2-b18` (version bump on top of `96b797f5`), tag [`v1.2-tvos`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.2-tvos). iPhone and iPad, marketing version 1.2, build 22, approved 2026-12-05, tip `cae687db` on `release/1.2-b22` (version bump on top of `e69bbb59`), tag [`v1.2`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.2).
+
+### iPhone and iPad (build 22)
 
 #### Added
 
-- Taste model v2 groundwork (no screen uses it yet): the on-device model behind For you, Because you liked, films like this, Not for me, Reset My Taste, Letterboxd import, and Where to Watch rows with badges and no prices. It matches the shared reference with Android: all 140 shared cases pass (ranking 32, related 36, Spin for me 21, episodes 5, rows and reminders 17, reset 2, Letterboxd 2, offers 9, "why" line 16). Nothing leaves the device.
+- On-device taste model (the model behind For You, Because You Liked, If You Like This, Not for Me, Reset My Taste, Letterboxd import, and Where to Watch rows with badges and no prices). It matches the shared reference with Android: all 140 shared cases pass (ranking 32, related 36, Spin for me 21, episodes 5, rows and reminders 17, reset 2, Letterboxd 2, offers 9, "why" line 16). Nothing leaves the device.
 - Design base: the shared style spec's colors (light and dark), spacing, corner radii and type ramp as code, glass buttons on iOS 26, and the poster and provider fallback tiles (category color plus the title's initial).
 - For You on the Movies tab: your top 10 with the first reason under each poster, then Because You Liked X. Long-press a poster for Watchlist, Not for Me (with Undo) or Why This?. Spins you keep (not re-spun) count toward your taste; worked out on your device, nothing is sent.
 - Settings › Personalization: Personalize for Me (off shows the show’s own order), My Services, the Not for Me list with Show Again, and Reset My Taste with a confirm (ratings stay). Long-press a For You poster for Mark Watched too; Not for Me shows a 4-second Undo toast.
 - Onboarding: new users see a welcome once on first launch (Spin the Wheel, or Personalize in 30 Seconds: pick 3 movies you love, then where you watch). Existing users are never interrupted; a dismissible Personalize for Me card on Movies opens the same two steps. Skip is always there.
-- Catalog update: real TMDB posters for 185 of 186 movies (SCARLET WARNING 666 is not on TMDB, so it and any failed load use the fallback tile), precomputed "films like this" for 58 movies (TMDB recommendations refreshed 2026-12-02) (the overlap-only rule still covers every movie), and a hand-kept map of official provider pages (no tracking) for Where to Watch. All new fields are optional; older catalogs still load. Built by `tools/catalog-build/enrich-1.2.py` (TMDB token from the environment only).
+- Catalog update: real TMDB posters for 185 of 186 movies (SCARLET WARNING 666 is not on TMDB, so it and any failed load use the fallback tile), precomputed "films like this" for 58 movies (TMDB recommendations refreshed 2026-12-02) (the overlap-only rule still covers every movie), and a hand-kept map of official provider pages (no tracking) for Where to Watch. All new fields are optional; older catalogs still load. Built by `tools/catalog-build/enrich-1.2.py` (TMDB token from the environment only). Credits & About includes the required TMDB notice: this product uses the TMDB API but is not endorsed or certified by TMDB.
 - Catalog fixes: Talk To Me now matches the right TMDB film (1008042, it was matched to an unrelated film), and Flight of the Navigator has its TMDB match (10122); both get posters and US Where to Watch data.
 - Where to Watch badges: rows now go On Your Services, Free, Stream, then Rent or Buy, one tile per brand, with Your Service / Free with Ads / Rent or Buy badges (hidden when the data has no date; an as-of date when it is over 30 days old). Your services and Free rows open the provider (Watch on X: the app, else the web); Stream rows (subscriptions you don't have) link only the provider's official offer page; Rent or Buy has no link. No prices.
 - Share with episode: sharing a spin now names the episode that covered the movie and links its public page (tracking parameters removed).
 - Data nits (shared with Android): one tile per brand in each Where to Watch row (one Prime tile), no double spaces in episode labels or provider names, and "Tap to spin" only until your first spin (after that the wheel shows where it last landed).
 - Rate after watching: marking an unrated movie watched asks how it was (a short sheet from For You, an inline line on the movie page). Ratings stay on this device and tune For You.
-- Rewatch Favorites (parity with Android): See All on the For You header opens the full For You page with New to Me (up to 40 picks) and Rewatch Favorites (movies you've watched and rated 4 stars or more, with your rating and where it streams, your services first; no prices). On iPad the page opens in the detail column.
+- Rewatch Favorites (parity with Android): See All on the For You header opens the full For You page with New to Me (up to 40 picks) and Rewatch Favorites (movies you've watched and rated 4 stars or more, including onboarding picks you've rated that highly, with your rating and where it streams, your services first; no prices). New to Me still never suggests those onboarding picks back. On iPad the page opens in the detail column.
 - If You Like This (parity with Android): up to 6 movies from the catalog on movie pages (after the ratings, before Categories) and episode pages (after Movie Discussed and the poll, before Listen), subtitle "Similar genre, era and themes". Shown with 1 or more matches; not repeated on an episode opened from a movie page.
 - Letterboxd import (parity with Android, iPhone and iPad only): Settings › Personalization › Import from Letterboxd reads the export ZIP or its ratings.csv, watched.csv and watchlist.csv on the device, adds only movies on the show, never changes what you already set or anything marked Not for Me, and shows what was added and what isn't on the show yet. Re-running adds nothing; nothing is sent.
 
@@ -36,16 +38,37 @@ Planned 1.2 ("guide me"), iPhone and iPad first. Nothing here is released yet.
 - The core logic moved from `MovieRouletteTuesday/RouletteCore` into the local Swift package `MRTKit` (target `MRTCore`), the same package Apple TV uses. The app and widget link it; behavior is unchanged.
 - The bundled copy of `movies.json` is minified at build time (about 540 KB to about 300 KB). The readable file in git and the copy the app fetches from GitHub are unchanged.
 
+#### Fixed
+
+- The holiday snow and wheel lights sometimes froze and never restarted, usually after Low Power Mode changed while the app was in the background. The app now re-reads Low Power Mode and restarts the animations every time it comes to the foreground (PR #71).
+- On a new December install, the holiday-icon offer no longer dismisses onboarding. The offer waits until onboarding is finished or skipped (PR #73).
+
 #### Removed
 
 - Dead code: `ValidatingCatalogSource`, `ratingRecordNames`, `wheelRim`.
 
-### Apple TV
+#### Tests
+
+- The bundled-catalog consistency test no longer asserts a 190-movie maximum (the catalog is 186 and grows weekly). The 170-movie floor stays, so a truncated catalog still fails the test (PR #75).
+
+### Apple TV (build 18)
 
 #### Added
 
-- Rewatch Favorites: a See All button on the For You header opens the full For You page with New to Me and Rewatch Favorites, the same rules as iPhone, iPad and Android.
-- If You Like This: up to 6 movies on movie pages and episode pages, subtitle "Similar genre, era and themes", shown with 1 or more matches. The movie page now scrolls so the row fits below the ratings (focus moving Down scrolls it into view). Letterboxd import stays on iPhone and iPad.
+- Design base and TMDB posters, matching iPhone and iPad: the shared colors, type, and fallback tiles, with real posters on movie pages and For You.
+- For You: a shelf of your top 10 with the first reason under each poster, then Because You Liked X. Press and hold a poster for Watchlist, Mark Watched, Not for Me (with Undo), or Why This?. Worked out on your Apple TV; nothing is sent.
+- Settings › Personalization: Personalize for Me (off shows the show’s own order), My Services, the Not for Me list with Show Again, and Reset My Taste with a confirm (ratings stay).
+- Onboarding: new users see a welcome once on first launch (spin, or Personalize in 30 Seconds: pick 3 movies you love, then where you watch). Press Menu to skip. Existing users are never interrupted; a dismissible Personalize for Me card on Movies opens the same two steps.
+- The same catalog update and poster fixes as iPhone and iPad (186 movies, TMDB posters, Talk To Me and Flight of the Navigator matches). Credits & About includes the required TMDB notice.
+- Where to Watch badges, the same rows and official offer links as iPhone and iPad, with no prices.
+- Data nits: one tile per brand in each Where to Watch row, and no double spaces in episode labels or provider names.
+- Rate after watching: marking an unrated movie watched from For You asks how it was. Ratings stay on this Apple TV and tune For You.
+- Rewatch Favorites: a See All button on the For You header opens the full For You page with New to Me and Rewatch Favorites, the same rules as iPhone and iPad, including onboarding picks you've rated 4 stars or more. Letterboxd import stays on iPhone and iPad.
+- If You Like This: up to 6 movies on movie pages and episode pages, subtitle "Similar genre, era and themes", shown with 1 or more matches. The movie page now scrolls so the row fits below the ratings (focus moving Down scrolls it into view).
+
+#### Fixed
+
+- The holiday snow and wheel lights sometimes froze and never restarted. The animations now restart every time the app comes to the foreground (port of PR #71).
 
 ## [1.1.1] - 2026-11-30
 
@@ -226,7 +249,8 @@ Apple TV 1.0, build 12, live 2026-11-03, tip `033a33d` on `feature/tvos`, tag `v
 - Times Spun no longer shows 0 on the Movie Page after a spin.
 - The About screen correctly identifies the official companion app from the hosts.
 
-[Unreleased]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.2...HEAD
+[1.2]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.1.1...v1.2
 [1.1.1]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.1...v1.1.1
 [1.1]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.0.2...v1.1
 [1.0.2]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.0.1...v1.0.2
