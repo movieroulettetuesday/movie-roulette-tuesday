@@ -271,7 +271,8 @@
         "defending-your-life-1991",
         "brewsters-millions-1980",
         "fright-night-1985",
-        "arsenic-and-old-lace-1944"
+        "arsenic-and-old-lace-1944",
+        "home-alone-1990"
       ]
     },
     {
@@ -20689,6 +20690,108 @@
         ]
       },
       "posterPath": "/tdRgQWMximj0tL6OWu9kRTtePmI.jpg"
+    },
+    {
+      "id": "home-alone-1990",
+      "title": "Home Alone",
+      "year": 1990,
+      "genre": "Comedy",
+      "categories": [
+        "cat-dark-comedy"
+      ],
+      "episodeIds": [
+        "Buzzsprout-20230242"
+      ],
+      "episodeTitle": "Home Alone",
+      "posterURL": null,
+      "isInfamous": false,
+      "hostRating": null,
+      "tmdbId": 771,
+      "streaming": {
+        "region": "US",
+        "updated": "2026-12-08",
+        "link": "https://www.themoviedb.org/movie/771-home-alone/watch?locale=US",
+        "stream": [
+          {
+            "id": 337,
+            "name": "Disney Plus",
+            "logo": "/5eZ872CghnHFLB1j8grszbrx0dx.png",
+            "priority": 9
+          },
+          {
+            "id": 257,
+            "name": "fuboTV",
+            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
+            "priority": 14
+          }
+        ],
+        "free": [],
+        "rent": [
+          {
+            "id": 10,
+            "name": "Amazon Video",
+            "logo": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+            "priority": 12
+          },
+          {
+            "id": 2,
+            "name": "Apple TV Store",
+            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+            "priority": 13
+          },
+          {
+            "id": 3,
+            "name": "Google Play Movies",
+            "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+            "priority": 26
+          },
+          {
+            "id": 192,
+            "name": "YouTube",
+            "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+            "priority": 27
+          },
+          {
+            "id": 7,
+            "name": "Fandango At Home",
+            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+            "priority": 43
+          }
+        ],
+        "buy": [
+          {
+            "id": 10,
+            "name": "Amazon Video",
+            "logo": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+            "priority": 12
+          },
+          {
+            "id": 2,
+            "name": "Apple TV Store",
+            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+            "priority": 13
+          },
+          {
+            "id": 3,
+            "name": "Google Play Movies",
+            "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+            "priority": 26
+          },
+          {
+            "id": 192,
+            "name": "YouTube",
+            "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+            "priority": 27
+          },
+          {
+            "id": 7,
+            "name": "Fandango At Home",
+            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+            "priority": 43
+          }
+        ]
+      },
+      "posterPath": "/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg"
     }
   ],
   "offerLinks": {
