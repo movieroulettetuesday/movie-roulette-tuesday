@@ -2085,7 +2085,7 @@
       "tmdbId": 13562,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/13562-my-man-godfrey/watch?locale=US",
         "stream": [
           {
@@ -2227,6 +2227,12 @@
             "name": "Cineverse",
             "logo": "/rqCIpmrCBpnL6oliak6E1mrq5DD.png",
             "priority": 165
+          },
+          {
+            "id": 1963,
+            "name": "Xumo Play",
+            "logo": "/n6E9OeoQicCDd43PnLsMpVIVYFK.png",
+            "priority": 170
           },
           {
             "id": 2533,
@@ -2462,7 +2468,12 @@
           }
         ]
       },
-      "posterPath": "/h73heOhdqIV45m3t4vwV92pZXDP.jpg"
+      "posterPath": "/h73heOhdqIV45m3t4vwV92pZXDP.jpg",
+      "related": [
+        {
+          "movieId": "the-princess-bride-1987"
+        }
+      ]
     },
     {
       "id": "purple-rain-1984",
@@ -2558,7 +2569,12 @@
           }
         ]
       },
-      "posterPath": "/vkQmzaSuDj8QyXmwNhCceCAmwUe.jpg"
+      "posterPath": "/vkQmzaSuDj8QyXmwNhCceCAmwUe.jpg",
+      "related": [
+        {
+          "movieId": "master-and-commander-the-far-side-of-the-world-2003"
+        }
+      ]
     },
     {
       "id": "death-of-a-salesman-1985",
@@ -2885,7 +2901,12 @@
           }
         ]
       },
-      "posterPath": "/fWooBbipMRIKeSRhEzmeaDV0T8H.jpg"
+      "posterPath": "/fWooBbipMRIKeSRhEzmeaDV0T8H.jpg",
+      "related": [
+        {
+          "movieId": "tiptoes-2003"
+        }
+      ]
     },
     {
       "id": "dungeons-and-dragons-honor-among-thieves-2023",
@@ -4371,7 +4392,12 @@
           }
         ]
       },
-      "posterPath": "/p9ZUzCyy9wRTDuuQexkQ78R2BgF.jpg"
+      "posterPath": "/p9ZUzCyy9wRTDuuQexkQ78R2BgF.jpg",
+      "related": [
+        {
+          "movieId": "the-vanishing-1988"
+        }
+      ]
     },
     {
       "id": "possession-1981",
@@ -4631,7 +4657,12 @@
           }
         ]
       },
-      "posterPath": "/kdPMUMJzyYAc4roD52qavX0nLIC.jpg"
+      "posterPath": "/kdPMUMJzyYAc4roD52qavX0nLIC.jpg",
+      "related": [
+        {
+          "movieId": "hereditary-2018"
+        }
+      ]
     },
     {
       "id": "judge-dredd-1995",
@@ -6079,7 +6110,12 @@
           }
         ]
       },
-      "posterPath": "/tyQlJZkHCY69MR6TzLqSrfRHAPc.jpg"
+      "posterPath": "/tyQlJZkHCY69MR6TzLqSrfRHAPc.jpg",
+      "related": [
+        {
+          "movieId": "passengers-2016"
+        }
+      ]
     },
     {
       "id": "whiplash-2014",
@@ -8239,15 +8275,9 @@
       "tmdbId": 14022,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/14022-slacker/watch?locale=US",
         "stream": [
-          {
-            "id": 257,
-            "name": "fuboTV",
-            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
-            "priority": 14
-          },
           {
             "id": 1825,
             "name": "HBO Max Amazon Channel",
@@ -8271,7 +8301,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/f7Iov2nd0XX9bp2laQEPYPEhisc.jpg"
+      "posterPath": "/f7Iov2nd0XX9bp2laQEPYPEhisc.jpg",
+      "related": [
+        {
+          "movieId": "the-princess-bride-1987"
+        }
+      ]
     },
     {
       "id": "the-odd-couple-1968",
@@ -9487,7 +9522,7 @@
       "tmdbId": 2493,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/2493-the-princess-bride/watch?locale=US",
         "stream": [
           {
@@ -9503,6 +9538,12 @@
             "priority": 23
           },
           {
+            "id": 1854,
+            "name": "AMC Plus Apple TV channel",
+            "logo": "/wLl5LRLVC6UOSaUlsmuzY0H9LS1.png",
+            "priority": 30
+          },
+          {
             "id": 528,
             "name": "AMC+ Amazon Channel",
             "logo": "/tg5ufQ1GkYDCMxSSxemfeKWcvRe.png",
@@ -9513,6 +9554,12 @@
             "name": "AMC+ Roku Premium Channel",
             "logo": "/xMyod7PSWlER7Q8FLDqVckKeyyB.png",
             "priority": 36
+          },
+          {
+            "id": 526,
+            "name": "AMC+",
+            "logo": "/wsCUflcmL4dCkzBUaGP8cj1cTkh.png",
+            "priority": 37
           },
           {
             "id": 80,
@@ -9576,10 +9623,24 @@
       "tmdbId": 619,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/619-the-bodyguard/watch?locale=US",
-        "stream": [],
-        "free": [],
+        "stream": [
+          {
+            "id": 257,
+            "name": "fuboTV",
+            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
+            "priority": 14
+          }
+        ],
+        "free": [
+          {
+            "id": 300,
+            "name": "Pluto TV",
+            "logo": "/fN4czqaMQNLeF6sSSIjGbAWzvwK.png",
+            "priority": 78
+          }
+        ],
         "rent": [
           {
             "id": 10,
@@ -10116,7 +10177,7 @@
       "tmdbId": 30833,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/30833-drive-in-massacre/watch?locale=US",
         "stream": [
           {
@@ -10240,6 +10301,12 @@
             "name": "Plex",
             "logo": "/blAEhvx3XX8sV0fFVFk88FFjubs.png",
             "priority": 130
+          },
+          {
+            "id": 559,
+            "name": "Filmzie",
+            "logo": "/6tVbNdx7Yzvi6LThNW5Wo1yov6A.png",
+            "priority": 135
           },
           {
             "id": 1957,
@@ -12488,21 +12555,9 @@
       "tmdbId": 11697,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/11697-the-man-who-shot-liberty-valance/watch?locale=US",
         "stream": [
-          {
-            "id": 2383,
-            "name": "Philo",
-            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
-            "priority": 23
-          },
-          {
-            "id": 1854,
-            "name": "AMC Plus Apple TV channel",
-            "logo": "/wLl5LRLVC6UOSaUlsmuzY0H9LS1.png",
-            "priority": 30
-          },
           {
             "id": 528,
             "name": "AMC+ Amazon Channel",
@@ -13178,7 +13233,7 @@
       "tmdbId": 861,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/861-total-recall/watch?locale=US",
         "stream": [
           {
@@ -13216,12 +13271,6 @@
             "name": "Paramount+ Roku Premium Channel",
             "logo": "/tnZCMxbcKdxuVmjxefyXCaip7q3.png",
             "priority": 68
-          },
-          {
-            "id": 397,
-            "name": "BBC America",
-            "logo": "/kB58rlVFpLTxMl1L9F0OKc82ulG.png",
-            "priority": 107
           }
         ],
         "free": [
@@ -13787,7 +13836,12 @@
           }
         ]
       },
-      "posterPath": "/b3rEtLKyOnF89mcK75GXDXdmOEf.jpg"
+      "posterPath": "/b3rEtLKyOnF89mcK75GXDXdmOEf.jpg",
+      "related": [
+        {
+          "movieId": "passengers-2016"
+        }
+      ]
     },
     {
       "id": "fright-night-1985",
@@ -14289,7 +14343,12 @@
           }
         ]
       },
-      "posterPath": "/nTr0lvAzeQmUjgSgDEHTJpnrxTz.jpg"
+      "posterPath": "/nTr0lvAzeQmUjgSgDEHTJpnrxTz.jpg",
+      "related": [
+        {
+          "movieId": "the-trial-1962"
+        }
+      ]
     },
     {
       "id": "weapons-2025",
@@ -14654,7 +14713,12 @@
           }
         ]
       },
-      "posterPath": "/a9sa6ERZCpplbPEO7OMWE763CLD.jpg"
+      "posterPath": "/a9sa6ERZCpplbPEO7OMWE763CLD.jpg",
+      "related": [
+        {
+          "movieId": "rolling-thunder-1977"
+        }
+      ]
     },
     {
       "id": "the-shawshank-redemption-1994",
@@ -14803,7 +14867,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/aNCN8xBOaEccXS0V93RBdLDSqFh.jpg"
+      "posterPath": "/aNCN8xBOaEccXS0V93RBdLDSqFh.jpg",
+      "related": [
+        {
+          "movieId": "the-princess-bride-1987"
+        }
+      ]
     },
     {
       "id": "night-of-the-living-dead-1990",
@@ -15207,7 +15276,7 @@
       "tmdbId": 5925,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/5925-the-great-escape/watch?locale=US",
         "stream": [
           {
@@ -15221,12 +15290,6 @@
             "name": "MGM+ Amazon Channel",
             "logo": "/gk7O3l9qHttE9F3hgDNnhbhlOs7.png",
             "priority": 19
-          },
-          {
-            "id": 2383,
-            "name": "Philo",
-            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
-            "priority": 23
           },
           {
             "id": 636,
@@ -16269,7 +16332,15 @@
           }
         ]
       },
-      "posterPath": "/tphF7lJZys5ij9BHivbxsqmPiOo.jpg"
+      "posterPath": "/tphF7lJZys5ij9BHivbxsqmPiOo.jpg",
+      "related": [
+        {
+          "movieId": "time-after-time-1979"
+        },
+        {
+          "movieId": "leviathan-1989"
+        }
+      ]
     },
     {
       "id": "the-poseidon-adventure-1972",
@@ -17358,7 +17429,12 @@
           }
         ]
       },
-      "posterPath": "/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg"
+      "posterPath": "/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg",
+      "related": [
+        {
+          "movieId": "death-of-a-salesman-1985"
+        }
+      ]
     },
     {
       "id": "groundhog-day-1993",
@@ -17515,7 +17591,7 @@
       "tmdbId": 20345,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/20345-l-uccello-dalle-piume-di-cristallo/watch?locale=US",
         "stream": [
           {
@@ -17523,6 +17599,12 @@
             "name": "Amazon Prime Video",
             "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
             "priority": 7
+          },
+          {
+            "id": 2383,
+            "name": "Philo",
+            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
+            "priority": 23
           },
           {
             "id": 258,
@@ -18260,7 +18342,12 @@
           }
         ]
       },
-      "posterPath": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg"
+      "posterPath": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+      "related": [
+        {
+          "movieId": "passengers-2016"
+        }
+      ]
     },
     {
       "id": "lord-of-illusions-1995",
@@ -18612,7 +18699,15 @@
           }
         ]
       },
-      "posterPath": "/yEvMuhIdwPhhEtikAihxUTM1u75.jpg"
+      "posterPath": "/yEvMuhIdwPhhEtikAihxUTM1u75.jpg",
+      "related": [
+        {
+          "movieId": "purple-rain-1984"
+        },
+        {
+          "movieId": "the-trial-1962"
+        }
+      ]
     },
     {
       "id": "the-texas-chainsaw-massacre-1974",
