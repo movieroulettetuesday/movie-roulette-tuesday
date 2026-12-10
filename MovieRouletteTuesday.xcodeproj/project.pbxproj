@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		DC6EAF920FDC08B7C01C97C8 /* ParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99FE3812F47B4A17C1CBEE1E /* ParityUITests.swift */; };
+		D97D42D29D50C8FF42AF8F3A /* ForYouSliverUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21DFF67424264ED7C9E9E26B /* ForYouSliverUITests.swift */; };
 		5549FAA3A3122371893B3054 /* ParityFeaturesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F005DD41ED679AE3A903CADF /* ParityFeaturesTests.swift */; };
 		15F39046E2BEF5EC33576EEF /* LetterboxdReportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C298F94DD802CECA8CD533 /* LetterboxdReportSheet.swift */; };
 		8B72EEF357223CA90FBE7E30 /* IfYouLikeThisSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8FB505C9C0E8D987355540 /* IfYouLikeThisSection.swift */; };
@@ -185,6 +186,7 @@
 
 /* Begin PBXFileReference section */
 		99FE3812F47B4A17C1CBEE1E /* ParityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParityUITests.swift"; sourceTree = "<group>"; };
+		21DFF67424264ED7C9E9E26B /* ForYouSliverUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForYouSliverUITests.swift; sourceTree = "<group>"; };
 		F005DD41ED679AE3A903CADF /* ParityFeaturesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParityFeaturesTests.swift"; sourceTree = "<group>"; };
 		F3C298F94DD802CECA8CD533 /* LetterboxdReportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LetterboxdReportSheet.swift"; sourceTree = "<group>"; };
 		AB8FB505C9C0E8D987355540 /* IfYouLikeThisSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IfYouLikeThisSection.swift"; sourceTree = "<group>"; };
@@ -579,6 +581,7 @@
 			isa = PBXGroup;
 			children = (
 				99FE3812F47B4A17C1CBEE1E /* ParityUITests.swift */,
+				21DFF67424264ED7C9E9E26B /* ForYouSliverUITests.swift */,
 				A11E110000000000000000D1 /* AppIntentsUITests.swift */,
 				A11E110000000000000000E9 /* SuggestionUITests.swift */,
 				A11E11000000000000000101 /* RevealScrollUITests.swift */,
@@ -1001,6 +1004,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				DC6EAF920FDC08B7C01C97C8 /* ParityUITests.swift in Sources */,
+				D97D42D29D50C8FF42AF8F3A /* ForYouSliverUITests.swift in Sources */,
 				3D9801E14AAD1629D2343051 /* NLSearchUITests.swift in Sources */,
 				A11E110000000000000000D2 /* AppIntentsUITests.swift in Sources */,
 				A11E110000000000000000F9 /* SuggestionUITests.swift in Sources */,
