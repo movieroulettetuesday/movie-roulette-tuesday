@@ -15,12 +15,19 @@ struct SuggestMovieSheet: View {
     @Environment(\.openURL) private var openURL
     @Environment(CommunityService.self) private var community
 
-    @State private var draft = InAppSuggestion(title: "")
+    @State private var draft: InAppSuggestion
     @State private var sending = false
     @State private var errorMessage: String?
     @State private var sent = false
     @State private var showsComposer = false
     @State private var copiedAddress = false
+
+    /// `initialTitle` pre-fills the title field ("Midsommar (2019)" from If You Like This).
+    init(categories: [RouletteCategory] = [], initialTitle: String = "", onSent: @escaping () -> Void = {}) {
+        self.categories = categories
+        self.onSent = onSent
+        _draft = State(initialValue: InAppSuggestion(title: InAppSuggestion.capped(initialTitle, to: InAppSuggestion.titleLimit)))
+    }
 
     private var iCloudUnavailable: Bool {
         switch community.accountStatus {

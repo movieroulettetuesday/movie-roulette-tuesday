@@ -99,7 +99,7 @@ final class TasteStore {
     @ObservationIgnored private var pageKey: String?
     @ObservationIgnored private var cachedPage = ForYouPage()
     @ObservationIgnored private var relatedKey: String?
-    @ObservationIgnored private var cachedRelated: [String: [String]] = [:]
+    @ObservationIgnored private var cachedRelated: [String: [IfYouLikeThis.Item]] = [:]
 
     private func inputsKey(_ catalog: MovieCatalog, _ ratings: PersonalRatings, _ services: MyServices, _ day: Double) -> String {
         "\(catalog.movies.count)|\(ratings.entries.count)|\(ratings.entries.values.map(\.updatedAt).max()?.timeIntervalSince1970 ?? 0)|\(services.ids.sorted())|\(local.hashKey)|\(day)"
@@ -126,16 +126,17 @@ final class TasteStore {
         return TasteModel.letterboxdImport(TasteInputs.catalog(catalog), st, files: files)
     }
 
-    /// "If You Like This" for one movie: up to 6 catalog movie ids, shown with 1 or more.
+    /// "If You Like This" for one movie: up to 6 tiles (catalog movies and off-catalog films mixed by
+    /// relatedness), shown with 1 or more.
     func related(to movieId: String, catalog: MovieCatalog, ratings: PersonalRatings, services: MyServices,
-                 now: Date = Date()) -> [String] {
+                 now: Date = Date()) -> [IfYouLikeThis.Item] {
         let day = TasteInputs.dayNumber(now)
-        let key = inputsKey(catalog, ratings, services, day)
+        let key = inputsKey(catalog, ratings, services, day) + "|off\(catalog.offCatalog.count)|rel\(catalog.movies.reduce(0) { $0 + ($1.related?.count ?? 0) })"
         if key != relatedKey { cachedRelated = [:]; relatedKey = key }
         if let hit = cachedRelated[movieId] { return hit }
         let st = TasteInputs.state(local: local, ratings: ratings, recentSpins: [],
                                    serviceNames: TasteInputs.serviceNames(services, catalog: catalog), now: now)
-        let ids = IfYouLikeThis.movieIds(TasteInputs.catalog(catalog), st, movieId: movieId, nowDay: day)
+        let ids = IfYouLikeThis.items(TasteInputs.catalog(catalog), st, movieId: movieId, nowDay: day)
         cachedRelated[movieId] = ids
         return ids
     }
