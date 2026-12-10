@@ -721,6 +721,41 @@ writeData("palette.json", ["source": "RouletteCore/CategoryPalette.swift", "know
                  "rimLight": CleanProColors.rimLight, "rimDark": CleanProColors.rimDark, "hubDiscLight": CleanProColors.hubDiscLight, "hubDiscDark": CleanProColors.hubDiscDark,
                  "hubTealLight": CleanProColors.hubTealLight, "hubTealDark": CleanProColors.hubTealDark, "peach": CleanProColors.peach, "pointerLight": CleanProColors.pointerLight,
                  "pointerDark": CleanProColors.pointerDark, "headingLight": CleanProColors.headingLight, "headingDark": CleanProColors.headingDark]])
+// Wheel A ball (1.3): constants, phase table and 60 Hz keyframes for test spins (RouletteCore/BallPath.swift).
+func ballCase(_ name: String, seed: UInt64, weights: [Double?], start: Double, end: Double) -> J {
+    let g = WheelGeometry(weights: weights)
+    let p = BallPath(seed: seed, geometry: g, wheelStart: start, wheelEnd: end)!
+    return ["name": name, "seed": String(seed), "weights": weights.map { opt($0) }, "wheelStart": start, "wheelEnd": end,
+            "winnerIndex": p.winnerIndex, "s1": p.s1, "s2": p.s2, "correction": p.correction, "deflectorTime": opt(p.deflectorTime),
+            "hopAngles": p.hopAngles, "restingAngle": p.restingAngle,
+            "keyframes": p.keyframes().map { [$0.t, $0.radius, $0.angle, $0.wheelAngle] }]
+}
+let tenWeights: [Double?] = Array(repeating: 1, count: 10)
+func randomEnd(_ seed: UInt64, _ w: [Double?], from start: Double) -> Double {
+    var r = SeededRandomNumberGenerator(seed: seed)
+    return WheelGeometry(weights: w).randomTargetRotation(from: start, using: &r)
+}
+writeData("ball-path.json", ["source": "RouletteCore/BallPath.swift (MRTKit/Sources/MRTCore)",
+    "angles": "degrees clockwise from 12 o'clock; angle = wheel-local (unwrapped, take mod 360 to draw); world = angle + wheelAngle; radii are fractions of the outer radius R",
+    "phases": [["name": "launch", "from": 0, "to": BallPath.launchEnd], ["name": "orbit", "from": BallPath.launchEnd, "to": BallPath.orbitEnd],
+               ["name": "drop", "from": BallPath.orbitEnd, "to": BallPath.dropEnd], ["name": "hops", "from": BallPath.dropEnd, "to": BallPath.hopsEnd],
+               ["name": "settle", "from": BallPath.hopsEnd, "to": BallPath.duration]],
+    "duration": BallPath.duration, "trackRadius": BallPath.trackRadius, "dropEndRadius": BallPath.dropEndRadius, "restRadius": BallPath.restRadius,
+    "ballRadius": BallPath.ballRadius, "launchWorldAngle": BallPath.launchWorldAngle, "launchSpeedTurnsPerSecond": BallPath.launchSpeed,
+    "orbitEndSpeedTurnsPerSecond": BallPath.orbitEndSpeed, "deflectorAngles": BallPath.deflectorAngles, "deflectorRadius": BallPath.deflectorRadius,
+    "deflectorNotBefore": BallPath.deflectorNotBefore, "deflectorKick": BallPath.deflectorKick, "deflectorKickDuration": BallPath.deflectorKickDuration,
+    "hopHeights": BallPath.hopHeights, "hopLandings": BallPath.hopLandings, "soundStart": BallPath.soundStart,
+    "reduceMotionFadeIn": BallPath.reduceMotionFadeIn, "keyframeRate": BallPath.keyframeRate,
+    "hopSeedRule": "bits = SplitMix64(seed).next(); s1 = bit0 ? +1 : -1; s2 = bit1 ? +1 : -1",
+    "keyframeColumns": ["t", "radius", "angle", "wheelAngle"],
+    "tolerance": ["angleDegrees": 0.5, "radius": 0.002],
+    "cases": [
+        ballCase("landing-on-3-six-turns", seed: 1, weights: tenWeights, start: 0,
+                 end: WheelGeometry(weights: tenWeights).targetRotation(landingOn: 3, from: 0, fullTurns: 6)!),
+        ballCase("random-seed-42", seed: 42, weights: tenWeights, start: 0, end: randomEnd(42, tenWeights, from: 0)),
+        ballCase("random-from-123.4", seed: 20_261_210, weights: tenWeights, start: 123.4, end: randomEnd(20_261_210, tenWeights, from: 123.4)),
+        ballCase("weighted-wheel", seed: 7, weights: [1, 2, 1, 1, 3], start: 0, end: randomEnd(7, [1, 2, 1, 1, 3], from: 0)),
+    ] as [J]])
 let show = ShowInfo.mrt
 writeData("show.json", ["source": "RouletteCore/Models.swift ShowInfo.mrt, ShowLinks.swift, EpisodeStoreCore.swift, RemoteCatalog.swift",
     "name": show.name, "hosts": show.hosts, "rssURL": opt(show.rssURL?.absoluteString), "applePodcastsURL": opt(show.applePodcastsURL?.absoluteString), "spotifyURL": opt(show.spotifyURL?.absoluteString),
