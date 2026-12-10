@@ -162,4 +162,26 @@ final class ArtworkTests: XCTestCase {
                        .init(selectedMovieID: "b"))
         XCTAssertNil(MoviesRoute.episode("g").movieID)
     }
+
+    // MARK: If You Like This navigation (1.2.1)
+
+    /// 1.2 bug: an If You Like This tile pushed the related movie as a plain
+    /// destination, outside the stack's `[MoviesRoute]` path. The related page's
+    /// episode row then appended `.episode` to a path that didn't know the page,
+    /// and SwiftUI showed the wrong page. Every stack that links episodes by
+    /// route must push the related movie by route too.
+    func testRelatedMoviesPushByRouteInEveryRouteStack() {
+        for context in MoviePageContext.allCases where context.linksEpisodes {
+            XCTAssertTrue(context.pushesRelatedMoviesByRoute, "\(context): episode rows are route links, so the related tile must be one too")
+        }
+        XCTAssertFalse(MoviePageContext.episodeDetail.pushesRelatedMoviesByRoute, "Episodes tab keeps plain pushes")
+        XCTAssertTrue(MoviePageContext.moviesTab.pushesRelatedMoviesByRoute)
+    }
+
+    func testRelatedMovieThenEpisodePathSurvivesSizeClassChange() {
+        let compact: [MoviesRoute] = [.movie("a"), .movie("b"), .episode("g")]
+        let regular = MoviesNavigation.regular(fromCompactPath: compact)
+        XCTAssertEqual(regular, .init(selectedMovieID: "b", detailPath: [.episode("g")]))
+        XCTAssertEqual(MoviesNavigation.compactPath(from: regular), [.movie("b"), .episode("g")])
+    }
 }

@@ -84,7 +84,8 @@ struct SpinHistoryView: View {
                     episode: episode,
                     catalog: catalog,
                     show: catalog?.showInfo ?? .mrt,
-                    showArtworkURL: showArtworkURL
+                    showArtworkURL: showArtworkURL,
+                    episodesByGUID: episodesByGUID
                 )
             } else {
                 ContentUnavailableView("Episode Not Found", systemImage: "mic.slash")
