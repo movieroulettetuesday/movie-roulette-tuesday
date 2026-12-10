@@ -6,6 +6,8 @@ struct EpisodeDetailView: View {
     let catalog: MovieCatalog?
     let show: ShowInfo
     var showArtworkURL: URL? = nil
+    /// The feed, for the related movies' episode rows. This episode is always included.
+    var episodesByGUID: [String: PodcastEpisode] = [:]
     /// Off when this page was pushed from a movie page, so the two pages
     /// can't push each other forever (back already returns to the movie).
     var showsFilmLink = true
@@ -13,6 +15,7 @@ struct EpisodeDetailView: View {
     @Environment(CommunityService.self) private var community
 
     private var movie: Movie? { catalog?.movie(forEpisodeGuid: episode.guid) }
+    private var knownEpisodes: [String: PodcastEpisode] { episodesByGUID.merging([episode.guid: episode]) { _, mine in mine } }
 
     var body: some View {
         ScrollView {
@@ -45,7 +48,7 @@ struct EpisodeDetailView: View {
                             MoviePageView(
                                 movie: movie,
                                 catalog: catalog,
-                                episodesByGUID: [episode.guid: episode],
+                                episodesByGUID: knownEpisodes,
                                 showArtworkURL: showArtworkURL
                             )
                         } label: {
@@ -71,7 +74,7 @@ struct EpisodeDetailView: View {
 
                 // Skipped when pushed from a movie page (that page already shows it).
                 if showsFilmLink, let movie {
-                    IfYouLikeThisSection(movieId: movie.id, catalog: catalog, showArtworkURL: showArtworkURL)
+                    IfYouLikeThisSection(movieId: movie.id, catalog: catalog, episodesByGUID: knownEpisodes, showArtworkURL: showArtworkURL)
                 }
 
                 ListenCard(episode: episode, show: show)

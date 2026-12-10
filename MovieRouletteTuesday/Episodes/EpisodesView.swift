@@ -106,7 +106,8 @@ struct EpisodesView: View {
             episode: episode,
             catalog: catalog,
             show: catalog?.showInfo ?? .mrt,
-            showArtworkURL: store.showArtworkURL
+            showArtworkURL: store.showArtworkURL,
+            episodesByGUID: store.episodesByGUID
         )
     }
 
