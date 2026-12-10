@@ -36,6 +36,8 @@ struct RouletteView: View {
     @State private var motion = HolidayMotion(lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled)
     @State private var holidayPrompt: HolidayIconPrompt?
     @State private var holidayInSeason = false
+    /// Classic through Jan 1, 2027 (the holiday skin runs on it), Wheel A from Jan 2 (`WheelStyle`).
+    @State private var wheelStyle = WheelStyle.current
     @Environment(PersonalRatingsStore.self) private var personal
     @Environment(CommunityService.self) private var community
 
@@ -176,6 +178,14 @@ struct RouletteView: View {
                 #endif
             }
             .task(id: reduceMotion) { model.reduceMotion = reduceMotion }
+            .task(id: wheelStyle) { model.wheelA = wheelStyle == .wheelA }
+            // Wheel A: VoiceOver hears where the ball landed (the reveal sheet takes focus right after).
+            .onChange(of: model.landCount) { _, _ in
+                guard wheelStyle == .wheelA, let category = model.lastCategory else { return }
+                var text = AttributedString("Landed on \(category.name)")
+                text.accessibilitySpeechAnnouncementPriority = .high
+                AccessibilityNotification.Announcement(text).post()
+            }
             // The spin sound (faded) and scheduled haptics never outlive the screen.
             .onDisappear { model.stopFeedback() }
             .onChange(of: scenePhase) { _, phase in
@@ -266,6 +276,9 @@ struct RouletteView: View {
                 wheel(diameter: diameter)
                 VStack(spacing: 10) {
                     statusLine
+                        #if DEBUG
+                        .overlay(alignment: .bottom) { debugBallPocket }
+                        #endif
                     if suggestions.showsButton {
                         PickForMeButton {
                             Task { await suggestions.tap() }
@@ -362,7 +375,7 @@ struct RouletteView: View {
             // Same square as the wheel face, so the button sits exactly on the hub.
             // Only the button itself takes touches; the rest of the face falls through.
             HubSpinButton(hubSize: hubSize, enabled: model.canSpin, canStop: model.canStop,
-                          onStop: { model.stopEarly() }) { spinFromUser() }
+                          onStop: { model.stopEarly() }, showsGlowRing: wheelStyle == .classic) { spinFromUser() }
                 .frame(width: diameter, height: diameter)
                 .background {
                     GeometryReader { g in
@@ -400,9 +413,16 @@ struct RouletteView: View {
             // Only the face rotates inside WheelView (render-only transform, no
             // relayout); rim, hub, shadow and pointer stay static.
             // Its own view, so `rotation` has its own observer (see SpinningWheel).
-            SpinningWheel(model: model)
+            Group {
+                if wheelStyle == .wheelA {
+                    // Wheel A draws its own brass pointer in the bowl.
+                    SpinningWheelA(model: model)
+                } else {
+                    SpinningWheel(model: model)
+                }
+            }
                 .overlay {
-                    if holidaySkin.active { HolidayWheelLights(animate: holidaySkin.animate).id(motion.resumeCount) }
+                    if holidayWheelSkin { HolidayWheelLights(animate: holidaySkin.animate).id(motion.resumeCount) }
                 }
                 .contentShape(Circle())
                 .onTapGesture { spinFromUser() }  // idle only; the hub’s ■ stops a spin
@@ -410,25 +430,28 @@ struct RouletteView: View {
                 .modifier(SplashWheelEffect(state: splash))
                 .padding(.top, pointer.height * 0.5)
 
-            WheelPointer()
-                .fill(holidaySkin.active ? HolidayPalette.red
-                      : Color(hex: colorScheme == .dark ? CleanProColors.pointerDark : CleanProColors.pointerLight))
-                .frame(width: pointer.width, height: pointer.height)
-                .shadow(color: .black.opacity(colorScheme == .dark ? 0.4 : 0.18), radius: 3, y: 2)
-                .overlay(alignment: .top) {
-                    if holidaySkin.active {
-                        HollySprig()
-                            .frame(width: pointer.width * 0.9, height: pointer.width * 0.6)
-                            .offset(y: -pointer.width * 0.3)
+            if wheelStyle == .classic {
+                WheelPointer()
+                    .fill(holidaySkin.active ? HolidayPalette.red
+                          : Color(hex: colorScheme == .dark ? CleanProColors.pointerDark : CleanProColors.pointerLight))
+                    .frame(width: pointer.width, height: pointer.height)
+                    .shadow(color: .black.opacity(colorScheme == .dark ? 0.4 : 0.18), radius: 3, y: 2)
+                    .overlay(alignment: .top) {
+                        if holidaySkin.active {
+                            HollySprig()
+                                .frame(width: pointer.width * 0.9, height: pointer.width * 0.6)
+                                .offset(y: -pointer.width * 0.3)
+                        }
                     }
-                }
-                .allowsHitTesting(false)
+                    .allowsHitTesting(false)
+            }
         }
         .frame(width: diameter, height: CGFloat(RouletteLayout.wheelFrameHeight(forDiameter: Double(diameter))))
         .allowsHitTesting(model.canSpin)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Roulette wheel")
-        .accessibilityValue(model.lastCategory.map { "Last landed on \($0.name)" } ?? "")
+        .accessibilityValue(model.lastCategory.map { wheelStyle == .wheelA ? "Landed on \($0.name)" : "Last landed on \($0.name)" } ?? "")
+        .accessibilityIdentifier("roulette-wheel")
         .accessibilityHint(model.isSpinning ? "Use the Stop button in the center to stop early" : "Double tap to spin")
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { spinFromUser() }
@@ -452,6 +475,27 @@ struct RouletteView: View {
         #endif
     }
 
+    #if DEBUG
+    /// UI tests: the category of the pocket the ball is drawn in once the wheel is at rest.
+    @ViewBuilder private var debugBallPocket: some View {
+        if wheelStyle == .wheelA, !model.isSpinning, let ball = model.ballSpin,
+           let categories = model.catalog?.categories {
+            let local = ball.playback.frame(at: .infinity, stop: ball.control.plan).localAngle
+            let index = model.geometry.segmentIndex(forRotation: -local)
+            if categories.indices.contains(index) {
+                Color.clear
+                    .frame(width: 1, height: 1)
+                    .accessibilityElement()
+                    .accessibilityLabel(categories[index].name)
+                    .accessibilityIdentifier("wheel-a-ball-pocket")
+            }
+        }
+    }
+    #endif
+
+    /// The skin's lights, red pointer and holly belong to the classic wheel (snow and the icon follow the season).
+    private var holidayWheelSkin: Bool { holidaySkin.active && wheelStyle == .classic }
+
     private var holidaySkin: HolidaySkin {
         HolidaySkin.resolve(inSeason: holidayInSeason, themeOn: holidayThemeOn, reduceMotion: reduceMotion, lowPower: motion.lowPower)
     }
@@ -460,6 +504,8 @@ struct RouletteView: View {
     /// at most one icon prompt per season. In DEBUG the prompt needs `-MRTHolidayOffer`.
     private func refreshHoliday() {
         holidayInSeason = HolidaySeason.isActiveNow
+        wheelStyle = WheelStyle.current
+        model.wheelA = wheelStyle == .wheelA
         #if DEBUG
         guard ProcessInfo.processInfo.arguments.contains("-MRTHolidayOffer") else { return }
         #endif
@@ -483,6 +529,11 @@ struct RouletteView: View {
         Group {
             if let notice = model.notice {
                 Text(notice)
+            } else if wheelStyle == .wheelA, model.isSpinning {
+                // Same copy as the approved Wheel A mockup.
+                Text(model.isStopping || model.isSlowingDown ? "Slowing down…" : "Spinning…")
+            } else if wheelStyle == .wheelA, let category = model.lastCategory {
+                Text("Landed on \(category.name)")
             } else if model.isStopping {
                 Text("Slowing down…")
             } else if model.isSpinning {
@@ -539,6 +590,22 @@ private struct SpinningWheel: View {
             geometry: model.geometry,
             rotation: model.rotation,
             stopOffset: model.stopOffset
+        )
+    }
+}
+
+/// Wheel A's counterpart of `SpinningWheel`: the wheel and ball follow the spin's `BallSpin`
+/// on the frame clock; at rest the wheel shows `rotation`.
+private struct SpinningWheelA: View {
+    let model: RouletteViewModel
+
+    var body: some View {
+        WheelAView(
+            categories: model.catalog?.categories ?? [],
+            geometry: model.geometry,
+            rotation: model.rotation,
+            ball: model.ballSpin,
+            isSpinning: model.isSpinning
         )
     }
 }

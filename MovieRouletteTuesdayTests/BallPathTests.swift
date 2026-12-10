@@ -29,13 +29,19 @@ final class BallPathTests: XCTestCase {
         XCTAssertEqual(BallPath.phase(at: 4.90), .hops)
         XCTAssertEqual(BallPath.phase(at: 5.90), .settle)
         XCTAssertEqual(BallPath.phase(at: BallPath.duration), .settle)
-        XCTAssertEqual(BallPath.hopLandings.count, 3)
+        // The strikes are the ball-drop clip's wood impacts (A stretched: 700, 1264, 1700 ms after 4.20 s).
+        XCTAssertEqual(BallPath.hopLandings, [4.900, 5.464, 5.900])
         XCTAssertEqual(BallPath.hopLandings.last, BallPath.hopsEnd)
         XCTAssertEqual(BallPath.hopLandings, BallPath.hopLandings.sorted())
-        // Ballistic: each hop lasts ∝ √height, so the first is longest.
-        let d = zip([BallPath.dropEnd] + BallPath.hopLandings, BallPath.hopLandings).map { $1 - $0 }
-        XCTAssertEqual(d[0] / d[1], (0.05 / 0.03).squareRoot(), accuracy: 1e-9)
-        XCTAssertEqual(d[1] / d[2], (0.03 / 0.015).squareRoot(), accuracy: 1e-9)
+        XCTAssertEqual(BallPath.soundStart, 4.20)
+        // The first strike is the drop landing on the fret; two arcs follow, ballistic (∝ √height).
+        let arcs = BallPath.hopArcs
+        XCTAssertEqual(arcs.count, 2)
+        XCTAssertEqual(arcs[0].start, BallPath.dropEnd)
+        XCTAssertEqual(arcs.last?.end, BallPath.hopsEnd)
+        let d = arcs.map { $0.end - $0.start }
+        XCTAssertEqual(d[0] / d[1], (0.05 / 0.03).squareRoot(), accuracy: 0.01)
+        XCTAssertEqual(BallPath.hopPocketOffsets(s1: 1, s2: -1), [1, 0])
     }
 
     func testSpeedProfile() {
@@ -83,9 +89,10 @@ final class BallPathTests: XCTestCase {
             let atDrop = p.sample(at: BallPath.dropEnd - 1e-9)
             XCTAssertEqual(angleDiff(atDrop.angle, fret), 0, accuracy: 1e-4)
             XCTAssertEqual(atDrop.radius, BallPath.dropEndRadius, accuracy: 1e-6)
-            let landings = BallPath.hopLandings
-            XCTAssertEqual(angleDiff(p.sample(at: landings[0]).angle, ten.segments[(2 + p.s1 + 10) % 10].midAngle), 0, accuracy: 1e-6)
-            XCTAssertEqual(angleDiff(p.sample(at: landings[1]).angle, ten.segments[(2 + p.s2 + 10) % 10].midAngle), 0, accuracy: 1e-6)
+            let arcs = BallPath.hopArcs
+            XCTAssertEqual(p.hopAngles.count, arcs.count + 1)
+            XCTAssertEqual(angleDiff(p.sample(at: arcs[0].end).angle, ten.segments[(2 + p.s1 + 10) % 10].midAngle), 0, accuracy: 1e-6)
+            XCTAssertEqual(angleDiff(p.sample(at: arcs[1].end).angle, ten.segments[2].midAngle), 0, accuracy: 1e-6)
         }
     }
 
@@ -111,20 +118,19 @@ final class BallPathTests: XCTestCase {
 
     func testRadiusStaysInTheBowlAndHopsPeak() {
         let p = path(seed: 9, winner: 8)
-        var maxHop = [0.0, 0.0, 0.0]
+        var maxHop = [0.0, 0.0]
         for i in 0...6294 {
             let t = Double(i) / 1000
             let s = p.sample(at: t)
             XCTAssertGreaterThanOrEqual(s.radius, BallPath.restRadius - 1e-9)
             XCTAssertLessThanOrEqual(s.radius, BallPath.trackRadius + BallPath.deflectorKick + 1e-9)
             if s.phase == .hops {
-                let k = BallPath.hopLandings.firstIndex { t < $0 }!
+                let k = BallPath.hopArcs.firstIndex { t < $0.end }!
                 maxHop[k] = max(maxHop[k], s.radius - BallPath.restRadius)
             }
         }
         XCTAssertEqual(maxHop[0], 0.05, accuracy: 0.02)
         XCTAssertEqual(maxHop[1], 0.03, accuracy: 0.003)
-        XCTAssertEqual(maxHop[2], 0.015, accuracy: 0.003)
     }
 
     func testOneDeflectorKickInDrop() {

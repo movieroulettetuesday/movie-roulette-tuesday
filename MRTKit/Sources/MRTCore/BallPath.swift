@@ -18,9 +18,10 @@ import Foundation
 /// - Drop 4.20–4.90: spirals 0.83R → 0.72R; one deflector kick (+0.02R for 0.08 s)
 ///   at the first deflector the ball passes after 4.45 s. It ends on the fret at the
 ///   clockwise edge of the pocket `winner + s1`.
-/// - Hops 4.90–5.90: three hops in the wheel's frame with decaying heights
-///   (0.05R, 0.03R, 0.015R), landing in the pockets `winner + s1`, `winner + s2`,
-///   then the winner. `s1`, `s2` ∈ {−1, +1} come from the spin seed.
+/// - Hops 4.90–5.90: the ball strikes the fret as the drop ends (4.900 s), then arcs in the
+///   wheel's frame with decaying heights (0.05R, 0.03R) to land at 5.464 s in pocket `winner + s1`
+///   and at 5.900 s in the winner. Strike times are `hopLandings` (the ball-drop clip's wood
+///   impacts); `s1`, `s2` ∈ {−1, +1} come from the spin seed (`s2` is used when there are three arcs).
 /// - Settle 5.90–end: seated in the winning pocket at 0.70R, riding the wheel to rest.
 ///
 /// So the ball reaches its fret on time, a constant correction (at most ±180°) is
@@ -72,18 +73,28 @@ public struct BallPath: Equatable, Sendable {
     public static let deflectorKick = 0.02
     public static let deflectorKickDuration = 0.08
 
-    /// Hop heights (fraction of R). Durations are ∝ √height (ballistic) and fill Hops exactly.
+    /// Hop heights (fraction of R), one per arc, in order.
     public static let hopHeights: [Double] = [0.05, 0.03, 0.015]
-    /// Times the three hops land (s). The third is `hopsEnd`. When ball-drop.m4a
-    /// exists, these move to its clack onsets (sound, motion and haptics together).
-    public static let hopLandings: [Double] = {
-        let w = hopHeights.map { $0.squareRoot() }
-        let total = w.reduce(0, +)
-        var t = dropEnd, out: [Double] = []
-        for x in w { t += (hopsEnd - dropEnd) * x / total; out.append(t) }
-        out[out.count - 1] = hopsEnd
+    /// The ball's strikes in Hops, on the spin timeline (s): the single place to change hop timing.
+    /// They are the three wood impacts in ball-drop.m4a ("A, stretched to the design", clip at 4.20 s:
+    /// 700, 1264 and 1700 ms in), so sound, motion and fret haptics land together. A strike at
+    /// `dropEnd` is the ball hitting the fret as the drop ends; every later strike ends one arc.
+    /// The last one is `hopsEnd`.
+    public static let hopLandings: [Double] = [4.900, 5.464, 5.900]
+    /// Airborne arcs between strikes: (start, end) times. With the clip's strikes that is two arcs,
+    /// 4.900–5.464 and 5.464–5.900 (durations ∝ √height of 0.05R and 0.03R).
+    public static let hopArcs: [(start: Double, end: Double)] = {
+        var t0 = dropEnd
+        var out: [(start: Double, end: Double)] = []
+        for landing in hopLandings where landing > t0 + 1e-9 {
+            out.append((t0, landing))
+            t0 = landing
+        }
         return out
     }()
+    /// Ball-drop clip events after `soundStart` (s, spin timeline) that have no motion of their own.
+    public static let deflectorSoundTime = 4.460
+    public static let settleSoundTime = 5.935
     /// When the ball-drop clip starts on the spin timeline.
     public static let soundStart = orbitEnd
     /// Reduce Motion: no orbit or hops; the ball fades in, already seated, over this long as the wheel stops.
@@ -106,8 +117,8 @@ public struct BallPath: Equatable, Sendable {
     public let correction: Double
     /// When the deflector kick starts (nil only if no deflector is passed in Drop).
     public let deflectorTime: Double?
-    /// Wheel-local angles where each hop starts and lands (unwrapped):
-    /// [fret at the start of hop 1, pocket s1, pocket s2, winner].
+    /// Wheel-local angles where each arc starts and lands (unwrapped): the fret where the drop
+    /// ends, then one landing pocket per arc (offsets from the winner `hopPocketOffsets`).
     public let hopAngles: [Double]
 
     /// Nil when `winnerIndex` isn't a segment of `geometry` or the wheel inputs aren't finite.
@@ -133,10 +144,7 @@ public struct BallPath: Equatable, Sendable {
         let freeLocal = Self.freeWorldAngle(at: Self.dropEnd) - wheelAtDropEnd
         correction = Self.wrap180(fret - freeLocal)
         let landed = freeLocal + correction   // ≡ fret (mod 360)
-        hopAngles = [landed,
-                     landed + Self.wrap180(segment(s1).midAngle - fret),
-                     landed + Self.wrap180(segment(s2).midAngle - fret),
-                     landed + Self.wrap180(segment(0).midAngle - fret)]
+        hopAngles = [landed] + Self.hopPocketOffsets(s1: s1, s2: s2).map { landed + Self.wrap180(segment($0).midAngle - fret) }
         deflectorTime = Self.firstDeflectorCrossing(correction: correction)
     }
 
@@ -174,15 +182,15 @@ public struct BallPath: Equatable, Sendable {
             local = Self.freeWorldAngle(at: t) + correction * Self.correctionWeight(at: t) - wheel
             radius = phase == .drop ? dropRadius(at: t) : Self.trackRadius
         case .hops:
+            let arcs = Self.hopArcs
             var k = 0
-            while k < Self.hopLandings.count - 1, t >= Self.hopLandings[k] { k += 1 }
-            let t0 = k == 0 ? Self.dropEnd : Self.hopLandings[k - 1]
-            let u = (t - t0) / (Self.hopLandings[k] - t0)
+            while k < arcs.count - 1, t >= arcs[k].end { k += 1 }
+            let u = min(max((t - arcs[k].start) / (arcs[k].end - arcs[k].start), 0), 1)
             let r0 = k == 0 ? Self.dropEndRadius : Self.restRadius
             local = hopAngles[k] + (hopAngles[k + 1] - hopAngles[k]) * u
             radius = r0 + (Self.restRadius - r0) * u + Self.hopHeights[k] * sin(Double.pi * u)
         case .settle:
-            local = hopAngles[3]
+            local = hopAngles[hopAngles.count - 1]
             radius = Self.restRadius
         }
         return Sample(t: t, phase: phase, radius: radius, angle: local, worldAngle: local + wheel, wheelAngle: wheel)
@@ -258,6 +266,12 @@ public struct BallPath: Equatable, Sendable {
             a = b
         }
         return nil
+    }
+
+    /// Landing pockets per arc, as offsets from the winner: the last arc lands in the winner,
+    /// earlier arcs in `s1`, then `s2`.
+    public static func hopPocketOffsets(s1: Int, s2: Int) -> [Int] {
+        Array([s1, s2].prefix(max(hopArcs.count - 1, 0))) + [0]
     }
 
     static func smoothstep(_ x: Double) -> Double {
