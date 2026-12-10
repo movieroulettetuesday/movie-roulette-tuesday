@@ -53,6 +53,13 @@ final class ParityUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Rate a movie 4 stars or more and it’ll wait for you here."].exists)
     }
 
+    /// Pops the top page (the iPad detail column also has a sidebar button in its bar).
+    private func goBack() {
+        let back = app.buttons.matching(identifier: "BackButton").allElementsBoundByIndex.last
+            ?? app.navigationBars.buttons.element(boundBy: 0)
+        back.tap()
+    }
+
     func testIfYouLikeThisOnMoviePageOpensRelatedMovie() {
         launch(["-MRTOpenMovie", favorite])
         XCTAssertTrue(element("movie-page").waitForExistence(timeout: 15))
@@ -69,6 +76,51 @@ final class ParityUITests: XCTestCase {
         first.tap()
         let nav = app.navigationBars[title]
         XCTAssertTrue(nav.waitForExistence(timeout: 5), "related tile pushes \(title)")
+    }
+
+    /// 1.2.1: Movies tab → movie → If You Like This tile → that movie's episode
+    /// row. The episode page must open once, and Back must return to the related
+    /// movie, then to the first movie (no duplicated or half-loaded pages).
+    func testIfYouLikeThisRelatedMovieEpisodeLinkKeepsStack() {
+        launch(["-MRTOpenMovie", favorite])
+        XCTAssertTrue(element("movie-page").waitForExistence(timeout: 15))
+        // Control: the first movie's own episode row opens its episode page.
+        let ownRow = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'movie-episode-'")).firstMatch
+        XCTAssertTrue(ownRow.waitForExistence(timeout: 10), "movie lists an episode")
+        let ownRowLabel = ownRow.label
+        ownRow.tap()
+        XCTAssertTrue(element("episode-detail").waitForExistence(timeout: 5), "control: episode page opens from the first movie")
+        goBack()
+        XCTAssertTrue(element("movie-page").waitForExistence(timeout: 5))
+        let section = element("if-you-like-this")
+        for _ in 0..<8 where !section.exists || !section.isHittable { app.swipeUp() }
+        XCTAssertTrue(section.waitForExistence(timeout: 5))
+        let tiles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'related-'"))
+        let first = tiles.firstMatch
+        let relatedTitle = first.label.components(separatedBy: ",").first ?? ""
+        first.tap()
+        XCTAssertTrue(app.navigationBars[relatedTitle].waitForExistence(timeout: 5), "related tile pushes \(relatedTitle)")
+        XCTAssertTrue(element("movie-page").waitForExistence(timeout: 5))
+
+        let rows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'movie-episode-'"))
+        for _ in 0..<8 where !rows.firstMatch.exists || !rows.firstMatch.isHittable { app.swipeDown() }
+        XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 5), "related movie lists an episode")
+        // The related page gets the same feed as the first page: its row carries the
+        // season/episode label, not the bare "Episode" fallback of an empty feed.
+        let relatedRowLabel = rows.firstMatch.label
+        XCTAssertEqual(relatedRowLabel.hasSuffix(", Episode"), ownRowLabel.hasSuffix(", Episode"),
+                       "related page row '\(relatedRowLabel)' vs first page row '\(ownRowLabel)'")
+        rows.firstMatch.tap()
+
+        let opened = element("episode-detail").waitForExistence(timeout: 5)
+        XCTAssertTrue(opened, "episode page opens; bars=\(app.navigationBars.allElementsBoundByIndex.map(\.identifier)) movie-page=\(element("movie-page").exists)")
+        // Exactly one episode page, with the related movie underneath it.
+        goBack()
+        XCTAssertTrue(app.navigationBars[relatedTitle].waitForExistence(timeout: 5), "Back from the episode shows \(relatedTitle)")
+        XCTAssertFalse(element("episode-detail").exists, "no second episode page left behind")
+        goBack()
+        XCTAssertTrue(element("movie-page").waitForExistence(timeout: 5))
+        XCTAssertFalse(app.navigationBars[relatedTitle].exists, "Back from the related movie leaves it")
     }
 
     func testLetterboxdImportRowAndReport() {

@@ -55,10 +55,7 @@ struct IfYouLikeThisSection: View {
     }
 
     private func tile(_ movie: Movie) -> some View {
-        NavigationLink {
-            MoviePageView(movie: movie, catalog: catalog, episodesByGUID: episodesByGUID,
-                          showArtworkURL: showArtworkURL, context: context)
-        } label: {
+        tileLink(movie) {
             VStack(alignment: .leading, spacing: DS.Space.xs) {
                 MoviePoster(movie: movie, colorHex: ForYouShelf.colorHex(movie, catalog: catalog), width: tileWidth)
                     .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
@@ -80,5 +77,21 @@ struct IfYouLikeThisSection: View {
         .accessibilityLabel("\(movie.title), \(String(movie.year))")
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("related-\(movie.id)")
+    }
+
+    /// Route stacks (Movies tab, reveal sheet, Spin History) get a value link so
+    /// the pushed page is in the stack's path; the Episodes tab keeps a plain push.
+    @ViewBuilder
+    private func tileLink<Label: View>(_ movie: Movie, @ViewBuilder label: () -> Label) -> some View {
+        if context.pushesRelatedMoviesByRoute {
+            NavigationLink(value: MoviesRoute.movie(movie.id), label: label)
+        } else {
+            NavigationLink {
+                MoviePageView(movie: movie, catalog: catalog, episodesByGUID: episodesByGUID,
+                              showArtworkURL: showArtworkURL, context: context)
+            } label: {
+                label()
+            }
+        }
     }
 }
