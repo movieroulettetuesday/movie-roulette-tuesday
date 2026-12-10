@@ -16,6 +16,8 @@ final class WheelAUITests: XCTestCase {
     func testSpinLandsTheBallAndVoiceOverNamesTheCategory() {
         let status = app.staticTexts["roulette-status"]
         XCTAssertTrue(status.waitForExistence(timeout: 15))
+        // Idle wheel, before the auto spin (~3 s after launch).
+        if status.label != "Spinning…" { saveShot("idle") }
         // The Wheel A status copy while the ball runs (the auto spin starts ~3 s after launch),
         // then "Slowing down…" once the ball leaves the track at 4.20 s.
         expectation(for: NSPredicate(format: "label == 'Spinning…'"), evaluatedWith: status)
@@ -27,10 +29,18 @@ final class WheelAUITests: XCTestCase {
         // The spin ends with the reveal sheet; close it to read the wheel again.
         let share = app.buttons["reveal-share"].firstMatch
         XCTAssertTrue(share.waitForExistence(timeout: 30), "reveal after the spin")
+        // Swiping the sheet's navigation bar doesn't move the sheet, so drag its grabber down.
+        let grabber = app.descendants(matching: .any).matching(identifier: "Sheet Grabber").firstMatch
         for _ in 0..<3 where share.exists {
-            let bar = app.navigationBars.matching(NSPredicate(format: "identifier IN %@",
-                                                              ["Tonight’s Movie", "Infamous Jackpot"])).firstMatch
-            (bar.exists ? bar : share).swipeDown(velocity: .fast)
+            if grabber.exists {
+                let start = grabber.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: 900)),
+                            withVelocity: .fast, thenHoldForDuration: 0)
+            } else {
+                let start = share.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.0))
+                start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: 900)),
+                            withVelocity: .fast, thenHoldForDuration: 0)
+            }
             _ = share.waitForNonExistence(timeout: 3)
         }
         XCTAssertFalse(share.exists, "reveal closed")
