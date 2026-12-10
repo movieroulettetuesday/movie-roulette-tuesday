@@ -5,6 +5,7 @@
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>com.movieroulettetuesday.app.new-episode-check</string>
+		<string>com.movieroulettetuesday.app.where-to-watch-check</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>

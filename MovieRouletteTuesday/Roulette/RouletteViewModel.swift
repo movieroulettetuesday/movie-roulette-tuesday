@@ -65,6 +65,8 @@ final class RouletteViewModel {
     private let catalogRefresher: CatalogRefresher?
     /// A refreshed list that arrived mid-spin or while a reveal is up; applied when idle.
     @ObservationIgnored private var pendingCatalog: MovieCatalog?
+    /// Called after a refreshed movie list is applied (Where to Watch alerts check).
+    @ObservationIgnored var onRefreshApplied: @MainActor (MovieCatalog) -> Void = { _ in }
     @ObservationIgnored private var catalogRefreshTask: Task<Void, Never>?
     @ObservationIgnored private var lastCatalogRefresh: ContinuousClock.Instant?
     /// Launch + pull-to-refresh can fire together; refreshes closer than this are skipped.
@@ -191,6 +193,7 @@ final class RouletteViewModel {
         guard clean != catalog else { return }
         if catalog == nil || isIdleForCatalogSwap {
             apply(clean)
+            onRefreshApplied(clean)
         } else {
             pendingCatalog = clean
         }
@@ -204,6 +207,7 @@ final class RouletteViewModel {
     private func applyPendingCatalogIfIdle() {
         guard let pending = pendingCatalog, isIdleForCatalogSwap else { return }
         pendingCatalog = nil
+        defer { onRefreshApplied(pending) }
         if pending != catalog { apply(pending) }
     }
 
