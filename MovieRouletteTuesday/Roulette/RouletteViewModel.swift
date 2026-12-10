@@ -21,6 +21,24 @@ final class RouletteViewModel {
         let spinCount: Int
         /// Rare "Infamous jackpot" outcome: special reveal styling.
         var isJackpot = false
+        /// 1.3 Spin for me: the shared taste model chose this movie ("Picked for you" pill).
+        var pickedForYou = false
+        /// Spin for me picked a movie the user has watched ("Rewatch pick" pill).
+        var isRewatch = false
+        /// The user's own rating, shown as "You rated 4½★" on a Spin for me pick.
+        var userHalfStars: Int?
+    }
+
+    /// 1.3 Spin options as they apply to the next spin, plus the inputs Spin for me needs.
+    /// The default is a classic spin, which draws exactly the random numbers 1.2 drew.
+    struct SpinContext {
+        var options: SpinOptions.Effective = .classic
+        var services = MyServices()
+        var taste: TasteState?
+        var nowDay: Double = 0
+        var halfStars: [String: Int] = [:]
+        var watched: Set<String> = []
+        static let classic = SpinContext()
     }
 
     /// The spin follows the recorded spin sound (`SpinMotion`): the wheel
@@ -97,6 +115,10 @@ final class RouletteViewModel {
     /// DEBUG stress runs with the real, full-length clip-timed spins.
     @ObservationIgnored private var stressRealTiming = false
     private let settings: UserDefaults
+    /// Read at the start of each spin (Spin options sheet, ratings, services). Set by RouletteView.
+    @ObservationIgnored var spinContext: @MainActor () -> SpinContext = { .classic }
+    @ObservationIgnored private var activeContext = SpinContext.classic
+    @ObservationIgnored private var aim: SpinPlanner.Aim?
     /// Cached listener averages (movie id -> stars) for the jackpot weighting.
     /// Read synchronously at spin time; never fetches.
     private let listenerAverages: @MainActor () -> [String: Double]
@@ -258,9 +280,17 @@ final class RouletteViewModel {
             }
             target = landed
             activeHandoff = handoff
+            aim = nil
         } else {
             activeHandoff = nil
-            target = geometry.randomTargetRotation(from: start, fullTurns: turns, using: &rng)
+            let context = spinContext()
+            activeContext = context
+            aim = nil
+            if let catalog, let taste = context.taste {
+                aim = SpinPlanner.aim(options: context.options, catalog: catalog, state: taste,
+                                      services: context.services, nowDay: context.nowDay, using: &rng)
+            }
+            target = SpinPlanner.target(geometry: geometry, from: start, turns: turns, aim: aim, using: &rng)
         }
         let duration: Double
         let animation: Animation
@@ -313,10 +343,16 @@ final class RouletteViewModel {
         // Lead slightly: the animation clock starts a hair after `began`, so
         // the next frame is always past the plan's start (no one-frame jump).
         let elapsed = max(0, CACurrentMediaTime() - spin.began - Self.stopLead)
-        guard let plan = SpinStopPlan.make(
+        guard var plan = SpinStopPlan.make(
             motion: spin.motion, start: spin.start, oldTarget: spin.target,
             elapsed: elapsed, geometry: geometry, using: &rng
-        ), spin.control.set(plan) else { return }
+        ) else { return }
+        // Spin for me: tap-to-stop still lands on the pick's category.
+        if let aim, let aimed = SpinPlanner.stopTarget(from: plan.currentAngle, geometry: geometry, aim: aim) {
+            plan = SpinStopPlan(startTime: plan.startTime, start: plan.start, oldTarget: plan.oldTarget,
+                                currentAngle: plan.currentAngle, newTarget: aimed)
+        }
+        guard spin.control.set(plan) else { return }
         isStopping = true
         pendingFinalRotation = plan.newTarget
         var t = Transaction()
@@ -489,24 +525,23 @@ final class RouletteViewModel {
             return
         }
 
-        var category = landed
-        var isJackpot = false
+        let context = activeContext
+        let category: RouletteCategory
+        let isJackpot: Bool
+        let pickedForYou: Bool
         let movie: Movie
-        if outcome == .infamousJackpot,
-           let pick = RareOutcomeRoller.jackpotPick(
-               in: catalog, landed: landed, listenerAverages: listenerAverages(), using: &rng
-           ) {
-            movie = pick.movie
-            category = pick.category
-            isJackpot = true
-        } else if let picked = selector.selectMovie(
-            from: landed, in: catalog, history: history.results, using: &rng
+        switch SpinPlanner.pick(
+            landed: landed, catalog: catalog, history: history.results, selector: selector,
+            jackpot: outcome == .infamousJackpot, aim: aim, options: context.options, services: context.services,
+            listenerAverages: listenerAverages(), using: &rng
         ) {
-            movie = picked
-        } else {
-            notice = "No movies in \(landed.name) yet. Spin again!"
+        case let .movie(m, c, isJackpot: jackpot, pickedForYou: picked):
+            movie = m; category = c; isJackpot = jackpot; pickedForYou = picked
+        case let .empty(notice: text):
+            notice = text
             return
         }
+        aim = nil
         if isJackpot { notice = "Infamous Jackpot!" }
 
         let result = SpinResult(movieId: movie.id, categoryId: category.id)
@@ -517,7 +552,10 @@ final class RouletteViewModel {
             movie: movie,
             category: category,
             spinCount: history.stats.spinCount(forMovie: movie.id),
-            isJackpot: isJackpot
+            isJackpot: isJackpot,
+            pickedForYou: pickedForYou,
+            isRewatch: pickedForYou && context.watched.contains(movie.id),
+            userHalfStars: pickedForYou ? context.halfStars[movie.id] : nil
         )
         revealCount += 1
         TasteStore.shared.spinRevealed(movieId: movie.id, at: result.timestamp)

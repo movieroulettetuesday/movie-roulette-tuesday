@@ -28,6 +28,9 @@ struct RouletteView: View {
     @State private var showingRules = false
     @State private var showingHistory = false
     @State private var showingSettings = false
+    @State private var showingSpinOptions = false
+    @AppStorage(SpinOptions.storageKey) private var spinOptionsRaw = ""
+    @AppStorage(MyServices.storageKey) private var myServicesRaw = ""
     @State private var suggestions = SuggestionController()
     @AppStorage(AppSettings.haptics) private var hapticsEnabled = true
     @AppStorage(AppSettings.holidayTheme) private var holidayThemeOn = true
@@ -104,6 +107,10 @@ struct RouletteView: View {
                     }
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button { showingSpinOptions = true } label: {
+                        Label(SpinOptions.Copy.entryLabel, systemImage: "slider.horizontal.3")
+                    }
+                    .accessibilityIdentifier("spin-options")
                     Button { showingRules = true } label: {
                         Label("House Rules", systemImage: "list.bullet.clipboard")
                     }
@@ -118,6 +125,13 @@ struct RouletteView: View {
                     .appAppearance()
                     .adaptiveSheetSizing()
             }
+            .sheet(isPresented: $showingSpinOptions) {
+                SpinOptionsSheet(personalize: TasteStore.shared.local.personalize,
+                                 hasServices: !MyServices(serialized: myServicesRaw).isEmpty)
+                    .appAppearance()
+                    .presentationDetents([.medium, .large])
+            }
+            .onAppear { installSpinContext() }
             .sheet(isPresented: $showingRules) {
                 RulesSheet(presenterIsRegularWidth: horizontalSizeClass == .regular)
                     .appAppearance()
@@ -479,6 +493,37 @@ struct RouletteView: View {
         holidayPrompt = prompt
     }
 
+    private var effectiveSpinOptions: SpinOptions.Effective {
+        SpinOptions(serialized: spinOptionsRaw).effective(personalize: TasteStore.shared.local.personalize,
+                                                          hasServices: !MyServices(serialized: myServicesRaw).isEmpty)
+    }
+
+    /// Spin options are read when each spin starts (classic when everything is off).
+    private func installSpinContext() {
+        SpinOptionsStorage.resetForUITestsOnce()
+        let personal = self.personal
+        let history = model.history
+        model.spinContext = { [weak model] in
+            let defaults = UserDefaults.standard
+            let services = MyServices(serialized: defaults.string(forKey: MyServices.storageKey) ?? "")
+            let local = TasteStore.shared.local
+            let options = SpinOptions(serialized: defaults.string(forKey: SpinOptions.storageKey) ?? "")
+                .effective(personalize: local.personalize, hasServices: !services.isEmpty)
+            guard !options.isClassic, let catalog = model?.catalog else { return .classic }
+            let ratings = personal.ratings
+            var context = RouletteViewModel.SpinContext(options: options, services: services)
+            if options.spinForMe {
+                let now = Date()
+                context.taste = TasteInputs.state(local: local, ratings: ratings, recentSpins: history.results,
+                                                  serviceNames: TasteInputs.serviceNames(services, catalog: catalog), now: now)
+                context.nowDay = TasteInputs.dayNumber(now)
+                context.halfStars = Dictionary(ratings.entries.compactMap { k, v in v.halfStars.map { (k, $0) } }, uniquingKeysWith: { a, _ in a })
+                context.watched = Set(ratings.entries.keys.filter { ratings.status(for: $0) == .watched })
+            }
+            return context
+        }
+    }
+
     private var statusLine: some View {
         Group {
             if let notice = model.notice {
@@ -494,7 +539,7 @@ struct RouletteView: View {
                 // Data nit: "Tap to spin" is only for someone who has never spun.
                 Text("Last landed on \(category.name)")
             } else if model.history.totalSpins == 0 {
-                Text("Tap to spin: the wheel picks at random.")
+                Text(effectiveSpinOptions.spinForMe ? SpinOptions.Copy.hintSpinForMe : SpinOptions.Copy.hintClassic)
             } else {
                 Text(verbatim: " ")
             }
