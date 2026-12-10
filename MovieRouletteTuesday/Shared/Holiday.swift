@@ -43,6 +43,31 @@ enum HolidaySeason {
     }
 }
 
+/// Which wheel the Roulette tab draws. The December skin keeps running on the classic wheel through
+/// Jan 1, 2027; from Jan 2, 2027 (local time) Wheel A (walnut and brass, with the ball) is the default.
+enum WheelStyle: Equatable {
+    case classic
+    case wheelA
+
+    /// First day of Wheel A, local time (the day after the 2026 holiday season ends).
+    static let cutover = DateComponents(year: 2027, month: 1, day: 2)
+
+    /// Pure, so tests can pin any date.
+    static func resolve(_ date: Date, calendar: Calendar = .current) -> WheelStyle {
+        guard let start = calendar.date(from: cutover) else { return .classic }
+        return date >= start ? .wheelA : .classic
+    }
+
+    /// The calendar (or the `-MRTHolidayDate` pin); `-MRTWheelA` forces Wheel A in DEBUG builds
+    /// (UI tests, screenshots) before the cutover.
+    @MainActor static var current: WheelStyle {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-MRTWheelA") { return .wheelA }
+        #endif
+        return resolve(HolidaySeason.now)
+    }
+}
+
 /// Which icon prompt (if any) to show once per season. Pure so it can be unit tested.
 enum HolidayIconPrompt: Equatable {
     case offerHolidayIcon

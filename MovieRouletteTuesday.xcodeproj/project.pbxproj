@@ -97,6 +97,7 @@
 		7D11DA000000000000000002 /* Holiday.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D11DA000000000000000001 /* Holiday.swift */; };
 		7D11DA000000000000000004 /* HolidayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D11DA000000000000000003 /* HolidayTests.swift */; };
 		7D11DA000000000000000006 /* HolidayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D11DA000000000000000005 /* HolidayUITests.swift */; };
+		F861CF1D0D348FBB6EE0B9BE /* WheelAUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122C4DDBFD969A9E3E2F3A5D /* WheelAUITests.swift */; };
 		672473312590654CC24BE71F /* MovieRouletteTuesdayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9956B48DC29D6A503BF0222 /* MovieRouletteTuesdayApp.swift */; };
 		675E6F8D10737B4BF2035BB9 /* EpisodeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3DD92B98390366A61EC0CB /* EpisodeStore.swift */; };
 		6E1BE3260AEC7973F2965318 /* ListenerRatingSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A85FBE8A0B5EB54069D0E8D0 /* ListenerRatingSection.swift */; };
@@ -117,6 +118,7 @@
 		9CDB44AA9D7B3238F01D2C69 /* SpinMotionAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24AC3D169F91BF9F5641AF29 /* SpinMotionAnimation.swift */; };
 		9F26575565BE89FA32FA0DD6 /* EpisodePollSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4A496A90EE14BC14A4F906A /* EpisodePollSection.swift */; };
 		A3A11A2F193484BDDA6499BF /* WheelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE8F9DDF791B61A2BADFBA6 /* WheelView.swift */; };
+		F8793D7F9E814AD25E5A4695 /* WheelAView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1FBA742A8DE015B4329EE00 /* WheelAView.swift */; };
 		A3E6B19FA4B17A23A9B7C261 /* MovieRouletteTuesdayWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4C47665D1BA4105DF9684DC4 /* MovieRouletteTuesdayWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A576FAC81EC23FE220AF9A47 /* CommunityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0573A1DA6C9FAF0B433CD15E /* CommunityTests.swift */; };
 		A90CF49AA2F52CA0E39F7528 /* WidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0A07A06B2C39EB1AEBB959 /* WidgetBridge.swift */; };
@@ -125,6 +127,7 @@
 		B55DDB7B80271A422423D7B2 /* CleanPro.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB96EAF36E1683B551858A92 /* CleanPro.swift */; };
 		B8634279B7D8F06C3C145743 /* SpinMotionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754A3F0184E8B91219550B4B /* SpinMotionTests.swift */; };
 		F517819D77F410A51DE68C06 /* BallPathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 019234F300F72ED8B523FEDE /* BallPathTests.swift */; };
+		F5EF7FB4685CC4F1E2606A9D /* WheelATests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24D9293690C103E0E0A9F066 /* WheelATests.swift */; };
 		BFB61D70F369A64583F80417 /* PaletteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 789D7D206E7AA3D8A6C8A971 /* PaletteTests.swift */; };
 		C86B0E834A47BAACE983F0DC /* Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4E0D4BBCA956D405439F42 /* Appearance.swift */; };
 		CBF788697EB279CA0156255C /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C46495DB72BC46A3319009BC /* StatsView.swift */; };
@@ -220,11 +223,13 @@
 		09B0C5460E510564FB287D8C /* SuggestMovieSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestMovieSheet.swift; sourceTree = "<group>"; };
 		0AF27295B306776F31F4CB7F /* WidgetSupportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSupportTests.swift; sourceTree = "<group>"; };
 		0CE8F9DDF791B61A2BADFBA6 /* WheelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelView.swift; sourceTree = "<group>"; };
+		E1FBA742A8DE015B4329EE00 /* WheelAView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelAView.swift; sourceTree = "<group>"; };
 		0D3DD92B98390366A61EC0CB /* EpisodeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeStore.swift; sourceTree = "<group>"; };
 		0DFB8329CEE9F53C63EAE4F9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		7D11DA000000000000000001 /* Holiday.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Holiday.swift; sourceTree = "<group>"; };
 		7D11DA000000000000000003 /* HolidayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayTests.swift; sourceTree = "<group>"; };
 		7D11DA000000000000000005 /* HolidayUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayUITests.swift; sourceTree = "<group>"; };
+		122C4DDBFD969A9E3E2F3A5D /* WheelAUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelAUITests.swift; sourceTree = "<group>"; };
 		0EC78ED88091FA572AD20406 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		11F758513FC3E5C240C02C1E /* SpinMovieRouletteIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinMovieRouletteIntent.swift; sourceTree = "<group>"; };
 		A11E110000000000000000A1 /* CatalogEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogEntities.swift; sourceTree = "<group>"; };
@@ -280,6 +285,7 @@
 		6FCFD925D61421D9DB20E3B8 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		754A3F0184E8B91219550B4B /* SpinMotionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinMotionTests.swift; sourceTree = "<group>"; };
 		019234F300F72ED8B523FEDE /* BallPathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BallPathTests.swift; sourceTree = "<group>"; };
+		24D9293690C103E0E0A9F066 /* WheelATests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelATests.swift; sourceTree = "<group>"; };
 		789D7D206E7AA3D8A6C8A971 /* PaletteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteTests.swift; sourceTree = "<group>"; };
 		7CE15704D05827C746AD662F /* LaunchSplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchSplashView.swift; sourceTree = "<group>"; };
 		7D0A07A06B2C39EB1AEBB959 /* WidgetBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridge.swift; sourceTree = "<group>"; };
@@ -441,6 +447,7 @@
 				EE53B388FB9EC6C6E521FF12 /* SpinHistoryView.swift */,
 				24AC3D169F91BF9F5641AF29 /* SpinMotionAnimation.swift */,
 				0CE8F9DDF791B61A2BADFBA6 /* WheelView.swift */,
+				E1FBA742A8DE015B4329EE00 /* WheelAView.swift */,
 			);
 			path = Roulette;
 			sourceTree = "<group>";
@@ -570,6 +577,7 @@
 				967CD961E57CAD6F61F9B1F4 /* SpinHistoryRoutingTests.swift */,
 				754A3F0184E8B91219550B4B /* SpinMotionTests.swift */,
 				019234F300F72ED8B523FEDE /* BallPathTests.swift */,
+				24D9293690C103E0E0A9F066 /* WheelATests.swift */,
 				9B37ABE5A15E0050A18B79C3 /* SpinTicksTests.swift */,
 				A1C0DE0000000000000000F1 /* RevealSheetTitleTests.swift */,
 				A1C0DE0000000000000000F2 /* RevealSheetLayoutTests.swift */,
@@ -591,6 +599,7 @@
 				B001D98B2461A325BE3AC4A3 /* NLSearchUITests.swift */,
 				C1EA11000000000000000001 /* ClearRatingUITests.swift */,
 				7D11DA000000000000000005 /* HolidayUITests.swift */,
+				122C4DDBFD969A9E3E2F3A5D /* WheelAUITests.swift */,
 			);
 			path = MovieRouletteTuesdayUITests;
 			sourceTree = "<group>";
@@ -917,6 +926,7 @@
 				3144B5CB7EF7678B191C09ED /* SpinHistoryRoutingTests.swift in Sources */,
 				B8634279B7D8F06C3C145743 /* SpinMotionTests.swift in Sources */,
 				F517819D77F410A51DE68C06 /* BallPathTests.swift in Sources */,
+				F5EF7FB4685CC4F1E2606A9D /* WheelATests.swift in Sources */,
 				D551906545F70846A3F93645 /* SpinTicksTests.swift in Sources */,
 				A1C0DE0000000000000000B1 /* RevealSheetTitleTests.swift in Sources */,
 				A1C0DE0000000000000000B2 /* RevealSheetLayoutTests.swift in Sources */,
@@ -980,6 +990,7 @@
 				060530164D7E2B9209549CC8 /* SpinHistoryView.swift in Sources */,
 				9CDB44AA9D7B3238F01D2C69 /* SpinMotionAnimation.swift in Sources */,
 				A3A11A2F193484BDDA6499BF /* WheelView.swift in Sources */,
+				F8793D7F9E814AD25E5A4695 /* WheelAView.swift in Sources */,
 				70ADD36EA0BDEB4D41FD9682 /* AppCatalog.swift in Sources */,
 				C86B0E834A47BAACE983F0DC /* Appearance.swift in Sources */,
 				086F144875AA660BA8A40202 /* AppleEpisodeLinks.swift in Sources */,
@@ -1016,6 +1027,7 @@
 				2340DB379BA2AA5BA6ADDCD9 /* SearchUITests.swift in Sources */,
 				C1EA11000000000000000002 /* ClearRatingUITests.swift in Sources */,
 				7D11DA000000000000000006 /* HolidayUITests.swift in Sources */,
+				F861CF1D0D348FBB6EE0B9BE /* WheelAUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

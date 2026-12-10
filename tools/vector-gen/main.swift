@@ -745,6 +745,8 @@ writeData("ball-path.json", ["source": "RouletteCore/BallPath.swift (MRTKit/Sour
     "orbitEndSpeedTurnsPerSecond": BallPath.orbitEndSpeed, "deflectorAngles": BallPath.deflectorAngles, "deflectorRadius": BallPath.deflectorRadius,
     "deflectorNotBefore": BallPath.deflectorNotBefore, "deflectorKick": BallPath.deflectorKick, "deflectorKickDuration": BallPath.deflectorKickDuration,
     "hopHeights": BallPath.hopHeights, "hopLandings": BallPath.hopLandings, "soundStart": BallPath.soundStart,
+    "hopArcs": BallPath.hopArcs.map { [$0.start, $0.end] }, "deflectorSoundTime": BallPath.deflectorSoundTime, "settleSoundTime": BallPath.settleSoundTime,
+    "hopRule": "hopLandings are the ball's strikes (ball-drop.m4a wood impacts); a strike at dropEnd is the drop landing on the fret; each later strike ends one arc (hopArcs). Arc k uses hopHeights[k] and lands in pocket winner + [s1, s2][k] except the last arc, which lands in the winner. hopAngles = [fret, one landing per arc].",
     "reduceMotionFadeIn": BallPath.reduceMotionFadeIn, "keyframeRate": BallPath.keyframeRate,
     "hopSeedRule": "bits = SplitMix64(seed).next(); s1 = bit0 ? +1 : -1; s2 = bit1 ? +1 : -1",
     "keyframeColumns": ["t", "radius", "angle", "wheelAngle"],

@@ -13,6 +13,8 @@ struct HubSpinButton: View {
     /// there, dimmed, as before).
     var canStop: Bool = false
     var onStop: () -> Void = {}
+    /// Wheel A draws its own brass turret on the hub, so the teal-to-peach ring is off there.
+    var showsGlowRing = true
     let action: () -> Void
     @Environment(\.colorScheme) private var scheme
 
@@ -24,7 +26,7 @@ struct HubSpinButton: View {
             Button(action: action) {
                 Color.clear.frame(width: hubSize, height: hubSize)
             }
-            .buttonStyle(HubSpinButtonStyle(hubSize: hubSize, dark: scheme == .dark, forcedPressed: Self.forcedPressed))
+            .buttonStyle(HubSpinButtonStyle(hubSize: hubSize, dark: scheme == .dark, forcedPressed: Self.forcedPressed, showsRing: showsGlowRing))
             .disabled(!enabled)
             .frame(width: hitSize, height: hitSize)
             .contentShape(Rectangle())
@@ -86,6 +88,7 @@ private struct HubSpinButtonStyle: ButtonStyle {
     let hubSize: CGFloat
     let dark: Bool
     let forcedPressed: Bool
+    var showsRing = true
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
@@ -94,14 +97,16 @@ private struct HubSpinButtonStyle: ButtonStyle {
         let ring = max(3, hubSize * 0.035)
         return ZStack {
             // Glow + gradient ring just outside the hub. Dimmed (not hidden) while spinning.
-            Circle()
-                .stroke(
-                    AngularGradient(colors: [teal, Color(hex: CleanProColors.peach), teal], center: .center),
-                    lineWidth: pressed ? ring + 1 : ring
-                )
-                .frame(width: hubSize + 10, height: hubSize + 10)
-                .shadow(color: teal.opacity(pressed ? 0.85 : (isEnabled ? 0.55 : 0.2)), radius: pressed ? 16 : 10)
-                .opacity(isEnabled ? 1 : 0.45)
+            if showsRing {
+                Circle()
+                    .stroke(
+                        AngularGradient(colors: [teal, Color(hex: CleanProColors.peach), teal], center: .center),
+                        lineWidth: pressed ? ring + 1 : ring
+                    )
+                    .frame(width: hubSize + 10, height: hubSize + 10)
+                    .shadow(color: teal.opacity(pressed ? 0.85 : (isEnabled ? 0.55 : 0.2)), radius: pressed ? 16 : 10)
+                    .opacity(isEnabled ? 1 : 0.45)
+            }
             if pressed {
                 Circle()
                     .fill(teal.opacity(dark ? 0.22 : 0.14))
