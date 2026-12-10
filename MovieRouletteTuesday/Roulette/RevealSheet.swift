@@ -146,6 +146,7 @@ struct RevealSheet: View {
     private var summaryCard: some View {
         VStack(spacing: 12) {
             categoryChip
+            if reveal.pickedForYou { spinForMePills }
 
             Text(movie.title)
                 .font(.largeTitle.bold())
@@ -229,6 +230,29 @@ struct RevealSheet: View {
             .padding(.vertical, Self.jackpotBannerRasterHeadroom.height)
             .drawingGroup()
             .accessibilityLabel("Infamous jackpot")
+    }
+
+    /// 1.3 Spin for me: "Picked for you", "Rewatch pick" and the user's own rating.
+    private var spinForMePills: some View {
+        HStack(spacing: 8) {
+            pill(SpinOptions.Copy.pickedForYou, fg: .white, bg: Brand.tealDark, id: "reveal-picked-for-you")
+            if reveal.isRewatch {
+                pill(SpinOptions.Copy.rewatchPick, fg: Brand.ink, bg: Brand.peach, id: "reveal-rewatch-pick")
+            }
+            if let half = reveal.userHalfStars, half > 0 {
+                pill(SpinOptions.Copy.youRated(halfStars: half), fg: Brand.ink, bg: Brand.jackpotGold, id: "reveal-you-rated")
+            }
+        }
+    }
+
+    private func pill(_ text: String, fg: Color, bg: Color, id: String) -> some View {
+        Text(text)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(fg)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 4)
+            .background(bg, in: Capsule())
+            .accessibilityIdentifier(id)
     }
 
     private var categoryChip: some View {

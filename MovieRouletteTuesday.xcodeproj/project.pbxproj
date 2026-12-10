@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		DC6EAF920FDC08B7C01C97C8 /* ParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99FE3812F47B4A17C1CBEE1E /* ParityUITests.swift */; };
+		2F17E571C2404BF8F100CEA1 /* SpinOptionsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55162C5A95FC356A42336ECB /* SpinOptionsUITests.swift */; };
 		5549FAA3A3122371893B3054 /* ParityFeaturesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F005DD41ED679AE3A903CADF /* ParityFeaturesTests.swift */; };
 		15F39046E2BEF5EC33576EEF /* LetterboxdReportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C298F94DD802CECA8CD533 /* LetterboxdReportSheet.swift */; };
 		8B72EEF357223CA90FBE7E30 /* IfYouLikeThisSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8FB505C9C0E8D987355540 /* IfYouLikeThisSection.swift */; };
@@ -42,6 +43,7 @@
 		086F144875AA660BA8A40202 /* AppleEpisodeLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54C16BE2C569E84C3613C990 /* AppleEpisodeLinks.swift */; };
 		0874193F58BD2D04B1B62B7A /* ArtworkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1829E1F65466A6B902F7183 /* ArtworkTests.swift */; };
 		08A17D71F2A53665966EDA80 /* RulesSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C688245CAD9652F3B85E2EB /* RulesSheet.swift */; };
+		5AEEFB01930F405D16EBACA4 /* SpinOptionsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C65CA07204435A358B162E2C /* SpinOptionsSheet.swift */; };
 		0A639418B6C9BB403C64A0F2 /* SuggestMovieSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09B0C5460E510564FB287D8C /* SuggestMovieSheet.swift */; };
 		0EC23BA49F1D19A18180B832 /* CommunityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63342DA7EFB3459E60213B8E /* CommunityService.swift */; };
 		0EE3B2F20A96B59E993A8311 /* MoviePageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F19FF5A4CD08C9313DFEBA0C /* MoviePageView.swift */; };
@@ -123,6 +125,7 @@
 		B493AE402F0DDF09C787E9D6 /* MovieSelectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0FA2879C4335C305F845BF8 /* MovieSelectorTests.swift */; };
 		B55DDB7B80271A422423D7B2 /* CleanPro.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB96EAF36E1683B551858A92 /* CleanPro.swift */; };
 		B8634279B7D8F06C3C145743 /* SpinMotionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754A3F0184E8B91219550B4B /* SpinMotionTests.swift */; };
+		956A081F1BA063879D271715 /* SpinOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A5A25BB566858FB056D123 /* SpinOptionsTests.swift */; };
 		BFB61D70F369A64583F80417 /* PaletteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 789D7D206E7AA3D8A6C8A971 /* PaletteTests.swift */; };
 		C86B0E834A47BAACE983F0DC /* Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4E0D4BBCA956D405439F42 /* Appearance.swift */; };
 		CBF788697EB279CA0156255C /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C46495DB72BC46A3319009BC /* StatsView.swift */; };
@@ -185,6 +188,7 @@
 
 /* Begin PBXFileReference section */
 		99FE3812F47B4A17C1CBEE1E /* ParityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParityUITests.swift"; sourceTree = "<group>"; };
+		55162C5A95FC356A42336ECB /* SpinOptionsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinOptionsUITests.swift; sourceTree = "<group>"; };
 		F005DD41ED679AE3A903CADF /* ParityFeaturesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParityFeaturesTests.swift"; sourceTree = "<group>"; };
 		F3C298F94DD802CECA8CD533 /* LetterboxdReportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LetterboxdReportSheet.swift"; sourceTree = "<group>"; };
 		AB8FB505C9C0E8D987355540 /* IfYouLikeThisSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IfYouLikeThisSection.swift"; sourceTree = "<group>"; };
@@ -275,8 +279,10 @@
 		63BB50427E823403D273D553 /* CloudKitCommunityStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudKitCommunityStore.swift; sourceTree = "<group>"; };
 		6BDC1551DA6E449949A163DD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6C688245CAD9652F3B85E2EB /* RulesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesSheet.swift; sourceTree = "<group>"; };
+		C65CA07204435A358B162E2C /* SpinOptionsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinOptionsSheet.swift; sourceTree = "<group>"; };
 		6FCFD925D61421D9DB20E3B8 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		754A3F0184E8B91219550B4B /* SpinMotionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinMotionTests.swift; sourceTree = "<group>"; };
+		D5A5A25BB566858FB056D123 /* SpinOptionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinOptionsTests.swift; sourceTree = "<group>"; };
 		789D7D206E7AA3D8A6C8A971 /* PaletteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteTests.swift; sourceTree = "<group>"; };
 		7CE15704D05827C746AD662F /* LaunchSplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchSplashView.swift; sourceTree = "<group>"; };
 		7D0A07A06B2C39EB1AEBB959 /* WidgetBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridge.swift; sourceTree = "<group>"; };
@@ -431,6 +437,7 @@
 				3D191027304BD1A3ADAA0CC3 /* RouletteView.swift */,
 				D272434F6BBBFB3F562293FC /* RouletteViewModel.swift */,
 				6C688245CAD9652F3B85E2EB /* RulesSheet.swift */,
+				C65CA07204435A358B162E2C /* SpinOptionsSheet.swift */,
 				910226E8C518E795A6FDD73C /* SettingsSheet.swift */,
 				1A78AC385DA90899EE063668 /* ShareCard.swift */,
 				F7C8100F899D15A27E769319 /* SpinFeedback.swift */,
@@ -565,6 +572,7 @@
 				ADBC1240CDD0B2935F7AF538 /* ShowLinksTests.swift */,
 				967CD961E57CAD6F61F9B1F4 /* SpinHistoryRoutingTests.swift */,
 				754A3F0184E8B91219550B4B /* SpinMotionTests.swift */,
+				D5A5A25BB566858FB056D123 /* SpinOptionsTests.swift */,
 				9B37ABE5A15E0050A18B79C3 /* SpinTicksTests.swift */,
 				A1C0DE0000000000000000F1 /* RevealSheetTitleTests.swift */,
 				A1C0DE0000000000000000F2 /* RevealSheetLayoutTests.swift */,
@@ -579,6 +587,7 @@
 			isa = PBXGroup;
 			children = (
 				99FE3812F47B4A17C1CBEE1E /* ParityUITests.swift */,
+				55162C5A95FC356A42336ECB /* SpinOptionsUITests.swift */,
 				A11E110000000000000000D1 /* AppIntentsUITests.swift */,
 				A11E110000000000000000E9 /* SuggestionUITests.swift */,
 				A11E11000000000000000101 /* RevealScrollUITests.swift */,
@@ -909,6 +918,7 @@
 				E19EF79B249DCCE565A741E5 /* ShowLinksTests.swift in Sources */,
 				3144B5CB7EF7678B191C09ED /* SpinHistoryRoutingTests.swift in Sources */,
 				B8634279B7D8F06C3C145743 /* SpinMotionTests.swift in Sources */,
+				956A081F1BA063879D271715 /* SpinOptionsTests.swift in Sources */,
 				D551906545F70846A3F93645 /* SpinTicksTests.swift in Sources */,
 				A1C0DE0000000000000000B1 /* RevealSheetTitleTests.swift in Sources */,
 				A1C0DE0000000000000000B2 /* RevealSheetLayoutTests.swift in Sources */,
@@ -966,6 +976,7 @@
 				30FEF5FC931536C76A87B2B4 /* RouletteView.swift in Sources */,
 				3A9ADD3AE3696D238D5DBD43 /* RouletteViewModel.swift in Sources */,
 				08A17D71F2A53665966EDA80 /* RulesSheet.swift in Sources */,
+				5AEEFB01930F405D16EBACA4 /* SpinOptionsSheet.swift in Sources */,
 				1BD7BEC2B3C9AC0AFACA5527 /* SettingsSheet.swift in Sources */,
 				4438C4FA34EF01A00C3C02F7 /* ShareCard.swift in Sources */,
 				5836D8C8967D83D7A3B8E4E7 /* SpinFeedback.swift in Sources */,
@@ -1001,6 +1012,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				DC6EAF920FDC08B7C01C97C8 /* ParityUITests.swift in Sources */,
+				2F17E571C2404BF8F100CEA1 /* SpinOptionsUITests.swift in Sources */,
 				3D9801E14AAD1629D2343051 /* NLSearchUITests.swift in Sources */,
 				A11E110000000000000000D2 /* AppIntentsUITests.swift in Sources */,
 				A11E110000000000000000F9 /* SuggestionUITests.swift in Sources */,
