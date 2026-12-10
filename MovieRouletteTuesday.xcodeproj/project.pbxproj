@@ -76,6 +76,7 @@
 		32E30C48DEAA93D45361EFD9 /* LaunchSplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE15704D05827C746AD662F /* LaunchSplashView.swift */; };
 		35AC62C0B225CFE60274723E /* EpisodesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29D2E0E727CA77F01422151 /* EpisodesView.swift */; };
 		368F9E27B3ACA6BB32ACB9A2 /* wheel-spin.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BFC5EEE89669C6899654052B /* wheel-spin.m4a */; };
+		BA11D20F0000000000000B01 /* ball-drop.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BA11D20F0000000000000F01 /* ball-drop.m4a */; };
 		38010DEB88451E9FEB4A9CCF /* AdaptiveLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A3A92A79916C6B4B34AE15 /* AdaptiveLayoutTests.swift */; };
 		3A9ADD3AE3696D238D5DBD43 /* RouletteViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D272434F6BBBFB3F562293FC /* RouletteViewModel.swift */; };
 		3D7B4C883B262CC895029351 /* RareOutcomeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7D8079CF4BA2B6704A094AC /* RareOutcomeTests.swift */; };
@@ -309,6 +310,7 @@
 		B7D8079CF4BA2B6704A094AC /* RareOutcomeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RareOutcomeTests.swift; sourceTree = "<group>"; };
 		BB96EAF36E1683B551858A92 /* CleanPro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanPro.swift; sourceTree = "<group>"; };
 		BFC5EEE89669C6899654052B /* wheel-spin.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = "wheel-spin.m4a"; sourceTree = "<group>"; };
+		BA11D20F0000000000000F01 /* ball-drop.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ball-drop.m4a"; sourceTree = "<group>"; };
 		BD793B3392A6E2372202AA06 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		C46495DB72BC46A3319009BC /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
 		CF892772A8012B1CB98E65B8 /* WheelMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelMathTests.swift; sourceTree = "<group>"; };
@@ -627,6 +629,7 @@
 				26E04D0E6DC29070B52F4220 /* movies.json */,
 				8DB13E25EE3F416E5B9585A5 /* polls.json */,
 				BFC5EEE89669C6899654052B /* wheel-spin.m4a */,
+				BA11D20F0000000000000F01 /* ball-drop.m4a */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -791,6 +794,7 @@
 				84F0C52CC5EFE7838748EBCE /* PrivacyInfo.xcprivacy in Resources */,
 				4EC7D86A5DF16E84BE01AEF7 /* polls.json in Resources */,
 				368F9E27B3ACA6BB32ACB9A2 /* wheel-spin.m4a in Resources */,
+				BA11D20F0000000000000B01 /* ball-drop.m4a in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
