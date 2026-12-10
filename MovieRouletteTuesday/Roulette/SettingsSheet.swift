@@ -8,6 +8,8 @@ struct SettingsSheet: View {
     @AppStorage(AppSettings.autoShareRatings) private var autoShareRatings = false
     @AppStorage(AppearancePreference.storageKey) private var appearance = AppearancePreference.default.rawValue
     @AppStorage(NewEpisodeAlerts.enabledKey) private var newEpisodeAlerts = false
+    @AppStorage(WhereToWatchAlerts.enabledKey) private var whereToWatchAlerts = false
+    @State private var whereToWatchNote: String?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     /// For the suggestion form's optional category picker.
@@ -57,10 +59,20 @@ struct SettingsSheet: View {
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("settings-alert-note")
                     }
+                    Toggle(isOn: whereToWatchBinding) {
+                        SettingsRowLabel("Where to Watch alert", symbol: "play.tv.fill")
+                    }
+                    .accessibilityIdentifier("settings-where-to-watch-alert")
+                    if let whereToWatchNote {
+                        Text(whereToWatchNote)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("settings-where-to-watch-note")
+                    }
                 } header: {
                     Text("Notifications")
                 } footer: {
-                    Text("Checks for new episodes in the background, so alerts can arrive late.")
+                    Text("Checks for new episodes in the background, so alerts can arrive late. Where to Watch alert: when a movie on your watchlist starts streaming on one of your services, at most once a week.")
                 }
 
                 Section {
@@ -158,6 +170,32 @@ struct SettingsSheet: View {
                 }
             }
         }
+    }
+
+    /// Same permission flow as the new-episode alert. Turning it on records what streams
+    /// now as the baseline, so only later changes alert.
+    private var whereToWatchBinding: Binding<Bool> {
+        Binding(
+            get: { whereToWatchAlerts },
+            set: { on in
+                whereToWatchNote = nil
+                guard on else {
+                    whereToWatchAlerts = false
+                    WhereToWatchAlerts.cancel()
+                    return
+                }
+                whereToWatchAlerts = true
+                Task { @MainActor in
+                    if await NewEpisodeAlerts.requestPermission() {
+                        WhereToWatchAlerts.setBaseline(from: movies)
+                        WhereToWatchAlerts.scheduleIfEnabled()
+                    } else {
+                        whereToWatchAlerts = false
+                        whereToWatchNote = "Notifications are off for Movie Roulette Tuesday. Allow them in the Settings app (Notifications), then turn this on again."
+                    }
+                }
+            }
+        )
     }
 
     /// Permission is requested only when the user turns the alert on; if it's

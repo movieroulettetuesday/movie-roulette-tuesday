@@ -335,11 +335,15 @@ public enum ConfettiScale {
 /// `mrt://episode/<guid>`: opens an episode page (new-episode notification).
 /// `mrt://spin`: plays a spin already handed to `AppRouter` (no id in the URL).
 /// `mrt://episodes`: opens the Episodes tab.
+/// `mrt://wtw/<id>`: opens a movie page at Where to Watch (Where to Watch alert).
+/// `mrt://watchlist`: opens the Movies tab on the Watchlist (multi-movie alert).
 public enum DeepLink: Equatable, Sendable {
     case movie(id: String)
     case episode(guid: String)
     case spin
     case episodes
+    case whereToWatch(id: String)
+    case watchlist
 
     public static let scheme = "mrt"
 
@@ -355,6 +359,7 @@ public enum DeepLink: Equatable, Sendable {
             switch segments[0].lowercased() {
             case "spin": self = .spin
             case "episodes": self = .episodes
+            case "watchlist": self = .watchlist
             default: return nil
             }
             return
@@ -365,6 +370,7 @@ public enum DeepLink: Equatable, Sendable {
         switch segments[0].lowercased() {
         case "movie": self = .movie(id: id)
         case "episode": self = .episode(guid: id)
+        case "wtw": self = .whereToWatch(id: id)
         default: return nil
         }
     }
@@ -373,6 +379,8 @@ public enum DeepLink: Equatable, Sendable {
         switch self {
         case .spin: return Self.bare("spin")
         case .episodes: return Self.bare("episodes")
+        case .watchlist: return Self.bare("watchlist")
+        case .whereToWatch(let movieID): return Self.identified("wtw", movieID)
         case .movie(let movieID): return Self.identified("movie", movieID)
         case .episode(let guid): return Self.identified("episode", guid)
         }
