@@ -67,6 +67,7 @@ struct ContentView: View {
         .task {
             // Load the catalog here, not only in RouletteView: a cold-launch deep link
             // (or a Movies-first launch) may never show the Roulette tab.
+            roulette.onRefreshApplied = { catalog in Task { await WhereToWatchAlerts.check(catalog) } }
             await roulette.load()
             // Port decision 3: set once on the first 1.2 launch, never recomputed.
             var spinCount = roulette.history.totalSpins
@@ -160,6 +161,13 @@ struct ContentView: View {
             }
         case .episodes:
             selectedTab = .episodes
+        case .whereToWatch(let id):
+            selectedTab = .movies
+            AppRouter.shared.pendingWhereToWatchMovieID = id
+            pendingMovieID = id
+        case .watchlist:
+            selectedTab = .movies
+            AppRouter.shared.pendingWatchlist = true
         }
     }
 }

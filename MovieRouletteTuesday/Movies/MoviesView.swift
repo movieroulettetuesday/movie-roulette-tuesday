@@ -205,6 +205,13 @@ struct MoviesView: View {
         // Picking a movie in the sidebar replaces the For You page.
         .onChange(of: selectedMovieID) { _, id in if id != nil { showsForYouPage = false } }
         .onChange(of: pendingMovieID.wrappedValue) { _, _ in consumePendingLink() }
+        .onChange(of: AppRouter.shared.pendingWatchlist, initial: true) { _, open in
+            guard open else { return }
+            AppRouter.shared.pendingWatchlist = false
+            path = []
+            selectedMovieID = nil
+            listFilter = .watchlist
+        }
         .onChange(of: catalog?.movies.count) { _, _ in consumePendingLink() }
         .onAppear { consumePendingLink() }
         // A question handed off from Episodes: open the list at its root.

@@ -4,6 +4,7 @@ import MRTCore
 
 /// Movie detail — catalog facts, linked episodes, local spin count.
 struct MoviePageView: View {
+    static let whereToWatchAnchor = "where-to-watch"
     let movie: Movie
     let catalog: MovieCatalog?
     var episodesByGUID: [String: PodcastEpisode] = [:]
@@ -44,6 +45,7 @@ struct MoviePageView: View {
     }
 
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: CleanPro.spacing) {
                 header
@@ -51,6 +53,7 @@ struct MoviePageView: View {
                 episodesSection
 
                 WhereToWatchSection(movie: movie, offerLinks: catalog?.offerLinks ?? [:])
+                    .id(Self.whereToWatchAnchor)
 
                 yourTake
 
@@ -84,6 +87,14 @@ struct MoviePageView: View {
             .padding(.bottom, 32)
             .frame(maxWidth: 700)
             .frame(maxWidth: .infinity)
+        }
+        // Where to Watch alert tap: open at the Where to Watch section.
+        .task(id: movie.id) {
+            guard AppRouter.shared.pendingWhereToWatchMovieID == movie.id else { return }
+            AppRouter.shared.pendingWhereToWatchMovieID = nil
+            try? await Task.sleep(for: .milliseconds(350))
+            withAnimation { proxy.scrollTo(Self.whereToWatchAnchor, anchor: .top) }
+        }
         }
         .background(alignment: .top) {
             ZStack(alignment: .top) {

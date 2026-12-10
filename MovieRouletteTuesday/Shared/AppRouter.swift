@@ -21,6 +21,10 @@ final class AppRouter {
     var pendingURL: URL?
     /// Written before `pendingURL` on a spin, so the route and the payload arrive together.
     var pendingSpin: PendingSpin?
+    /// Movie page to scroll to Where to Watch once it shows (Where to Watch alert tap).
+    var pendingWhereToWatchMovieID: String?
+    /// Movies tab should switch to the Watchlist (multi-movie Where to Watch alert tap).
+    var pendingWatchlist = false
     private init() {}
 
     func open(_ link: DeepLink) { pendingURL = link.url }
