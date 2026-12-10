@@ -92,6 +92,11 @@ public enum MoviePageContext: Sendable, CaseIterable {
     /// Every stack that can show `MoviesRoute.episode` links episodes. The film
     /// card inside an episode page doesn't: it would only loop back to that episode.
     public var linksEpisodes: Bool { self != .episodeDetail }
+    /// "If You Like This" tiles push `MoviesRoute.movie` in every stack that
+    /// handles routes. A destination-style push there is missing from the stack's
+    /// path, so the next route (an episode row) lands on the wrong page.
+    /// The Episodes tab stack takes plain destination pushes.
+    public var pushesRelatedMoviesByRoute: Bool { linksEpisodes }
 }
 
 public enum MoviesRoute: Hashable, Sendable {
