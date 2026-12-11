@@ -292,12 +292,18 @@ enum WheelAStaticArt {
         "wheel-static-A-\(dark ? "dark" : "light")-\(pixels).png"
     }
 
-    @MainActor static func image(categories: [RouletteCategory], dark: Bool, pixels: Int) -> UIImage? {
+    /// The wheel at rest, ball seated in the Horror pocket under the pointer (also used by the share card).
+    @MainActor static func view(categories: [RouletteCategory]) -> WheelAView? {
         let geometry = WheelGeometry(categories: categories)
         guard !geometry.segments.isEmpty else { return nil }
         let pocket = categories.firstIndex { $0.id == "cat-horror" } ?? 0
-        let view = WheelAView(categories: categories, geometry: geometry,
-                              rotation: -geometry.segments[pocket].midAngle, restingPocket: pocket)
+        return WheelAView(categories: categories, geometry: geometry,
+                          rotation: -geometry.segments[pocket].midAngle, restingPocket: pocket)
+    }
+
+    @MainActor static func image(categories: [RouletteCategory], dark: Bool, pixels: Int) -> UIImage? {
+        guard let wheel = view(categories: categories) else { return nil }
+        let view = wheel
             .frame(width: CGFloat(pixels), height: CGFloat(pixels))
             .environment(\.colorScheme, dark ? .dark : .light)
         let renderer = ImageRenderer(content: view)
