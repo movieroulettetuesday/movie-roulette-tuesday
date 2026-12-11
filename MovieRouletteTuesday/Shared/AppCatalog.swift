@@ -27,7 +27,12 @@ enum AppCatalog {
 
     /// Cached remote copy, else bundled. Never touches the network.
     static func localSource() -> any MovieCatalogSource {
-        LocalCatalog.source(cache: cache(), bundled: BundleCatalogSource(resourceName: "movies"))
+        let base = LocalCatalog.source(cache: cache(), bundled: BundleCatalogSource(resourceName: "movies"))
+        #if DEBUG
+        // `-MRTOffCatalogFixture`: UI tests and screenshots, since the bundled movies.json has no offCatalog yet.
+        if ProcessInfo.processInfo.arguments.contains("-MRTOffCatalogFixture") { return OffCatalogFixtureSource(base: base) }
+        #endif
+        return base
     }
 
     /// nil in bundled-only mode (no network refresh).
@@ -35,3 +40,24 @@ enum AppCatalog {
         bundledOnly ? nil : CatalogRefresher(cache: cache())
     }
 }
+
+#if DEBUG
+/// DEBUG only: adds three off-catalog films to Hereditary's related list.
+struct OffCatalogFixtureSource: MovieCatalogSource {
+    let base: any MovieCatalogSource
+    func loadCatalog() async throws -> MovieCatalog {
+        var c = try await base.loadCatalog()
+        c.offCatalog = [
+            "tmdb:530385": OffCatalogMovie(tmdbId: 530385, title: "Midsommar", year: 2019, genre: "Horror"),
+            "tmdb:310131": OffCatalogMovie(tmdbId: 310131, title: "The Witch", year: 2015, genre: "Horror"),
+            "tmdb:419430": OffCatalogMovie(tmdbId: 419430, title: "Get Out", year: 2017, genre: "Horror"),
+        ]
+        if let i = c.movies.firstIndex(where: { $0.id == "hereditary-2018" }) {
+            var refs = c.movies[i].related ?? []
+            refs += [530385, 310131, 419430].map { MovieRelatedRef(tmdbId: $0) }
+            c.movies[i].related = refs
+        }
+        return c
+    }
+}
+#endif

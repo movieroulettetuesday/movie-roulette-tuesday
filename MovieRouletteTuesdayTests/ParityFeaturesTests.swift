@@ -108,6 +108,99 @@ final class ParityFeaturesTests: XCTestCase {
         XCTAssertEqual(IfYouLikeThis.movieIds(tc, st, movieId: "missing", nowDay: 20_000), [])
     }
 
+    // MARK: If You Like This, off-catalog films (1.3)
+
+    private var offCatalogFixture: MovieCatalog {
+        var a = movie("a", "Anchor", 2001)
+        a.related = [MovieRelatedRef(tmdbId: 111), MovieRelatedRef(tmdbId: 222), MovieRelatedRef(tmdbId: 999)]
+        return MovieCatalog(
+            categories: [],
+            movies: [a, movie("b", "Bee", 2004), movie("c", "Sea", 1995), movie("e", "Eee", 1985, "Comedy")],
+            offCatalog: [
+                "tmdb:111": OffCatalogMovie(tmdbId: 111, title: "Midsommar", year: 2005, genre: "Horror", posterPath: "/mid.jpg"),
+                "tmdb:222": OffCatalogMovie(tmdbId: 222, title: "Old Laughs", year: 1985, genre: "Comedy"),
+            ])
+    }
+
+    private func offCatalogItems() -> [IfYouLikeThis.Item] {
+        var local = TasteLocalState()
+        local.personalize = false   // plain relatedness, no taste term
+        let st = TasteInputs.state(local: local, ratings: PersonalRatings(), recentSpins: [], serviceNames: [], now: Date())
+        return IfYouLikeThis.items(TasteInputs.catalog(offCatalogFixture), st, movieId: "a", nowDay: 20_000)
+    }
+
+    /// Matthew, Dec 10: "yes, mix by relatedness". One score sorts catalog and off-catalog together
+    /// (scores: Midsommar 1.3165, b 1.0, c 0.6667, Old Laughs 0.5); a ref with no `offCatalog` entry is skipped.
+    func testOffCatalogFilmsMixWithCatalogFilmsByRelatedness() {
+        let items = offCatalogItems()
+        XCTAssertEqual(items.count, 4)
+        guard items.count == 4 else { return }
+        XCTAssertEqual(items[0], .offCatalog(offCatalogFixture.offCatalog["tmdb:111"]!))
+        XCTAssertEqual(items[1], .catalog("b"))
+        XCTAssertEqual(items[2], .catalog("c"))
+        XCTAssertEqual(items[3], .offCatalog(offCatalogFixture.offCatalog["tmdb:222"]!))
+    }
+
+    func testOffCatalogRowIsCappedAtSix() {
+        var many = offCatalogFixture
+        for i in 300..<310 { many.offCatalog["tmdb:\(i)"] = OffCatalogMovie(tmdbId: i, title: "F\(i)", year: 2002, genre: "Horror") }
+        many.movies[0].related = (300..<310).map { MovieRelatedRef(tmdbId: $0) }
+        var local = TasteLocalState(); local.personalize = false
+        let st = TasteInputs.state(local: local, ratings: PersonalRatings(), recentSpins: [], serviceNames: [], now: Date())
+        XCTAssertEqual(IfYouLikeThis.items(TasteInputs.catalog(many), st, movieId: "a", nowDay: 20_000).count, 6)
+    }
+
+    func testCatalogWithoutOffCatalogDataIsUnchanged() {
+        let plain = MovieCatalog(categories: [], movies: movies)
+        let st = TasteInputs.state(local: TasteLocalState(), ratings: PersonalRatings(), recentSpins: [], serviceNames: [], now: Date())
+        let tc = TasteInputs.catalog(plain)
+        XCTAssertEqual(IfYouLikeThis.items(tc, st, movieId: "m1", nowDay: 20_000),
+                       IfYouLikeThis.movieIds(tc, st, movieId: "m1", nowDay: 20_000).map { .catalog($0) })
+    }
+
+    func testOffCatalogMapDecodesTolerantly() throws {
+        let json = """
+        {"categories": [], "movies": [], "offCatalog": {
+          "_note": "ignored",
+          "tmdb:530385": {"tmdbId": 530385, "title": "Midsommar", "year": 2019, "genre": "Horror", "posterPath": "/abc.jpg"},
+          "tmdb:1": {"tmdbId": 1, "title": "No Genre", "year": 2000},
+          "tmdb:2": {"tmdbId": 3, "title": "Key Mismatch", "year": 2000, "genre": "Drama"},
+          "tmdb:310131": {"tmdbId": 310131, "title": "The Witch", "year": 2015, "genre": "Horror"}}}
+        """
+        let c = try MovieCatalog.decode(from: Data(json.utf8))
+        XCTAssertEqual(Set(c.offCatalog.keys), ["tmdb:530385", "tmdb:310131"])
+        XCTAssertEqual(c.offCatalog["tmdb:310131"]?.posterPath, nil)
+        let none = try MovieCatalog.decode(from: Data(#"{"categories": [], "movies": []}"#.utf8))
+        XCTAssertTrue(none.offCatalog.isEmpty)
+        // the model sees the same entries, with posterPath carried for the UI only
+        XCTAssertEqual(TasteInputs.catalog(c).offCatalog["tmdb:530385"]?.posterPath, "/abc.jpg")
+    }
+
+    /// "Title (Year)" prefill and the email subject (to theMrtPodcast@gmail.com).
+    func testSuggestItPrefillAndEmailSubject() {
+        let film = OffCatalogMovie(tmdbId: 530385, title: "Midsommar", year: 2019, genre: "Horror")
+        XCTAssertEqual(film.suggestionTitle, "Midsommar (2019)")
+        XCTAssertEqual(film.suggestionSubject, "Movie suggestion: Midsommar (2019)")
+        XCTAssertEqual(MovieSuggestion(title: film.suggestionTitle).subject, "Movie suggestion: Midsommar (2019)")
+        XCTAssertTrue(MovieSuggestion(title: film.suggestionTitle).body.contains("Movie: Midsommar (2019)"))
+        XCTAssertEqual(MovieSuggestion.address, "theMrtPodcast@gmail.com")
+    }
+
+    /// "real posters when available, otherwise the fallback tile".
+    func testPosterIsRealWhenAvailableElseFallback() {
+        func film(_ path: String?) -> OffCatalogMovie { OffCatalogMovie(tmdbId: 1, title: "T", year: 2000, genre: "Drama", posterPath: path) }
+        XCTAssertEqual(film("/abc.jpg").poster, .remote(URL(string: "https://image.tmdb.org/t/p/w342/abc.jpg")!))
+        XCTAssertEqual(film("abc.jpg").poster, .remote(URL(string: "https://image.tmdb.org/t/p/w342/abc.jpg")!))
+        XCTAssertEqual(film(nil).poster, .fallback)
+        XCTAssertEqual(film("").poster, .fallback)
+    }
+
+    func testOffCatalogCopyStrings() {
+        XCTAssertEqual(OffCatalogMovie.notOnShowYet, "Not on the show yet")
+        XCTAssertEqual(OffCatalogMovie.suggestIt, "Suggest it")
+        XCTAssertEqual(OffCatalogMovie.cardLine, "The hosts haven’t covered this one on the show yet. Want to suggest it?")
+    }
+
     // MARK: Letterboxd CSV
 
     func testCSVHandlesQuotesNewlinesCRLFAndBOM() {
