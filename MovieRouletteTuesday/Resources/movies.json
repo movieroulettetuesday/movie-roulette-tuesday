@@ -858,7 +858,12 @@
           }
         ]
       },
-      "posterPath": "/4yFG6cSPaCaPhyJ1vtGOtMD1lgh.jpg"
+      "posterPath": "/4yFG6cSPaCaPhyJ1vtGOtMD1lgh.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "marathon-man-1976",
@@ -978,7 +983,12 @@
           }
         ]
       },
-      "posterPath": "/uPNgubSiri2yvBQRPtP77ViYjN.jpg"
+      "posterPath": "/uPNgubSiri2yvBQRPtP77ViYjN.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "three-oclock-high-1987",
@@ -1391,7 +1401,15 @@
           }
         ]
       },
-      "posterPath": "/zXX7uWgtrEujgDs6PAhDw7BRrzC.jpg"
+      "posterPath": "/zXX7uWgtrEujgDs6PAhDw7BRrzC.jpg",
+      "related": [
+        {
+          "movieId": "first-blood-1982"
+        },
+        {
+          "movieId": "out-of-sight-1998"
+        }
+      ]
     },
     {
       "id": "saturday-night-fever-1977",
@@ -1589,7 +1607,12 @@
           }
         ]
       },
-      "posterPath": "/yi5KcJqFxy0D6yP8nCfcF8gJGg5.jpg"
+      "posterPath": "/yi5KcJqFxy0D6yP8nCfcF8gJGg5.jpg",
+      "related": [
+        {
+          "movieId": "the-pursuit-of-happyness-2006"
+        }
+      ]
     },
     {
       "id": "nocturnal-animals-2016",
@@ -1971,7 +1994,12 @@
           }
         ]
       },
-      "posterPath": "/e3tyRaeZsX66e6LO5EanViBFJF.jpg"
+      "posterPath": "/e3tyRaeZsX66e6LO5EanViBFJF.jpg",
+      "related": [
+        {
+          "movieId": "dog-day-afternoon-1975"
+        }
+      ]
     },
     {
       "id": "the-card-counter-2021",
@@ -2080,7 +2108,12 @@
           }
         ]
       },
-      "posterPath": "/y5DNLVg0gPiGSkuK4yFc4fjQ42Q.jpg"
+      "posterPath": "/y5DNLVg0gPiGSkuK4yFc4fjQ42Q.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "my-man-godfrey-1936",
@@ -3302,7 +3335,12 @@
           }
         ]
       },
-      "posterPath": "/4GFPuL14eXi66V96xBWY73Y9PfR.jpg"
+      "posterPath": "/4GFPuL14eXi66V96xBWY73Y9PfR.jpg",
+      "related": [
+        {
+          "movieId": "dont-look-now-1973"
+        }
+      ]
     },
     {
       "id": "forgetting-sarah-marshall-2008",
@@ -3323,9 +3361,15 @@
       "tmdbId": 9870,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/9870-forgetting-sarah-marshall/watch?locale=US",
         "stream": [
+          {
+            "id": 2383,
+            "name": "Philo",
+            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
+            "priority": 23
+          },
           {
             "id": 1794,
             "name": "Starz Amazon Channel",
@@ -3690,7 +3734,12 @@
           }
         ]
       },
-      "posterPath": "/hkmz9rxgcweizXNElozGeKwmAJE.jpg"
+      "posterPath": "/hkmz9rxgcweizXNElozGeKwmAJE.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "impulse-1990",
@@ -4535,7 +4584,12 @@
           }
         ]
       },
-      "posterPath": "/A9bnRn05riOKWftvQlLKa2gl51n.jpg"
+      "posterPath": "/A9bnRn05riOKWftvQlLKa2gl51n.jpg",
+      "related": [
+        {
+          "movieId": "scream-1996"
+        }
+      ]
     },
     {
       "id": "martin-1977",
@@ -4991,7 +5045,15 @@
           }
         ]
       },
-      "posterPath": "/7PSuOC3HI6Alf9NIlXppaxyfqqB.jpg"
+      "posterPath": "/7PSuOC3HI6Alf9NIlXppaxyfqqB.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        },
+        {
+          "movieId": "dog-day-afternoon-1975"
+        }
+      ]
     },
     {
       "id": "out-of-sight-1998",
@@ -5080,7 +5142,12 @@
           }
         ]
       },
-      "posterPath": "/v49q7AMR3pB4M762woWB1NYMCLF.jpg"
+      "posterPath": "/v49q7AMR3pB4M762woWB1NYMCLF.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "no-one-will-save-you-2023",
@@ -5622,7 +5689,12 @@
           }
         ]
       },
-      "posterPath": "/9VWwYsuXhRImUtrJGvN6bYJB2He.jpg"
+      "posterPath": "/9VWwYsuXhRImUtrJGvN6bYJB2He.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "threads-1984",
@@ -7893,7 +7965,15 @@
           }
         ]
       },
-      "posterPath": "/qOhAK3WDqdeVTIE59loXvEGU7Lu.jpg"
+      "posterPath": "/qOhAK3WDqdeVTIE59loXvEGU7Lu.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        },
+        {
+          "movieId": "dog-day-afternoon-1975"
+        }
+      ]
     },
     {
       "id": "the-split-1968",
@@ -8749,7 +8829,12 @@
           }
         ]
       },
-      "posterPath": "/7ZUHF6P0vcA5v1Gm8NbRYyd9w4N.jpg"
+      "posterPath": "/7ZUHF6P0vcA5v1Gm8NbRYyd9w4N.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "frozen-2010",
@@ -11684,7 +11769,12 @@
           }
         ]
       },
-      "posterPath": "/6uosW3xgGk2BnQVq84D3ix5FH2j.jpg"
+      "posterPath": "/6uosW3xgGk2BnQVq84D3ix5FH2j.jpg",
+      "related": [
+        {
+          "movieId": "the-pursuit-of-happyness-2006"
+        }
+      ]
     },
     {
       "id": "the-usual-suspects-1995",
@@ -11804,7 +11894,12 @@
           }
         ]
       },
-      "posterPath": "/99X2SgyFunJFXGAYnDv3sb9pnUD.jpg"
+      "posterPath": "/99X2SgyFunJFXGAYnDv3sb9pnUD.jpg",
+      "related": [
+        {
+          "movieId": "dog-day-afternoon-1975"
+        }
+      ]
     },
     {
       "id": "oldboy-2003",
@@ -12612,7 +12707,12 @@
           }
         ]
       },
-      "posterPath": "/a2GkHcioc2QEFJbQk1NTB85u3vD.jpg"
+      "posterPath": "/a2GkHcioc2QEFJbQk1NTB85u3vD.jpg",
+      "related": [
+        {
+          "movieId": "first-blood-1982"
+        }
+      ]
     },
     {
       "id": "the-man-who-shot-liberty-valance-1962",
@@ -14311,7 +14411,12 @@
           }
         ]
       },
-      "posterPath": "/4qDUe5HqB8pXNplSBlsoyVjNP3r.jpg"
+      "posterPath": "/4qDUe5HqB8pXNplSBlsoyVjNP3r.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "source-code-2011",
@@ -14563,7 +14668,12 @@
           }
         ]
       },
-      "posterPath": "/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg"
+      "posterPath": "/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg",
+      "related": [
+        {
+          "movieId": "possession-1981"
+        }
+      ]
     },
     {
       "id": "enemy-2013",
@@ -15505,7 +15615,12 @@
           }
         ]
       },
-      "posterPath": "/gBH4H8UMFxl139HaLz6lRuvsel8.jpg"
+      "posterPath": "/gBH4H8UMFxl139HaLz6lRuvsel8.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "the-count-of-monte-cristo-2002",
@@ -16093,7 +16208,12 @@
           }
         ]
       },
-      "posterPath": "/xG1GEEQGgExKl0WT5sRo1Arst5D.jpg"
+      "posterPath": "/xG1GEEQGgExKl0WT5sRo1Arst5D.jpg",
+      "related": [
+        {
+          "movieId": "scream-1996"
+        }
+      ]
     },
     {
       "id": "dont-look-now-1973",
@@ -16653,7 +16773,12 @@
           }
         ]
       },
-      "posterPath": "/extm7kFsxr0qMoi1G5F3w5Lwlt4.jpg"
+      "posterPath": "/extm7kFsxr0qMoi1G5F3w5Lwlt4.jpg",
+      "related": [
+        {
+          "movieId": "possession-1981"
+        }
+      ]
     },
     {
       "id": "mirrormask-2005",
@@ -17954,7 +18079,15 @@
           }
         ]
       },
-      "posterPath": "/dpALRkwodEIT7TGX9SqTgwVNn0i.jpg"
+      "posterPath": "/dpALRkwodEIT7TGX9SqTgwVNn0i.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        },
+        {
+          "movieId": "dont-look-now-1973"
+        }
+      ]
     },
     {
       "id": "taxi-driver-1976",
@@ -19365,7 +19498,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/gpai5oUFyFGLHOCsYTvVMqlbY7A.jpg"
+      "posterPath": "/gpai5oUFyFGLHOCsYTvVMqlbY7A.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "the-notebook-2004",
@@ -20048,7 +20186,12 @@
           }
         ]
       },
-      "posterPath": "/utpUn9TdBIx6x2QX91YhYzFZxg1.jpg"
+      "posterPath": "/utpUn9TdBIx6x2QX91YhYzFZxg1.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "piranha-ii-the-spawning-1982",

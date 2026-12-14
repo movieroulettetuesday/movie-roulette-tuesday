@@ -1,0 +1,2059 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-13T19:07:53",
+  "count": 187,
+  "enrichment": {
+    "the-unbearable-weight-of-massive-talent-2022": {
+      "synopsis": "Down-on-his-luck action legend Nick Cage is paid a fortune to spend a weekend celebrating the birthday of his wealthiest superfan, a quirky billionaire collector. When the party turns into something far more dangerous, he's forced to play an exaggerated version of himself to survive.",
+      "tags": [
+        "meta",
+        "action-comedy",
+        "self-referential",
+        "nicolas-cage",
+        "quirky"
+      ],
+      "confidence": "high"
+    },
+    "guillermo-del-toro-s-pinocchio-2022": {
+      "synopsis": "In a stop-motion retelling set against Mussolini's Fascist Italy, woodcarver Geppetto's wish for a son is answered when a talking puppet named Pinocchio is brought to life by mysterious forces. Guided by the death-loving cricket Sebastian J. Cricket, the wooden boy must prove himself brave, kind and selfless to become real.",
+      "tags": [
+        "stop-motion",
+        "dark-fairy-tale",
+        "coming-of-age",
+        "visually-stunning",
+        "melancholy"
+      ],
+      "confidence": "high"
+    },
+    "deadly-games-1989": {
+      "synopsis": "I can't reliably identify this specific 1989 horror title, so no plot summary is offered; it appears in listings as an obscure late-80s horror/thriller, likely involving a deadly contest or game among its characters.",
+      "tags": [
+        "80s-horror",
+        "slasher",
+        "suspense",
+        "obscure",
+        "cult"
+      ],
+      "confidence": "low"
+    },
+    "shimmer-lake-2017": {
+      "synopsis": "A small-town sheriff's deputy traces a botched bank robbery and a missing woman back through the week that set everything in motion, as the story unfolds in reverse. Dark secrets surface one backwards chapter at a time in this crime thriller.",
+      "tags": [
+        "crime",
+        "nonlinear-timeline",
+        "small-town",
+        "dark-comedy",
+        "twisty"
+      ],
+      "confidence": "high"
+    },
+    "time-after-time-1979": {
+      "synopsis": "H.G. Wells completes his long-awaited time machine in Victorian London and uses it to chase Jack the Ripper forward in time, only to find the killer thriving in 1979 San Francisco. What follows is a cat-and-mouse hunt across cultures that can't quite believe the other exists.",
+      "tags": [
+        "time-travel",
+        "cat-and-mouse",
+        "period-piece",
+        "thriller",
+        "80s-nostalgia"
+      ],
+      "confidence": "high"
+    },
+    "rolling-thunder-1977": {
+      "synopsis": "A Vietnam veteran trying to rebuild a quiet life with his family after years as a prisoner of war is targeted by burglars, setting off a cold, deliberate hunt for those responsible. Paul Schrader's screenplay pairs Devane's unsettling calm with sun-bleached small-town Americana.",
+      "tags": [
+        "revenge",
+        "vigilante",
+        "vietnam-war",
+        "1970s",
+        "bleak"
+      ],
+      "confidence": "high"
+    },
+    "the-banshees-of-inisherin-2022": {
+      "synopsis": "On a remote Irish island during the civil war, a fisherman's abrupt decision to end his lifelong friendship with a neighbor sets off a stubborn, escalating standoff that upends the whole village. Martin McDonagh's darkly comic meditation on pride, loneliness, and what people will do to be heard.",
+      "tags": [
+        "dark-comedy",
+        "irish",
+        "friendship",
+        "melancholy",
+        "character-study"
+      ],
+      "confidence": "high"
+    },
+    "marathon-man-1976": {
+      "synopsis": "A young history grad student is pulled into a deadly hunt for stolen Nazi-era diamonds after his brother's mysterious death, drawing him into the orbit of a terrifying former concentration camp doctor. A 1970s New York thriller of paranoia, pursuit, and moral compromise.",
+      "tags": [
+        "paranoia",
+        "cat-and-mouse",
+        "70s-thriller",
+        "cold-war",
+        "suspenseful"
+      ],
+      "confidence": "high"
+    },
+    "three-oclock-high-1987": {
+      "synopsis": "A straight-laced San Fernando Valley high school senior is mistaken for a tough guy and challenged to an after-school knife fight by an unstable new transfer student. With the showdown looming at three o'clock, he spends one agonizing day trying to avoid the confrontation without losing what's left of his reputation.",
+      "tags": [
+        "80s",
+        "teen",
+        "high-school",
+        "suspense-comedy",
+        "one-day-structure"
+      ],
+      "confidence": "high"
+    },
+    "the-vanishing-1988": {
+      "synopsis": "A man becomes obsessed with discovering what happened to his girlfriend, who disappeared without a trace at a remote train station en route home. His search leads him into the orbit of a chillingly calm stranger with a fascination for the psychology of abduction.",
+      "tags": [
+        "psychological-horror",
+        "slow-burn",
+        "disturbing",
+        "obsession",
+        "missing-person"
+      ],
+      "confidence": "medium"
+    },
+    "what-ever-happened-to-baby-jane-1962": {
+      "synopsis": "Two faded silent-era sisters, a once-famous child star and the sibling who once shared her spotlight, are stranded together in a decaying Los Angeles mansion. What begins as bitter resentment spirals into cruelty, fear, and outright madness.",
+      "tags": [
+        "psychological-thriller",
+        "claustrophobic",
+        "gothic",
+        "slow-burn",
+        "macabre"
+      ],
+      "confidence": "high"
+    },
+    "the-grave-1996": {
+      "synopsis": "I don't have reliable information about a 1996 horror film titled \"The Grave,\" so I can't summarize its plot without guessing. Please verify the title or year before relying on this entry.",
+      "tags": [
+        "horror",
+        "unverified",
+        "needs-check"
+      ],
+      "confidence": "low"
+    },
+    "saturday-night-fever-1977": {
+      "synopsis": "A young Italian-American paint store worker in 1970s Brooklyn spends his weekends as the star of his local disco, where his confidence and charisma shine far brighter than at home. His nights on the dance floor collide with the responsibilities and family pressures waiting for him during the day.",
+      "tags": [
+        "disco",
+        "1970s",
+        "coming-of-age",
+        "dance",
+        "period-drama"
+      ],
+      "confidence": "high"
+    },
+    "thirteen-lives-2022": {
+      "synopsis": "Based on the true story of the 2018 Thai cave rescue, elite divers and local volunteers race to extract a youth soccer team trapped deep underground by monsoon floods. A tense, meticulously detailed survival drama about courage, teamwork and impossible odds.",
+      "tags": [
+        "based-on-true-events",
+        "survival",
+        "tense",
+        "inspiring",
+        "rescue"
+      ],
+      "confidence": "high"
+    },
+    "nocturnal-animals-2016": {
+      "synopsis": "A successful art gallery owner is handed the manuscript of a violent revenge novel written by her estranged ex-husband, and as she reads it, buried memories of their shattered marriage come flooding back. The story within the story pulls her toward a confrontation with her past.",
+      "tags": [
+        "neo-noir",
+        "psychological",
+        "revenge",
+        "slow-burn",
+        "stylish"
+      ],
+      "confidence": "high"
+    },
+    "the-whale-2022": {
+      "synopsis": "A reclusive, morbidly obese former English teacher tries to repair his life in the short time he has left, reaching out to reconnect with his estranged teenage daughter. A quiet, emotionally punishing character study anchored by a transformative central performance.",
+      "tags": [
+        "heavy",
+        "emotional",
+        "redemption",
+        "family",
+        "character-study"
+      ],
+      "confidence": "high"
+    },
+    "cry-baby-1990": {
+      "synopsis": "A heartthrob leader of a 1950s-style delinquent gang known as the Drapes falls for a prim \"square\" girl, setting the rival social tribes of his Baltimore town on a collision course. John Waters' rock-and-roll musical comedy blends romance, camp, and teen rebellion.",
+      "tags": [
+        "musical",
+        "retro",
+        "rock-and-roll",
+        "teen",
+        "feel-good"
+      ],
+      "confidence": "high"
+    },
+    "the-tough-ones-1976": {
+      "synopsis": "A brutal Italian crime thriller in which a sadistic killer terrorizes Rome while a hard-nosed police inspector closes in. Gritty, violent cat-and-mouse pursuit through the city's seedy underbelly.",
+      "tags": [
+        "gritty",
+        "crime",
+        "70s-cinema",
+        "cat-and-mouse",
+        "violent"
+      ],
+      "confidence": "medium"
+    },
+    "the-card-counter-2021": {
+      "synopsis": "A former military interrogator turned professional poker player drifts through casinos and motels, keeping his head down and his past buried. When he agrees to mentor a troubled young drifter, the two are pulled toward a reckoning with the men they both serve.",
+      "tags": [
+        "meditative",
+        "character-study",
+        "poker",
+        "revenge",
+        "guilt"
+      ],
+      "confidence": "high"
+    },
+    "my-man-godfrey-1936": {
+      "synopsis": "A reckless young socialite \"finds\" a homeless man in a Depression-era scavenger hunt and installs him as the butler of her gloriously dysfunctional household, where his quiet dignity begins to hold the family together. Sparks fly as the Bullock sisters and their guests collide with a staff member who knows far more than he lets on.",
+      "tags": [
+        "screwball-comedy",
+        "black-and-white",
+        "witty-banter",
+        "great-depression",
+        "feel-good"
+      ],
+      "confidence": "high"
+    },
+    "dream-a-little-dream-1989": {
+      "synopsis": "An offbeat late-80s fantasy-drama in which a strange accident leaves an adult spirit tangled up in a teenager's life, upending romances and forcing the characters to confront grief and growing up.",
+      "tags": [
+        "fantasy",
+        "coming-of-age",
+        "body-swap",
+        "80s-nostalgia",
+        "bittersweet"
+      ],
+      "confidence": "low"
+    },
+    "purple-rain-1984": {
+      "synopsis": "A gifted but troubled young Minneapolis musician, known only as The Kid, struggles to balance his ambitions with his volatile band and a turbulent home life. Set against a backdrop of club gigs and stadium fame, the story follows his search for an outlet in music and love.",
+      "tags": [
+        "musical",
+        "80s",
+        "rock",
+        "romantic-drama",
+        "coming-of-age"
+      ],
+      "confidence": "high"
+    },
+    "death-of-a-salesman-1985": {
+      "synopsis": "Weary traveling salesman Willy Loman clings to his fading dream of the American success story as the world he built begins to slip away from him and his family. Arthur Miller's acclaimed play about self-delusion, pride and fatherhood, here adapted for television with Dustin Hoffman in the lead role.",
+      "tags": [
+        "tragedy",
+        "american-dream",
+        "character-study",
+        "melancholy",
+        "stage-to-screen"
+      ],
+      "confidence": "high"
+    },
+    "tarantulas-the-deadly-cargo-1977": {
+      "synopsis": "A cargo plane carrying coffee beans from South America goes down near a small California town, releasing a stowaway load of venomous tarantulas into the surrounding countryside. The locals find themselves trapped as the spiders spread toward them.",
+      "tags": [
+        "creature-feature",
+        "killer-spiders",
+        "small-town",
+        "70s-tv-movie",
+        "campy"
+      ],
+      "confidence": "medium"
+    },
+    "there-will-be-blood-2007": {
+      "synopsis": "A ruthless silver-miner turned oilman builds an empire in early 20th-century California, driven by greed and a hunger for dominance. His cutthroat ambition collides with a young preacher's rival congregation and a boy he adopts, testing what he's willing to sacrifice.",
+      "tags": [
+        "epic",
+        "character-study",
+        "greed",
+        "period-drama",
+        "intense"
+      ],
+      "confidence": "high"
+    },
+    "national-lampoons-animal-house-1978": {
+      "synopsis": "Rebellious 1962 freshmen pledge the rowdy Delta House fraternity and wage escalating prank warfare against the stuffy campus establishment. Chaos, hijinks, and brotherhood ensue as the boys push their defiance to outrageous extremes.",
+      "tags": [
+        "college",
+        "pranks",
+        "classic",
+        "ensemble-cast",
+        "party"
+      ],
+      "confidence": "high"
+    },
+    "dungeons-and-dragons-honor-among-thieves-2023": {
+      "synopsis": "A charming thief and his band of misfit adventurers attempt a heist that goes wildly wrong, only to find themselves pursued by a vengeful sorcerer and the forces of a lawless city. A lighthearted fantasy adventure rather than science fiction, it follows the crew as they gamble everything on one last job.",
+      "tags": [
+        "fantasy",
+        "heist",
+        "adventure",
+        "comedy",
+        "ensemble-cast"
+      ],
+      "confidence": "high"
+    },
+    "no-country-for-old-men-2007": {
+      "synopsis": "A hunter stumbling upon a deadly aftermath in the Texas desert takes a satchel of money and becomes the target of a relentless, philosophical hitman. A veteran sheriff, sensing the borderlands have changed beyond his understanding, trails the violence that follows.",
+      "tags": [
+        "neo-western",
+        "cat-and-mouse",
+        "tense",
+        "violent",
+        "slow-burn"
+      ],
+      "confidence": "high"
+    },
+    "hereditary-2018": {
+      "synopsis": "After her secretive mother dies, a woman and her estranged family begin unraveling under a string of increasingly disturbing events. Ari Aster's feature debut is a slow-building descent into grief, inherited trauma, and something far older and crueler than grief.",
+      "tags": [
+        "slow-burn",
+        "supernatural",
+        "grief",
+        "bleak",
+        "psychological horror"
+      ],
+      "confidence": "high"
+    },
+    "forgetting-sarah-marshall-2008": {
+      "synopsis": "Devastated when his long-term girlfriend ends their relationship, a heartbroken TV composer books a healing getaway at a Hawaiian resort — only to find her there with her new rock-star boyfriend. What follows is an awkward, uproarious road trip through his own heartbreak, with unlikely help from the hotel staff and a chance at new love.",
+      "tags": [
+        "romantic-comedy",
+        "breakup",
+        "feel-good",
+        "hilarious",
+        "hawaii"
+      ],
+      "confidence": "high"
+    },
+    "sisu-2022": {
+      "synopsis": "In the waning days of World War II, a taciturn Finnish gold prospector deep in Lapland strikes a fortune and becomes the target of a retreating Nazi death-squad patrol. What follows is a brutal, darkly comic fight for survival in the frozen wilderness.",
+      "tags": [
+        "survival",
+        "war",
+        "revenge",
+        "gritty",
+        "darkly-funny"
+      ],
+      "confidence": "medium"
+    },
+    "hunt-for-the-wilderpeople-2016": {
+      "synopsis": "A troubled city kid sent to live with a grumpy off-grid foster uncle in rural New Zealand ends up on the run in the bush, turning a backyard squabble into a nationwide manhunt. Taika Waititi's deadpan adventure pairs unlikely allies whose bickering hides a real bond.",
+      "tags": [
+        "deadpan-humor",
+        "odd-couple",
+        "coming-of-age",
+        "heartwarming",
+        "adventure"
+      ],
+      "confidence": "high"
+    },
+    "impulse-1990": {
+      "synopsis": "A small-town police detective investigating a drug-related death finds herself drawn deeper into the local narcotics scene and its dangerous, seductive underbelly. A moody, character-driven look at obsession, corruption, and how far someone will go to get the truth.",
+      "tags": [
+        "neo-noir",
+        "crime",
+        "drug-trade",
+        "slow-burn",
+        "1990s"
+      ],
+      "confidence": "medium"
+    },
+    "white-noise-2022": {
+      "synopsis": "A college professor and his family are shaken when a sudden disaster at a chemical plant sends rumors drifting through town that a toxic air release may be killing people. As anxiety and misinformation spread, the couple becomes obsessed with confronting mortality while ordinary life keeps piling on.",
+      "tags": [
+        "existential",
+        "satirical",
+        "domestic-drama",
+        "deadpan-comedy",
+        "quietly-unsettling"
+      ],
+      "confidence": "high"
+    },
+    "the-fast-and-the-furious-2001": {
+      "synopsis": "An undercover LAPD officer infiltrates a crew of Los Angeles street racers he believes is behind a series of sophisticated truck heists. Suspicion turns to attraction when he's given the job of getting close to the crew's enigmatic leader, Dom Toretto.",
+      "tags": [
+        "street-racing",
+        "car-chases",
+        "undercover",
+        "heist",
+        "buddy-rivalry"
+      ],
+      "confidence": "high"
+    },
+    "cocaine-bear-2023": {
+      "synopsis": "Loosely inspired by a bizarre 1985 case, a black bear in a Georgia national park goes on a wild, drug-fueled rampage after swallowing a dropped duffel of cocaine, drawing drug dealers, rangers, and thrill-seeking hikers into its path. An over-the-top '80s-style creature comedy with plenty of gore and dark laughs.",
+      "tags": [
+        "horror-comedy",
+        "creature-feature",
+        "gore",
+        "80s-nostalgia",
+        "over-the-top"
+      ],
+      "confidence": "high"
+    },
+    "the-menu-2022": {
+      "synopsis": "A young couple travels to a remote island restaurant where an eccentric celebrity chef has prepared an exclusive tasting menu for a select group of guests. As the courses grow increasingly strange, diners realize the evening is not quite what they ordered.",
+      "tags": [
+        "dark-comedy",
+        "satire",
+        "thriller",
+        "suspense",
+        "class-commentary"
+      ],
+      "confidence": "high"
+    },
+    "the-imitation-game-2014": {
+      "synopsis": "Mathematician Alan Turing and a team of codebreakers race against time at Bletchley Park to crack Germany's Enigma cipher during the Second World War. As his genius sets the stage for a wartime breakthrough, his guarded brilliance and unconventional nature come under increasing pressure.",
+      "tags": [
+        "biographical",
+        "world-war-ii",
+        "intellectual",
+        "period-drama",
+        "award-winning"
+      ],
+      "confidence": "high"
+    },
+    "the-black-phone-2021": {
+      "synopsis": "In 1978, a quiet Colorado boy is snatched by a seemingly charming abductor and locked in the soundproof basement where he keeps his victims. With no way out, he begins receiving calls on a disconnected black phone — apparently staffed by the killer's previous victims.",
+      "tags": [
+        "supernatural",
+        "suspenseful",
+        "1970s",
+        "coming-of-age",
+        "creepy"
+      ],
+      "confidence": "high"
+    },
+    "possession-1981": {
+      "synopsis": "A wife abruptly abandons her husband and young son in Cold War-era West Berlin, and his desperate search to find her uncovers something unspeakable at the center of her new life. A nightmarish marriage-collapse drama that blurs psychological breakdown and monstrous horror.",
+      "tags": [
+        "psychological-horror",
+        "unsettling",
+        "body-horror",
+        "bleak",
+        "arthouse"
+      ],
+      "confidence": "high"
+    },
+    "martin-1977": {
+      "synopsis": "A disturbed young man visits relatives in a small Pennsylvania town, insisting that he is a vampire and satisfying his urges in increasingly disturbing ways. George A. Romero's gritty, low-budget character study blurs the line between supernatural horror and psychological realism.",
+      "tags": [
+        "vampire",
+        "psychological-horror",
+        "george-a-romero",
+        "slow-burn",
+        "grindhouse"
+      ],
+      "confidence": "high"
+    },
+    "talk-to-me-2022": {
+      "synopsis": "A grieving group of teenage friends discover they can conjure spirits by holding an embalmed hand, and soon treat the dangerous ritual as a party game. When one of them stays open the door too long, the consequences spill into the real world.",
+      "tags": [
+        "supernatural",
+        "possession",
+        "coming-of-age",
+        "grief",
+        "intense"
+      ],
+      "confidence": "high"
+    },
+    "judge-dredd-1995": {
+      "synopsis": "In a sprawling dystopian mega-city, law enforcers known as Judges deliver instant verdicts and sentences on the streets — and the sternest of them all, Dredd, is drawn into a conspiracy that reaches the highest levels of Mega-City One. A gritty, comic-book-styled action tale about what happens when a man who is the law questions it.",
+      "tags": [
+        "dystopian",
+        "cyberpunk",
+        "action",
+        "gritty",
+        "comic-book-adaptation"
+      ],
+      "confidence": "high"
+    },
+    "infinity-pool-2023": {
+      "synopsis": "A struggling writer and his wife vacation at an exclusive resort on a fictional island nation where tourists are shielded from the consequences of their actions — until a tragic accident forces the couple to confront the country's brutal justice system and their own darkest impulses. A cerebral, unsettling descent into decadence, doubles, and identity.",
+      "tags": [
+        "psychological-horror",
+        "dystopian",
+        "disturbing",
+        "satire",
+        "slow-burn"
+      ],
+      "confidence": "high"
+    },
+    "shaft-1971": {
+      "synopsis": "New York private detective John Shaft is hired to find a missing woman and instead tangles with the mob and corrupt cops running the city. A slick, cool-blending blend of blaxploitation crime thriller and urban action picture, built around Isaac Hayes' iconic theme.",
+      "tags": [
+        "blaxploitation",
+        "70s",
+        "crime",
+        "cool",
+        "gritty"
+      ],
+      "confidence": "high"
+    },
+    "out-of-sight-1998": {
+      "synopsis": "A charming bank robber and a determined federal marshal strike up an unlikely, charged connection after a getaway goes sideways, with each chasing the other across Florida. An Elmore Leonard adaptation told with sharp dialogue and a playful, non-linear twist.",
+      "tags": [
+        "heist",
+        "crime",
+        "witty",
+        "romantic-chemistry",
+        "cool"
+      ],
+      "confidence": "high"
+    },
+    "no-one-will-save-you-2023": {
+      "synopsis": "A reclusive young woman living alone in a remote desert town finds her home invaded one night by something otherworldly, forcing her into a desperate fight to survive. Much of the film unfolds almost entirely without dialogue, building dread through performance and sound design.",
+      "tags": [
+        "alien-invasion",
+        "minimal-dialogue",
+        "isolated-setting",
+        "tense",
+        "creature-feature"
+      ],
+      "confidence": "high"
+    },
+    "violent-night-2022": {
+      "synopsis": "A team of armed mercenaries takes a wealthy family's estate hostage on Christmas Eve, only to discover their most unexpected target is the jolly intruder in the snowsuit. An action-comedy rather than a horror film, it pairs over-the-top violence with holiday sentiment.",
+      "tags": [
+        "christmas",
+        "action-comedy",
+        "dark-comedy",
+        "one-location",
+        "santa-claus"
+      ],
+      "confidence": "high"
+    },
+    "christmas-evil-1980": {
+      "synopsis": "A toy factory quality inspector whose childhood Christmas Eve trauma curdles into obsession begins dressing as Santa Claus and policing the holiday in his own violent way. A grimy, unsettling slice of seasonal madness that has become a cult favorite among horror fans.",
+      "tags": [
+        "holiday-horror",
+        "slasher",
+        "psychological",
+        "80s-cult",
+        "unsettling"
+      ],
+      "confidence": "high"
+    },
+    "come-and-see-1985": {
+      "synopsis": "Set during the German occupation of Belarus in World War II, a Belarusian teenager dreams of fighting and joins the partisans, only to have his idealism shattered by the war's brutality. Elem Klimov's harrowing final film follows his descent from boyhood into trauma through increasingly nightmarish imagery.",
+      "tags": [
+        "war",
+        "bleak",
+        "devastating",
+        "surreal",
+        "world-war-ii"
+      ],
+      "confidence": "high"
+    },
+    "war-of-the-roses-1980": {
+      "synopsis": "A seemingly picture-perfect Chicago couple decides to divorce, and the polite unraveling of their marriage quickly escalates into a vicious, all-out war over the house. Danny DeVito directs this pitch-black satire of suburban affluence and matrimonial spite.",
+      "tags": [
+        "dark-comedy",
+        "satire",
+        "divorce",
+        "cathartic",
+        "80s"
+      ],
+      "confidence": "high"
+    },
+    "threads-1984": {
+      "synopsis": "A harrowing British docudrama that traces ordinary Sheffield residents' lives before, during, and long after a nuclear exchange between superpowers. It pairs intimate human drama with starkly realistic depictions of civil collapse and its long-term consequences.",
+      "tags": [
+        "bleak",
+        "apocalyptic",
+        "docudrama",
+        "unsettling",
+        "nuclear-war"
+      ],
+      "confidence": "high"
+    },
+    "her-2013": {
+      "synopsis": "In a near-future Los Angeles, a lonely professional letter-writer develops an unexpected romance with an AI operating system designed to adapt to him. A tender, melancholy meditation on intimacy, loneliness, and what love asks of us.",
+      "tags": [
+        "romantic",
+        "melancholy",
+        "sci-fi",
+        "thought-provoking",
+        "bittersweet"
+      ],
+      "confidence": "high"
+    },
+    "harvey-1950": {
+      "synopsis": "Small-town misfit Elwood P. Dowd cheerfully insists his best friend is Harvey, a six-foot-tall invisible rabbit, much to the embarrassment of his rigid sister. When she checks him into a sanatorium to save the family's reputation, everyone begins to wonder who is really out of touch with reality.",
+      "tags": [
+        "whimsical",
+        "feel-good",
+        "gentle",
+        "fantasy",
+        "comedy-drama"
+      ],
+      "confidence": "high"
+    },
+    "deadly-friend-1986": {
+      "synopsis": "A lonely, tech-gifted teenager tries to save his bullied best friend by transplanting her brain into a household robot, with unsettling results. A blend of teen drama, science fiction and slasher horror from Wes Craven.",
+      "tags": [
+        "80s",
+        "sci-fi horror",
+        "teen",
+        "robot",
+        "dark"
+      ],
+      "confidence": "high"
+    },
+    "whiplash-2014": {
+      "synopsis": "A promising young jazz drummer at an elite music conservatory catches the attention of a ruthless instructor whose brutal methods push his students toward greatness or ruin. Their escalating cat-and-mouse relationship becomes a destructive test of ambition, discipline, and the price of excellence.",
+      "tags": [
+        "intense",
+        "obsession",
+        "mentorship",
+        "jazz",
+        "psychological"
+      ],
+      "confidence": "high"
+    },
+    "mad-max-fury-road-2015": {
+      "synopsis": "In a scorched post-apocalyptic wasteland, a drifter named Max becomes entangled with a rebel driver fleeing a tyrannical warlord and his army of scavengers. What begins as an escape by truck becomes a relentless, high-octane chase across the desert.",
+      "tags": [
+        "high-octane",
+        "post-apocalyptic",
+        "action",
+        "visually-striking",
+        "world-of-chaos"
+      ],
+      "confidence": "high"
+    },
+    "vanishing-point-1971": {
+      "synopsis": "A disgraced former racer takes a dangerous job driving a muscle car from Denver to San Francisco against the clock, turning the cross-country run into a headlong collision with the police and the law. A lean, counterculture-era road movie about speed, escape and self-destruction.",
+      "tags": [
+        "road-movie",
+        "counterculture",
+        "rebellious",
+        "adrenaline",
+        "1970s"
+      ],
+      "confidence": "high"
+    },
+    "o-brother-where-art-thou-2000": {
+      "synopsis": "Three escaped convicts stumble through Great Depression-era Mississippi in search of buried treasure, their journey loosely echoing Homer's Odyssey. A picaresque comic adventure blending folklore, music, and misfortune.",
+      "tags": [
+        "comedy",
+        "adventure",
+        "great-depression",
+        "coen-brothers",
+        "road-trip"
+      ],
+      "confidence": "high"
+    },
+    "romeo-plus-juliet-1996": {
+      "synopsis": "Baz Luhrmann's electric retelling of Shakespeare's tragedy sets the Montagues and Capulets in the stylized, gun-toting modern seaside city of Verona Beach. Two star-crossed teenagers from feuding families fall instantly in love, aware that their passion is doomed by the world around them.",
+      "tags": [
+        "star-crossed-lovers",
+        "stylized",
+        "tragic",
+        "teen-angst",
+        "period-update"
+      ],
+      "confidence": "high"
+    },
+    "the-crow-1994": {
+      "synopsis": "A year after being brutally murdered on his own wedding day, a young guitarist is drawn back from the grave by a mysterious crow to settle unfinished business with the criminals who killed him and the fiancée taken from him. A dark, gothic tale of love, grief and vengeance set in a rain-soaked city drowning in corruption.",
+      "tags": [
+        "gothic",
+        "revenge",
+        "supernatural",
+        "dark",
+        "stylized"
+      ],
+      "confidence": "high"
+    },
+    "pi-1998": {
+      "synopsis": "A reclusive mathematical prodigy, plagued by migraines and paranoia, becomes obsessed with finding the numerical pattern he believes underlies all of existence. His hunt for a single recurring number draws the attention of both Wall Street traders and Hasidic mystics who see it as something far more dangerous.",
+      "tags": [
+        "paranoid",
+        "mind-bending",
+        "black-and-white",
+        "existential",
+        "psychological-thriller"
+      ],
+      "confidence": "high"
+    },
+    "what-dreams-may-come-1998": {
+      "synopsis": "After dying, a man discovers an afterlife shaped by the beliefs and emotions of those who arrive there, but refuses to move on when he learns his wife has taken her own life and is tormented in a hellscape of her own making. Robin Williams stars in this visually dazzling tale of love persisting beyond death, adapted from Richard Matheson's novel.",
+      "tags": [
+        "otherworldly",
+        "romantic",
+        "melancholy",
+        "visually-stunning",
+        "afterlife"
+      ],
+      "confidence": "high"
+    },
+    "the-peanut-butter-solution-1985": {
+      "synopsis": "A timid boy who has gone mysteriously bald discovers a homemade peanut butter recipe that makes hair — and other things — grow back, with unpredictable and mischievous side effects. A whimsical Canadian kids' fantasy about confidence, friendship, and the trouble with too much of a good thing.",
+      "tags": [
+        "childrens-fantasy",
+        "whimsical",
+        "80s-nostalgia",
+        "supernatural",
+        "feel-good"
+      ],
+      "confidence": "high"
+    },
+    "run-lola-run-1998": {
+      "synopsis": "A Berlin young woman has twenty minutes to come up with 100,000 marks to save her boyfriend from a deadly mistake, and the same desperate sprint unfolds again with wildly different results. Tykwer's kinetic thriller turns a single frantic errand into a game of chance, fate and near-misses.",
+      "tags": [
+        "fast-paced",
+        "high-stakes",
+        "german-cinema",
+        "alternate-reality",
+        "adrenaline"
+      ],
+      "confidence": "high"
+    },
+    "diabolique-1955": {
+      "synopsis": "Henri-Georges Clouzot's French psychological thriller in which a humiliated schoolteacher and her husband's mistress conspire against the cruel headmaster who torments them both. When something goes wrong, the rain-soaked boarding school becomes a setting of mounting dread and suspicion.",
+      "tags": [
+        "suspense",
+        "french",
+        "black-and-white",
+        "slow-burn",
+        "twisty"
+      ],
+      "confidence": "high"
+    },
+    "night-watch-2004": {
+      "synopsis": "In a contemporary Moscow hidden beneath the surface of the ordinary city, ancient beings of light and darkness keep a fragile truce policed by supernatural enforcers. When a veteran investigator of the Night Watch learns that his own son may be destined to break that balance, he is forced to choose which side of the war he belongs to.",
+      "tags": [
+        "urban-fantasy",
+        "supernatural",
+        "good-vs-evil",
+        "russian-cinema",
+        "stylized-action"
+      ],
+      "confidence": "medium"
+    },
+    "rudy-1993": {
+      "synopsis": "A determined young man from a working-class family defies everyone who tells him he's not good enough to chase his dream of playing football for Notre Dame. His relentless work ethic earns him a shot no one expected.",
+      "tags": [
+        "inspirational",
+        "sports",
+        "underdog",
+        "true-story",
+        "feel-good"
+      ],
+      "confidence": "high"
+    },
+    "cinderella-man-2005": {
+      "synopsis": "During the depths of the Great Depression, down-on-his-luck heavyweight James J. Braddock returns to the ring to support his struggling family and shocks the boxing world. Directed by Ron Howard, it's a true story of resilience told through the sport he never expected to save him.",
+      "tags": [
+        "inspirational",
+        "underdog",
+        "period-drama",
+        "boxing",
+        "true-story"
+      ],
+      "confidence": "high"
+    },
+    "the-iron-claw-2023": {
+      "synopsis": "The true story of the von Erich family, whose father pushes his sons into becoming professional wrestling stars at great physical and emotional cost. Zac Efron leads as eldest son Kevin, the toughest man in the ring and the one who carries the family's heaviest burdens.",
+      "tags": [
+        "true-story",
+        "family",
+        "wrestling",
+        "heartbreaking",
+        "period"
+      ],
+      "confidence": "high"
+    },
+    "antichrist-2009": {
+      "synopsis": "A grieving couple retreat to a remote cabin in the woods in an attempt to work through the loss of their young child, but the isolated forest becomes the setting for a harrowing descent into grief, guilt and despair. Lars von Trier's stylized, confrontational art-horror provocation, starring Willem Dafoe and Charlotte Gainsbourg.",
+      "tags": [
+        "disturbing",
+        "psychological-horror",
+        "bleak",
+        "slow-burn",
+        "arthouse"
+      ],
+      "confidence": "high"
+    },
+    "gigli-2003": {
+      "synopsis": "A mobster's son hires a laid-back hitman-for-hire to pull off a kidnapping, and the job quickly unravels into a series of comic misadventures across Los Angeles. Infamous for its panning, it plays best as a campy time capsule of early-2000s celebrity casting.",
+      "tags": [
+        "crime-comedy",
+        "so-bad-it's-good",
+        "cult",
+        "early-2000s",
+        "slapstick"
+      ],
+      "confidence": "high"
+    },
+    "the-split-1968": {
+      "synopsis": "A professional thief assembles a crew for one last big score — a raid on a racetrack vault — but an obsessive police detective is on his trail. A lean, cool-handed 1960s crime drama built on planning, double-cross and the cat-and-mouse chase.",
+      "tags": [
+        "heist",
+        "crime",
+        "1960s",
+        "cool",
+        "cat-and-mouse"
+      ],
+      "confidence": "medium"
+    },
+    "the-manchurian-candidate-1962": {
+      "synopsis": "After a Korean War patrol is captured and held prisoner, an army investigator grows convinced that one of the returned soldiers has been brainwashed into a lethal political pawn. As his warnings are dismissed, he uncovers a conspiracy reaching far higher than anyone expects.",
+      "tags": [
+        "cold-war",
+        "conspiracy",
+        "paranoia",
+        "political-thriller",
+        "black-and-white"
+      ],
+      "confidence": "high"
+    },
+    "the-founder-2016": {
+      "synopsis": "The true story of Ray Kroc, a struggling salesman who partners with two resourceful brothers to turn their small California hamburger stand into a global fast-food empire. As the business booms, Kroc's relentless ambition puts him on a collision course with the men who invented it.",
+      "tags": [
+        "biopic",
+        "true-story",
+        "business",
+        "ambition",
+        "morally-complicated"
+      ],
+      "confidence": "high"
+    },
+    "the-killers-1964": {
+      "synopsis": "I can't confidently identify a 1964 drama titled The Killers — the best-known film with this title is Don Siegel's 1946 noir adapted from Hemingway's short story about hitmen hunting a former boxer, so this entry may be a different or lesser-known production.",
+      "tags": [
+        "uncertain",
+        "crime",
+        "classic",
+        "noir"
+      ],
+      "confidence": "low"
+    },
+    "slacker-1990": {
+      "synopsis": "Richard Linklater's breakout indie follows a loose cast of Austin, Texas twentysomethings drifting through a single day, trading aimless, often hilarious conversations about music, philosophy, and nothing in particular. There's no conventional plot — just vignettes, monologues, and the vibe of a generation with nowhere to be.",
+      "tags": [
+        "slacker",
+        "dialogue-driven",
+        "indie",
+        "hangout-movie",
+        "90s"
+      ],
+      "confidence": "high"
+    },
+    "the-odd-couple-1968": {
+      "synopsis": "Recently divorced fastidious Felix Ungar moves in with his easygoing sportswriter friend Oscar Madison, and the mismatched roommates' clashing habits quickly turn their friendship into a battle of nerves. Based on Neil Simon's hit stage comedy, it's a study of two opposites who can't stand each other's routines but can't stand being apart either.",
+      "tags": [
+        "classic",
+        "witty",
+        "buddy",
+        "neil-simon",
+        "black-and-white"
+      ],
+      "confidence": "high"
+    },
+    "night-shift-1982": {
+      "synopsis": "Two mismatched morgue attendants at a small-town funeral home turn their lonely night shift into a lucrative matchmaking-and-call-girl operation, hiring a rough-edged hooker to teach them the ropes. Ron Howard's 1982 comedy pairs Henry Winkler with Michael Keaton in an early showcase role.",
+      "tags": [
+        "buddy-comedy",
+        "80s",
+        "fish-out-of-water",
+        "small-town",
+        "feel-good"
+      ],
+      "confidence": "high"
+    },
+    "unbroken-2014": {
+      "synopsis": "Based on the true story of Olympic runner Louis Zamperini, whose bomber is lost over the Pacific during World War II and who must endure an extraordinary struggle to survive far from home. A sweeping war drama about physical endurance, captivity, and the will to live.",
+      "tags": [
+        "world-war-ii",
+        "survival",
+        "true-story",
+        "inspiring",
+        "epic"
+      ],
+      "confidence": "high"
+    },
+    "master-and-commander-the-far-side-of-the-world-2003": {
+      "synopsis": "During the Napoleonic Wars, Britain's HMS Surprise is sent to the South Pacific to hunt down a French warship, with Captain Jack Aubrey (Russell Crowe) leading his crew on a relentless pursuit. The chase tests the ship, its officers, and the unlikely friendship between Aubrey and the ship's surgeon-naturalist Stephen Maturin.",
+      "tags": [
+        "epic",
+        "historical",
+        "naval",
+        "adventure",
+        "brotherhood"
+      ],
+      "confidence": "high"
+    },
+    "frozen-2010": {
+      "synopsis": "A tense, small-scale survival story about three friends stranded at a remote ski resort after closing time, cut off from help and racing the cold. Mood is claustrophobic and suspenseful rather than lighthearted.",
+      "tags": [
+        "survival",
+        "claustrophobic",
+        "winter",
+        "suspense",
+        "low-budget"
+      ],
+      "confidence": "low"
+    },
+    "good-will-hunting-1997": {
+      "synopsis": "A self-taught janitor at MIT with a genius-level gift for mathematics is discovered by a professor and sent to a therapist who pushes past his defenses. Set in working-class Boston, the story follows his struggle with ambition, class, and the relationships he keeps running from.",
+      "tags": [
+        "character-driven",
+        "coming-of-age",
+        "emotional",
+        "boston",
+        "mentor-student"
+      ],
+      "confidence": "high"
+    },
+    "a-face-in-the-crowd-1957": {
+      "synopsis": "A charming Arkansas drifter with a guitar and a magnetic voice is discovered by an ambitious radio producer and rocketed to national fame as a television personality. As his celebrity swells, those around him begin to realize how easily he can manipulate the masses that adore him.",
+      "tags": [
+        "satire",
+        "classic hollywood",
+        "media",
+        "cautionary tale",
+        "black-and-white"
+      ],
+      "confidence": "high"
+    },
+    "murder-mystery-2019": {
+      "synopsis": "A married New York City cop and his wife get swept up in a murder investigation while vacationing at a European millionaire's estate, only to find themselves as the prime suspects. The couple must crack the case together before the real killer silences them.",
+      "tags": [
+        "whodunit",
+        "buddy-comedy",
+        "action-comedy",
+        "feel-good",
+        "mystery"
+      ],
+      "confidence": "high"
+    },
+    "the-ice-storm-1997": {
+      "synopsis": "Over a turbulent weekend in 1973 Connecticut, two suburban families drift through marital infidelity, adolescent curiosity, and quiet disillusionment as a fierce ice storm approaches. Ang Lee's ensemble drama traces how a season of political and social unease unravels the lives behind closed doors.",
+      "tags": [
+        "period-drama",
+        "suburban",
+        "family-drama",
+        "melancholy",
+        "character-study"
+      ],
+      "confidence": "high"
+    },
+    "snowpiercer-2013": {
+      "synopsis": "After a failed climate experiment leaves Earth frozen over, the last survivors of humanity live aboard a perpetually moving train whose class-divided cars stretch from squalid tail sections to a privileged front. When a tail-section passenger leads a revolt toward the engine, the journey becomes a brutal reckoning with the world's rigid social order.",
+      "tags": [
+        "dystopian",
+        "class-struggle",
+        "action",
+        "violent",
+        "allegorical"
+      ],
+      "confidence": "high"
+    },
+    "the-cooler-2003": {
+      "synopsis": "A superstitious Las Vegas casino employs a man whose notorious bad luck makes gamblers lose — a \"cooler\" kept on staff to curse the winning streaks of high rollers. Everything changes when he falls for a cocktail waitress and starts to win for the first time in his life.",
+      "tags": [
+        "casino",
+        "romance",
+        "fate",
+        "moody",
+        "character-study"
+      ],
+      "confidence": "high"
+    },
+    "the-princess-bride-1987": {
+      "synopsis": "A grandfather reads a story to his sick grandson about a farmhand-turned-legend who brims with swordfights, giants, and true love to win back his childhood sweetheart. A swashbuckling fairy tale that mixes romance, comedy, and adventure with a frame story about stories themselves.",
+      "tags": [
+        "fairy-tale",
+        "swashbuckler",
+        "romance",
+        "feel-good",
+        "adventure"
+      ],
+      "confidence": "high"
+    },
+    "the-bodyguard-1992": {
+      "synopsis": "A former Secret Service agent in Los Angeles is assigned to protect a chart-topping pop singer who has become the target of a stalker, and an unlikely romance develops as the danger mounts. Known as much for Whitney Houston's soundtrack as its star-crossed love story.",
+      "tags": [
+        "romance",
+        "90s",
+        "bodyguard",
+        "star-crossed-lovers",
+        "soundtrack"
+      ],
+      "confidence": "high"
+    },
+    "cemetery-man-1994": {
+      "synopsis": "A weary cemetery caretaker in a small Italian town discovers that the dead keep rising from their graves seven days after burial, forcing him to put them back down. His grim routine is upended when he meets a woman who may be the reincarnation of his late love, sending him on a dark, violent spiral.",
+      "tags": [
+        "dark-comedy",
+        "gory",
+        "cult-classic",
+        "gothic",
+        "philosophical"
+      ],
+      "confidence": "high"
+    },
+    "the-blob-1958": {
+      "synopsis": "A mysterious gelatinous mass crashes to Earth outside a small Pennsylvania town and begins consuming anything in its path. A teenage couple and a handful of locals race against time to warn authorities before the creeping horror swallows the whole community.",
+      "tags": [
+        "creature-feature",
+        "50s-classics",
+        "b-movie",
+        "small-town",
+        "campy"
+      ],
+      "confidence": "high"
+    },
+    "ed-wood-1950": {
+      "synopsis": "Tim Burton's affectionate biopic of Ed Wood, the ambitious yet hopelessly untalented filmmaker who became legend as the \"worst director of all time.\" Set in postwar Hollywood, it follows his obsessive quest to make movies with a ragtag group of loyal friends and his unlikely mentor, aging horror star Bela Lugosi.",
+      "tags": [
+        "biopic",
+        "underdog",
+        "hollywood",
+        "period-piece",
+        "bittersweet"
+      ],
+      "confidence": "high"
+    },
+    "drive-in-massacre-1976": {
+      "synopsis": "Two detectives hunt a mysterious killer who is picking off couples at a remote California drive-in theater, where the only witnesses are the moviegoers in their cars. A scrappy 1970s grindhouse entry that was filmed largely at a real drive-in, complete with an onscreen audience.",
+      "tags": [
+        "slasher",
+        "grindhouse",
+        "cult",
+        "low-budget",
+        "1970s"
+      ],
+      "confidence": "medium"
+    },
+    "godzilla-minus-one-2023": {
+      "synopsis": "In the devastated aftermath of World War II, a war-traumatized drifter is forced back into action when an enormous creature begins rising from the sea and threatening Japan's fragile recovery. A character-driven kaiju story about guilt, redemption, and rebuilding from the ashes.",
+      "tags": [
+        "kaiju",
+        "post-war",
+        "character-driven",
+        "devastating",
+        "blockbuster"
+      ],
+      "confidence": "high"
+    },
+    "poor-things-2023": {
+      "synopsis": "A Victorian-era woman brought back to life with a freshly developed brain sets off on a wildly curious journey of self-discovery, guided at first by a radical scientist and later by a jaded lawyer. Lanthimos's darkly funny, sumptuously designed fable follows her loss of innocence as she experiments with sex, politics, and independence in a world not built for her.",
+      "tags": [
+        "dark-comedy",
+        "satire",
+        "coming-of-age",
+        "feminist",
+        "visually-striking"
+      ],
+      "confidence": "high"
+    },
+    "longlegs-2024": {
+      "synopsis": "A rookie FBI agent tasked with tracking a reclusive satanic serial killer is drawn into a chilling web of occult clues and cryptic messages left behind by her elusive suspect. A slow-building atmospheric descent into dread set against 1970s and '90s America.",
+      "tags": [
+        "slow-burn",
+        "occult",
+        "serial-killer",
+        "atmospheric",
+        "psychological-horror"
+      ],
+      "confidence": "high"
+    },
+    "the-hitcher-1986": {
+      "synopsis": "While road-tripping through the desert Southwest, a young driver picks up a charming stranger who soon reveals himself to be a sadistic killer, framing the young man for a string of murders. What follows is a deadly cat-and-mouse chase along empty highways.",
+      "tags": [
+        "cat-and-mouse",
+        "serial-killer",
+        "road-trip",
+        "tense",
+        "80s-thriller"
+      ],
+      "confidence": "high"
+    },
+    "coherence-2013": {
+      "synopsis": "On the night a comet passes close to Earth, eight friends at a dinner party notice strange occurrences outside and soon encounter uncanny versions of themselves. A single-location chamber piece about reality, chance, and how quickly trust unravels.",
+      "tags": [
+        "mind-bending",
+        "chamber-piece",
+        "low-budget",
+        "paranoid-thriller",
+        "sci-fi"
+      ],
+      "confidence": "high"
+    },
+    "the-phantom-carriage-1921": {
+      "synopsis": "On New Year's Eve in early 20th-century Sweden, a bitter, alcoholic carriage driver learns from a dying woman that souls who curse their last day must ferry Death for the coming year. Victor Sjöström directs and stars in this Swedish silent drama, famous for its pioneering double-exposure effects and its meditation on guilt, atonement, and redemption.",
+      "tags": [
+        "silent-film",
+        "supernatural",
+        "redemption",
+        "somber",
+        "black-and-white"
+      ],
+      "confidence": "high"
+    },
+    "what-we-do-in-the-shadows-2014": {
+      "synopsis": "Four vampire flatmates who have been alive for centuries share a shabby Wellington house and struggle with chores, housemates, and modern life in this improvised mockumentary. Filmed as if following their nightly adventures, the film finds comedy in immortal creatures navigating rent, technology, and centuries-old rivalries.",
+      "tags": [
+        "mockumentary",
+        "vampire",
+        "deadpan",
+        "indie",
+        "absurdist"
+      ],
+      "confidence": "high"
+    },
+    "rebecca-2020": {
+      "synopsis": "A young woman marries a wealthy widower and moves to his imposing estate, where the housekeeper's devotion to the late first wife — Rebecca — makes life unbearable. Based on Daphne du Maurier's novel, it's a slow-building gothic tale of jealousy, manipulation and secrets.",
+      "tags": [
+        "gothic",
+        "period-drama",
+        "psychological-thriller",
+        "atmospheric",
+        "mystery"
+      ],
+      "confidence": "high"
+    },
+    "defending-your-life-1991": {
+      "synopsis": "A recently deceased advertising executive arrives in an afterlife wayside where the living judge whether he's ready to move on to the next phase of existence. Between judgment hearings he finds unexpected companionship and a chance to examine the fears that defined his life.",
+      "tags": [
+        "afterlife",
+        "romantic-comedy",
+        "philosophical",
+        "witty",
+        "90s"
+      ],
+      "confidence": "high"
+    },
+    "the-pursuit-of-happyness-2006": {
+      "synopsis": "A struggling salesman in 1980s San Francisco fights homelessness while raising his young son, betting everything on a chance to build a better life. Based on the memoir of stockbroker Chris Gardner, it chronicles his grind through poverty toward a shot at stability.",
+      "tags": [
+        "inspiring",
+        "based-on-a-true-story",
+        "father-son",
+        "uplifting",
+        "tearjerker"
+      ],
+      "confidence": "high"
+    },
+    "mulholland-drive-2001": {
+      "synopsis": "After a car wreck on a mountain road, an amnesiac blonde woman teams up with a hopeful aspiring actress to piece together a lost identity in Los Angeles. What follows is a dreamlike descent through Hollywood's underbelly where cause and effect unravel.",
+      "tags": [
+        "surreal",
+        "neo-noir",
+        "mystery",
+        "psychological",
+        "puzzle"
+      ],
+      "confidence": "high"
+    },
+    "shine-1996": {
+      "synopsis": "The life of David Helfgott, a brilliant Australian piano prodigy whose talent is pushed to dangerous extremes by an overbearing father and the classical music world. Spanning decades, it follows his descent into mental illness and his long, fragile path back to the keyboard.",
+      "tags": [
+        "biographical",
+        "inspiring",
+        "emotional",
+        "period-drama",
+        "music"
+      ],
+      "confidence": "high"
+    },
+    "the-usual-suspects-1995": {
+      "synopsis": "After a truckload of stolen guns vanishes and a ship explodes in San Pedro harbor, five small-time criminals are rounded up in a police lineup and begin telling the story of how they were hired for one last job. As their tale unfolds, it becomes a game of one-upmanship pointing toward a single legendary, near-mythical crime lord.",
+      "tags": [
+        "crime",
+        "neo-noir",
+        "twist-ending",
+        "ensemble-cast",
+        "gritty"
+      ],
+      "confidence": "high"
+    },
+    "oldboy-2003": {
+      "synopsis": "After being mysteriously imprisoned in a private cell for fifteen years without explanation, a disheveled man is suddenly released and given five days to discover who kidnapped him and why. Park Chan-wook's visceral second film in his revenge trilogy is a stylish, devastating puzzle-box about hatred, secrets, and the cost of vengeance.",
+      "tags": [
+        "revenge",
+        "twist-ending",
+        "gruelling",
+        "korean-cinema",
+        "neo-noir"
+      ],
+      "confidence": "high"
+    },
+    "brewsters-millions-1980": {
+      "synopsis": "A wisecracking New York bartender learns he'll inherit a fortune, but only if he first spends millions within a tight deadline without gaining a single lasting asset. With a loyal friend helping him blow the cash as fast as possible, he discovers that getting rid of money is harder than making it.",
+      "tags": [
+        "80s-comedy",
+        "rich-vs-poor",
+        "buddy-comedy",
+        "feel-good",
+        "wacky"
+      ],
+      "confidence": "high"
+    },
+    "the-house-of-the-devil-2009": {
+      "synopsis": "In 1983, a cash-strapped college student accepts a well-paying babysitting job at a remote house, only to find the arrangement stranger than she expected. Ti West's throwback slow-burn builds dread through atmosphere and 80s horror-movie nostalgia.",
+      "tags": [
+        "slow-burn",
+        "atmospheric",
+        "80s-nostalgia",
+        "suspense",
+        "cult"
+      ],
+      "confidence": "high"
+    },
+    "falling-down-1993": {
+      "synopsis": "An unemployed Los Angeles man abandons his car in gridlock traffic and begins walking home, his mounting frustration boiling over into a violent one-man rampage across the city. A burnt-out detective trails him through the sweltering city, increasingly unsure whether he's hunting a criminal or witnessing a breakdown.",
+      "tags": [
+        "tense",
+        "social-commentary",
+        "satirical",
+        "90s-thriller",
+        "character-study"
+      ],
+      "confidence": "high"
+    },
+    "scream-1996": {
+      "synopsis": "After a classmate's brutal murder, a small-town high schooler and her friends find themselves targeted by a masked killer who phones ahead to taunt them and knows the rules of horror movies. A self-aware slasher that doubles as a whodunit about who among the group could be wearing the mask.",
+      "tags": [
+        "slasher",
+        "whodunit",
+        "dark-humor",
+        "teen",
+        "suspenseful"
+      ],
+      "confidence": "high"
+    },
+    "red-dawn-1984": {
+      "synopsis": "When a small Colorado town is invaded by foreign troops, a group of high school friends escapes into the mountains and takes up guerrilla warfare against the occupiers. Nicknamed the Wolverines, they must decide how far they'll go to fight back.",
+      "tags": [
+        "80s",
+        "resistance",
+        "action",
+        "war",
+        "coming-of-age"
+      ],
+      "confidence": "high"
+    },
+    "the-man-who-shot-liberty-valance-1962": {
+      "synopsis": "A aging U.S. senator returns to a frontier railroad town for the funeral of a mentor and recounts how his own bumbling arrival, a ruthless gunslinger, and a mysterious act of heroism helped drag the territory from lawlessness toward statehood. John Ford's black-and-white meditation on how myth is built and truth is sacrificed along the way.",
+      "tags": [
+        "classic-western",
+        "black-and-white",
+        "myth-making",
+        "slow-burn",
+        "john-ford"
+      ],
+      "confidence": "high"
+    },
+    "the-red-shoes-1948": {
+      "synopsis": "A gifted young ballerina is torn between a tyrannical ballet impresario who demands total devotion to the stage and a composer who offers her a life off it. Told largely through a dazzling, dreamlike ballet sequence, it is a story about art, obsession, and the price of perfection.",
+      "tags": [
+        "ballet",
+        "obsession",
+        "love-triangle",
+        "oppressive-artist",
+        "lush-technicolor"
+      ],
+      "confidence": "high"
+    },
+    "nope-2022": {
+      "synopsis": "Two siblings running a struggling horse ranch in inland California become obsessed with capturing footage of a mysterious presence lurking in the sky above their valley. Their search for answers draws them into a dangerous confrontation with something watching back.",
+      "tags": [
+        "sci-fi-horror",
+        "slow-burn",
+        "mystery",
+        "creepy",
+        "spectacle"
+      ],
+      "confidence": "high"
+    },
+    "beau-is-afraid-2023": {
+      "synopsis": "After his mother's death, an anxious, overprotected man sets out on a nightmarish cross-country journey home, encountering escalating absurdity and danger at every turn. Ari Aster's surreal odyssey blends dark comedy with dread as Beau tries to navigate a world that seems determined to swallow him whole.",
+      "tags": [
+        "surreal",
+        "dark-comedy",
+        "anxiety",
+        "psychological",
+        "arri-aster"
+      ],
+      "confidence": "high"
+    },
+    "the-adventures-of-buckaroo-banzai-across-the-8th-dimension-1984": {
+      "synopsis": "Brilliant neurosurgeon and rock frontman Dr. Buckaroo Banzai assembles his band, the Hong Kong Cavaliers, to stop a sinister conspiracy from opening a gateway to the eighth dimension. A wildly inventive, cult-beloved blend of science fiction, action and offbeat humor.",
+      "tags": [
+        "cult-classic",
+        "campy",
+        "sci-fi-comedy",
+        "80s",
+        "adventure"
+      ],
+      "confidence": "high"
+    },
+    "total-recall-1990": {
+      "synopsis": "A construction worker grows so tired of his ordinary life that he books a memory implant trip to the fictional resort world of Mars — but the procedure goes wrong and he discovers he may be a wanted man with hidden skills he never knew he had. Directed by Paul Verhoeven, it's a wildly violent, darkly satirical ride through a future where only the rich can afford to travel off-world.",
+      "tags": [
+        "sci-fi",
+        "cyberpunk",
+        "action",
+        "paranoia",
+        "gore"
+      ],
+      "confidence": "high"
+    },
+    "final-destination-2000": {
+      "synopsis": "A teenager escapes a catastrophic plane explosion after a vivid premonition, but soon realizes that Death is claiming the surviving passengers in the order they were meant to die. He tries to outsmart the fate he saw with a small group of survivors as each one meets increasingly elaborate accidents.",
+      "tags": [
+        "supernatural",
+        "gory",
+        "suspense",
+        "teens",
+        "death"
+      ],
+      "confidence": "high"
+    },
+    "hanna-2011": {
+      "synopsis": "A sheltered sixteen-year-old girl raised in the wilds by her ex-agent father is sent on her first dangerous mission, forcing her to use the skills he trained into her while evading a covert operative hunting her. As she crosses Europe toward her destination, she begins to question the life she was built for.",
+      "tags": [
+        "coming-of-age",
+        "spy-thriller",
+        "cat-and-mouse",
+        "stylish",
+        "dark"
+      ],
+      "confidence": "high"
+    },
+    "three-billboards-outside-ebbing-missouri-2017": {
+      "synopsis": "A grieving mother rents three billboards beside a small-town road to publicly shame the police for failing to solve her daughter's murder, drawing a dangerous showdown with the local chief of police. Martin McDonagh's darkly funny drama balances fury, grief and uneasy redemption in a town where nobody is quite who they seem.",
+      "tags": [
+        "dark-comedy",
+        "crime",
+        "small-town",
+        "morally-complex",
+        "grief"
+      ],
+      "confidence": "high"
+    },
+    "the-substance-2024": {
+      "synopsis": "A fading celebrity fitness star takes a black-market miracle treatment that spawns a younger, better version of herself, but the arrangement demands a strict and increasingly dangerous balancing act. Coralie Fargeat's satirical body horror dissects beauty standards, ageism, and self-destruction with unflinching excess.",
+      "tags": [
+        "body-horror",
+        "satire",
+        "gory",
+        "psychological",
+        "bold"
+      ],
+      "confidence": "high"
+    },
+    "the-fugitive-1993": {
+      "synopsis": "A Chicago surgeon wrongly convicted of murdering his wife escapes custody and goes on the run to find the real killer, a one-armed man. A determined U.S. Marshal closes in from behind while Kimble races to solve the mystery before he can be caught.",
+      "tags": [
+        "thriller",
+        "wrongful-accusation",
+        "cat-and-mouse",
+        "90s",
+        "tense"
+      ],
+      "confidence": "high"
+    },
+    "fright-night-1985": {
+      "synopsis": "A teenage boy becomes convinced that his charming new neighbor is a vampire, but nobody believes him — except a washed-up Las Vegas magician turned late-night horror host. Together they plot to expose the creature before it claims another victim.",
+      "tags": [
+        "80s-horror",
+        "vampire",
+        "dark-comedy",
+        "coming-of-age",
+        "campy"
+      ],
+      "confidence": "high"
+    },
+    "edge-of-tomorrow-2014": {
+      "synopsis": "An officer with no combat experience is thrust into a war against an alien invasion he can't possibly win, where he relives the same brutal battle over and over. Each death makes him sharper, and an unlikely alliance with a fierce elite soldier offers the only chance to turn the tide.",
+      "tags": [
+        "time-loop",
+        "aliens",
+        "action-packed",
+        "sci-fi",
+        "smart-blockbuster"
+      ],
+      "confidence": "high"
+    },
+    "the-trial-1962": {
+      "synopsis": "Orson Welles's adaptation of Franz Kafka's novel follows a bank officer, played by Anthony Perkins, who is arrested one morning by unidentified officials and then spends himself in ever-more baffling attempts to understand the charges against him and defend himself in a labyrinthine legal system. Welles films the story in black and white as a cold, dreamlike nightmare of paperwork, corridors and indifferent authority figures.",
+      "tags": [
+        "kafkaesque",
+        "paranoia",
+        "surreal",
+        "bureaucratic-nightmare",
+        "black-and-white"
+      ],
+      "confidence": "high"
+    },
+    "source-code-2011": {
+      "synopsis": "A soldier awakens aboard a commuter train with no memory of who he is, then learns he's being sent back into the same eight minutes over and over to identify a bomber before the man's next target is struck. Each repeat tightens the noose while raising unsettling questions about what the eight minutes actually are.",
+      "tags": [
+        "mind-bending",
+        "time-loop",
+        "tense",
+        "sci-fi-thriller",
+        "train"
+      ],
+      "confidence": "high"
+    },
+    "weapons-2025": {
+      "synopsis": "On a night when all but one child from the same classroom vanish at exactly the same hour, a small town is left picking up the pieces — and searching for the truth. A community mystery unfolds alongside a slow-building supernatural dread.",
+      "tags": [
+        "supernatural",
+        "mystery",
+        "small-town",
+        "ensemble-cast",
+        "eerie"
+      ],
+      "confidence": "high"
+    },
+    "enemy-2013": {
+      "synopsis": "A quiet, unhappily married literature professor spots an actor who looks exactly like him and becomes consumed by the need to find out who the man is. As he digs deeper, his life and identity begin to unravel in increasingly disturbing ways.",
+      "tags": [
+        "psychological",
+        "doppelganger",
+        "unsettling",
+        "slow-burn",
+        "mystery"
+      ],
+      "confidence": "high"
+    },
+    "double-indemnity-1944": {
+      "synopsis": "A complacent insurance salesman becomes entangled with a manipulative homeowner who schemes to have her husband murdered for a life-insurance payout. Billy Wilder's arch, smoke-soaked adaptation of James M. Cain's novel tracks the deal's slow unraveling as a shrewd claims investigator closes in.",
+      "tags": [
+        "film-noir",
+        "femme-fatale",
+        "crime",
+        "cynical",
+        "black-and-white"
+      ],
+      "confidence": "high"
+    },
+    "first-blood-1982": {
+      "synopsis": "A drifter and Vietnam veteran wandering the Pacific Northwest is provoked by a local sheriff during a routine encounter, sparking a brutal one-man guerrilla resistance in the surrounding woods. An action thriller built on the collision between a traumatized soldier and the small-town authority figure who underestimates him.",
+      "tags": [
+        "gritty",
+        "cat-and-mouse",
+        "survival",
+        "vietnam-war",
+        "80s-action"
+      ],
+      "confidence": "high"
+    },
+    "the-shawshank-redemption-1994": {
+      "synopsis": "A banker sentenced to life for a crime he didn't commit forges an unlikely friendship with a fellow inmate over the course of nearly two decades inside a brutal prison. Frank Darabont's adaptation of a Stephen King novella meditates on hope, patience, and quiet defiance.",
+      "tags": [
+        "prison-drama",
+        "hope",
+        "friendship",
+        "emotional",
+        "classic"
+      ],
+      "confidence": "high"
+    },
+    "rock-and-rule-1983": {
+      "synopsis": "In a decaying, futuristic city, a washed-up rock singer is manipulated by a sinister scientist into hunting for a mysterious girl whose voice can unlock a supernatural power. A dark animated musical about fame, exploitation, and the price of selling your soul.",
+      "tags": [
+        "animated",
+        "cult-classic",
+        "musical",
+        "dystopian",
+        "dark-fantasy"
+      ],
+      "confidence": "high"
+    },
+    "night-of-the-living-dead-1990": {
+      "synopsis": "Strangers fleeing a highway disaster take shelter in an isolated farmhouse as the dead rise and close in around them. Tom Savini's black-and-white remake of George A. Romero's 1968 classic turns the siege into a grim, paranoia-soaked fight just to reach morning.",
+      "tags": [
+        "zombies",
+        "remake",
+        "black-and-white",
+        "siege",
+        "gore"
+      ],
+      "confidence": "high"
+    },
+    "high-fidelity-2000": {
+      "synopsis": "A Chicago record store owner, freshly dumped, looks back on his past relationships while compiling a list of the five worst breakups of all time. Music-obsessed and self-aware, he must decide whether he's grown from his romantic failures or simply keeps repeating them.",
+      "tags": [
+        "witty",
+        "coming-of-age",
+        "music",
+        "bittersweet",
+        "90s/2000s"
+      ],
+      "confidence": "high"
+    },
+    "equilibrium-2002": {
+      "synopsis": "In a dystopian future where feelings and art have been outlawed by a repressive regime, a top enforcer begins to question everything after a missed dose of his suppressive drug awakens his emotions. What follows is a lean, stylized action thriller about rebellion, memory, and what it means to be human.",
+      "tags": [
+        "dystopian",
+        "gun-fu",
+        "stylized",
+        "action",
+        "mind-control"
+      ],
+      "confidence": "high"
+    },
+    "popeye-1980": {
+      "synopsis": "In the whimsical seaside town of Sweethaven, the one-armed sailor Popeye arrives in search of his long-lost father and finds himself tangled in a rivalry with the hulking Bluto over Olive Oyl. Robert Altman's musical fantasy casts Robin Williams in the title role, blending cartoonish set design with songs and slapstick.",
+      "tags": [
+        "whimsical",
+        "musical",
+        "family-friendly",
+        "quirky",
+        "adventure"
+      ],
+      "confidence": "high"
+    },
+    "the-great-escape-1963": {
+      "synopsis": "Allied prisoners of war in a German camp during World War II band together to plan an elaborate mass breakout, pooling skills, forged documents, and tunneling expertise. As the operation grows in scale, the tension mounts between the men's ingenuity and the camp's relentless security.",
+      "tags": [
+        "war",
+        "prison-break",
+        "ensemble-cast",
+        "tense",
+        "classic"
+      ],
+      "confidence": "high"
+    },
+    "the-count-of-monte-cristo-2002": {
+      "synopsis": "A young sailor's wedding and bright future are shattered by a jealous friend's betrayal, and he is locked away in a brutal prison for years. After a chance encounter with a fellow inmate reveals a hidden fortune, he returns in disguise as a mysterious count bent on revenge.",
+      "tags": [
+        "revenge",
+        "period-drama",
+        "prison-escape",
+        "swashbuckling",
+        "classic-adaptation"
+      ],
+      "confidence": "high"
+    },
+    "malpertuis-1971": {
+      "synopsis": "A dying patriarch gathers his strange relatives inside his labyrinthine Belgian mansion, where the boundaries between rooms, myths and identities begin to dissolve. Harry Kumel's surreal adaptation of Jean Ray's novel stars Orson Welles in a dreamlike descent into madness and ancient gods.",
+      "tags": [
+        "surreal",
+        "gothic",
+        "cult-classic",
+        "dreamlike",
+        "horror"
+      ],
+      "confidence": "high"
+    },
+    "enter-the-void-2009": {
+      "synopsis": "A small-time drug dealer's life and death collide in Tokyo as his consciousness lingers on as a disembodied, first-person presence drifting through the city. Gaspar Noé stages the journey in disorienting, saturated long takes that blur the line between visions and reality.",
+      "tags": [
+        "psychedelic",
+        "surreal",
+        "arthouse",
+        "visceral",
+        "trippy"
+      ],
+      "confidence": "high"
+    },
+    "alice-1988": {
+      "synopsis": "Jan Švankmajer's surreal Czech adaptation stitches together Lewis Carroll's Wonderland and Through the Looking-Glass into a dreamlike descent where Alice's curiosity leads her through a world of stuffed animals, live chess pieces and unsettling handmade objects. Live-action footage is spliced with intricate stop-motion animation to create a Wonderland that is as eerie as it is whimsical.",
+      "tags": [
+        "stop-motion",
+        "surreal",
+        "dark-fantasy",
+        "experimental",
+        "czech-cinema"
+      ],
+      "confidence": "medium"
+    },
+    "the-fall-2008": {
+      "synopsis": "A hospitalized stunt performer strikes up an unlikely friendship with a young girl in a 1920s hospital and regales her with an elaborate tale of revenge, betrayal and a band of masked heroes. As the story grows, the boundaries between the telling and the teller begin to blur.",
+      "tags": [
+        "visually-stunning",
+        "whimsical",
+        "fable",
+        "story-within-a-story",
+        "bittersweet"
+      ],
+      "confidence": "high"
+    },
+    "dog-day-afternoon-1975": {
+      "synopsis": "A desperate Brooklyn amateur robs a bank expecting a quick score, but the day turns into a grueling, hours-long standoff as police close in and the hostages' humanity comes into focus. Al Pacino delivers a raw, darkly funny performance in this acclaimed 1970s New York crime drama inspired by a real-life robbery.",
+      "tags": [
+        "crime",
+        "based-on-true-events",
+        "tense",
+        "character-study",
+        "1970s"
+      ],
+      "confidence": "high"
+    },
+    "arsenic-and-old-lace-1944": {
+      "synopsis": "A fast-talking New York drama critic learns with mounting horror that his sweet, elderly aunts have a rather unorthodox method of inviting lonely old men to tea. Frank Capra's black farce follows his increasingly frantic attempts to stop them before the body count — and the confusion — claims him instead.",
+      "tags": [
+        "dark-comedy",
+        "classic-hollywood",
+        "farce",
+        "black-and-white",
+        "madcap"
+      ],
+      "confidence": "high"
+    },
+    "dont-look-now-1973": {
+      "synopsis": "Grieving after the tragic death of their young daughter, a couple traveling to Venice for a fresh start are drawn into a series of unsettling encounters and eerie warnings. Nicolas Roeg's atmospheric chiller stars Donald Sutherland and Julie Christie as the unraveling spouses.",
+      "tags": [
+        "atmospheric",
+        "grief",
+        "supernatural",
+        "venice",
+        "slow-burn"
+      ],
+      "confidence": "high"
+    },
+    "inglourious-basterds-2009": {
+      "synopsis": "In German-occupied France during World War II, a group of Jewish-American soldiers known as the \"Basterds\" stalks Nazis behind enemy lines while a French cinema owner plots her own elaborate revenge. Their paths converge toward a fateful night that could change the course of history.",
+      "tags": [
+        "tarantino",
+        "wwii",
+        "revenge",
+        "darkly-funny",
+        "tense"
+      ],
+      "confidence": "high"
+    },
+    "kon-tiki-2012": {
+      "synopsis": "Norwegian explorer Thor Heyerdahl and five companions set sail across the Pacific on a hand-built balsa raft to prove his theory that South America could have been settled from the east. Based on the true story behind Heyerdahl's award-winning account of the 1947 voyage.",
+      "tags": [
+        "based-on-true-events",
+        "adventure",
+        "survival",
+        "inspiring",
+        "period"
+      ],
+      "confidence": "high"
+    },
+    "the-poseidon-adventure-1972": {
+      "synopsis": "On New Year's Eve a massive wave capsizes a luxury ocean liner, leaving a handful of passengers trapped in the ship's overturned interior. Stranded in darkness and rising water, they must navigate the upside-down ship in a desperate bid to reach the hull and escape.",
+      "tags": [
+        "disaster",
+        "survival",
+        "ensemble-cast",
+        "suspense",
+        "70s-classic"
+      ],
+      "confidence": "high"
+    },
+    "leviathan-1989": {
+      "synopsis": "A deep-sea drilling crew investigating a sunken Soviet ship discovers a grotesque experiment gone wrong and must fight to survive in the freezing darkness below. A claustrophobic blend of underwater tension and mutating creature horror.",
+      "tags": [
+        "creature-feature",
+        "underwater",
+        "body-horror",
+        "claustrophobic",
+        "80s"
+      ],
+      "confidence": "high"
+    },
+    "mirrormask-2005": {
+      "synopsis": "When her mother falls gravely ill, teenage acrobat Helena begins slipping between her own world and a collapsing dream realm where the Mirror Mask has been stolen and the kingdom is losing its color. Guided by a mysterious jester and a talking crow, she must decide whether to save the fantasy world or return home.",
+      "tags": [
+        "dark-fantasy",
+        "surreal",
+        "visually-striking",
+        "coming-of-age",
+        "whimsical"
+      ],
+      "confidence": "high"
+    },
+    "memento-2000": {
+      "synopsis": "A man with no ability to form new memories hunts for his wife's killer, relying on Polaroid photos, notes, and tattoos to guide him between moments. Christopher Nolan tells the story in reverse, so the audience pieces together the truth alongside its amnesiac protagonist.",
+      "tags": [
+        "neo-noir",
+        "puzzle",
+        "unreliable-narrator",
+        "psychological-thriller",
+        "dark"
+      ],
+      "confidence": "high"
+    },
+    "the-snake-pit-1948": {
+      "synopsis": "A young woman hospitalized for a mental breakdown slowly pieces together her lost memories of a troubled marriage while trapped in a crowded, underfunded psychiatric ward. Marked by its unflinching look at mid-century institutional psychiatry, the film follows her struggle between despair and the hope of recovery.",
+      "tags": [
+        "psychological",
+        "period-drama",
+        "black-and-white",
+        "intense",
+        "character-study"
+      ],
+      "confidence": "high"
+    },
+    "project-hail-mary-2026": {
+      "synopsis": "A lone astronaut wakes aboard a spacecraft with no memory of his mission, slowly realizing he's humanity's last, desperate chance at preventing an extinction-level catastrophe. Armed with science and stubborn ingenuity, he races against time in the depths of space.",
+      "tags": [
+        "space",
+        "survival",
+        "science-heavy",
+        "first-contact",
+        "hopeful"
+      ],
+      "confidence": "medium"
+    },
+    "strawberry-mansion-2021": {
+      "synopsis": "In a retro-futuristic 1987, a tax auditor who reviews citizens' dreams becomes obsessed with the surreal subconscious of a young girl he's assigned to audit. A whimsical, black-and-white reverie about privacy, art, and longing.",
+      "tags": [
+        "dreamlike",
+        "retro-futurism",
+        "surreal",
+        "romantic",
+        "indie"
+      ],
+      "confidence": "high"
+    },
+    "gladiator-2000": {
+      "synopsis": "A betrayed Roman general is sold into slavery and rises through the gladiator ranks as he plots his return to Rome and revenge against the corrupt emperor who murdered his family. Epic scale, brutal arena spectacle, and a story about honor, memory, and what a man fights for.",
+      "tags": [
+        "epic",
+        "revenge",
+        "historical",
+        "brutal",
+        "inspiring"
+      ],
+      "confidence": "high"
+    },
+    "groundhog-day-1993": {
+      "synopsis": "A cynical Pittsburgh TV weatherman finds himself trapped reliving the same Groundhog Day over and over in a small Punxsutawney town. Stuck in the loop, he begins experimenting with how to spend an endless day — and who to become.",
+      "tags": [
+        "classic",
+        "romantic",
+        "witty",
+        "existential",
+        "feel-good"
+      ],
+      "confidence": "high"
+    },
+    "the-bird-with-the-crystal-plumage-1970": {
+      "synopsis": "An American writer living in Rome witnesses a violent attack at an art gallery and, unable to convince the police he saw anything, becomes obsessed with tracking down the killer himself. Dario Argento's debut feature is a stylish, slow-building hunt through a web of suspects and cryptic clues.",
+      "tags": [
+        "giallo",
+        "mystery",
+        "stylish",
+        "suspense",
+        "1970s"
+      ],
+      "confidence": "high"
+    },
+    "taxi-driver-1976": {
+      "synopsis": "A lonely, insomnia-plagued Vietnam veteran works the night shift as a New York City cabbie and slowly unravels amid the city's filth and loneliness. When his attempts to connect with someone fail, he fixates on a disturbing mission of his own.",
+      "tags": [
+        "neo-noir",
+        "character-study",
+        "unsettling",
+        "isolated",
+        "70s-cinema"
+      ],
+      "confidence": "high"
+    },
+    "excalibur-1981": {
+      "synopsis": "John Boorman's sweeping retelling of the Arthurian legend, tracing the rise of Once and Future King, the Round Table, and the doomed tension between Camelot's ideals and its destructive holy grail quest. A painterly, myth-weighted epic about power, betrayal, and the cost of a golden age.",
+      "tags": [
+        "epic",
+        "medieval",
+        "mythological",
+        "dark-fantasy",
+        "ensemble-cast"
+      ],
+      "confidence": "high"
+    },
+    "black-narcissus-1947": {
+      "synopsis": "A group of Anglican nuns arrives in the Himalayas to open a school and dispensary in an abandoned palace, hoping to bring order and faith to a remote mountain community. As the altitude, the landscape and the local culture wear down their certainties, long-suppressed desires and doubts begin to surface.",
+      "tags": [
+        "atmospheric",
+        "visually-stunning",
+        "psychological",
+        "technicolor",
+        "clash-of-cultures"
+      ],
+      "confidence": "high"
+    },
+    "tiptoes-2003": {
+      "synopsis": "A pregnant woman is introduced to her boyfriend's eccentric, tight-knit family, where an unspoken genetic secret shapes how everyone lives their lives. As the due date approaches, the couple must decide whether to hide the truth or share it with the child they're expecting.",
+      "tags": [
+        "family-secrets",
+        "quirky",
+        "awkward",
+        "dramedy",
+        "romance"
+      ],
+      "confidence": "medium"
+    },
+    "the-thing-1982": {
+      "synopsis": "A research station in Antarctica is thrown into paranoia when a shape-shifting alien arrives from the ice, able to imitate anyone it encounters. Trust collapses as the crew tries to identify the intruder before it's too late.",
+      "tags": [
+        "paranoia",
+        "body-horror",
+        "isolation",
+        "sci-fi",
+        "cult-classic"
+      ],
+      "confidence": "high"
+    },
+    "lord-of-illusions-1995": {
+      "synopsis": "A private investigator with latent psychic abilities is drawn into a nightmarish underworld of occult murder when a retired stage magician's devoted disciple begins slaughtering members of his former inner circle. Set in Los Angeles, the story blends detective noir with elaborate, body-horror-tinged sorcery.",
+      "tags": [
+        "occult",
+        "supernatural",
+        "90s-horror",
+        "dark-atmosphere",
+        "slow-burn"
+      ],
+      "confidence": "high"
+    },
+    "willow-1988": {
+      "synopsis": "A humble hedge-witch named Willow is charged with protecting a baby destined to overthrow an evil sorceress, joining a ragtag band of misfits on a perilous journey. Ron Howard's 1988 quest tale, from a story by George Lucas, blends practical creature effects with fairy-tale wonder.",
+      "tags": [
+        "80s-fantasy",
+        "quest",
+        "adventure",
+        "family-friendly",
+        "magic"
+      ],
+      "confidence": "high"
+    },
+    "harlequin-1980": {
+      "synopsis": "A sinister drifter in a harlequin's motley wanders from town to town leaving a trail of killings, until a chance encounter with a young woman turns his lethal wandering into an obsession. A moody, low-key 1980s horror-thriller about chance, desire and violence.",
+      "tags": [
+        "slasher",
+        "killer-clown",
+        "obsession",
+        "cult-classic",
+        "80s-horror"
+      ],
+      "confidence": "medium"
+    },
+    "runaway-train-1985": {
+      "synopsis": "Two escaped convicts find themselves aboard an unmanned freight train barreling through the Alaskan wilderness with no way to stop it. As a determined rail boss races to intervene, the prisoners are forced to confront what freedom actually means.",
+      "tags": [
+        "tense",
+        "survival",
+        "prison-break",
+        "action-thriller",
+        "gritty"
+      ],
+      "confidence": "high"
+    },
+    "the-texas-chainsaw-massacre-1974": {
+      "synopsis": "Five young friends taking a shortcut through rural Texas find their road trip turning into a nightmare when they cross paths with a decaying farmhouse and its unsettling inhabitants. A grimy, documentary-style descent into dread that became a landmark of New Hollywood horror.",
+      "tags": [
+        "classic",
+        "gritty",
+        "tense",
+        "backwoods",
+        "bleak"
+      ],
+      "confidence": "high"
+    },
+    "the-alamo-2004": {
+      "synopsis": "In 1836, a small band of Texian volunteers — among them Davy Crockett, Jim Bowie and commander William Travis — fortify a remote mission and prepare to hold it against General Santa Anna's advancing Mexican army. Their commander, Sam Houston, knows the odds are grim and that the fight at the Alamo may decide the fate of Texas itself.",
+      "tags": [
+        "historical-epic",
+        "siege",
+        "based-on-true-events",
+        "brotherhood",
+        "period-drama"
+      ],
+      "confidence": "high"
+    },
+    "race-with-the-devil-1975": {
+      "synopsis": "Two couples on a recreational vehicle trip to Mount Rushmore stumble upon a sinister rural ritual and find themselves hunted by the cultists who witnessed them. What follows is a tense road chase through backroads where no one can be trusted and help is nowhere to be found.",
+      "tags": [
+        "1970s",
+        "road-trip",
+        "satanic-cult",
+        "cat-and-mouse",
+        "paranoia"
+      ],
+      "confidence": "high"
+    },
+    "the-pirates-of-penzance-1983": {
+      "synopsis": "A whimsical screen adaptation of the Gilbert and Sullivan operetta, following the earnest pirate Ruth, who discovers his apprenticeship to a band of pirates ends only on his 21st birthday — technically decades away. Rivalry, mistaken identities and a duty-bound conscience collide in this song-and-silliness tale of pirates, Major-General Stanley and the forces of Queen Victoria's navy.",
+      "tags": [
+        "gilbert-and-sullivan",
+        "operetta",
+        "comedic",
+        "period-costume",
+        "light-hearted"
+      ],
+      "confidence": "high"
+    },
+    "crash-1996": {
+      "synopsis": "I can't reliably identify a 1996 romance titled \"Crash,\" so I can't summarize its story without risking invented details.",
+      "tags": [
+        "romance",
+        "drama",
+        "unverified-title",
+        "check-year"
+      ],
+      "confidence": "low"
+    },
+    "the-notebook-2004": {
+      "synopsis": "A poor Southern mill worker and a wealthy summer vacationer fall for each other over one unforgettable 1940s romance, only to be torn apart by their warring families and the looming war. Their story is recounted to a nursing-home resident, and the telling pulls him back to the love that defined his own life.",
+      "tags": [
+        "tearjerker",
+        "period-romance",
+        "sweeping",
+        "passionate",
+        "feel-good"
+      ],
+      "confidence": "high"
+    },
+    "return-of-the-living-dead-3-1993": {
+      "synopsis": "A grieving young woman's soldier boyfriend comes back from the dead as a zombie, and the two are drawn together in a doomed, defiant romance. Set against a military lab's experiments with the same substance that spawns the undead, it's the gorier, love-story-flavored third entry in the franchise.",
+      "tags": [
+        "zombie",
+        "romantic-horror",
+        "body-horror",
+        "tragic",
+        "cult-classic"
+      ],
+      "confidence": "high"
+    },
+    "palmer-rockeys-scarlet-warning-666-1982": {
+      "synopsis": "I don't have reliable information about this title, so I can't summarize its story or confirm it exists as described. Details would need to be verified against a film database before it's used for movie night.",
+      "tags": [
+        "unverified",
+        "1980s-horror",
+        "obscure",
+        "needs-research"
+      ],
+      "confidence": "low"
+    },
+    "the-ugly-stepsister-2025": {
+      "synopsis": "A grotesque, darkly comic retelling of Cinderella told from the perspective of the stepsisters in a grim fairy-tale kingdom. Ambitious Elvira will stop at nothing — no matter the physical cost — to win the heart of the prince.",
+      "tags": [
+        "body-horror",
+        "dark-fairy-tale",
+        "satire",
+        "gothic",
+        "period"
+      ],
+      "confidence": "high"
+    },
+    "the-outsiders-1983": {
+      "synopsis": "In 1960s Oklahoma, two rival groups of working-class teens — the greasers and the wealthier socs — are locked in a feud that turns deadly on a single violent night. Francis Ford Coppola's ensemble drama follows the greasers as grief, loyalty and class divides force them to grow up fast.",
+      "tags": [
+        "coming-of-age",
+        "teen-drama",
+        "class-conflict",
+        "80s-nostalgia",
+        "ensemble-cast"
+      ],
+      "confidence": "high"
+    },
+    "laura-1944": {
+      "synopsis": "A polished police detective investigates the slaying of a glamorous, seemingly untouchable young woman and finds himself increasingly obsessed with the mystery of who she really was. Otto Preminger's elegiac noir balances murder-mystery procedure with a portrait of a city in love with an image.",
+      "tags": [
+        "film-noir",
+        "murder-mystery",
+        "investigation",
+        "black-and-white",
+        "1940s"
+      ],
+      "confidence": "high"
+    },
+    "piranha-ii-the-spawning-1982": {
+      "synopsis": "A military lab's mutated fish escape into a tropical resort's waters — with an unexpected new ability that makes the shoreline no safer than the sea. A handful of vacationers and locals must outsmart the airborne attackers before the holiday becomes a massacre.",
+      "tags": [
+        "creature-feature",
+        "b-movie",
+        "gory",
+        "campy",
+        "80s-horror"
+      ],
+      "confidence": "high"
+    },
+    "passengers-2016": {
+      "synopsis": "A malfunction wakes a man decades early on a generation ship bound for a distant colony, and his decision to keep another passenger asleep upends both their lives. What follows becomes an intimate story of isolation, guilt and love at the edge of known space.",
+      "tags": [
+        "sci-fi",
+        "romance",
+        "isolation",
+        "moral-dilemma",
+        "space"
+      ],
+      "confidence": "high"
+    },
+    "prince-of-darkness-1987": {
+      "synopsis": "A young priest enlists a team of quantum physicists to investigate a mysterious green liquid stored in the basement of a Los Angeles church, only to find the building's congregation falling under an ancient, otherworldly influence. As the dead begin to stir, the group realizes they are facing a force that defies science itself.",
+      "tags": [
+        "cosmic-horror",
+        "supernatural",
+        "cult-classic",
+        "lovecraftian",
+        "atmospheric"
+      ],
+      "confidence": "high"
+    },
+    "the-devils-rain-1975": {
+      "synopsis": "A family is terrorized by a Satanic cult leader who once bound them to his will and can control them through their own eyes. A supernatural showdown ensues as the surviving members try to break the curse before the devil claims them.",
+      "tags": [
+        "occult",
+        "cult-classic",
+        "supernatural",
+        "70s-horror",
+        "campy"
+      ],
+      "confidence": "medium"
+    },
+    "the-day-of-the-beast-1995": {
+      "synopsis": "In Madrid, a troubled priest is tasked by the Vatican with provoking three blasphemous suicides to prevent the birth of the Antichrist, aided by a runaway seminary student and a heavy metal expert. Álex de la Iglesia's blend of horror, dark humor and urban legend follows their chaotic race against the end of the world.",
+      "tags": [
+        "horror-comedy",
+        "blasphemous",
+        "apocalyptic",
+        "spanish-cinema",
+        "cult-classic"
+      ],
+      "confidence": "high"
+    },
+    "one-false-move-1991": {
+      "synopsis": "Three L.A. criminals flee a botched drug deal to a tiny Arkansas town, where a seasoned FBI pair and an unusually intuitive local sheriff close in from opposite directions. A taut, atmospheric crime thriller that trades gunplay for dread and quiet character work.",
+      "tags": [
+        "neo-noir",
+        "crime",
+        "slow-burn",
+        "small-town",
+        "tense"
+      ],
+      "confidence": "high"
+    },
+    "flight-of-the-navigator-1986": {
+      "synopsis": "A 12-year-old boy vanishes on a boating trip in 1979 and reappears seven years later without having aged a day, convinced his memory of a talking, shape-shifting spacecraft is just a dream. With a teenage girl and her scientist brother, he sets out to uncover the truth about where he's been.",
+      "tags": [
+        "80s",
+        "family-friendly",
+        "adventure",
+        "alien-friendship",
+        "wonder"
+      ],
+      "confidence": "high"
+    },
+    "home-alone-1990": {
+      "synopsis": "After accidentally being left behind when his large family rushes off for Christmas in Paris, eight-year-old Kevin McCallister discovers he finally has the house to himself — until two bumbling burglars pick the place to rob. What follows is a series of gloriously elaborate booby traps as a kid defends his turf.",
+      "tags": [
+        "feel-good",
+        "christmas",
+        "family",
+        "slapstick",
+        "90s-nostalgia"
+      ],
+      "confidence": "high"
+    }
+  }
+}
