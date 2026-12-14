@@ -691,7 +691,12 @@
           }
         ]
       },
-      "posterPath": "/A4SXZxQempzTUReRlQiFaYc6KaC.jpg"
+      "posterPath": "/A4SXZxQempzTUReRlQiFaYc6KaC.jpg",
+      "related": [
+        {
+          "movieId": "the-pursuit-of-happyness-2006"
+        }
+      ]
     },
     {
       "id": "rolling-thunder-1977",
@@ -3455,7 +3460,12 @@
           }
         ]
       },
-      "posterPath": "/d4elOzyhNWVlxpG7BwigrumkFTe.jpg"
+      "posterPath": "/d4elOzyhNWVlxpG7BwigrumkFTe.jpg",
+      "related": [
+        {
+          "movieId": "high-fidelity-2000"
+        }
+      ]
     },
     {
       "id": "sisu-2022",
@@ -5924,7 +5934,12 @@
           }
         ]
       },
-      "posterPath": "/qOwJDktKNt6SPZBbp3x42dgikvC.jpg"
+      "posterPath": "/qOwJDktKNt6SPZBbp3x42dgikvC.jpg",
+      "related": [
+        {
+          "movieId": "first-blood-1982"
+        }
+      ]
     },
     {
       "id": "her-2013",
@@ -6020,7 +6035,12 @@
           }
         ]
       },
-      "posterPath": "/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg"
+      "posterPath": "/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "harvey-1950",
@@ -6694,7 +6714,12 @@
           }
         ]
       },
-      "posterPath": "/dJCDUkXhfRdc4q8e4VCKEBbqzBT.jpg"
+      "posterPath": "/dJCDUkXhfRdc4q8e4VCKEBbqzBT.jpg",
+      "related": [
+        {
+          "movieId": "first-blood-1982"
+        }
+      ]
     },
     {
       "id": "the-crow-1994",
@@ -8192,7 +8217,12 @@
           }
         ]
       },
-      "posterPath": "/fE0Yjnxnv9JPs11elXha4BEwKTR.jpg"
+      "posterPath": "/fE0Yjnxnv9JPs11elXha4BEwKTR.jpg",
+      "related": [
+        {
+          "movieId": "a-face-in-the-crowd-1957"
+        }
+      ]
     },
     {
       "id": "the-founder-2016",
@@ -8752,7 +8782,12 @@
           }
         ]
       },
-      "posterPath": "/vAlHUjHwLWMV5mg4epGR9WSIfiy.jpg"
+      "posterPath": "/vAlHUjHwLWMV5mg4epGR9WSIfiy.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "master-and-commander-the-far-side-of-the-world-2003",
@@ -16010,7 +16045,12 @@
           }
         ]
       },
-      "posterPath": "/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg"
+      "posterPath": "/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg",
+      "related": [
+        {
+          "movieId": "mirrormask-2005"
+        }
+      ]
     },
     {
       "id": "dog-day-afternoon-1975",
@@ -19624,7 +19664,12 @@
           }
         ]
       },
-      "posterPath": "/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg"
+      "posterPath": "/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "return-of-the-living-dead-3-1993",
@@ -21019,7 +21064,12 @@
           }
         ]
       },
-      "posterPath": "/x5xCkGw4jutMcc8nmWLKNzbDKht.jpg"
+      "posterPath": "/x5xCkGw4jutMcc8nmWLKNzbDKht.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "flight-of-the-navigator-1986",
