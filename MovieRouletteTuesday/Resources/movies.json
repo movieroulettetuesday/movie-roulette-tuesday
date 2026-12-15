@@ -63,7 +63,8 @@
         "piranha-ii-the-spawning-1982",
         "prince-of-darkness-1987",
         "the-devils-rain-1975",
-        "the-day-of-the-beast-1995"
+        "the-day-of-the-beast-1995",
+        "the-gate-1987"
       ]
     },
     {
@@ -109,7 +110,8 @@
         "piranha-ii-the-spawning-1982",
         "prince-of-darkness-1987",
         "the-devils-rain-1975",
-        "the-day-of-the-beast-1995"
+        "the-day-of-the-beast-1995",
+        "the-gate-1987"
       ]
     },
     {
@@ -21219,6 +21221,158 @@
         ]
       },
       "posterPath": "/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg"
+    },
+    {
+      "id": "the-gate-1987",
+      "title": "The Gate",
+      "year": 1987,
+      "genre": "Horror",
+      "categories": [
+        "cat-cult",
+        "cat-horror"
+      ],
+      "episodeIds": [
+        "Buzzsprout-20267688"
+      ],
+      "episodeTitle": "The Gate",
+      "posterURL": null,
+      "isInfamous": false,
+      "hostRating": null,
+      "tmdbId": 6917,
+      "streaming": {
+        "region": "US",
+        "updated": "2026-12-15",
+        "link": "https://www.themoviedb.org/movie/6917-the-gate/watch?locale=US",
+        "stream": [
+          {
+            "id": 9,
+            "name": "Amazon Prime Video",
+            "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
+            "priority": 7
+          },
+          {
+            "id": 2100,
+            "name": "Amazon Prime Video with Ads",
+            "logo": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
+            "priority": 204
+          },
+          {
+            "id": 2445,
+            "name": "MovieSphere+ Amazon Channel",
+            "logo": "/9GQLqBo5obK0r3nhZl24BadRKPq.png",
+            "priority": 293
+          }
+        ],
+        "free": [
+          {
+            "id": 191,
+            "name": "Kanopy",
+            "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
+            "priority": 41
+          },
+          {
+            "id": 83,
+            "name": "The CW",
+            "logo": "/6fcYLKQIjGnrswtH7WxjjoSiyy3.png",
+            "priority": 40
+          },
+          {
+            "id": 235,
+            "name": "YouTube Free",
+            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
+            "priority": 101
+          },
+          {
+            "id": 538,
+            "name": "Plex",
+            "logo": "/blAEhvx3XX8sV0fFVFk88FFjubs.png",
+            "priority": 130
+          },
+          {
+            "id": 613,
+            "name": "Amazon Prime Video Free with Ads",
+            "logo": "/fuVBtr57kxnYzOILZ38xqSmBeyR.png",
+            "priority": 145
+          },
+          {
+            "id": 73,
+            "name": "Tubi TV",
+            "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
+            "priority": 348
+          },
+          {
+            "id": 1898,
+            "name": "Amazon MX Player",
+            "logo": "/46U3TOB3PhVDjA7qaFOuYSaGMiq.png",
+            "priority": 380
+          }
+        ],
+        "rent": [
+          {
+            "id": 10,
+            "name": "Amazon Video",
+            "logo": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+            "priority": 12
+          },
+          {
+            "id": 2,
+            "name": "Apple TV Store",
+            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+            "priority": 13
+          },
+          {
+            "id": 3,
+            "name": "Google Play Movies",
+            "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+            "priority": 26
+          },
+          {
+            "id": 192,
+            "name": "YouTube",
+            "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+            "priority": 27
+          },
+          {
+            "id": 7,
+            "name": "Fandango At Home",
+            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+            "priority": 43
+          }
+        ],
+        "buy": [
+          {
+            "id": 10,
+            "name": "Amazon Video",
+            "logo": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+            "priority": 12
+          },
+          {
+            "id": 2,
+            "name": "Apple TV Store",
+            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+            "priority": 13
+          },
+          {
+            "id": 3,
+            "name": "Google Play Movies",
+            "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+            "priority": 26
+          },
+          {
+            "id": 192,
+            "name": "YouTube",
+            "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+            "priority": 27
+          },
+          {
+            "id": 7,
+            "name": "Fandango At Home",
+            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+            "priority": 43
+          }
+        ]
+      },
+      "posterPath": "/1yeeSTrQRLlQ9fmj2bjx0Gmpm83.jpg"
     }
   ],
   "offerLinks": {
