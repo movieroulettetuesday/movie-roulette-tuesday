@@ -67,12 +67,20 @@ struct MovieRouletteTuesdayApp: App {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { NewEpisodeAlerts.scheduleIfEnabled() }
+            if phase == .background {
+                NewEpisodeAlerts.scheduleIfEnabled()
+                WhereToWatchAlerts.scheduleIfEnabled()
+            }
         }
         // New-episode alert (opt-in): iOS wakes the app now and then to check the RSS feed.
         .backgroundTask(.appRefresh(NewEpisodeAlerts.taskIdentifier)) {
             await NewEpisodeAlerts.checkNow()
             NewEpisodeAlerts.scheduleIfEnabled()
+        }
+        // Where to Watch alert (opt-in, 1.3): re-check the movie list's streaming data.
+        .backgroundTask(.appRefresh(WhereToWatchAlerts.taskIdentifier)) {
+            await WhereToWatchAlerts.checkInBackground()
+            await WhereToWatchAlerts.scheduleIfEnabled()
         }
     }
 }

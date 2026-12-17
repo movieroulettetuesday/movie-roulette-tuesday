@@ -119,8 +119,10 @@ final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate, Send
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
-        let guid = response.notification.request.content.userInfo[NewEpisodeAlerts.guidUserInfoKey] as? String
-        handleTap(episodeGUID: guid, completion: completionHandler)
+        let info = response.notification.request.content.userInfo
+        let guid = info[NewEpisodeAlerts.guidUserInfoKey] as? String
+        let movieIds = info[WhereToWatchAlerts.movieIdsUserInfoKey] as? [String]
+        handleTap(episodeGUID: guid, whereToWatchMovieIds: movieIds, completion: completionHandler)
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
@@ -130,11 +132,13 @@ final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate, Send
 
     /// Opens the episode (if any) and then calls `completion`, both on the main
     /// thread, whatever thread this is called from.
-    func handleTap(episodeGUID guid: String?, completion: @escaping () -> Void) {
+    func handleTap(episodeGUID guid: String?, whereToWatchMovieIds movieIds: [String]? = nil,
+                   completion: @escaping () -> Void) {
         let finish = UncheckedCompletion(completion)
         let work: @Sendable () -> Void = {
             MainActor.assumeIsolated {
                 if let guid { AppRouter.shared.open(.episode(guid: guid)) }
+                else if let movieIds, !movieIds.isEmpty { AppRouter.shared.open(WhereToWatchDiff.tapLink(movieIds: movieIds)) }
             }
             finish.call()
         }
