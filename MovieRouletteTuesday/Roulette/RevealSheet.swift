@@ -66,12 +66,17 @@ struct RevealSheet: View {
         }
         .onAppear {
             // ImageRenderer must run on the main actor; the card is small and local-only.
-            if shareImage == nil {
-                shareImage = ShareCardRenderer.image(for: reveal, episodeText: episodeText)
-            }
+            if shareImage == nil { renderShareImage() }
         }
+        // The card follows the appearance, so a switch while the sheet is open re-renders it.
+        .onChange(of: colorScheme) { renderShareImage() }
         .presentationDetents(presenterIsRegularWidth ? [.large] : [.fraction(0.65), .large])
         .presentationDragIndicator(.visible)
+    }
+
+    private func renderShareImage() {
+        shareImage = ShareCardRenderer.image(for: reveal, episodeText: episodeText,
+                                             categories: catalog?.categories ?? [], scheme: colorScheme)
     }
 
     @ViewBuilder
