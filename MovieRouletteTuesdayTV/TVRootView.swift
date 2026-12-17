@@ -292,6 +292,11 @@ struct TVRootView: View {
         case .episodes:
             tab = .episodes
             pages = []
+        case .whereToWatch(let id):
+            pages = [.movie(id, breadcrumb: "Movies")]
+        case .watchlist:
+            tab = .movies
+            pages = []
         }
         AppRouter.shared.pendingURL = nil
     }

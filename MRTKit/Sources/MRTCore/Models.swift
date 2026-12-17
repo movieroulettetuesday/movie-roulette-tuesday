@@ -134,7 +134,44 @@ public struct Movie: Codable, Hashable, Identifiable, Sendable {
     }
 }
 
-/// `{"movieId": ...}` (a catalog film) or `{"tmdbId": ...}` (off catalog; unused in 1.2).
+/// A film the hosts haven't covered yet (1.3 "If You Like This" off-catalog rows).
+/// movies.json top-level `offCatalog` map, keyed `tmdb:<tmdbId>`:
+/// `{"tmdb:530385": {"tmdbId": 530385, "title": "Midsommar", "year": 2019, "genre": "Horror", "posterPath": "/abc.jpg"}}`.
+/// `posterPath` is optional (nil shows the fallback tile).
+public struct OffCatalogMovie: Codable, Hashable, Identifiable, Sendable {
+    public var tmdbId: Int
+    public var title: String
+    public var year: Int
+    public var genre: String
+    /// TMDB `poster_path`, e.g. "/abc.jpg". nil or empty: fallback tile.
+    public var posterPath: String?
+
+    public init(tmdbId: Int, title: String, year: Int, genre: String, posterPath: String? = nil) {
+        self.tmdbId = tmdbId; self.title = title; self.year = year; self.genre = genre; self.posterPath = posterPath
+    }
+
+    public var id: String { "tmdb:\(tmdbId)" }
+
+    /// The poster to draw: the real TMDB poster when the data has one, otherwise the app's fallback tile.
+    public enum PosterSource: Equatable, Sendable { case remote(URL), fallback }
+    public var poster: PosterSource {
+        guard let posterPath, !posterPath.isEmpty,
+              let url = URL(string: Movie.posterBase + (posterPath.hasPrefix("/") ? posterPath : "/" + posterPath))
+        else { return .fallback }
+        return .remote(url)
+    }
+
+    /// What "Suggest it" pre-fills: "Midsommar (2019)".
+    public var suggestionTitle: String { "\(title) (\(year))" }
+    /// "Movie suggestion: Midsommar (2019)", to `MovieSuggestion.address`.
+    public var suggestionSubject: String { MovieSuggestion(title: suggestionTitle).subject }
+
+    public static let notOnShowYet = "Not on the show yet"
+    public static let suggestIt = "Suggest it"
+    public static let cardLine = "The hosts haven’t covered this one on the show yet. Want to suggest it?"
+}
+
+/// `{"movieId": ...}` (a catalog film) or `{"tmdbId": ...}` (off catalog; shown from 1.3).
 public struct MovieRelatedRef: Codable, Hashable, Sendable {
     public var movieId: String?
     public var tmdbId: Int?
@@ -254,6 +291,11 @@ public struct RouletteCategory: Codable, Hashable, Identifiable, Sendable {
 
 /// The full data set behind the wheel. Categories are listed in wheel order:
 /// index 0 is the slice that starts at 12 o'clock, then clockwise.
+private struct LossyOffCatalog: Decodable {
+    let value: OffCatalogMovie?
+    init(from decoder: Decoder) throws { value = try? OffCatalogMovie(from: decoder) }
+}
+
 public struct MovieCatalog: Codable, Hashable, Sendable {
     public var schemaVersion: Int
     public var show: ShowInfo?
@@ -261,15 +303,19 @@ public struct MovieCatalog: Codable, Hashable, Sendable {
     public var movies: [Movie]
     /// Official provider pages by brand key (1.2 catalog update; no tracking). Empty: names only, no links.
     public var offerLinks: [String: String]
+    /// Films the hosts haven't covered, keyed `tmdb:<id>` (1.3). Empty: no off-catalog rows.
+    public var offCatalog: [String: OffCatalogMovie]
 
     public init(
         schemaVersion: Int = 1,
         show: ShowInfo? = nil,
         categories: [RouletteCategory],
         movies: [Movie],
-        offerLinks: [String: String] = [:]
+        offerLinks: [String: String] = [:],
+        offCatalog: [String: OffCatalogMovie] = [:]
     ) {
         self.offerLinks = offerLinks
+        self.offCatalog = offCatalog
         self.schemaVersion = schemaVersion
         self.show = show
         self.categories = categories
@@ -279,7 +325,7 @@ public struct MovieCatalog: Codable, Hashable, Sendable {
     public var showInfo: ShowInfo { show ?? .mrt }
 
     enum CodingKeys: String, CodingKey {
-        case schemaVersion, show, categories, movies, offerLinks
+        case schemaVersion, show, categories, movies, offerLinks, offCatalog
     }
 
     public init(from decoder: Decoder) throws {
@@ -290,6 +336,11 @@ public struct MovieCatalog: Codable, Hashable, Sendable {
         movies = try c.decode([Movie].self, forKey: .movies)
         let links = (try? c.decodeIfPresent([String: String].self, forKey: .offerLinks)) ?? nil
         offerLinks = (links ?? [:]).filter { $0.key != "_note" && $0.value.hasPrefix("https://") }
+        // Tolerant: skip "_note" and any entry that doesn't decode; the key must be tmdb:<tmdbId>.
+        let raw = (try? c.decodeIfPresent([String: LossyOffCatalog].self, forKey: .offCatalog)) ?? nil
+        offCatalog = (raw ?? [:]).reduce(into: [:]) { out, kv in
+            if let m = kv.value.value, kv.key == m.id { out[kv.key] = m }
+        }
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -299,6 +350,7 @@ public struct MovieCatalog: Codable, Hashable, Sendable {
         try c.encode(categories, forKey: .categories)
         try c.encode(movies, forKey: .movies)
         if !offerLinks.isEmpty { try c.encode(offerLinks, forKey: .offerLinks) }
+        if !offCatalog.isEmpty { try c.encode(offCatalog, forKey: .offCatalog) }
     }
 
     public func movie(withId id: String) -> Movie? {

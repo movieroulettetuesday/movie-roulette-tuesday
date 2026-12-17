@@ -264,7 +264,10 @@ struct TVIfYouLikeThisRow: View {
         let ids = catalog.map {
             taste.related(to: movieId, catalog: $0, ratings: personal.ratings, services: MyServices(serialized: myServicesRaw))
         } ?? []
-        let movies = ids.compactMap { catalog?.movie(withId: $0) }
+        let movies = ids.compactMap { item -> Movie? in
+            if case .catalog(let id) = item { return catalog?.movie(withId: id) }
+            return nil
+        }
         if !movies.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 VStack(alignment: .leading, spacing: 4) {

@@ -138,7 +138,10 @@ public enum TasteInputs {
                        },
                        related: (m.related ?? []).map { TasteRelatedRef(movieId: $0.movieId, tmdbId: $0.tmdbId) })
         }
-        return TasteCatalog(movies: tm, episodeOrder: TasteCatalog.catalogEpisodeOrder(tm))
+        let off = movies.offCatalog.mapValues {
+            TasteOffCatalogMovie(tmdbId: $0.tmdbId, title: $0.title, year: $0.year, genre: $0.genre, posterPath: $0.posterPath)
+        }
+        return TasteCatalog(movies: tm, episodeOrder: TasteCatalog.catalogEpisodeOrder(tm), offCatalog: off)
     }
 }
 

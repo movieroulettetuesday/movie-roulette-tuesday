@@ -15,13 +15,18 @@ import MRTCore
 /// queue, never on the main thread. The `.ambient` session respects the
 /// Ring/Silent switch and mixes with whatever else is playing.
 ///
-/// Haptics: a selection tick for each boundary crossing, on the main actor.
-/// tvOS has no haptics: `haptics` and `crossing()` are no-ops there.
+/// Wheel A adds the ball-drop clip (`ball-drop.m4a`, from `BallPath.soundStart`) mixed over the
+/// spin clip, only when that resource is bundled: without it the hook does nothing.
+///
+/// Haptics: a selection tick for each boundary crossing, and on Wheel A a rigid impact for each
+/// fret strike of the ball, on the main actor.
+/// tvOS has no haptics: `haptics`, `crossing()`, and `ballStrike()` are no-ops there.
 @MainActor
 public final class SpinFeedback {
     private let audio = SpinAudio()
     #if os(iOS)
     private var selection: UISelectionFeedbackGenerator?
+    private var impact: UIImpactFeedbackGenerator?
     #endif
 
     public init() {}
@@ -33,14 +38,17 @@ public final class SpinFeedback {
         if haptics {
             if selection == nil { selection = UISelectionFeedbackGenerator() }
             selection?.prepare()
+            if impact == nil { impact = UIImpactFeedbackGenerator(style: .rigid) }
+            impact?.prepare()
         }
         #endif
     }
 
     /// Starts the spin clip. `startedAt` is the spin's start (`CACurrentMediaTime`),
     /// so a late start (queue hop, session activation) seeks to stay in sync.
-    public func startClip(startedAt: CFTimeInterval) {
-        audio.play(startedAt: startedAt)
+    /// `ballDrop`: also play the Wheel A ball-drop clip at `BallPath.soundStart` (if bundled).
+    public func startClip(startedAt: CFTimeInterval, ballDrop: Bool = false) {
+        audio.play(startedAt: startedAt, ballDrop: ballDrop)
     }
 
     /// Fades out (or cuts) the clip: spin interrupted, view gone, app backgrounded.
@@ -56,6 +64,15 @@ public final class SpinFeedback {
         selection.prepare()
         #endif
     }
+
+    /// One fret strike of the ball (Wheel A), `intensity` 0...1.
+    public func strike(intensity: Double) {
+        #if os(iOS)
+        guard let impact else { return }
+        impact.impactOccurred(intensity: CGFloat(min(max(intensity, 0), 1)))
+        impact.prepare()
+        #endif
+    }
 }
 
 /// Owns the audio session activation and one prepared player for the clip.
@@ -69,6 +86,11 @@ public final class SpinAudio: @unchecked Sendable {
 
     private let queue = DispatchQueue(label: "com.movieroulettetuesday.spin-audio", qos: .userInteractive)
     private var player: AVAudioPlayer?
+    /// Wheel A ball-drop clip; stays nil while `ball-drop.m4a` isn't in the bundle.
+    private var dropPlayer: AVAudioPlayer?
+    private var dropLookedUp = false
+    /// The pending start also wants the ball-drop clip.
+    private var pendingBallDrop = false
     private var categorySet = false
     private var session: SessionState = .inactive
     /// Start time of a clip requested while the session was still activating.
@@ -97,6 +119,8 @@ public final class SpinAudio: @unchecked Sendable {
             guard let self else { return }
             self.queue.async {
                 self.player = nil
+                self.dropPlayer = nil
+                self.dropLookedUp = false
                 self.categorySet = false
                 self.session = .inactive
                 self.pendingStart = nil
@@ -117,18 +141,20 @@ public final class SpinAudio: @unchecked Sendable {
     }
 
     /// Plays the whole clip once, from the position matching `startedAt`.
-    public func play(startedAt: CFTimeInterval) {
+    public func play(startedAt: CFTimeInterval, ballDrop: Bool = false) {
         queue.async { [self] in
             // Never on the main thread (Debug builds trap if this regresses).
             dispatchPrecondition(condition: .onQueue(queue))
             generation &+= 1
             loadPlayerIfNeeded()
+            if ballDrop { loadDropPlayerIfNeeded() }
             guard session == .active else {
                 pendingStart = startedAt  // played (in sync) once activation finishes
+                pendingBallDrop = ballDrop
                 activateSessionIfNeeded()
                 return
             }
-            start(startedAt: startedAt)
+            start(startedAt: startedAt, ballDrop: ballDrop)
         }
     }
 
@@ -138,12 +164,23 @@ public final class SpinAudio: @unchecked Sendable {
             dispatchPrecondition(condition: .onQueue(queue))
             pendingStart = nil
             generation &+= 1
+            // The ball-drop clip may only be scheduled (not playing yet): stop it either way.
+            if let drop = dropPlayer {
+                if fade, drop.isPlaying { drop.setVolume(0, fadeDuration: duration) } else { drop.stop() }
+            }
+            let token = generation
+            if fade, dropPlayer?.isPlaying == true {
+                queue.asyncAfter(deadline: .now() + duration + 0.02) { [self] in
+                    guard token == generation, let drop = self.dropPlayer else { return }
+                    drop.stop()
+                    drop.volume = Self.volume
+                }
+            }
             guard let player, player.isPlaying else { return }
             guard fade else {
                 player.stop()
                 return
             }
-            let token = generation
             player.setVolume(0, fadeDuration: duration)
             queue.asyncAfter(deadline: .now() + duration + 0.02) { [self] in
                 guard token == generation, let player = self.player else { return }
@@ -155,7 +192,7 @@ public final class SpinAudio: @unchecked Sendable {
 
     // MARK: - Queue-confined
 
-    private func start(startedAt: CFTimeInterval) {
+    private func start(startedAt: CFTimeInterval, ballDrop: Bool = false) {
         dispatchPrecondition(condition: .onQueue(queue))
         guard let player else { return }
         let offset = max(0, CACurrentMediaTime() - startedAt)
@@ -165,6 +202,19 @@ public final class SpinAudio: @unchecked Sendable {
         player.volume = Self.volume
         player.currentTime = offset
         player.play()
+        if ballDrop, let drop = dropPlayer {
+            // Same clock as the spin clip: start at soundStart on the spin's timeline.
+            drop.stop()
+            drop.volume = Self.volume
+            let delay = BallPath.soundStart - offset
+            if delay > 0 {
+                drop.currentTime = 0
+                drop.play(atTime: drop.deviceCurrentTime + delay)
+            } else if -delay < drop.duration {
+                drop.currentTime = -delay
+                drop.play()
+            }
+        }
 #if DEBUG
         DebugAudioLog.clipStarted(offset: offset)
 #endif
@@ -203,9 +253,23 @@ public final class SpinAudio: @unchecked Sendable {
         session = activated ? .active : .inactive
         if activated, let pending = pendingStart {
             pendingStart = nil
-            start(startedAt: pending)
+            start(startedAt: pending, ballDrop: pendingBallDrop)
         }
     }
+
+    /// Looks for `ball-drop.m4a` once; when it isn't bundled there is no player and nothing plays.
+    private func loadDropPlayerIfNeeded() {
+        dispatchPrecondition(condition: .onQueue(queue))
+        guard !dropLookedUp else { return }
+        dropLookedUp = true
+        guard let url = Bundle.main.url(forResource: SpinAudio.ballDropResource, withExtension: SpinSoundTrack.resourceExtension),
+              let loaded = try? AVAudioPlayer(contentsOf: url) else { return }
+        loaded.volume = Self.volume
+        loaded.prepareToPlay()
+        dropPlayer = loaded
+    }
+
+    static let ballDropResource = "ball-drop"
 
     private func loadPlayerIfNeeded() {
         dispatchPrecondition(condition: .onQueue(queue))

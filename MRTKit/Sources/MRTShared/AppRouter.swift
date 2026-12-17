@@ -30,9 +30,19 @@ public final class AppRouter {
     public var pendingURL: URL?
     /// Written before `pendingURL` on a spin, so the route and the payload arrive together.
     public var pendingSpin: PendingSpin?
+    /// Movie page to scroll to Where to Watch once it shows (Where to Watch alert tap).
+    public var pendingWhereToWatchMovieID: String?
+    /// Movies tab should switch to the Watchlist (multi-movie Where to Watch alert tap).
+    public var pendingWatchlist = false
+    /// Movies tab should activate this enrichment tag filter (tapped tag chip).
+    public var pendingTagFilter: String?
     private init() {}
 
     public func open(_ link: DeepLink) { pendingURL = link.url }
+
+    public func openTagFilter(_ tag: String) {
+        pendingTagFilter = tag
+    }
 
     public func handOffSpin(_ spin: PendingSpin) {
         pendingSpin = spin

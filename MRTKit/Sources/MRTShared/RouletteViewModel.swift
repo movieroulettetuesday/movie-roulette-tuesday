@@ -49,13 +49,59 @@ public final class RouletteViewModel {
         public let spinCount: Int
         /// Rare "Infamous jackpot" outcome: special reveal styling.
         public var isJackpot = false
+        /// 1.3 Spin for me: the shared taste model chose this movie ("Picked for you" pill).
+        public var pickedForYou = false
+        /// Spin for me picked a movie the user has watched ("Rewatch pick" pill).
+        public var isRewatch = false
+        /// The user's own rating, shown as "You rated 4½★" on a Spin for me pick.
+        public var userHalfStars: Int?
 
-        public init(id: UUID, movie: Movie, category: RouletteCategory, spinCount: Int, isJackpot: Bool = false) {
+        public init(
+            id: UUID,
+            movie: Movie,
+            category: RouletteCategory,
+            spinCount: Int,
+            isJackpot: Bool = false,
+            pickedForYou: Bool = false,
+            isRewatch: Bool = false,
+            userHalfStars: Int? = nil
+        ) {
             self.id = id
             self.movie = movie
             self.category = category
             self.spinCount = spinCount
             self.isJackpot = isJackpot
+            self.pickedForYou = pickedForYou
+            self.isRewatch = isRewatch
+            self.userHalfStars = userHalfStars
+        }
+    }
+
+    /// 1.3 Spin options as they apply to the next spin, plus the inputs Spin for me needs.
+    /// The default is a classic spin, which draws exactly the random numbers 1.2 drew.
+    public struct SpinContext {
+        public var options: SpinOptions.Effective = .classic
+        public var services = MyServices()
+        public var taste: TasteState?
+        public var nowDay: Double = 0
+        public var halfStars: [String: Int] = [:]
+        public var watched: Set<String> = []
+        public static let classic = SpinContext()
+
+        public init(
+            options: SpinOptions.Effective = .classic,
+            services: MyServices = MyServices(),
+            taste: TasteState? = nil,
+            nowDay: Double = 0,
+            halfStars: [String: Int] = [:],
+            watched: Set<String> = []
+        ) {
+            self.options = options
+            self.services = services
+            self.taste = taste
+            self.nowDay = nowDay
+            self.halfStars = halfStars
+            self.watched = watched
         }
     }
 
@@ -96,11 +142,24 @@ public final class RouletteViewModel {
 
     /// Set by the view from the environment; shortens the spin.
     @ObservationIgnored public var reduceMotion = false
+    /// Set by the view (`WheelStyle`): Wheel A spins script the ball (`BallPath`) and its strikes.
+    @ObservationIgnored public var wheelA = false
+    /// Wheel A: the ball of the spin in flight, or of the last spin (it stays seated). Nil before
+    /// the first Wheel A spin and for spins without a scripted ball (short stress spins).
+    public private(set) var ballSpin: BallSpin?
+    /// Wheel A: the ball has left the track (Drop, 4.20 s on), or a stop is decelerating it.
+    public private(set) var isSlowingDown = false
+    /// Bumped each time the wheel lands (VoiceOver announces the landed category).
+    public private(set) var landCount = 0
+    @ObservationIgnored private var slowDownTask: Task<Void, Never>?
+
     private let catalogSource: any MovieCatalogSource
     /// Background GitHub refresh; nil = bundled/cached list only.
     private let catalogRefresher: CatalogRefresher?
     /// A refreshed list that arrived mid-spin or while a reveal is up; applied when idle.
     @ObservationIgnored private var pendingCatalog: MovieCatalog?
+    /// Called after a refreshed movie list is applied (Where to Watch alerts check).
+    @ObservationIgnored public var onRefreshApplied: @MainActor (MovieCatalog) -> Void = { _ in }
     @ObservationIgnored private var catalogRefreshTask: Task<Void, Never>?
     @ObservationIgnored private var lastCatalogRefresh: ContinuousClock.Instant?
     /// Launch + pull-to-refresh can fire together; refreshes closer than this are skipped.
@@ -136,6 +195,11 @@ public final class RouletteViewModel {
     @ObservationIgnored private var stressRealTiming = false
     private let settings: UserDefaults
     private let sideEffects: RouletteSideEffects
+    /// Read at the start of each spin (Spin options sheet, ratings, services). Set by RouletteView.
+    @ObservationIgnored public var spinContext: @MainActor () -> SpinContext = { .classic }
+    @ObservationIgnored private var activeContext = SpinContext.classic
+    @ObservationIgnored private var aim: SpinPlanner.Aim?
+
     /// Cached listener averages (movie id -> stars) for the jackpot weighting.
     /// Read synchronously at spin time; never fetches.
     private let listenerAverages: @MainActor () -> [String: Double]
@@ -248,6 +312,7 @@ public final class RouletteViewModel {
         guard clean != catalog else { return }
         if catalog == nil || isIdleForCatalogSwap {
             apply(clean)
+            onRefreshApplied(clean)
         } else {
             pendingCatalog = clean
         }
@@ -261,6 +326,7 @@ public final class RouletteViewModel {
     private func applyPendingCatalogIfIdle() {
         guard let pending = pendingCatalog, isIdleForCatalogSwap else { return }
         pendingCatalog = nil
+        defer { onRefreshApplied(pending) }
         if pending != catalog { apply(pending) }
     }
 
@@ -303,13 +369,23 @@ public final class RouletteViewModel {
             }
             target = landed
             activeHandoff = handoff
+            aim = nil
         } else {
             activeHandoff = nil
-            target = geometry.randomTargetRotation(from: start, fullTurns: turns, using: &rng)
+            let context = spinContext()
+            activeContext = context
+            aim = nil
+            if let catalog, let taste = context.taste {
+                aim = SpinPlanner.aim(options: context.options, catalog: catalog, state: taste,
+                                      services: context.services, nowDay: context.nowDay, using: &rng)
+            }
+            target = SpinPlanner.target(geometry: geometry, from: start, turns: turns, aim: aim, using: &rng)
         }
         let duration: Double
         let animation: Animation
         let crossings: [Double]
+        var playback: BallPlayback?
+        var stopControl: SpinStopControl?
         activeSpin = nil
         pendingFinalRotation = nil
         if shortStress {
@@ -325,8 +401,13 @@ public final class RouletteViewModel {
             animation = Animation(SpinMotionAnimation(motion: motion, id: token, stop: control))
             crossings = motion.crossingTimes
             activeSpin = (start, target, motion, CACurrentMediaTime(), control, isForcedRespin)
+            stopControl = control
+            if wheelA, let path = BallPath(seed: UInt64.random(in: .min ... .max), geometry: geometry,
+                                           wheelStart: start, wheelEnd: target) {
+                playback = BallPlayback(path: path, reduceMotion: reduceMotion)
+            }
         }
-        startFeedback(crossings: crossings)
+        startFeedback(crossings: crossings, ball: playback)
         spinEndsAt = ContinuousClock.now.advanced(by: .seconds(duration))
         // The animated `rotation` change goes first, before any other observed
         // state changes in this update (see SpinningWheel in RouletteView).
@@ -338,6 +419,19 @@ public final class RouletteViewModel {
         }
         isSpinning = true
         isStopping = false
+        isSlowingDown = false
+        slowDownTask?.cancel()
+        slowDownTask = nil
+        if let playback, let stopControl {
+            ballSpin = BallSpin(id: token, playback: playback, began: Date(), control: stopControl)
+            slowDownTask = Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .seconds(BallPath.orbitEnd))
+                guard !Task.isCancelled, let self, self.spinToken == token, self.isSpinning else { return }
+                self.isSlowingDown = true
+            }
+        } else if wheelA {
+            ballSpin = nil
+        }
         // A handed-off spin has to reach the snippet's category, so it can't be stopped early.
         spinIsStoppable = activeSpin != nil && activeHandoff == nil
         notice = isForcedRespin ? "Re-spin forced! Here we go again…" : nil
@@ -358,10 +452,16 @@ public final class RouletteViewModel {
         // Lead slightly: the animation clock starts a hair after `began`, so
         // the next frame is always past the plan's start (no one-frame jump).
         let elapsed = max(0, CACurrentMediaTime() - spin.began - Self.stopLead)
-        guard let plan = SpinStopPlan.make(
+        guard var plan = SpinStopPlan.make(
             motion: spin.motion, start: spin.start, oldTarget: spin.target,
             elapsed: elapsed, geometry: geometry, using: &rng
-        ), spin.control.set(plan) else { return }
+        ) else { return }
+        // Spin for me: tap-to-stop still lands on the pick's category.
+        if let aim, let aimed = SpinPlanner.stopTarget(from: plan.currentAngle, geometry: geometry, aim: aim) {
+            plan = SpinStopPlan(startTime: plan.startTime, start: plan.start, oldTarget: plan.oldTarget,
+                                currentAngle: plan.currentAngle, newTarget: aimed)
+        }
+        guard spin.control.set(plan) else { return }
         isStopping = true
         pendingFinalRotation = plan.newTarget
         var t = Transaction()
@@ -373,17 +473,12 @@ public final class RouletteViewModel {
         hapticsTask?.cancel()
         hapticsTask = nil
         if AppSettings.bool(AppSettings.haptics, store: settings) {
-            let times = SpinTicks.thinned(plan.crossingTimes(geometry: geometry), minInterval: Self.hapticMinInterval)
-            let feedback = self.feedback
-            hapticsTask = Task { @MainActor in
-                let clock = ContinuousClock()
-                let began = clock.now
-                for time in times {
-                    try? await Task.sleep(until: began.advanced(by: .seconds(time)), clock: clock)
-                    if Task.isCancelled { return }
-                    feedback.crossing()
-                }
-            }
+            let ticks = SpinTicks.thinned(plan.crossingTimes(geometry: geometry), minInterval: Self.hapticMinInterval)
+            // Wheel A: the compressed drop and hop strike the frets too (times from the stop).
+            let strikes = (ballSpin?.id == spinToken ? ballSpin?.playback.strikes(stop: plan) : nil) ?? []
+            let events = Self.hapticEvents(ticks: ticks,
+                                           strikes: strikes.map { BallPlayback.Strike(time: $0.time - plan.startTime, intensity: $0.intensity) })
+            scheduleHaptics(events)
         }
 
         let token = spinToken
@@ -425,6 +520,8 @@ public final class RouletteViewModel {
     /// Stops the spin sound (fade) and pending haptics: view disappeared or
     /// app went to the background. The spin result itself is unaffected.
     public func stopFeedback() {
+        slowDownTask?.cancel()
+
         hapticsTask?.cancel()
         hapticsTask = nil
         feedback.stopClip(fade: true)
@@ -433,7 +530,10 @@ public final class RouletteViewModel {
     /// Starts the recorded spin sound (whole clip, once; audio queue, never
     /// main) and schedules a selection haptic at each boundary crossing (main
     /// actor), both measured from this instant, the animation's start.
-    private func startFeedback(crossings: [Double]) {
+    /// Wheel A (`ball` set): the wheel's ticks stop when the ball leaves the track (4.20 s) and the
+    /// ball's fret strikes take over, on the ball-drop clip's impacts (`BallPath.hopLandings`); the
+    /// clip itself starts at `BallPath.soundStart` when it is bundled (never under Reduce Motion).
+    private func startFeedback(crossings: [Double], ball: BallPlayback? = nil) {
         hapticsTask?.cancel()
         hapticsTask = nil
         let sound = AppSettings.bool(AppSettings.tickSound, store: settings)
@@ -441,18 +541,38 @@ public final class RouletteViewModel {
         feedback.stopClip(fade: false)  // a previous clip never overlaps a new spin
         guard sound || haptics else { return }
         feedback.prepare(sound: sound, haptics: haptics)
-        if sound { feedback.startClip(startedAt: CACurrentMediaTime()) }
+        if sound { feedback.startClip(startedAt: CACurrentMediaTime(), ballDrop: ball.map { !$0.reduceMotion } ?? false) }
         guard haptics else { return }
-        let times = SpinTicks.thinned(crossings, minInterval: Self.hapticMinInterval)
-        guard !times.isEmpty else { return }
+        let ticks = SpinTicks.thinned(ball == nil ? crossings : crossings.filter { $0 < BallPath.orbitEnd },
+                                      minInterval: Self.hapticMinInterval)
+        scheduleHaptics(Self.hapticEvents(ticks: ticks, strikes: ball?.strikes() ?? []))
+    }
+
+    enum HapticEvent: Equatable {
+        case tick
+        case strike(Double)
+    }
+
+    /// Ticks and strikes in time order (seconds from now).
+    nonisolated static func hapticEvents(ticks: [Double], strikes: [BallPlayback.Strike]) -> [(time: Double, event: HapticEvent)] {
+        (ticks.map { ($0, HapticEvent.tick) } + strikes.map { ($0.time, HapticEvent.strike($0.intensity)) })
+            .sorted { $0.0 < $1.0 }
+            .map { (time: $0.0, event: $0.1) }
+    }
+
+    private func scheduleHaptics(_ events: [(time: Double, event: HapticEvent)]) {
+        guard !events.isEmpty else { return }
         let feedback = self.feedback
         hapticsTask = Task { @MainActor in
             let clock = ContinuousClock()
             let began = clock.now
-            for time in times {
-                try? await Task.sleep(until: began.advanced(by: .seconds(time)), clock: clock)
+            for item in events {
+                try? await Task.sleep(until: began.advanced(by: .seconds(item.time)), clock: clock)
                 if Task.isCancelled { return }
-                feedback.crossing()
+                switch item.event {
+                case .tick: feedback.crossing()
+                case .strike(let intensity): feedback.strike(intensity: intensity)
+                }
             }
         }
     }
@@ -495,7 +615,9 @@ public final class RouletteViewModel {
     private func finishSpin(token: Int, wasForcedRespin: Bool) {
         // Exactly once per spin: whichever of completion/watchdog comes first.
         guard isSpinning, token == spinToken else { return }
-        defer { isSpinning = false; isStopping = false; spinIsStoppable = false; activeSpin = nil }
+        defer { isSpinning = false; isStopping = false; isSlowingDown = false; spinIsStoppable = false; activeSpin = nil }
+        slowDownTask?.cancel()
+        slowDownTask = nil
         // A stopped spin: fold the offset into `rotation` (same drawn angle).
         if let final = pendingFinalRotation {
             pendingFinalRotation = nil
@@ -531,6 +653,7 @@ public final class RouletteViewModel {
         guard catalog.categories.indices.contains(index) else { return }
         let landed = catalog.categories[index]
         lastCategory = landed
+        landCount += 1
 
         // Rare outcomes (~1% each; always on). Re-spins never chain.
         let policy = RareOutcomePolicy(isEnabled: true)
@@ -557,24 +680,23 @@ public final class RouletteViewModel {
             return
         }
 
-        var category = landed
-        var isJackpot = false
+        let context = activeContext
+        let category: RouletteCategory
+        let isJackpot: Bool
+        let pickedForYou: Bool
         let movie: Movie
-        if outcome == .infamousJackpot,
-           let pick = RareOutcomeRoller.jackpotPick(
-               in: catalog, landed: landed, listenerAverages: listenerAverages(), using: &rng
-           ) {
-            movie = pick.movie
-            category = pick.category
-            isJackpot = true
-        } else if let picked = selector.selectMovie(
-            from: landed, in: catalog, history: history.results, using: &rng
+        switch SpinPlanner.pick(
+            landed: landed, catalog: catalog, history: history.results, selector: selector,
+            jackpot: outcome == .infamousJackpot, aim: aim, options: context.options, services: context.services,
+            listenerAverages: listenerAverages(), using: &rng
         ) {
-            movie = picked
-        } else {
-            notice = "No movies in \(landed.name) yet. Spin again!"
+        case let .movie(m, c, isJackpot: jackpot, pickedForYou: picked):
+            movie = m; category = c; isJackpot = jackpot; pickedForYou = picked
+        case let .empty(notice: text):
+            notice = text
             return
         }
+        aim = nil
         if isJackpot { notice = "Infamous Jackpot!" }
 
         let result = SpinResult(movieId: movie.id, categoryId: category.id)
@@ -585,7 +707,10 @@ public final class RouletteViewModel {
             movie: movie,
             category: category,
             spinCount: history.stats.spinCount(forMovie: movie.id),
-            isJackpot: isJackpot
+            isJackpot: isJackpot,
+            pickedForYou: pickedForYou,
+            isRewatch: pickedForYou && context.watched.contains(movie.id),
+            userHalfStars: pickedForYou ? context.halfStars[movie.id] : nil
         )
         revealCount += 1
         sideEffects.spinRevealed(movie.id, result.timestamp)
@@ -628,6 +753,7 @@ public final class RouletteViewModel {
               let category = catalog.category(withId: pending.creditedCategoryID) else { return false }
         if let landed = catalog.category(withId: pending.landedCategoryID) {
             lastCategory = landed
+            landCount += 1
         }
         if pending.isJackpot { notice = "Infamous Jackpot!" }
         reveal = Reveal(

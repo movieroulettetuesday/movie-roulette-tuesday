@@ -57,6 +57,29 @@ public enum IfYouLikeThis {
         visible(TasteModel.related(catalog, state, movieId: movieId, nowDay: nowDay).items.map(\.movieId))
     }
 
+    /// One tile in the row: a catalog film (opens its page) or an off-catalog film ("Not on the show yet").
+    public enum Item: Hashable, Sendable {
+        case catalog(String)
+        case offCatalog(OffCatalogMovie)
+    }
+
+    /// The row with off-catalog films mixed in (1.3, Matthew Dec 10: "mix by relatedness"). Same shared
+    /// related rule with `includeOffCatalog` on: catalog and off-catalog sorted together by score, up to 6.
+    /// Off-catalog refs whose `offCatalog` entry is missing are skipped by the rule.
+    public static func items(_ catalog: TasteCatalog, _ state: TasteState, movieId: String, nowDay: Double) -> [Item] {
+        var decisions = TasteModel.Decisions.shipped
+        decisions.includeOffCatalog = true
+        let result = TasteModel.related(catalog, state, movieId: movieId, nowDay: nowDay, decisions: decisions)
+        let mapped: [Item] = result.items.compactMap { r in
+            if let id = r.movieId { return .catalog(id) }
+            if let tid = r.tmdbId, let o = catalog.offCatalog["tmdb:\(tid)"] {
+                return .offCatalog(OffCatalogMovie(tmdbId: o.tmdbId, title: o.title, year: o.year, genre: o.genre, posterPath: o.posterPath))
+            }
+            return nil
+        }
+        return Array(mapped.prefix(TasteModel.relatedLimit))
+    }
+
     /// Off-catalog items (no movieId) can't open a page, so they're dropped.
     public static func visible(_ movieIds: [String?]) -> [String] {
         Array(movieIds.compactMap { $0 }.prefix(TasteModel.relatedLimit))

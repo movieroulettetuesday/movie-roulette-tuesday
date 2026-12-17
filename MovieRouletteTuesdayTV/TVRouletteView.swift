@@ -28,9 +28,12 @@ struct TVRouletteView: View {
     @AppStorage(HolidaySettings.theme) private var holidayThemeOn = true
     @State private var holidayInSeason = false
     @State private var motion = HolidayMotion()
+    /// Classic through Jan 1, 2027 (the holiday skin runs on it), Wheel A from Jan 2 (`WheelStyle`).
+    @State private var wheelStyle = WheelStyle.current
     private var holidaySkin: HolidaySkin {
         HolidaySkin.resolve(inSeason: holidayInSeason, themeOn: holidayThemeOn, reduceMotion: reduceMotion)
     }
+    private var holidayWheelSkin: Bool { holidaySkin.active && wheelStyle == .classic }
 
     enum Control: Hashable { case spin, spinAgain, moviePage }
 
@@ -52,6 +55,9 @@ struct TVRouletteView: View {
                     .ignoresSafeArea()
             }
             content
+            #if DEBUG
+            debugBallPocket
+            #endif
             if model.reveal?.isJackpot == true {
                 ConfettiView(particleCount: 80)
                     .id(model.reveal?.id)
@@ -84,6 +90,7 @@ struct TVRouletteView: View {
                 // A TimelineView can stay paused after a background trip: rebuild the animations.
                 motion.resume()
                 holidayInSeason = HolidaySeason.isActiveNow
+                wheelStyle = WheelStyle.current
             }
         }
         .onExitCommand(perform: exitAction)
@@ -99,8 +106,13 @@ struct TVRouletteView: View {
         }
         .onChange(of: model.revealCount) { _, _ in
             tagline = RouletteTaglines.random(excluding: tagline)
+            guard wheelStyle == .wheelA, let category = model.lastCategory else { return }
+            var text = AttributedString("Landed on \(category.name)")
+            text.accessibilitySpeechAnnouncementPriority = .high
+            AccessibilityNotification.Announcement(text).post()
         }
         .task(id: reduceMotion) { model.reduceMotion = reduceMotion }
+        .task(id: wheelStyle) { model.wheelA = wheelStyle == .wheelA }
         .onDisappear { model.stopFeedback() }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { model.stopFeedback() }
@@ -316,30 +328,57 @@ struct TVRouletteView: View {
     private func wheel(diameter: CGFloat) -> some View {
         let pointer = RouletteLayout.pointerSize(forDiameter: Double(diameter))
         return ZStack(alignment: .top) {
-            TVSpinningWheel(model: model)
-                .overlay {
-                    if holidaySkin.active { HolidayWheelLights(animate: holidaySkin.animate).id(motion.resumeCount) }
+            Group {
+                if wheelStyle == .wheelA {
+                    // Wheel A draws its own brass pointer in the bowl.
+                    TVSpinningWheelA(model: model)
+                } else {
+                    TVSpinningWheel(model: model)
                 }
-                .frame(width: diameter, height: diameter)
-                .padding(.top, pointer.height * 0.5)
-            WheelPointer()
-                .fill(holidaySkin.active ? HolidayPalette.red
-                      : Color(hex: colorScheme == .dark ? CleanProColors.pointerDark : CleanProColors.pointerLight))
-                .frame(width: pointer.width, height: pointer.height)
-                .shadow(color: .black.opacity(0.4), radius: 3, y: 2)
-                .overlay(alignment: .top) {
-                    if holidaySkin.active {
-                        HollySprig()
-                            .frame(width: pointer.width * 0.9, height: pointer.width * 0.6)
-                            .offset(y: -pointer.width * 0.3)
+            }
+            .overlay {
+                if holidayWheelSkin { HolidayWheelLights(animate: holidaySkin.animate).id(motion.resumeCount) }
+            }
+            .frame(width: diameter, height: diameter)
+            .padding(.top, pointer.height * 0.5)
+            if wheelStyle == .classic {
+                WheelPointer()
+                    .fill(holidaySkin.active ? HolidayPalette.red
+                          : Color(hex: colorScheme == .dark ? CleanProColors.pointerDark : CleanProColors.pointerLight))
+                    .frame(width: pointer.width, height: pointer.height)
+                    .shadow(color: .black.opacity(0.4), radius: 3, y: 2)
+                    .overlay(alignment: .top) {
+                        if holidaySkin.active {
+                            HollySprig()
+                                .frame(width: pointer.width * 0.9, height: pointer.width * 0.6)
+                                .offset(y: -pointer.width * 0.3)
+                        }
                     }
-                }
+            }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Roulette wheel")
-        .accessibilityValue(model.lastCategory.map { "Last landed on \($0.name)" } ?? "")
+        .accessibilityValue(model.lastCategory.map { wheelStyle == .wheelA ? "Landed on \($0.name)" : "Last landed on \($0.name)" } ?? "")
         .accessibilityIdentifier("tv.wheel")
     }
+
+    #if DEBUG
+    /// UI tests: the category of the pocket the ball is drawn in once the wheel is at rest.
+    @ViewBuilder private var debugBallPocket: some View {
+        if wheelStyle == .wheelA, !model.isSpinning, let ball = model.ballSpin,
+           let categories = model.catalog?.categories {
+            let local = ball.playback.frame(at: .infinity, stop: ball.control.plan).localAngle
+            let index = model.geometry.segmentIndex(forRotation: -local)
+            if categories.indices.contains(index) {
+                Color.clear
+                    .frame(width: 1, height: 1)
+                    .accessibilityElement()
+                    .accessibilityLabel(categories[index].name)
+                    .accessibilityIdentifier("tv.wheel-a.ball-pocket")
+            }
+        }
+    }
+    #endif
 
     // MARK: Actions
 
@@ -425,6 +464,21 @@ private struct TVSpinningWheel: View {
             geometry: model.geometry,
             rotation: model.rotation,
             stopOffset: model.stopOffset
+        )
+    }
+}
+
+/// Its own view so `ballSpin` has its own observer (as on iOS).
+private struct TVSpinningWheelA: View {
+    let model: RouletteViewModel
+
+    var body: some View {
+        WheelAView(
+            categories: model.catalog?.categories ?? [],
+            geometry: model.geometry,
+            rotation: model.rotation,
+            ball: model.ballSpin,
+            isSpinning: model.isSpinning
         )
     }
 }
