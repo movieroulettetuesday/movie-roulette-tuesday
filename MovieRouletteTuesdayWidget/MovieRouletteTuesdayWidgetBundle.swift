@@ -6,5 +6,8 @@ import MRTCore
 struct MovieRouletteTuesdayWidgetBundle: WidgetBundle {
     var body: some Widget {
         SpinOfTheDayWidget()
+        if #available(iOS 18.0, *) {
+            SpinControl()
+        }
     }
 }

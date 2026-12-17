@@ -397,6 +397,25 @@ final class AppIntentsTests: XCTestCase {
         XCTAssertEqual(model.reveal?.isJackpot, pending.isJackpot)
     }
 
+    /// The Control Center "Spin" control: opens the app, hidden from Shortcuts, and spins exactly
+    /// like "Spin Movie Roulette" (one history row, the same result handed to the wheel).
+    func testSpinControlIntentOpensTheAppAndSpinsOnce() async throws {
+        XCTAssertTrue(SpinControlIntent.openAppWhenRun)
+        XCTAssertFalse(SpinControlIntent.isDiscoverable)
+        XCTAssertEqual(String(localized: SpinControlIntent.title), String(localized: SpinMovieRouletteIntent.title))
+        let history = SpinHistoryStore(fileStore: nil)
+        IntentRuntime.history = { history }
+        let router = AppRouter.shared
+        IntentRuntime.router = { router }
+        _ = try await SpinControlIntent().perform()
+        XCTAssertEqual(history.results.count, 1)
+        let saved = try XCTUnwrap(history.results.first)
+        let pending = try XCTUnwrap(router.pendingSpin)
+        XCTAssertEqual(pending.movieID, saved.movieId)
+        XCTAssertEqual(pending.resultID, saved.id)
+        XCTAssertEqual(router.pendingURL, DeepLink.spin.url)
+    }
+
     func testHandedOffWheelLandsOnTheRequestedSegment() throws {
         let even = WheelGeometry(segmentCount: 4)
         for index in 0..<4 {

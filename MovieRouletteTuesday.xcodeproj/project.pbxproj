@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		CC1D00000000000000000B01 /* SpinControlIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1D00000000000000000F01 /* SpinControlIntent.swift */; };
+		CC1D00000000000000000B02 /* SpinControlIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1D00000000000000000F01 /* SpinControlIntent.swift */; };
+		CC1D00000000000000000B03 /* SpinControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1D00000000000000000F02 /* SpinControl.swift */; };
+		CC1D00000000000000000B04 /* WidgetAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CC1D00000000000000000F03 /* WidgetAssets.xcassets */; };
 		DC6EAF920FDC08B7C01C97C8 /* ParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99FE3812F47B4A17C1CBEE1E /* ParityUITests.swift */; };
 		2F17E571C2404BF8F100CEA1 /* SpinOptionsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55162C5A95FC356A42336ECB /* SpinOptionsUITests.swift */; };
 		5549FAA3A3122371893B3054 /* ParityFeaturesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F005DD41ED679AE3A903CADF /* ParityFeaturesTests.swift */; };
@@ -192,6 +196,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		CC1D00000000000000000F01 /* SpinControlIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinControlIntent.swift; sourceTree = "<group>"; };
+		CC1D00000000000000000F02 /* SpinControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinControl.swift; sourceTree = "<group>"; };
+		CC1D00000000000000000F03 /* WidgetAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = WidgetAssets.xcassets; sourceTree = "<group>"; };
 		99FE3812F47B4A17C1CBEE1E /* ParityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParityUITests.swift"; sourceTree = "<group>"; };
 		55162C5A95FC356A42336ECB /* SpinOptionsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinOptionsUITests.swift; sourceTree = "<group>"; };
 		F005DD41ED679AE3A903CADF /* ParityFeaturesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParityFeaturesTests.swift"; sourceTree = "<group>"; };
@@ -418,7 +425,9 @@
 				3E8600244C761C1697C1AE1E /* MovieRouletteTuesdayWidget.entitlements */,
 				4AB9FC31C5C8EB655C39961D /* MovieRouletteTuesdayWidgetBundle.swift */,
 				BD793B3392A6E2372202AA06 /* PrivacyInfo.xcprivacy */,
+				CC1D00000000000000000F02 /* SpinControl.swift */,
 				1D9A7992FE17C2561593AF1D /* SpinOfTheDayWidget.swift */,
+				CC1D00000000000000000F03 /* WidgetAssets.xcassets */,
 			);
 			path = MovieRouletteTuesdayWidget;
 			sourceTree = "<group>";
@@ -538,6 +547,7 @@
 				401B3C8A76DF49FF80A52500 /* SpinHistoryStore.swift */,
 				582F0301105672642F32122D /* StarRatingView.swift */,
 				09B0C5460E510564FB287D8C /* SuggestMovieSheet.swift */,
+				CC1D00000000000000000F01 /* SpinControlIntent.swift */,
 				7D0A07A06B2C39EB1AEBB959 /* WidgetBridge.swift */,
 			);
 			path = Shared;
@@ -803,6 +813,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8D13A420FA583F1A28270F1C /* PrivacyInfo.xcprivacy in Resources */,
+				CC1D00000000000000000B04 /* WidgetAssets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -891,6 +902,8 @@
 				E856973DA9F14A7D68262752 /* Color+Hex.swift in Sources */,
 				111D597F056E32F4CB793C00 /* MovieRouletteTuesdayWidgetBundle.swift in Sources */,
 				DEDE6FC13E9E2F735C8AD074 /* SpinOfTheDayWidget.swift in Sources */,
+				CC1D00000000000000000B02 /* SpinControlIntent.swift in Sources */,
+				CC1D00000000000000000B03 /* SpinControl.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1022,6 +1035,7 @@
 				D48AFAE50BF5C5C2542A93BD /* StarRatingView.swift in Sources */,
 				0A639418B6C9BB403C64A0F2 /* SuggestMovieSheet.swift in Sources */,
 				A90CF49AA2F52CA0E39F7528 /* WidgetBridge.swift in Sources */,
+				CC1D00000000000000000B01 /* SpinControlIntent.swift in Sources */,
 				CBF788697EB279CA0156255C /* StatsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

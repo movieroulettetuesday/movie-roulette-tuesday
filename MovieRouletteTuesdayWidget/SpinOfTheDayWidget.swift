@@ -107,7 +107,7 @@ struct SpinOfTheDayWidgetView: View {
     private var palette: WidgetPalette { WidgetPalette(colorScheme) }
 
     var body: some View {
-        content
+        SpinOfTheDayContent(entry: entry, family: family)
             // Tapping opens today's pick in the Movies tab (mrt://movie/<id>).
             .widgetURL(entry.pick.map { DeepLink.movie(id: $0.movie.id).url })
             .containerBackground(for: .widget) {
@@ -122,23 +122,34 @@ struct SpinOfTheDayWidgetView: View {
                 }
             }
     }
+}
 
-    @ViewBuilder
-    private var content: some View {
+/// The widget's layout for one family (1.3: Wheel A static art). Small: label-free wheel with
+/// "SPIN OF THE DAY" under it. Medium: labeled wheel, today's pick and the latest episode.
+/// Large: labeled wheel on top; pick, latest episode and last spin below.
+struct SpinOfTheDayContent: View {
+    @Environment(\.colorScheme) private var colorScheme
+    let entry: SpinOfTheDayEntry
+    let family: WidgetFamily
+
+    private var palette: WidgetPalette { WidgetPalette(colorScheme) }
+
+    var body: some View {
         switch family {
         case .accessoryRectangular:
             AccessoryView(entry: entry)
         case .systemLarge:
-            VStack(alignment: .leading, spacing: 12) {
-                PickView(pick: entry.pick, compact: false)
-                if let pick = entry.pick {
-                    Text(pick.movie.genre)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+            VStack(alignment: .leading, spacing: 10) {
+                WheelArt(labels: true)
+                    .frame(maxWidth: .infinity, maxHeight: 160)
+                HStack(alignment: .top, spacing: 12) {
+                    PickView(pick: entry.pick, titleFont: .title3.weight(.semibold), titleLines: 2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Divider()
+                    SecondaryView(entry: entry, titleLines: 2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                Divider()
-                SecondaryView(entry: entry)
+                .fixedSize(horizontal: false, vertical: true)
                 if entry.latestEpisode != nil, let spin = entry.lastSpin {
                     Divider()
                     LastSpinView(spin: spin)
@@ -147,26 +158,47 @@ struct SpinOfTheDayWidgetView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         case .systemMedium:
-            HStack(alignment: .top, spacing: 12) {
-                PickView(pick: entry.pick, compact: false)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Divider()
-                SecondaryView(entry: entry)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(alignment: .center, spacing: 12) {
+                WheelArt(labels: true)
+                VStack(alignment: .leading, spacing: 5) {
+                    PickView(pick: entry.pick, titleFont: .headline, titleLines: 1)
+                    Divider()
+                    SecondaryView(entry: entry, titleLines: 1)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         default:
-            VStack(alignment: .leading, spacing: 6) {
-                PickView(pick: entry.pick, compact: true)
-                Spacer(minLength: 0)
-                if let episode = entry.latestEpisode {
-                    Text("New episode · \(episode.seasonEpisodeLabel ?? episode.title)")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(palette.accent)
-                        .lineLimit(1)
+            VStack(spacing: 6) {
+                WheelArt(labels: false)
+                Text("SPIN OF THE DAY")
+                    .font(.caption2.weight(.heavy))
+                    .foregroundStyle(palette.accent)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                if entry.pick == nil {
+                    Text("Tap to spin.")
+                        .font(.caption)
+                        .foregroundStyle(.primary)
                 }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(entry.pick.map { "Spin of the Day: \($0.movie.title), \(String($0.movie.year))" }
+                ?? "Spin of the Day. Tap to spin.")
         }
+    }
+}
+
+/// Wheel A at rest (exported from the app's Wheel A view; light and dark in WidgetAssets).
+private struct WheelArt: View {
+    let labels: Bool
+
+    var body: some View {
+        Image(labels ? "WheelA" : "WheelANoLabels")
+            .resizable()
+            .interpolation(.high)
+            .scaledToFit()
+            .accessibilityHidden(true)
     }
 }
 
@@ -174,10 +206,11 @@ private struct PickView: View {
     @Environment(\.colorScheme) private var colorScheme
     private var palette: WidgetPalette { WidgetPalette(colorScheme) }
     let pick: SpinOfTheDay.Pick?
-    let compact: Bool
+    let titleFont: Font
+    let titleLines: Int
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 3) {
             Text("SPIN OF THE DAY")
                 .font(.caption2.weight(.heavy))
                 .foregroundStyle(palette.accent)
@@ -192,9 +225,9 @@ private struct PickView: View {
                         .lineLimit(1)
                 }
                 Text(pick.movie.title)
-                    .font(compact ? Font.headline : Font.title3.weight(.semibold))
+                    .font(titleFont)
                     .foregroundStyle(.primary)
-                    .lineLimit(compact ? 3 : 2)
+                    .lineLimit(titleLines)
                     .minimumScaleFactor(0.8)
                 Text(String(pick.movie.year))
                     .font(.caption)
@@ -212,9 +245,10 @@ private struct SecondaryView: View {
     @Environment(\.colorScheme) private var colorScheme
     private var palette: WidgetPalette { WidgetPalette(colorScheme) }
     let entry: SpinOfTheDayEntry
+    var titleLines = 3
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 3) {
             if let episode = entry.latestEpisode {
                 Text("LATEST EPISODE")
                     .font(.caption2.weight(.heavy))
@@ -227,7 +261,7 @@ private struct SecondaryView: View {
                 Text(episode.title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
-                    .lineLimit(3)
+                    .lineLimit(titleLines)
                 if let date = episode.pubDate {
                     Text(date, format: .dateTime.month(.abbreviated).day())
                         .font(.caption2)
@@ -240,7 +274,7 @@ private struct SecondaryView: View {
                 Text(spin.title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
-                    .lineLimit(3)
+                    .lineLimit(titleLines)
                 Text(spin.categoryName)
                     .font(.caption2)
                     .foregroundStyle(.secondary)
@@ -277,28 +311,42 @@ private struct LastSpinView: View {
     }
 }
 
+/// Lock Screen (accessoryRectangular): the label-free wheel, then "Spin of the Day", today's
+/// pick on up to two lines, and the new-episode line. The system tints it.
 private struct AccessoryView: View {
     let entry: SpinOfTheDayEntry
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 1) {
-            Text("Spin of the Day")
-                .font(.caption2.weight(.bold))
-                .widgetAccentable()
-            Text(entry.pick?.movie.title ?? "Movie Roulette")
-                .font(.headline)
-                .lineLimit(1)
-            if let episode = entry.latestEpisode {
-                Text("New episode · \(episode.seasonEpisodeLabel ?? episode.title)")
-                    .font(.caption2)
+        HStack(spacing: 6) {
+            WheelArt(labels: false)
+                .frame(width: 44, height: 44)
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Spin of the Day")
+                    .font(.caption2.weight(.bold))
+                    .widgetAccentable()
                     .lineLimit(1)
-            } else if let year = entry.pick?.movie.year {
-                Text(String(year))
-                    .font(.caption2)
+                Text(entry.pick?.movie.title ?? "Movie Roulette")
+                    .font(.headline)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
+                if let episode = entry.latestEpisode {
+                    Text("New episode · \(episode.seasonEpisodeLabel ?? episode.title)")
+                        .font(.caption2)
+                        .lineLimit(1)
+                } else if let year = entry.pick?.movie.year {
+                    Text(String(year))
+                        .font(.caption2)
+                }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
+}
+
+#Preview(as: .systemSmall) {
+    SpinOfTheDayWidget()
+} timeline: {
+    SpinOfTheDayEntry.sample
 }
 
 #Preview(as: .systemMedium) {
@@ -308,6 +356,12 @@ private struct AccessoryView: View {
 }
 
 #Preview(as: .systemLarge) {
+    SpinOfTheDayWidget()
+} timeline: {
+    SpinOfTheDayEntry.sample
+}
+
+#Preview(as: .accessoryRectangular) {
     SpinOfTheDayWidget()
 } timeline: {
     SpinOfTheDayEntry.sample
