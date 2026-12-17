@@ -24,6 +24,16 @@ struct SpinMovieRouletteIntent: AppIntent {
     }
 }
 
+/// The Control Center "Spin" control runs here, in the app: the same spin as
+/// `SpinMovieRouletteIntent` (one history row, then the wheel plays it), without the snippet.
+extension SpinControlIntent {
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        _ = try await IntentSpinService.spin()
+        return .result()
+    }
+}
+
 /// "Open in App" from the snippet: opens the movie's page.
 struct OpenSpunMovieIntent: AppIntent {
     static let title: LocalizedStringResource = "Open Movie in Movie Roulette"

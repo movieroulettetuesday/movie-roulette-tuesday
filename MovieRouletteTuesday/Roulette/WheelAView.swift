@@ -29,6 +29,8 @@ struct WheelAView: View {
     var isSpinning = false
     /// Static art: the ball seated in this pocket, no spin.
     var restingPocket: Int? = nil
+    /// False for the label-free static art (small widget, Lock Screen, Control Center).
+    var showsLabels = true
 
     @Environment(\.colorScheme) private var scheme
 
@@ -77,7 +79,9 @@ struct WheelAView: View {
             WheelABowl(theme: theme).equatable()
             ZStack {
                 WheelAHead(hexes: categories.map(\.displayHex), geometry: geometry, theme: theme).equatable()
-                labels(side: side, wheel: pose.wheel)
+                if showsLabels {
+                    labels(side: side, wheel: pose.wheel)
+                }
             }
             .rotationEffect(.degrees(pose.wheel))
             if pose.ballOpacity > 0 {
@@ -283,26 +287,30 @@ private struct WheelABall: View {
 
 // MARK: - Static art for widgets
 
-/// `wheel-static-A-{light,dark}-{512,1024}.png`: the same view at rest, the ball seated in the
-/// first pocket (Horror) under the pointer, transparent background. For WidgetKit and Glance (item 5).
+/// `wheel-static-A-{light,dark}-{512,1024}[-nolabels].png`: the same view at rest, the ball seated
+/// in the first pocket (Horror) under the pointer, transparent background. For WidgetKit, the
+/// Control Center control and Glance (item 5). The label-free art drops only the category labels.
 enum WheelAStaticArt {
     static let sizes = [512, 1024]
 
-    static func fileName(dark: Bool, pixels: Int) -> String {
-        "wheel-static-A-\(dark ? "dark" : "light")-\(pixels).png"
+    static func fileName(dark: Bool, pixels: Int, labels: Bool = true) -> String {
+        "wheel-static-A-\(dark ? "dark" : "light")-\(pixels)\(labels ? "" : "-nolabels").png"
     }
 
     /// The wheel at rest, ball seated in the Horror pocket under the pointer (also used by the share card).
-    @MainActor static func view(categories: [RouletteCategory]) -> WheelAView? {
+    /// `labels` false gives the label-free art (small widget, Lock Screen).
+    @MainActor static func view(categories: [RouletteCategory], labels: Bool = true) -> WheelAView? {
         let geometry = WheelGeometry(categories: categories)
         guard !geometry.segments.isEmpty else { return nil }
         let pocket = categories.firstIndex { $0.id == "cat-horror" } ?? 0
         return WheelAView(categories: categories, geometry: geometry,
-                          rotation: -geometry.segments[pocket].midAngle, restingPocket: pocket)
+                          rotation: -geometry.segments[pocket].midAngle, restingPocket: pocket,
+                          showsLabels: labels)
     }
 
-    @MainActor static func image(categories: [RouletteCategory], dark: Bool, pixels: Int) -> UIImage? {
-        guard let wheel = view(categories: categories) else { return nil }
+    @MainActor static func image(categories: [RouletteCategory], dark: Bool, pixels: Int,
+                                 labels: Bool = true) -> UIImage? {
+        guard let wheel = view(categories: categories, labels: labels) else { return nil }
         let view = wheel
             .frame(width: CGFloat(pixels), height: CGFloat(pixels))
             .environment(\.colorScheme, dark ? .dark : .light)
