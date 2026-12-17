@@ -160,13 +160,14 @@ public enum CatalogSearch {
         _ movies: [Movie],
         matching raw: String,
         catalog: MovieCatalog?,
-        episodesByGUID: [String: PodcastEpisode] = [:]
+        episodesByGUID: [String: PodcastEpisode] = [:],
+        enrichment: EnrichmentCatalog? = nil
     ) -> [MovieHit] {
         let query = Query(raw)
         guard !query.isEmpty else { return [] }
         let categoryNames = categoryLookup(catalog)
         let hits = movies.compactMap { movie -> MovieHit? in
-            rank(movie, query: query, categoryNames: categoryNames, episodesByGUID: episodesByGUID)
+            rank(movie, query: query, categoryNames: categoryNames, episodesByGUID: episodesByGUID, enrichment: enrichment)
                 .map { MovieHit(movie: movie, rank: $0) }
         }
         return hits.sorted { lhs, rhs in
@@ -182,7 +183,8 @@ public enum CatalogSearch {
         _ movie: Movie,
         query: Query,
         categoryNames: [String: [String]],
-        episodesByGUID: [String: PodcastEpisode]
+        episodesByGUID: [String: PodcastEpisode],
+        enrichment: EnrichmentCatalog? = nil
     ) -> Rank? {
         if query.hasEpisodeFilter {
             let linked = movie.episodeIds.compactMap { episodesByGUID[$0] }
@@ -196,7 +198,7 @@ public enum CatalogSearch {
             if query.text.isEmpty {
                 best = minRank(best, query.hasEpisodeFilter ? .episode : .year)
             } else {
-                best = minRank(best, textRank(movie, query: query, categoryNames: categoryNames, episodesByGUID: episodesByGUID))
+                best = minRank(best, textRank(movie, query: query, categoryNames: categoryNames, episodesByGUID: episodesByGUID, enrichment: enrichment))
             }
         }
         return best
@@ -206,12 +208,14 @@ public enum CatalogSearch {
         _ movie: Movie,
         query: Query,
         categoryNames: [String: [String]],
-        episodesByGUID: [String: PodcastEpisode]
+        episodesByGUID: [String: PodcastEpisode],
+        enrichment: EnrichmentCatalog? = nil
     ) -> Rank? {
         if let r = titleRank(movie.title, text: query.text) { return r }
         let episodeTitles = [movie.episodeTitle].compactMap { $0 } + movie.episodeIds.compactMap { episodesByGUID[$0]?.title }
         if episodeTitles.contains(where: { contains(fold($0), query) }) { return .episode }
-        let fields = [movie.genre] + movie.categories.flatMap { categoryNames[$0] ?? [] }
+        let visibleTags = enrichment?.visibleTags(forMovieID: movie.id) ?? []
+        let fields = [movie.genre] + movie.categories.flatMap { categoryNames[$0] ?? [] } + visibleTags
         if fields.contains(where: { contains(fold($0), query) }) { return .genreOrCategory }
         if let streaming = movie.streaming,
            (streaming.stream + streaming.free).contains(where: { contains(fold($0.name), query) }) {

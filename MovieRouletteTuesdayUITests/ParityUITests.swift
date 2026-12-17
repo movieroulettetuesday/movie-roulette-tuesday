@@ -143,4 +143,55 @@ final class ParityUITests: XCTestCase {
         let footer = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Your Letterboxd ratings, watched and watchlist fill in For You.")).firstMatch
         XCTAssertTrue(footer.exists, "Import footer")
     }
+    // MARK: Off-catalog If You Like This (1.3)
+
+    /// The strip shows, "Suggest it" opens Suggest a Movie with "Midsommar (2019)", and tapping the tile opens the card.
+    func testOffCatalogTilesShowStripSuggestAndCard() {
+        launch(["-MRTOpenMovie", favorite, "-MRTOffCatalogFixture"])
+        XCTAssertTrue(element("movie-page").waitForExistence(timeout: 15))
+        let tile = element("offcat-tile-530385")
+        for _ in 0..<8 where !tile.exists || !tile.isHittable { app.swipeUp() }
+        XCTAssertTrue(tile.waitForExistence(timeout: 5), "off-catalog tile in the row")
+        XCTAssertEqual(tile.label, "Midsommar, 2019, Not on the show yet")
+        if let dir = ProcessInfo.processInfo.environment["MRT_SHOT_DIR"], !dir.isEmpty {   // screenshot runs only
+            for _ in 0..<4 where app.buttons["offcat-suggest-530385"].frame.maxY > app.frame.height * 0.7 { app.swipeUp(velocity: .slow) }
+            try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent("offcat-row.png"))
+        }
+        XCTAssertTrue(app.staticTexts.matching(identifier: "Not on the show yet").firstMatch.exists, "the strip is drawn on the poster")
+        let suggest = app.buttons["offcat-suggest-530385"]
+        XCTAssertTrue(suggest.exists)
+        XCTAssertEqual(suggest.label, "Suggest Midsommar (2019)")
+
+        // Suggest it → the existing sheet, title pre-filled.
+        suggest.tap()
+        let title = app.textFields["suggest-title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5), "Suggest a Movie sheet")
+        XCTAssertEqual(title.value as? String, "Midsommar (2019)")
+        XCTAssertTrue(app.staticTexts["What should the hosts spin?"].exists)
+        app.buttons["Cancel"].tap()
+        XCTAssertTrue(tile.waitForExistence(timeout: 5))
+
+        // Tapping the tile → the small card, whose button opens the same pre-filled sheet.
+        tile.tap()
+        XCTAssertTrue(element("offcat-card").waitForExistence(timeout: 5), "the card opens")
+        XCTAssertTrue(app.staticTexts["The hosts haven’t covered this one on the show yet. Want to suggest it?"].exists)
+        XCTAssertTrue(element("offcat-card-chip").exists)
+        app.buttons["offcat-card-suggest"].tap()
+        XCTAssertTrue(app.textFields["suggest-title"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.textFields["suggest-title"].value as? String, "Midsommar (2019)")
+    }
+
+    /// Catalog tiles behave as before while off-catalog tiles share the row.
+    func testCatalogTilesStillOpenTheirPageInAMixedRow() {
+        launch(["-MRTOpenMovie", favorite, "-MRTOffCatalogFixture"])
+        XCTAssertTrue(element("movie-page").waitForExistence(timeout: 15))
+        let section = element("if-you-like-this")
+        for _ in 0..<8 where !section.exists || !section.isHittable { app.swipeUp() }
+        let tiles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'related-'"))
+        XCTAssertGreaterThanOrEqual(tiles.count, 1)
+        let first = tiles.firstMatch
+        let name = first.label.components(separatedBy: ",").first ?? ""
+        first.tap()
+        XCTAssertTrue(app.navigationBars[name].waitForExistence(timeout: 5), "catalog tile pushes \(name)")
+    }
 }

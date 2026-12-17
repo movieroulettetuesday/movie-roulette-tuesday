@@ -43,6 +43,7 @@ struct MoviesView: View {
     private var nlFilter: NLSearchFilter? { isSearching ? nlSearch.movies.filter : nil }
     @State private var showsSuggest = false
     @State private var categoryFilter: String? = nil  // category id
+    @State private var tagFilter: String? = nil       // enrichment tag slug
     @State private var sort: MovieSort = .title
     @State private var listFilter: MovieListFilter = .all
     @State private var onMyServices = false
@@ -82,6 +83,9 @@ struct MoviesView: View {
         if let categoryFilter {
             list = list.filter { $0.categories.contains(categoryFilter) }
         }
+        if let tagFilter {
+            list = AppEnrichment.shared.filterMovies(list, matchingTag: tagFilter)
+        }
         let services = myServices
         if onMyServices {
             list = StreamingCatalog.filter(list, services: services)
@@ -98,7 +102,7 @@ struct MoviesView: View {
             list = result.movies
             ranks = result.ranks
         } else if isSearching {
-            let hits = CatalogSearch.movies(list, matching: query, catalog: catalog, episodesByGUID: episodesByGUID)
+            let hits = CatalogSearch.movies(list, matching: query, catalog: catalog, episodesByGUID: episodesByGUID, enrichment: AppEnrichment.shared)
             ranks = Dictionary(hits.map { ($0.movie.id, $0.rank) }, uniquingKeysWith: { first, _ in first })
             list = hits.map(\.movie)
         }
@@ -206,6 +210,18 @@ struct MoviesView: View {
         // Picking a movie in the sidebar replaces the For You page.
         .onChange(of: selectedMovieID) { _, id in if id != nil { showsForYouPage = false } }
         .onChange(of: pendingMovieID.wrappedValue) { _, _ in consumePendingLink() }
+        .onChange(of: AppRouter.shared.pendingWatchlist, initial: true) { _, open in
+            guard open else { return }
+            AppRouter.shared.pendingWatchlist = false
+            path = []
+            selectedMovieID = nil
+            listFilter = .watchlist
+        }
+        .onChange(of: AppRouter.shared.pendingTagFilter, initial: true) { _, tag in
+            guard tag != nil else { return }
+            consumePendingTagFilter()
+        }
+        .onAppear { consumePendingTagFilter() }
         .onChange(of: catalog?.movies.count) { _, _ in consumePendingLink() }
         .onAppear { consumePendingLink() }
         // A question handed off from Episodes: open the list at its root.
@@ -298,6 +314,26 @@ struct MoviesView: View {
         }
     }
 
+    /// Applies a tag chip tapped from a Movie or Episode page: activates the
+    /// single tag filter, pops to the Movies root list, and clears competing
+    /// search/filter state so the tag's full movie set is visible.
+    private func consumePendingTagFilter() {
+        guard let tag = AppRouter.shared.pendingTagFilter else { return }
+        AppRouter.shared.pendingTagFilter = nil
+        tagFilter = tag
+        listFilter = .all
+        categoryFilter = nil
+        onMyServices = false
+        nlSearch.movies.query = ""
+        nlSearch.movies.filter = nil
+        nlSearch.movies.parsedQuery = nil
+        nlSearch.movies.searchPresented = false
+        selectedMovieID = nil
+        detailStack = DetailStack()
+        showsForYouPage = false
+        path = []
+    }
+
     /// Opens the deep-linked movie in whichever layout is showing. Waits for
     /// the catalog; unknown ids are dropped quietly.
     private func consumePendingLink() {
@@ -320,9 +356,9 @@ struct MoviesView: View {
         ScrollViewReader { proxy in
             Group {
                 if isRegular {
-                    List(selection: $selectedMovieID) { nlChips; streamingChips; forYouSection; suggestSection; listSection(rows) }
+                    List(selection: $selectedMovieID) { nlChips; tagFilterSection; streamingChips; forYouSection; suggestSection; listSection(rows) }
                 } else {
-                    List { nlChips; streamingChips; forYouSection; suggestSection; listSection(rows) }
+                    List { nlChips; tagFilterSection; streamingChips; forYouSection; suggestSection; listSection(rows) }
                 }
             }
             .overlay { emptyOverlay(isEmpty: catalog != nil && rows.isEmpty) }
@@ -342,6 +378,38 @@ struct MoviesView: View {
         if nlFilter != nil {
             NLSearchChipsSection(chips: nlSearch.chips(.movies, catalog: catalog)) { field in
                 nlSearch.removeChip(field, from: .movies, catalog: catalog)
+            }
+        }
+    }
+
+    /// Removable active enrichment tag filter pill (tapped from a Movie or Episode page).
+    @ViewBuilder
+    private var tagFilterSection: some View {
+        if let tag = tagFilter {
+            let label = EnrichmentCatalog.displayLabel(forTag: tag)
+            Section {
+                HStack(spacing: 8) {
+                    Button {
+                        tagFilter = nil
+                    } label: {
+                        HStack(spacing: 6) {
+                            Text(label)
+                            Image(systemName: "xmark.circle.fill")
+                                .imageScale(.small)
+                                .accessibilityHidden(true)
+                        }
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(Color.white)
+                        .padding(.horizontal, 14).padding(.vertical, 7)
+                        .background(Brand.tealDark, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Tag: \(label)")
+                    .accessibilityHint("Removes this tag filter")
+                    .accessibilityIdentifier("active-tag-filter-chip")
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
             }
         }
     }
@@ -398,7 +466,7 @@ struct MoviesView: View {
     /// 1.2 For you shelf: only on the plain list (no search, filter or question).
     @ViewBuilder
     private var forYouSection: some View {
-        if let catalog, !isSearching, nlFilter == nil, categoryFilter == nil, listFilter == .all, !onMyServices {
+        if let catalog, !isSearching, nlFilter == nil, categoryFilter == nil, tagFilter == nil, listFilter == .all, !onMyServices {
             if TasteStore.onboardingAllowed && TasteInputs.showsOnboardingCard(taste.local) {
                 personalizeCard
             }
@@ -488,7 +556,7 @@ struct MoviesView: View {
     /// filtering so results stay on top.
     @ViewBuilder
     private var suggestSection: some View {
-        if !isSearching && categoryFilter == nil && listFilter == .all && !onMyServices {
+        if !isSearching && categoryFilter == nil && tagFilter == nil && listFilter == .all && !onMyServices {
             Section {
                 SuggestMovieRow { showsSuggest = true }
             }
@@ -522,9 +590,12 @@ struct MoviesView: View {
             }
         } footer: {
                 let total = catalog?.movies.count ?? 0
-                Text(listFilter == .all
-                     ? "\(rows.count) of \(total) movies"
-                     : "\(rows.count) of \(total) movies · \(listFilter.label)")
+                let parts = [
+                    "\(rows.count) of \(total) movies",
+                    tagFilter.map { EnrichmentCatalog.displayLabel(forTag: $0) },
+                    listFilter == .all ? nil : listFilter.label,
+                ].compactMap { $0 }
+                Text(parts.joined(separator: " · "))
                 .accessibilityIdentifier("movies-count")
         }
     }
@@ -534,6 +605,15 @@ struct MoviesView: View {
             if isEmpty, isSearching {
                 ContentUnavailableView.search(text: query)
                     .accessibilityIdentifier("movies-search-empty")
+            } else if isEmpty, let tag = tagFilter {
+                ContentUnavailableView {
+                    Label("No Matches", systemImage: "tag")
+                } description: {
+                    Text("No movies match “\(EnrichmentCatalog.displayLabel(forTag: tag))” with the current filters.")
+                } actions: {
+                    Button("Clear Tag Filter") { tagFilter = nil }
+                        .dsSecondaryButton()
+                }
             } else if isEmpty, listFilter == .all {
                 ContentUnavailableView(
                     "No Matches",

@@ -63,7 +63,8 @@
         "piranha-ii-the-spawning-1982",
         "prince-of-darkness-1987",
         "the-devils-rain-1975",
-        "the-day-of-the-beast-1995"
+        "the-day-of-the-beast-1995",
+        "the-gate-1987"
       ]
     },
     {
@@ -109,7 +110,8 @@
         "piranha-ii-the-spawning-1982",
         "prince-of-darkness-1987",
         "the-devils-rain-1975",
-        "the-day-of-the-beast-1995"
+        "the-day-of-the-beast-1995",
+        "the-gate-1987"
       ]
     },
     {
@@ -271,7 +273,8 @@
         "defending-your-life-1991",
         "brewsters-millions-1980",
         "fright-night-1985",
-        "arsenic-and-old-lace-1944"
+        "arsenic-and-old-lace-1944",
+        "home-alone-1990"
       ]
     },
     {
@@ -508,7 +511,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/vx1u0uwxdlhV2MUzj4VlcMB0N6m.jpg"
+      "posterPath": "/vx1u0uwxdlhV2MUzj4VlcMB0N6m.jpg",
+      "related": [
+        {
+          "movieId": "o-brother-where-art-thou-2000"
+        }
+      ]
     },
     {
       "id": "deadly-games-1989",
@@ -685,7 +693,12 @@
           }
         ]
       },
-      "posterPath": "/A4SXZxQempzTUReRlQiFaYc6KaC.jpg"
+      "posterPath": "/A4SXZxQempzTUReRlQiFaYc6KaC.jpg",
+      "related": [
+        {
+          "movieId": "the-pursuit-of-happyness-2006"
+        }
+      ]
     },
     {
       "id": "rolling-thunder-1977",
@@ -733,7 +746,12 @@
           }
         ]
       },
-      "posterPath": "/9iZjVn6Q5FJa92SQLcFMrskpES9.jpg"
+      "posterPath": "/9iZjVn6Q5FJa92SQLcFMrskpES9.jpg",
+      "related": [
+        {
+          "movieId": "taxi-driver-1976"
+        }
+      ]
     },
     {
       "id": "the-banshees-of-inisherin-2022",
@@ -753,7 +771,7 @@
       "tmdbId": 674324,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/674324-the-banshees-of-inisherin/watch?locale=US",
         "stream": [
           {
@@ -841,7 +859,12 @@
           }
         ]
       },
-      "posterPath": "/4yFG6cSPaCaPhyJ1vtGOtMD1lgh.jpg"
+      "posterPath": "/4yFG6cSPaCaPhyJ1vtGOtMD1lgh.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "marathon-man-1976",
@@ -961,7 +984,12 @@
           }
         ]
       },
-      "posterPath": "/uPNgubSiri2yvBQRPtP77ViYjN.jpg"
+      "posterPath": "/uPNgubSiri2yvBQRPtP77ViYjN.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "three-oclock-high-1987",
@@ -1130,7 +1158,7 @@
       "tmdbId": 10242,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/10242-what-ever-happened-to-baby-jane/watch?locale=US",
         "stream": [],
         "free": [
@@ -1139,12 +1167,6 @@
             "name": "Kanopy",
             "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
             "priority": 41
-          },
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
           },
           {
             "id": 73,
@@ -1249,7 +1271,7 @@
       "tmdbId": 36299,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/36299-the-grave/watch?locale=US",
         "stream": [
           {
@@ -1374,7 +1396,15 @@
           }
         ]
       },
-      "posterPath": "/zXX7uWgtrEujgDs6PAhDw7BRrzC.jpg"
+      "posterPath": "/zXX7uWgtrEujgDs6PAhDw7BRrzC.jpg",
+      "related": [
+        {
+          "movieId": "first-blood-1982"
+        },
+        {
+          "movieId": "out-of-sight-1998"
+        }
+      ]
     },
     {
       "id": "saturday-night-fever-1977",
@@ -1394,7 +1424,7 @@
       "tmdbId": 11009,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/11009-saturday-night-fever/watch?locale=US",
         "stream": [],
         "free": [
@@ -1415,6 +1445,12 @@
             "name": "YouTube Free",
             "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
             "priority": 101
+          },
+          {
+            "id": 73,
+            "name": "Tubi TV",
+            "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
+            "priority": 348
           }
         ],
         "rent": [
@@ -1566,7 +1602,12 @@
           }
         ]
       },
-      "posterPath": "/yi5KcJqFxy0D6yP8nCfcF8gJGg5.jpg"
+      "posterPath": "/yi5KcJqFxy0D6yP8nCfcF8gJGg5.jpg",
+      "related": [
+        {
+          "movieId": "the-pursuit-of-happyness-2006"
+        }
+      ]
     },
     {
       "id": "nocturnal-animals-2016",
@@ -1661,7 +1702,12 @@
           }
         ]
       },
-      "posterPath": "/mdLDgQBD0va09npSQX5Zgo2evXM.jpg"
+      "posterPath": "/mdLDgQBD0va09npSQX5Zgo2evXM.jpg",
+      "related": [
+        {
+          "movieId": "oldboy-2003"
+        }
+      ]
     },
     {
       "id": "the-whale-2022",
@@ -1852,7 +1898,12 @@
           }
         ]
       },
-      "posterPath": "/u0TXhsAgkzLaLv9n8QnxWmZQAwT.jpg"
+      "posterPath": "/u0TXhsAgkzLaLv9n8QnxWmZQAwT.jpg",
+      "related": [
+        {
+          "movieId": "high-fidelity-2000"
+        }
+      ]
     },
     {
       "id": "the-tough-ones-1976",
@@ -1943,7 +1994,12 @@
           }
         ]
       },
-      "posterPath": "/e3tyRaeZsX66e6LO5EanViBFJF.jpg"
+      "posterPath": "/e3tyRaeZsX66e6LO5EanViBFJF.jpg",
+      "related": [
+        {
+          "movieId": "dog-day-afternoon-1975"
+        }
+      ]
     },
     {
       "id": "the-card-counter-2021",
@@ -2052,7 +2108,12 @@
           }
         ]
       },
-      "posterPath": "/y5DNLVg0gPiGSkuK4yFc4fjQ42Q.jpg"
+      "posterPath": "/y5DNLVg0gPiGSkuK4yFc4fjQ42Q.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "my-man-godfrey-1936",
@@ -2072,7 +2133,7 @@
       "tmdbId": 13562,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/13562-my-man-godfrey/watch?locale=US",
         "stream": [
           {
@@ -2080,6 +2141,12 @@
             "name": "Amazon Prime Video",
             "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
             "priority": 7
+          },
+          {
+            "id": 2785,
+            "name": "JustWatch TV Plus",
+            "logo": "/bSAgNVOaVZcmdts8TZSp0nYxsD3.png",
+            "priority": 17
           },
           {
             "id": 278,
@@ -2190,12 +2257,6 @@
             "name": "Pluto TV",
             "logo": "/fN4czqaMQNLeF6sSSIjGbAWzvwK.png",
             "priority": 78
-          },
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
           },
           {
             "id": 538,
@@ -2342,7 +2403,7 @@
       "tmdbId": 15142,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/15142-dream-a-little-dream/watch?locale=US",
         "stream": [
           {
@@ -2350,6 +2411,12 @@
             "name": "MovieSphere+ Amazon Channel",
             "logo": "/9GQLqBo5obK0r3nhZl24BadRKPq.png",
             "priority": 293
+          },
+          {
+            "id": 2754,
+            "name": "Howdy Amazon Channel",
+            "logo": "/dI7GHS1st3jWH8eW21x5YnJdUFN.png",
+            "priority": 371
           }
         ],
         "free": [
@@ -2449,7 +2516,12 @@
           }
         ]
       },
-      "posterPath": "/h73heOhdqIV45m3t4vwV92pZXDP.jpg"
+      "posterPath": "/h73heOhdqIV45m3t4vwV92pZXDP.jpg",
+      "related": [
+        {
+          "movieId": "the-princess-bride-1987"
+        }
+      ]
     },
     {
       "id": "purple-rain-1984",
@@ -2469,10 +2541,17 @@
       "tmdbId": 13763,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/13763-purple-rain/watch?locale=US",
         "stream": [],
-        "free": [],
+        "free": [
+          {
+            "id": 2383,
+            "name": "Philo",
+            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
+            "priority": 23
+          }
+        ],
         "rent": [
           {
             "id": 10,
@@ -2538,7 +2617,12 @@
           }
         ]
       },
-      "posterPath": "/vkQmzaSuDj8QyXmwNhCceCAmwUe.jpg"
+      "posterPath": "/vkQmzaSuDj8QyXmwNhCceCAmwUe.jpg",
+      "related": [
+        {
+          "movieId": "master-and-commander-the-far-side-of-the-world-2003"
+        }
+      ]
     },
     {
       "id": "death-of-a-salesman-1985",
@@ -2591,7 +2675,12 @@
           }
         ]
       },
-      "posterPath": "/tIRmjfaLmVHjGFaIcNGD3hggvbO.jpg"
+      "posterPath": "/tIRmjfaLmVHjGFaIcNGD3hggvbO.jpg",
+      "related": [
+        {
+          "movieId": "gladiator-2000"
+        }
+      ]
     },
     {
       "id": "tarantulas-the-deadly-cargo-1977",
@@ -2638,15 +2727,9 @@
       "tmdbId": 7345,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/7345-there-will-be-blood/watch?locale=US",
         "stream": [
-          {
-            "id": 9,
-            "name": "Amazon Prime Video",
-            "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
-            "priority": 7
-          },
           {
             "id": 257,
             "name": "fuboTV",
@@ -2682,12 +2765,6 @@
             "name": "Paramount+ Roku Premium Channel",
             "logo": "/tnZCMxbcKdxuVmjxefyXCaip7q3.png",
             "priority": 68
-          },
-          {
-            "id": 2100,
-            "name": "Amazon Prime Video with Ads",
-            "logo": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
-            "priority": 204
           }
         ],
         "free": [
@@ -2801,15 +2878,9 @@
       "tmdbId": 8469,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/8469-animal-house/watch?locale=US",
         "stream": [
-          {
-            "id": 526,
-            "name": "AMC+",
-            "logo": "/wsCUflcmL4dCkzBUaGP8cj1cTkh.png",
-            "priority": 37
-          },
           {
             "id": 2528,
             "name": "YouTube TV",
@@ -2883,7 +2954,12 @@
           }
         ]
       },
-      "posterPath": "/fWooBbipMRIKeSRhEzmeaDV0T8H.jpg"
+      "posterPath": "/fWooBbipMRIKeSRhEzmeaDV0T8H.jpg",
+      "related": [
+        {
+          "movieId": "tiptoes-2003"
+        }
+      ]
     },
     {
       "id": "dungeons-and-dragons-honor-among-thieves-2023",
@@ -3047,7 +3123,7 @@
       "tmdbId": 6977,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/6977-no-country-for-old-men/watch?locale=US",
         "stream": [
           {
@@ -3076,18 +3152,6 @@
           }
         ],
         "free": [
-          {
-            "id": 191,
-            "name": "Kanopy",
-            "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
-            "priority": 41
-          },
-          {
-            "id": 212,
-            "name": "Hoopla",
-            "logo": "/gtjNBzAoGgUtYzt0UKXmwG34WWL.png",
-            "priority": 42
-          },
           {
             "id": 235,
             "name": "YouTube Free",
@@ -3172,7 +3236,15 @@
           }
         ]
       },
-      "posterPath": "/6d5XOczc226jECq0LIX0siKtgHR.jpg"
+      "posterPath": "/6d5XOczc226jECq0LIX0siKtgHR.jpg",
+      "related": [
+        {
+          "movieId": "crash-1996"
+        },
+        {
+          "movieId": "diabolique-1955"
+        }
+      ]
     },
     {
       "id": "hereditary-2018",
@@ -3192,125 +3264,16 @@
       "tmdbId": 493922,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/493922-hereditary/watch?locale=US",
         "stream": [
-          {
-            "id": 9,
-            "name": "Amazon Prime Video",
-            "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
-            "priority": 7
-          },
           {
             "id": 15,
             "name": "Hulu",
             "logo": "/44uAnmSqvA4yBOdbPWN8YgQHjWm.png",
             "priority": 10
-          },
-          {
-            "id": 2100,
-            "name": "Amazon Prime Video with Ads",
-            "logo": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
-            "priority": 204
           }
         ],
-        "free": [
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
-          }
-        ],
-        "rent": [
-          {
-            "id": 10,
-            "name": "Amazon Video",
-            "logo": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
-            "priority": 12
-          },
-          {
-            "id": 2,
-            "name": "Apple TV Store",
-            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
-            "priority": 13
-          },
-          {
-            "id": 3,
-            "name": "Google Play Movies",
-            "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
-            "priority": 26
-          },
-          {
-            "id": 192,
-            "name": "YouTube",
-            "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
-            "priority": 27
-          },
-          {
-            "id": 7,
-            "name": "Fandango At Home",
-            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
-            "priority": 43
-          }
-        ],
-        "buy": [
-          {
-            "id": 10,
-            "name": "Amazon Video",
-            "logo": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
-            "priority": 12
-          },
-          {
-            "id": 2,
-            "name": "Apple TV Store",
-            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
-            "priority": 13
-          },
-          {
-            "id": 3,
-            "name": "Google Play Movies",
-            "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
-            "priority": 26
-          },
-          {
-            "id": 192,
-            "name": "YouTube",
-            "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
-            "priority": 27
-          },
-          {
-            "id": 7,
-            "name": "Fandango At Home",
-            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
-            "priority": 43
-          }
-        ]
-      },
-      "posterPath": "/4GFPuL14eXi66V96xBWY73Y9PfR.jpg"
-    },
-    {
-      "id": "forgetting-sarah-marshall-2008",
-      "title": "Forgetting Sarah Marshall",
-      "year": 2008,
-      "genre": "Comedy",
-      "categories": [
-        "cat-love",
-        "cat-dark-comedy"
-      ],
-      "episodeIds": [
-        "Buzzsprout-13240932"
-      ],
-      "episodeTitle": "Forgetting Sarah Marshall",
-      "posterURL": null,
-      "isInfamous": false,
-      "hostRating": null,
-      "tmdbId": 9870,
-      "streaming": {
-        "region": "US",
-        "updated": "2026-11-30",
-        "link": "https://www.themoviedb.org/movie/9870-forgetting-sarah-marshall/watch?locale=US",
-        "stream": [],
         "free": [],
         "rent": [
           {
@@ -3377,7 +3340,132 @@
           }
         ]
       },
-      "posterPath": "/d4elOzyhNWVlxpG7BwigrumkFTe.jpg"
+      "posterPath": "/4GFPuL14eXi66V96xBWY73Y9PfR.jpg",
+      "related": [
+        {
+          "movieId": "dont-look-now-1973"
+        }
+      ]
+    },
+    {
+      "id": "forgetting-sarah-marshall-2008",
+      "title": "Forgetting Sarah Marshall",
+      "year": 2008,
+      "genre": "Comedy",
+      "categories": [
+        "cat-love",
+        "cat-dark-comedy"
+      ],
+      "episodeIds": [
+        "Buzzsprout-13240932"
+      ],
+      "episodeTitle": "Forgetting Sarah Marshall",
+      "posterURL": null,
+      "isInfamous": false,
+      "hostRating": null,
+      "tmdbId": 9870,
+      "streaming": {
+        "region": "US",
+        "updated": "2026-12-13",
+        "link": "https://www.themoviedb.org/movie/9870-forgetting-sarah-marshall/watch?locale=US",
+        "stream": [
+          {
+            "id": 2383,
+            "name": "Philo",
+            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
+            "priority": 23
+          },
+          {
+            "id": 1794,
+            "name": "Starz Amazon Channel",
+            "logo": "/adymMNlhhLlJl5xccRCrsh3OehD.png",
+            "priority": 94
+          },
+          {
+            "id": 43,
+            "name": "Starz",
+            "logo": "/h25xjouKmiSmFiiqw0aDXbxGZo7.png",
+            "priority": 168
+          },
+          {
+            "id": 634,
+            "name": "Starz Roku Premium Channel",
+            "logo": "/tKembbxL7cYdDvFK70xBecbN0G8.png",
+            "priority": 352
+          }
+        ],
+        "free": [],
+        "rent": [
+          {
+            "id": 10,
+            "name": "Amazon Video",
+            "logo": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+            "priority": 12
+          },
+          {
+            "id": 2,
+            "name": "Apple TV Store",
+            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+            "priority": 13
+          },
+          {
+            "id": 3,
+            "name": "Google Play Movies",
+            "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+            "priority": 26
+          },
+          {
+            "id": 192,
+            "name": "YouTube",
+            "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+            "priority": 27
+          },
+          {
+            "id": 7,
+            "name": "Fandango At Home",
+            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+            "priority": 43
+          }
+        ],
+        "buy": [
+          {
+            "id": 10,
+            "name": "Amazon Video",
+            "logo": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+            "priority": 12
+          },
+          {
+            "id": 2,
+            "name": "Apple TV Store",
+            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+            "priority": 13
+          },
+          {
+            "id": 3,
+            "name": "Google Play Movies",
+            "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+            "priority": 26
+          },
+          {
+            "id": 192,
+            "name": "YouTube",
+            "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+            "priority": 27
+          },
+          {
+            "id": 7,
+            "name": "Fandango At Home",
+            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+            "priority": 43
+          }
+        ]
+      },
+      "posterPath": "/d4elOzyhNWVlxpG7BwigrumkFTe.jpg",
+      "related": [
+        {
+          "movieId": "high-fidelity-2000"
+        }
+      ]
     },
     {
       "id": "sisu-2022",
@@ -3398,7 +3486,7 @@
       "tmdbId": 840326,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/840326-sisu/watch?locale=US",
         "stream": [
           {
@@ -3414,6 +3502,12 @@
             "name": "Fawesome",
             "logo": "/dNF4vWhF3TduWvOyfVxEyTqSNRl.png",
             "priority": 148
+          },
+          {
+            "id": 73,
+            "name": "Tubi TV",
+            "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
+            "priority": 348
           }
         ],
         "rent": [
@@ -3507,7 +3601,7 @@
       "tmdbId": 371645,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/371645-hunt-for-the-wilderpeople/watch?locale=US",
         "stream": [
           {
@@ -3553,6 +3647,12 @@
             "name": "The Roku Channel",
             "logo": "/b7uhrYJtAe7b1ieJGg705vTbwrX.png",
             "priority": 35
+          },
+          {
+            "id": 235,
+            "name": "YouTube Free",
+            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
+            "priority": 101
           },
           {
             "id": 538,
@@ -3644,7 +3744,12 @@
           }
         ]
       },
-      "posterPath": "/hkmz9rxgcweizXNElozGeKwmAJE.jpg"
+      "posterPath": "/hkmz9rxgcweizXNElozGeKwmAJE.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "impulse-1990",
@@ -3773,7 +3878,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/kesxNdLZlmGoTRspDHU1WgdEuGw.jpg"
+      "posterPath": "/kesxNdLZlmGoTRspDHU1WgdEuGw.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "the-fast-and-the-furious-2001",
@@ -3793,20 +3903,38 @@
       "tmdbId": 9799,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/9799-the-fast-and-the-furious/watch?locale=US",
         "stream": [
           {
-            "id": 386,
-            "name": "Peacock Premium",
-            "logo": "/a1UIdq5BrkcAxnxcUhFsNbXnxeu.png",
-            "priority": 22
+            "id": 2383,
+            "name": "Philo",
+            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
+            "priority": 23
           },
           {
-            "id": 387,
-            "name": "Peacock Premium Plus",
-            "logo": "/yrEwyMzEKdqAoGhaWUARtIxByol.png",
-            "priority": 216
+            "id": 1794,
+            "name": "Starz Amazon Channel",
+            "logo": "/adymMNlhhLlJl5xccRCrsh3OehD.png",
+            "priority": 94
+          },
+          {
+            "id": 43,
+            "name": "Starz",
+            "logo": "/h25xjouKmiSmFiiqw0aDXbxGZo7.png",
+            "priority": 168
+          },
+          {
+            "id": 1855,
+            "name": "Starz Apple TV channel",
+            "logo": "/lgxDo2a3iGr617vm1rf0k5Hc8jz.png",
+            "priority": 205
+          },
+          {
+            "id": 634,
+            "name": "Starz Roku Premium Channel",
+            "logo": "/tKembbxL7cYdDvFK70xBecbN0G8.png",
+            "priority": 352
           }
         ],
         "free": [],
@@ -4008,7 +4136,7 @@
       "tmdbId": 593643,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/593643-the-menu/watch?locale=US",
         "stream": [
           {
@@ -4128,7 +4256,7 @@
       "tmdbId": 205596,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/205596-the-imitation-game/watch?locale=US",
         "stream": [
           {
@@ -4146,10 +4274,10 @@
         ],
         "free": [
           {
-            "id": 191,
-            "name": "Kanopy",
-            "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
-            "priority": 41
+            "id": 212,
+            "name": "Hoopla",
+            "logo": "/gtjNBzAoGgUtYzt0UKXmwG34WWL.png",
+            "priority": 42
           },
           {
             "id": 73,
@@ -4345,7 +4473,12 @@
           }
         ]
       },
-      "posterPath": "/p9ZUzCyy9wRTDuuQexkQ78R2BgF.jpg"
+      "posterPath": "/p9ZUzCyy9wRTDuuQexkQ78R2BgF.jpg",
+      "related": [
+        {
+          "movieId": "the-vanishing-1988"
+        }
+      ]
     },
     {
       "id": "possession-1981",
@@ -4366,7 +4499,7 @@
       "tmdbId": 21484,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/21484-possession/watch?locale=US",
         "stream": [
           {
@@ -4404,12 +4537,6 @@
             "name": "Shudder Apple TV channel",
             "logo": "/56UClPygDruoT7kvuPeIMJC59Zx.png",
             "priority": 188
-          },
-          {
-            "id": 2135,
-            "name": "Kino Film Collection",
-            "logo": "/vzHdqyLVfEXK6dNIbsVYH28mn9k.png",
-            "priority": 212
           }
         ],
         "free": [
@@ -4418,12 +4545,6 @@
             "name": "Kanopy",
             "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
             "priority": 41
-          },
-          {
-            "id": 212,
-            "name": "Hoopla",
-            "logo": "/gtjNBzAoGgUtYzt0UKXmwG34WWL.png",
-            "priority": 42
           }
         ],
         "rent": [
@@ -4434,12 +4555,6 @@
             "priority": 12
           },
           {
-            "id": 2,
-            "name": "Apple TV Store",
-            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
-            "priority": 13
-          },
-          {
             "id": 3,
             "name": "Google Play Movies",
             "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
@@ -4450,12 +4565,6 @@
             "name": "YouTube",
             "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
             "priority": 27
-          },
-          {
-            "id": 7,
-            "name": "Fandango At Home",
-            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
-            "priority": 43
           }
         ],
         "buy": [
@@ -4466,12 +4575,6 @@
             "priority": 12
           },
           {
-            "id": 2,
-            "name": "Apple TV Store",
-            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
-            "priority": 13
-          },
-          {
             "id": 3,
             "name": "Google Play Movies",
             "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
@@ -4482,16 +4585,15 @@
             "name": "YouTube",
             "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
             "priority": 27
-          },
-          {
-            "id": 7,
-            "name": "Fandango At Home",
-            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
-            "priority": 43
           }
         ]
       },
-      "posterPath": "/A9bnRn05riOKWftvQlLKa2gl51n.jpg"
+      "posterPath": "/A9bnRn05riOKWftvQlLKa2gl51n.jpg",
+      "related": [
+        {
+          "movieId": "scream-1996"
+        }
+      ]
     },
     {
       "id": "martin-1977",
@@ -4635,7 +4737,12 @@
           }
         ]
       },
-      "posterPath": "/kdPMUMJzyYAc4roD52qavX0nLIC.jpg"
+      "posterPath": "/kdPMUMJzyYAc4roD52qavX0nLIC.jpg",
+      "related": [
+        {
+          "movieId": "hereditary-2018"
+        }
+      ]
     },
     {
       "id": "judge-dredd-1995",
@@ -4656,28 +4763,9 @@
       "tmdbId": 9482,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/9482-judge-dredd/watch?locale=US",
-        "stream": [
-          {
-            "id": 9,
-            "name": "Amazon Prime Video",
-            "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
-            "priority": 7
-          },
-          {
-            "id": 2383,
-            "name": "Philo",
-            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
-            "priority": 23
-          },
-          {
-            "id": 2100,
-            "name": "Amazon Prime Video with Ads",
-            "logo": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
-            "priority": 204
-          }
-        ],
+        "stream": [],
         "free": [],
         "rent": [
           {
@@ -4872,7 +4960,7 @@
       "tmdbId": 482,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/482-shaft/watch?locale=US",
         "stream": [
           {
@@ -4888,6 +4976,12 @@
             "name": "Kanopy",
             "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
             "priority": 41
+          },
+          {
+            "id": 2383,
+            "name": "Philo",
+            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
+            "priority": 23
           }
         ],
         "rent": [
@@ -4961,7 +5055,15 @@
           }
         ]
       },
-      "posterPath": "/7PSuOC3HI6Alf9NIlXppaxyfqqB.jpg"
+      "posterPath": "/7PSuOC3HI6Alf9NIlXppaxyfqqB.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        },
+        {
+          "movieId": "dog-day-afternoon-1975"
+        }
+      ]
     },
     {
       "id": "out-of-sight-1998",
@@ -5050,7 +5152,12 @@
           }
         ]
       },
-      "posterPath": "/v49q7AMR3pB4M762woWB1NYMCLF.jpg"
+      "posterPath": "/v49q7AMR3pB4M762woWB1NYMCLF.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "no-one-will-save-you-2023",
@@ -5070,7 +5177,7 @@
       "tmdbId": 820609,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/820609-no-one-will-save-you/watch?locale=US",
         "stream": [
           {
@@ -5109,7 +5216,7 @@
       "tmdbId": 899112,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/899112-violent-night/watch?locale=US",
         "stream": [
           {
@@ -5117,6 +5224,12 @@
             "name": "Netflix",
             "logo": "/rK1KljqmbvO9HQa1PBFLILWah72.png",
             "priority": 3
+          },
+          {
+            "id": 257,
+            "name": "fuboTV",
+            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
+            "priority": 14
           },
           {
             "id": 1796,
@@ -5156,6 +5269,12 @@
             "name": "Fandango At Home",
             "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
             "priority": 43
+          },
+          {
+            "id": 331,
+            "name": "FlixFling",
+            "logo": "/hkw2s2Su8EyifB9EbbQP64Fj1xA.png",
+            "priority": 100
           }
         ],
         "buy": [
@@ -5216,7 +5335,7 @@
       "tmdbId": 27230,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/27230-christmas-evil/watch?locale=US",
         "stream": [
           {
@@ -5236,12 +5355,6 @@
             "name": "AMC+ Amazon Channel",
             "logo": "/tg5ufQ1GkYDCMxSSxemfeKWcvRe.png",
             "priority": 34
-          },
-          {
-            "id": 526,
-            "name": "AMC+",
-            "logo": "/wsCUflcmL4dCkzBUaGP8cj1cTkh.png",
-            "priority": 37
           },
           {
             "id": 99,
@@ -5334,6 +5447,12 @@
             "name": "Cineverse",
             "logo": "/rqCIpmrCBpnL6oliak6E1mrq5DD.png",
             "priority": 165
+          },
+          {
+            "id": 1963,
+            "name": "Xumo Play",
+            "logo": "/n6E9OeoQicCDd43PnLsMpVIVYFK.png",
+            "priority": 170
           },
           {
             "id": 2533,
@@ -5580,7 +5699,12 @@
           }
         ]
       },
-      "posterPath": "/9VWwYsuXhRImUtrJGvN6bYJB2He.jpg"
+      "posterPath": "/9VWwYsuXhRImUtrJGvN6bYJB2He.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "threads-1984",
@@ -5601,7 +5725,7 @@
       "tmdbId": 17835,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/17835-threads/watch?locale=US",
         "stream": [
           {
@@ -5615,12 +5739,6 @@
             "name": "AMC+ Amazon Channel",
             "logo": "/tg5ufQ1GkYDCMxSSxemfeKWcvRe.png",
             "priority": 34
-          },
-          {
-            "id": 526,
-            "name": "AMC+",
-            "logo": "/wsCUflcmL4dCkzBUaGP8cj1cTkh.png",
-            "priority": 37
           },
           {
             "id": 25,
@@ -5727,6 +5845,12 @@
             "priority": 342
           },
           {
+            "id": 559,
+            "name": "Filmzie",
+            "logo": "/6tVbNdx7Yzvi6LThNW5Wo1yov6A.png",
+            "priority": 135
+          },
+          {
             "id": 1957,
             "name": "Cineverse",
             "logo": "/rqCIpmrCBpnL6oliak6E1mrq5DD.png",
@@ -5810,7 +5934,12 @@
           }
         ]
       },
-      "posterPath": "/qOwJDktKNt6SPZBbp3x42dgikvC.jpg"
+      "posterPath": "/qOwJDktKNt6SPZBbp3x42dgikvC.jpg",
+      "related": [
+        {
+          "movieId": "first-blood-1982"
+        }
+      ]
     },
     {
       "id": "her-2013",
@@ -5906,7 +6035,12 @@
           }
         ]
       },
-      "posterPath": "/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg"
+      "posterPath": "/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "harvey-1950",
@@ -6102,7 +6236,12 @@
           }
         ]
       },
-      "posterPath": "/tyQlJZkHCY69MR6TzLqSrfRHAPc.jpg"
+      "posterPath": "/tyQlJZkHCY69MR6TzLqSrfRHAPc.jpg",
+      "related": [
+        {
+          "movieId": "passengers-2016"
+        }
+      ]
     },
     {
       "id": "whiplash-2014",
@@ -6242,10 +6381,24 @@
       "tmdbId": 76341,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/76341-mad-max-fury-road/watch?locale=US",
-        "stream": [],
-        "free": [],
+        "stream": [
+          {
+            "id": 1866,
+            "name": "ViX Premium Amazon Channel",
+            "logo": "/dZn7SR1rarhMVKnO0OXCAvMjbcv.png",
+            "priority": 158
+          }
+        ],
+        "free": [
+          {
+            "id": 457,
+            "name": "VIX ",
+            "logo": "/ieJ55scAVrvboTpeJcZa3JlLIrS.png",
+            "priority": 81
+          }
+        ],
         "rent": [
           {
             "id": 10,
@@ -6460,7 +6613,12 @@
           }
         ]
       },
-      "posterPath": "/2YztYilviFCYcEtDAnrOstUWGie.jpg"
+      "posterPath": "/2YztYilviFCYcEtDAnrOstUWGie.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "romeo-plus-juliet-1996",
@@ -6480,7 +6638,7 @@
       "tmdbId": 454,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/454-romeo-juliet/watch?locale=US",
         "stream": [
           {
@@ -6488,24 +6646,6 @@
             "name": "Hulu",
             "logo": "/44uAnmSqvA4yBOdbPWN8YgQHjWm.png",
             "priority": 10
-          },
-          {
-            "id": 289,
-            "name": "Cinemax Amazon Channel",
-            "logo": "/vJBXVX2REOqNrWlwgnBuQX4pQK6.png",
-            "priority": 74
-          },
-          {
-            "id": 1899,
-            "name": "HBO Max",
-            "logo": "/skypuy7SXuugIQeYg0IglmzoKaS.png",
-            "priority": 156
-          },
-          {
-            "id": 2061,
-            "name": "Cinemax Apple TV channel",
-            "logo": "/eArBCdklkA9DKiESboGkyv3rVQ7.png",
-            "priority": 195
           }
         ],
         "free": [],
@@ -6574,7 +6714,12 @@
           }
         ]
       },
-      "posterPath": "/dJCDUkXhfRdc4q8e4VCKEBbqzBT.jpg"
+      "posterPath": "/dJCDUkXhfRdc4q8e4VCKEBbqzBT.jpg",
+      "related": [
+        {
+          "movieId": "first-blood-1982"
+        }
+      ]
     },
     {
       "id": "the-crow-1994",
@@ -6594,23 +6739,10 @@
       "tmdbId": 9495,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/9495-the-crow/watch?locale=US",
-        "stream": [
-          {
-            "id": 2616,
-            "name": "Paramount Plus Essential",
-            "logo": "/uPWQPyF4nqwtfPNmGcFcenU57HG.png",
-            "priority": 21
-          }
-        ],
+        "stream": [],
         "free": [
-          {
-            "id": 2616,
-            "name": "Paramount Plus Essential",
-            "logo": "/uPWQPyF4nqwtfPNmGcFcenU57HG.png",
-            "priority": 21
-          },
           {
             "id": 191,
             "name": "Kanopy",
@@ -6622,18 +6754,6 @@
             "name": "Hoopla",
             "logo": "/gtjNBzAoGgUtYzt0UKXmwG34WWL.png",
             "priority": 42
-          },
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
-          },
-          {
-            "id": 73,
-            "name": "Tubi TV",
-            "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
-            "priority": 348
           }
         ],
         "rent": [
@@ -6728,26 +6848,14 @@
       "tmdbId": 473,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/473-pi/watch?locale=US",
         "stream": [
-          {
-            "id": 9,
-            "name": "Amazon Prime Video",
-            "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
-            "priority": 7
-          },
           {
             "id": 2785,
             "name": "JustWatch TV Plus",
             "logo": "/bSAgNVOaVZcmdts8TZSp0nYxsD3.png",
             "priority": 17
-          },
-          {
-            "id": 2100,
-            "name": "Amazon Prime Video with Ads",
-            "logo": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
-            "priority": 204
           }
         ],
         "free": [
@@ -6756,12 +6864,6 @@
             "name": "JustWatch TV Free",
             "logo": "/dMMp97ZdEkokwbdjqeM12Xk0acu.png",
             "priority": 11
-          },
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
           }
         ],
         "rent": [
@@ -6835,7 +6937,15 @@
           }
         ]
       },
-      "posterPath": "/fJA22FjlAW8rzrOw9Mwanl6oTc9.jpg"
+      "posterPath": "/fJA22FjlAW8rzrOw9Mwanl6oTc9.jpg",
+      "related": [
+        {
+          "movieId": "source-code-2011"
+        },
+        {
+          "movieId": "the-imitation-game-2014"
+        }
+      ]
     },
     {
       "id": "what-dreams-may-come-1998",
@@ -7132,7 +7242,7 @@
       "tmdbId": 104,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/104-lola-rennt/watch?locale=US",
         "stream": [
           {
@@ -7148,14 +7258,7 @@
             "priority": 370
           }
         ],
-        "free": [
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
-          }
-        ],
+        "free": [],
         "rent": [
           {
             "id": 10,
@@ -7446,7 +7549,12 @@
           }
         ]
       },
-      "posterPath": "/mWdfItjr9tZtsSgjkqB8YhORF8T.jpg"
+      "posterPath": "/mWdfItjr9tZtsSgjkqB8YhORF8T.jpg",
+      "related": [
+        {
+          "movieId": "excalibur-1981"
+        }
+      ]
     },
     {
       "id": "rudy-1993",
@@ -7466,22 +7574,9 @@
       "tmdbId": 14534,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/14534-rudy/watch?locale=US",
-        "stream": [
-          {
-            "id": 2383,
-            "name": "Philo",
-            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
-            "priority": 23
-          },
-          {
-            "id": 80,
-            "name": "AMC",
-            "logo": "/4lMb5R5cpg7o2GZOxI7CgxoU9Jr.png",
-            "priority": 50
-          }
-        ],
+        "stream": [],
         "free": [
           {
             "id": 235,
@@ -7555,7 +7650,12 @@
           }
         ]
       },
-      "posterPath": "/fAbfTCRpjHe2rprXBly55KL1dL9.jpg"
+      "posterPath": "/fAbfTCRpjHe2rprXBly55KL1dL9.jpg",
+      "related": [
+        {
+          "movieId": "the-pursuit-of-happyness-2006"
+        }
+      ]
     },
     {
       "id": "cinderella-man-2005",
@@ -7895,7 +7995,15 @@
           }
         ]
       },
-      "posterPath": "/qOhAK3WDqdeVTIE59loXvEGU7Lu.jpg"
+      "posterPath": "/qOhAK3WDqdeVTIE59loXvEGU7Lu.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        },
+        {
+          "movieId": "dog-day-afternoon-1975"
+        }
+      ]
     },
     {
       "id": "the-split-1968",
@@ -7985,7 +8093,15 @@
           }
         ]
       },
-      "posterPath": "/djvKlaid635GhsedLRE3QUxV6sB.jpg"
+      "posterPath": "/djvKlaid635GhsedLRE3QUxV6sB.jpg",
+      "related": [
+        {
+          "movieId": "o-brother-where-art-thou-2000"
+        },
+        {
+          "movieId": "the-outsiders-1983"
+        }
+      ]
     },
     {
       "id": "the-manchurian-candidate-1962",
@@ -8005,7 +8121,7 @@
       "tmdbId": 982,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/982-the-manchurian-candidate/watch?locale=US",
         "stream": [
           {
@@ -8022,12 +8138,6 @@
           }
         ],
         "free": [
-          {
-            "id": 191,
-            "name": "Kanopy",
-            "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
-            "priority": 41
-          },
           {
             "id": 212,
             "name": "Hoopla",
@@ -8112,7 +8222,12 @@
           }
         ]
       },
-      "posterPath": "/fE0Yjnxnv9JPs11elXha4BEwKTR.jpg"
+      "posterPath": "/fE0Yjnxnv9JPs11elXha4BEwKTR.jpg",
+      "related": [
+        {
+          "movieId": "a-face-in-the-crowd-1957"
+        }
+      ]
     },
     {
       "id": "the-founder-2016",
@@ -8316,7 +8431,7 @@
       "tmdbId": 14022,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/14022-slacker/watch?locale=US",
         "stream": [
           {
@@ -8342,7 +8457,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/f7Iov2nd0XX9bp2laQEPYPEhisc.jpg"
+      "posterPath": "/f7Iov2nd0XX9bp2laQEPYPEhisc.jpg",
+      "related": [
+        {
+          "movieId": "the-princess-bride-1987"
+        }
+      ]
     },
     {
       "id": "the-odd-couple-1968",
@@ -8571,7 +8691,12 @@
           }
         ]
       },
-      "posterPath": "/iS78MFtMDwWDP748juZQBK57C9o.jpg"
+      "posterPath": "/iS78MFtMDwWDP748juZQBK57C9o.jpg",
+      "related": [
+        {
+          "movieId": "the-odd-couple-1968"
+        }
+      ]
     },
     {
       "id": "unbroken-2014",
@@ -8591,21 +8716,9 @@
       "tmdbId": 227306,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/227306-unbroken/watch?locale=US",
         "stream": [
-          {
-            "id": 386,
-            "name": "Peacock Premium",
-            "logo": "/a1UIdq5BrkcAxnxcUhFsNbXnxeu.png",
-            "priority": 22
-          },
-          {
-            "id": 387,
-            "name": "Peacock Premium Plus",
-            "logo": "/yrEwyMzEKdqAoGhaWUARtIxByol.png",
-            "priority": 216
-          },
           {
             "id": 2668,
             "name": "Wonder Project Amazon Channel",
@@ -8679,7 +8792,12 @@
           }
         ]
       },
-      "posterPath": "/vAlHUjHwLWMV5mg4epGR9WSIfiy.jpg"
+      "posterPath": "/vAlHUjHwLWMV5mg4epGR9WSIfiy.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "master-and-commander-the-far-side-of-the-world-2003",
@@ -8699,22 +8817,9 @@
       "tmdbId": 8619,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/8619-master-and-commander-the-far-side-of-the-world/watch?locale=US",
-        "stream": [
-          {
-            "id": 350,
-            "name": "Apple TV",
-            "logo": "/v9SnyvYt0U3KGgBH3Sbh3z4yODe.png",
-            "priority": 8
-          },
-          {
-            "id": 2243,
-            "name": "Apple TV Amazon Channel",
-            "logo": "/giKLP7saeUA0WykEPRyZUcOVv92.png",
-            "priority": 218
-          }
-        ],
+        "stream": [],
         "free": [],
         "rent": [
           {
@@ -8769,7 +8874,12 @@
           }
         ]
       },
-      "posterPath": "/7ZUHF6P0vcA5v1Gm8NbRYyd9w4N.jpg"
+      "posterPath": "/7ZUHF6P0vcA5v1Gm8NbRYyd9w4N.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "frozen-2010",
@@ -8789,7 +8899,7 @@
       "tmdbId": 44363,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/44363-frozen/watch?locale=US",
         "stream": [
           {
@@ -8797,6 +8907,12 @@
             "name": "MovieSphere+ Amazon Channel",
             "logo": "/9GQLqBo5obK0r3nhZl24BadRKPq.png",
             "priority": 293
+          },
+          {
+            "id": 2754,
+            "name": "Howdy Amazon Channel",
+            "logo": "/dI7GHS1st3jWH8eW21x5YnJdUFN.png",
+            "priority": 371
           }
         ],
         "free": [
@@ -8823,12 +8939,6 @@
             "name": "The Roku Channel",
             "logo": "/b7uhrYJtAe7b1ieJGg705vTbwrX.png",
             "priority": 35
-          },
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
           },
           {
             "id": 538,
@@ -8908,7 +9018,15 @@
           }
         ]
       },
-      "posterPath": "/2J3URUnDrIpNvh0uVqINQvr4HhW.jpg"
+      "posterPath": "/2J3URUnDrIpNvh0uVqINQvr4HhW.jpg",
+      "related": [
+        {
+          "movieId": "diabolique-1955"
+        },
+        {
+          "movieId": "mulholland-drive-2001"
+        }
+      ]
     },
     {
       "id": "good-will-hunting-1997",
@@ -8928,7 +9046,7 @@
       "tmdbId": 489,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/489-good-will-hunting/watch?locale=US",
         "stream": [
           {
@@ -8980,12 +9098,6 @@
             "name": "Hoopla",
             "logo": "/gtjNBzAoGgUtYzt0UKXmwG34WWL.png",
             "priority": 42
-          },
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
           }
         ],
         "rent": [
@@ -9347,7 +9459,7 @@
       "tmdbId": 110415,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/110415-seolgugyeolcha/watch?locale=US",
         "stream": [
           {
@@ -9369,6 +9481,24 @@
             "name": "Kanopy",
             "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
             "priority": 41
+          },
+          {
+            "id": 212,
+            "name": "Hoopla",
+            "logo": "/gtjNBzAoGgUtYzt0UKXmwG34WWL.png",
+            "priority": 42
+          },
+          {
+            "id": 332,
+            "name": "Fandango at Home Free",
+            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+            "priority": 45
+          },
+          {
+            "id": 538,
+            "name": "Plex",
+            "logo": "/blAEhvx3XX8sV0fFVFk88FFjubs.png",
+            "priority": 130
           },
           {
             "id": 73,
@@ -9571,7 +9701,7 @@
       "tmdbId": 2493,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/2493-the-princess-bride/watch?locale=US",
         "stream": [
           {
@@ -9581,50 +9711,43 @@
             "priority": 10
           },
           {
-            "id": 257,
-            "name": "fuboTV",
-            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
-            "priority": 14
-          },
-          {
-            "id": 386,
-            "name": "Peacock Premium",
-            "logo": "/a1UIdq5BrkcAxnxcUhFsNbXnxeu.png",
-            "priority": 22
-          },
-          {
             "id": 2383,
             "name": "Philo",
             "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
             "priority": 23
           },
           {
+            "id": 1854,
+            "name": "AMC Plus Apple TV channel",
+            "logo": "/wLl5LRLVC6UOSaUlsmuzY0H9LS1.png",
+            "priority": 30
+          },
+          {
+            "id": 528,
+            "name": "AMC+ Amazon Channel",
+            "logo": "/tg5ufQ1GkYDCMxSSxemfeKWcvRe.png",
+            "priority": 34
+          },
+          {
+            "id": 635,
+            "name": "AMC+ Roku Premium Channel",
+            "logo": "/xMyod7PSWlER7Q8FLDqVckKeyyB.png",
+            "priority": 36
+          },
+          {
+            "id": 526,
+            "name": "AMC+",
+            "logo": "/wsCUflcmL4dCkzBUaGP8cj1cTkh.png",
+            "priority": 37
+          },
+          {
             "id": 80,
             "name": "AMC",
             "logo": "/4lMb5R5cpg7o2GZOxI7CgxoU9Jr.png",
             "priority": 50
-          },
-          {
-            "id": 211,
-            "name": "Freeform",
-            "logo": "/n0IYtqCRKBhqnioKooWDLOS3l3r.png",
-            "priority": 56
-          },
-          {
-            "id": 387,
-            "name": "Peacock Premium Plus",
-            "logo": "/yrEwyMzEKdqAoGhaWUARtIxByol.png",
-            "priority": 216
           }
         ],
-        "free": [
-          {
-            "id": 332,
-            "name": "Fandango at Home Free",
-            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
-            "priority": 45
-          }
-        ],
+        "free": [],
         "rent": [],
         "buy": [
           {
@@ -9659,7 +9782,12 @@
           }
         ]
       },
-      "posterPath": "/2FC9L9MrjBoGHYjYZjdWQdopVYb.jpg"
+      "posterPath": "/2FC9L9MrjBoGHYjYZjdWQdopVYb.jpg",
+      "related": [
+        {
+          "movieId": "the-count-of-monte-cristo-2002"
+        }
+      ]
     },
     {
       "id": "the-bodyguard-1992",
@@ -9679,10 +9807,17 @@
       "tmdbId": 619,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/619-the-bodyguard/watch?locale=US",
         "stream": [],
-        "free": [],
+        "free": [
+          {
+            "id": 300,
+            "name": "Pluto TV",
+            "logo": "/fN4czqaMQNLeF6sSSIjGbAWzvwK.png",
+            "priority": 78
+          }
+        ],
         "rent": [
           {
             "id": 10,
@@ -9748,7 +9883,12 @@
           }
         ]
       },
-      "posterPath": "/ihWF0uY1xnKqw9YK7ZHNLUZOhcO.jpg"
+      "posterPath": "/ihWF0uY1xnKqw9YK7ZHNLUZOhcO.jpg",
+      "related": [
+        {
+          "movieId": "good-will-hunting-1997"
+        }
+      ]
     },
     {
       "id": "cemetery-man-1994",
@@ -9769,7 +9909,7 @@
       "tmdbId": 21588,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/21588-dellamorte-dellamore/watch?locale=US",
         "stream": [
           {
@@ -9783,12 +9923,6 @@
             "name": "AMC+ Amazon Channel",
             "logo": "/tg5ufQ1GkYDCMxSSxemfeKWcvRe.png",
             "priority": 34
-          },
-          {
-            "id": 526,
-            "name": "AMC+",
-            "logo": "/wsCUflcmL4dCkzBUaGP8cj1cTkh.png",
-            "priority": 37
           },
           {
             "id": 258,
@@ -9919,6 +10053,12 @@
             "priority": 130
           },
           {
+            "id": 559,
+            "name": "Filmzie",
+            "logo": "/6tVbNdx7Yzvi6LThNW5Wo1yov6A.png",
+            "priority": 135
+          },
+          {
             "id": 73,
             "name": "Tubi TV",
             "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
@@ -9955,6 +10095,12 @@
             "name": "FlixFling",
             "logo": "/hkw2s2Su8EyifB9EbbQP64Fj1xA.png",
             "priority": 100
+          },
+          {
+            "id": 2555,
+            "name": "Bloodstream",
+            "logo": "/grSWrznc2QaymD5bM0MxMmcdrQl.png",
+            "priority": 342
           }
         ],
         "buy": [
@@ -10219,7 +10365,7 @@
       "tmdbId": 30833,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/30833-drive-in-massacre/watch?locale=US",
         "stream": [
           {
@@ -10547,7 +10693,15 @@
           }
         ]
       },
-      "posterPath": "/2E2WTX0TJEflAged6kzErwqX1kt.jpg"
+      "posterPath": "/2E2WTX0TJEflAged6kzErwqX1kt.jpg",
+      "related": [
+        {
+          "movieId": "dont-look-now-1973"
+        },
+        {
+          "movieId": "the-thing-1982"
+        }
+      ]
     },
     {
       "id": "poor-things-2023",
@@ -10567,7 +10721,7 @@
       "tmdbId": 792307,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/792307-poor-things/watch?locale=US",
         "stream": [
           {
@@ -10649,7 +10803,12 @@
           }
         ]
       },
-      "posterPath": "/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg"
+      "posterPath": "/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg",
+      "related": [
+        {
+          "movieId": "o-brother-where-art-thou-2000"
+        }
+      ]
     },
     {
       "id": "longlegs-2024",
@@ -10669,14 +10828,20 @@
       "tmdbId": 1226578,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/1226578-longlegs/watch?locale=US",
         "stream": [
           {
-            "id": 15,
-            "name": "Hulu",
-            "logo": "/44uAnmSqvA4yBOdbPWN8YgQHjWm.png",
-            "priority": 10
+            "id": 8,
+            "name": "Netflix",
+            "logo": "/rK1KljqmbvO9HQa1PBFLILWah72.png",
+            "priority": 3
+          },
+          {
+            "id": 1796,
+            "name": "Netflix Standard with Ads",
+            "logo": "/eGUwOOIxcazwEBxqJpSN5sWEu6V.png",
+            "priority": 155
           }
         ],
         "free": [
@@ -10784,15 +10949,9 @@
       "tmdbId": 9542,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/9542-the-hitcher/watch?locale=US",
         "stream": [
-          {
-            "id": 258,
-            "name": "Criterion Channel",
-            "logo": "/32XVilXkVbrwV96O3N5i0rtuyd6.png",
-            "priority": 46
-          },
           {
             "id": 289,
             "name": "Cinemax Amazon Channel",
@@ -10806,18 +10965,16 @@
             "priority": 195
           }
         ],
-        "free": [
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
-          }
-        ],
+        "free": [],
         "rent": [],
         "buy": []
       },
-      "posterPath": "/89giuiFssSVCUxkCP386v66cry8.jpg"
+      "posterPath": "/89giuiFssSVCUxkCP386v66cry8.jpg",
+      "related": [
+        {
+          "movieId": "memento-2000"
+        }
+      ]
     },
     {
       "id": "coherence-2013",
@@ -11233,7 +11390,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/kGhllBArW7ImDycSMIG5bj6GEPL.jpg"
+      "posterPath": "/kGhllBArW7ImDycSMIG5bj6GEPL.jpg",
+      "related": [
+        {
+          "movieId": "the-count-of-monte-cristo-2002"
+        }
+      ]
     },
     {
       "id": "defending-your-life-1991",
@@ -11347,9 +11509,16 @@
       "tmdbId": 1402,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/1402-the-pursuit-of-happyness/watch?locale=US",
-        "stream": [],
+        "stream": [
+          {
+            "id": 2745,
+            "name": "Sony Pictures Core Amazon Channel",
+            "logo": "/uNyIRlzYb0Hf7Ix6Q3MKms0ERgA.png",
+            "priority": 370
+          }
+        ],
         "free": [
           {
             "id": 235,
@@ -11555,7 +11724,7 @@
       "tmdbId": 7863,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/7863-shine/watch?locale=US",
         "stream": [],
         "free": [
@@ -11582,6 +11751,12 @@
             "name": "Xumo Play",
             "logo": "/n6E9OeoQicCDd43PnLsMpVIVYFK.png",
             "priority": 170
+          },
+          {
+            "id": 73,
+            "name": "Tubi TV",
+            "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
+            "priority": 348
           }
         ],
         "rent": [
@@ -11649,7 +11824,12 @@
           }
         ]
       },
-      "posterPath": "/6uosW3xgGk2BnQVq84D3ix5FH2j.jpg"
+      "posterPath": "/6uosW3xgGk2BnQVq84D3ix5FH2j.jpg",
+      "related": [
+        {
+          "movieId": "the-pursuit-of-happyness-2006"
+        }
+      ]
     },
     {
       "id": "the-usual-suspects-1995",
@@ -11769,7 +11949,12 @@
           }
         ]
       },
-      "posterPath": "/99X2SgyFunJFXGAYnDv3sb9pnUD.jpg"
+      "posterPath": "/99X2SgyFunJFXGAYnDv3sb9pnUD.jpg",
+      "related": [
+        {
+          "movieId": "dog-day-afternoon-1975"
+        }
+      ]
     },
     {
       "id": "oldboy-2003",
@@ -12003,7 +12188,7 @@
       "tmdbId": 25983,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/25983-the-house-of-the-devil/watch?locale=US",
         "stream": [
           {
@@ -12023,12 +12208,6 @@
             "name": "AMC+ Amazon Channel",
             "logo": "/tg5ufQ1GkYDCMxSSxemfeKWcvRe.png",
             "priority": 34
-          },
-          {
-            "id": 526,
-            "name": "AMC+",
-            "logo": "/wsCUflcmL4dCkzBUaGP8cj1cTkh.png",
-            "priority": 37
           },
           {
             "id": 99,
@@ -12189,17 +12368,10 @@
       "tmdbId": 37094,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/37094-falling-down/watch?locale=US",
         "stream": [],
-        "free": [
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
-          }
-        ],
+        "free": [],
         "rent": [
           {
             "id": 10,
@@ -12290,7 +12462,7 @@
       "tmdbId": 4232,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/4232-scream/watch?locale=US",
         "stream": [
           {
@@ -12330,22 +12502,10 @@
             "priority": 68
           },
           {
-            "id": 289,
-            "name": "Cinemax Amazon Channel",
-            "logo": "/vJBXVX2REOqNrWlwgnBuQX4pQK6.png",
-            "priority": 74
-          },
-          {
             "id": 1899,
             "name": "HBO Max",
             "logo": "/skypuy7SXuugIQeYg0IglmzoKaS.png",
             "priority": 156
-          },
-          {
-            "id": 2061,
-            "name": "Cinemax Apple TV channel",
-            "logo": "/eArBCdklkA9DKiESboGkyv3rVQ7.png",
-            "priority": 195
           }
         ],
         "free": [
@@ -12354,18 +12514,6 @@
             "name": "Kanopy",
             "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
             "priority": 41
-          },
-          {
-            "id": 212,
-            "name": "Hoopla",
-            "logo": "/gtjNBzAoGgUtYzt0UKXmwG34WWL.png",
-            "priority": 42
-          },
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
           }
         ],
         "rent": [
@@ -12483,14 +12631,26 @@
       "tmdbId": 1880,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/1880-red-dawn/watch?locale=US",
         "stream": [
           {
-            "id": 9,
-            "name": "Amazon Prime Video",
-            "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
-            "priority": 7
+            "id": 257,
+            "name": "fuboTV",
+            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
+            "priority": 14
+          },
+          {
+            "id": 583,
+            "name": "MGM+ Amazon Channel",
+            "logo": "/gk7O3l9qHttE9F3hgDNnhbhlOs7.png",
+            "priority": 19
+          },
+          {
+            "id": 2383,
+            "name": "Philo",
+            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
+            "priority": 23
           },
           {
             "id": 636,
@@ -12509,12 +12669,6 @@
             "name": "MGM Plus",
             "logo": "/q63Uzpu7JAs566vA2G23Lk7LcID.png",
             "priority": 55
-          },
-          {
-            "id": 2100,
-            "name": "Amazon Prime Video with Ads",
-            "logo": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
-            "priority": 204
           }
         ],
         "free": [
@@ -12537,22 +12691,10 @@
             "priority": 101
           },
           {
-            "id": 613,
-            "name": "Amazon Prime Video Free with Ads",
-            "logo": "/fuVBtr57kxnYzOILZ38xqSmBeyR.png",
-            "priority": 145
-          },
-          {
             "id": 73,
             "name": "Tubi TV",
             "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
             "priority": 348
-          },
-          {
-            "id": 1898,
-            "name": "Amazon MX Player",
-            "logo": "/46U3TOB3PhVDjA7qaFOuYSaGMiq.png",
-            "priority": 380
           }
         ],
         "rent": [
@@ -12620,7 +12762,12 @@
           }
         ]
       },
-      "posterPath": "/a2GkHcioc2QEFJbQk1NTB85u3vD.jpg"
+      "posterPath": "/a2GkHcioc2QEFJbQk1NTB85u3vD.jpg",
+      "related": [
+        {
+          "movieId": "first-blood-1982"
+        }
+      ]
     },
     {
       "id": "the-man-who-shot-liberty-valance-1962",
@@ -12640,38 +12787,32 @@
       "tmdbId": 11697,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/11697-the-man-who-shot-liberty-valance/watch?locale=US",
         "stream": [
           {
-            "id": 257,
-            "name": "fuboTV",
-            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
-            "priority": 14
+            "id": 1854,
+            "name": "AMC Plus Apple TV channel",
+            "logo": "/wLl5LRLVC6UOSaUlsmuzY0H9LS1.png",
+            "priority": 30
           },
           {
-            "id": 583,
-            "name": "MGM+ Amazon Channel",
-            "logo": "/gk7O3l9qHttE9F3hgDNnhbhlOs7.png",
-            "priority": 19
+            "id": 528,
+            "name": "AMC+ Amazon Channel",
+            "logo": "/tg5ufQ1GkYDCMxSSxemfeKWcvRe.png",
+            "priority": 34
           },
           {
-            "id": 2383,
-            "name": "Philo",
-            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
-            "priority": 23
+            "id": 635,
+            "name": "AMC+ Roku Premium Channel",
+            "logo": "/xMyod7PSWlER7Q8FLDqVckKeyyB.png",
+            "priority": 36
           },
           {
-            "id": 636,
-            "name": "MGM Plus Roku Premium Channel",
-            "logo": "/surh9i8VYeeq9186fKHnUg5Q5dg.png",
-            "priority": 38
-          },
-          {
-            "id": 34,
-            "name": "MGM Plus",
-            "logo": "/q63Uzpu7JAs566vA2G23Lk7LcID.png",
-            "priority": 55
+            "id": 526,
+            "name": "AMC+",
+            "logo": "/wsCUflcmL4dCkzBUaGP8cj1cTkh.png",
+            "priority": 37
           }
         ],
         "free": [
@@ -12680,6 +12821,12 @@
             "name": "Fawesome",
             "logo": "/dNF4vWhF3TduWvOyfVxEyTqSNRl.png",
             "priority": 148
+          },
+          {
+            "id": 2383,
+            "name": "Philo",
+            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
+            "priority": 23
           }
         ],
         "rent": [
@@ -12892,7 +13039,12 @@
           }
         ]
       },
-      "posterPath": "/vPvpBWFWDvEXuQBkoYgA6A89GVp.jpg"
+      "posterPath": "/vPvpBWFWDvEXuQBkoYgA6A89GVp.jpg",
+      "related": [
+        {
+          "movieId": "a-face-in-the-crowd-1957"
+        }
+      ]
     },
     {
       "id": "nope-2022",
@@ -13022,15 +13174,64 @@
       "tmdbId": 798286,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/798286-beau-is-afraid/watch?locale=US",
-        "stream": [],
+        "stream": [
+          {
+            "id": 9,
+            "name": "Amazon Prime Video",
+            "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
+            "priority": 7
+          },
+          {
+            "id": 2100,
+            "name": "Amazon Prime Video with Ads",
+            "logo": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
+            "priority": 204
+          }
+        ],
         "free": [
+          {
+            "id": 191,
+            "name": "Kanopy",
+            "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
+            "priority": 41
+          },
+          {
+            "id": 212,
+            "name": "Hoopla",
+            "logo": "/gtjNBzAoGgUtYzt0UKXmwG34WWL.png",
+            "priority": 42
+          },
           {
             "id": 207,
             "name": "The Roku Channel",
             "logo": "/b7uhrYJtAe7b1ieJGg705vTbwrX.png",
             "priority": 35
+          },
+          {
+            "id": 332,
+            "name": "Fandango at Home Free",
+            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+            "priority": 45
+          },
+          {
+            "id": 538,
+            "name": "Plex",
+            "logo": "/blAEhvx3XX8sV0fFVFk88FFjubs.png",
+            "priority": 130
+          },
+          {
+            "id": 1963,
+            "name": "Xumo Play",
+            "logo": "/n6E9OeoQicCDd43PnLsMpVIVYFK.png",
+            "priority": 170
+          },
+          {
+            "id": 73,
+            "name": "Tubi TV",
+            "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
+            "priority": 348
           }
         ],
         "rent": [
@@ -13136,7 +13337,7 @@
       "tmdbId": 11379,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/11379-the-adventures-of-buckaroo-banzai-across-the-8th-dimension/watch?locale=US",
         "stream": [
           {
@@ -13281,9 +13482,15 @@
       "tmdbId": 861,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-08",
         "link": "https://www.themoviedb.org/movie/861-total-recall/watch?locale=US",
         "stream": [
+          {
+            "id": 257,
+            "name": "fuboTV",
+            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
+            "priority": 14
+          },
           {
             "id": 2303,
             "name": "Paramount Plus Premium",
@@ -13297,46 +13504,22 @@
             "priority": 21
           },
           {
-            "id": 2383,
-            "name": "Philo",
-            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
-            "priority": 23
-          },
-          {
-            "id": 1854,
-            "name": "AMC Plus Apple TV channel",
-            "logo": "/wLl5LRLVC6UOSaUlsmuzY0H9LS1.png",
-            "priority": 30
-          },
-          {
             "id": 582,
             "name": "Paramount+ Amazon Channel",
             "logo": "/bxX0YVOCY7bI85BKRlJAAQ2EjUR.png",
             "priority": 32
           },
           {
-            "id": 528,
-            "name": "AMC+ Amazon Channel",
-            "logo": "/tg5ufQ1GkYDCMxSSxemfeKWcvRe.png",
-            "priority": 34
-          },
-          {
-            "id": 526,
-            "name": "AMC+",
-            "logo": "/wsCUflcmL4dCkzBUaGP8cj1cTkh.png",
-            "priority": 37
+            "id": 34,
+            "name": "MGM Plus",
+            "logo": "/q63Uzpu7JAs566vA2G23Lk7LcID.png",
+            "priority": 55
           },
           {
             "id": 633,
             "name": "Paramount+ Roku Premium Channel",
             "logo": "/tnZCMxbcKdxuVmjxefyXCaip7q3.png",
             "priority": 68
-          },
-          {
-            "id": 397,
-            "name": "BBC America",
-            "logo": "/kB58rlVFpLTxMl1L9F0OKc82ulG.png",
-            "priority": 107
           }
         ],
         "free": [
@@ -13351,12 +13534,6 @@
             "name": "Fawesome",
             "logo": "/dNF4vWhF3TduWvOyfVxEyTqSNRl.png",
             "priority": 148
-          },
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
           }
         ],
         "rent": [
@@ -13406,7 +13583,12 @@
           }
         ]
       },
-      "posterPath": "/wVbeL6fkbTKSmNfalj4VoAUUqJv.jpg"
+      "posterPath": "/wVbeL6fkbTKSmNfalj4VoAUUqJv.jpg",
+      "related": [
+        {
+          "movieId": "the-count-of-monte-cristo-2002"
+        }
+      ]
     },
     {
       "id": "final-destination-2000",
@@ -13427,22 +13609,9 @@
       "tmdbId": 9532,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/9532-final-destination/watch?locale=US",
-        "stream": [
-          {
-            "id": 1825,
-            "name": "HBO Max Amazon Channel",
-            "logo": "/64fLWeSyZ1KQZhIdvTdy4QHeWty.png",
-            "priority": 16
-          },
-          {
-            "id": 1899,
-            "name": "HBO Max",
-            "logo": "/skypuy7SXuugIQeYg0IglmzoKaS.png",
-            "priority": 156
-          }
-        ],
+        "stream": [],
         "free": [],
         "rent": [
           {
@@ -13521,7 +13690,15 @@
           }
         ]
       },
-      "posterPath": "/1mXhlQMnlfvJ2frxTjZSQNnA9Vp.jpg"
+      "posterPath": "/1mXhlQMnlfvJ2frxTjZSQNnA9Vp.jpg",
+      "related": [
+        {
+          "movieId": "dont-look-now-1973"
+        },
+        {
+          "movieId": "prince-of-darkness-1987"
+        }
+      ]
     },
     {
       "id": "hanna-2011",
@@ -13541,17 +13718,10 @@
       "tmdbId": 50456,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/50456-hanna/watch?locale=US",
         "stream": [],
-        "free": [
-          {
-            "id": 73,
-            "name": "Tubi TV",
-            "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
-            "priority": 348
-          }
-        ],
+        "free": [],
         "rent": [
           {
             "id": 10,
@@ -13737,7 +13907,12 @@
           }
         ]
       },
-      "posterPath": "/bRYLt8fV82tdVoDppSFTZIcJiLN.jpg"
+      "posterPath": "/bRYLt8fV82tdVoDppSFTZIcJiLN.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "the-substance-2024",
@@ -13928,7 +14103,12 @@
           }
         ]
       },
-      "posterPath": "/b3rEtLKyOnF89mcK75GXDXdmOEf.jpg"
+      "posterPath": "/b3rEtLKyOnF89mcK75GXDXdmOEf.jpg",
+      "related": [
+        {
+          "movieId": "passengers-2016"
+        }
+      ]
     },
     {
       "id": "fright-night-1985",
@@ -14297,7 +14477,12 @@
           }
         ]
       },
-      "posterPath": "/4qDUe5HqB8pXNplSBlsoyVjNP3r.jpg"
+      "posterPath": "/4qDUe5HqB8pXNplSBlsoyVjNP3r.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "source-code-2011",
@@ -14317,7 +14502,7 @@
       "tmdbId": 45612,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/45612-source-code/watch?locale=US",
         "stream": [
           {
@@ -14351,12 +14536,6 @@
             "name": "Fawesome",
             "logo": "/dNF4vWhF3TduWvOyfVxEyTqSNRl.png",
             "priority": 148
-          },
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
           },
           {
             "id": 73,
@@ -14436,7 +14615,12 @@
           }
         ]
       },
-      "posterPath": "/nTr0lvAzeQmUjgSgDEHTJpnrxTz.jpg"
+      "posterPath": "/nTr0lvAzeQmUjgSgDEHTJpnrxTz.jpg",
+      "related": [
+        {
+          "movieId": "the-trial-1962"
+        }
+      ]
     },
     {
       "id": "weapons-2025",
@@ -14550,7 +14734,12 @@
           }
         ]
       },
-      "posterPath": "/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg"
+      "posterPath": "/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg",
+      "related": [
+        {
+          "movieId": "possession-1981"
+        }
+      ]
     },
     {
       "id": "enemy-2013",
@@ -14577,7 +14766,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/uRliduDz4zOiN8POcQsQI13Zlff.jpg"
+      "posterPath": "/uRliduDz4zOiN8POcQsQI13Zlff.jpg",
+      "related": [
+        {
+          "movieId": "the-fall-2008"
+        }
+      ]
     },
     {
       "id": "double-indemnity-1944",
@@ -14667,7 +14861,12 @@
           }
         ]
       },
-      "posterPath": "/rVNYZZgfhwqVMMWlBmxOfWqnwCj.jpg"
+      "posterPath": "/rVNYZZgfhwqVMMWlBmxOfWqnwCj.jpg",
+      "related": [
+        {
+          "movieId": "o-brother-where-art-thou-2000"
+        }
+      ]
     },
     {
       "id": "first-blood-1982",
@@ -14688,7 +14887,7 @@
       "tmdbId": 1368,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/1368-first-blood/watch?locale=US",
         "stream": [
           {
@@ -14734,12 +14933,6 @@
             "name": "Kanopy",
             "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
             "priority": 41
-          },
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
           }
         ],
         "rent": [
@@ -14807,7 +15000,12 @@
           }
         ]
       },
-      "posterPath": "/a9sa6ERZCpplbPEO7OMWE763CLD.jpg"
+      "posterPath": "/a9sa6ERZCpplbPEO7OMWE763CLD.jpg",
+      "related": [
+        {
+          "movieId": "rolling-thunder-1977"
+        }
+      ]
     },
     {
       "id": "the-shawshank-redemption-1994",
@@ -14828,29 +15026,23 @@
       "tmdbId": 278,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/278-the-shawshank-redemption/watch?locale=US",
-        "stream": [
+        "stream": [],
+        "free": [
           {
-            "id": 2383,
-            "name": "Philo",
-            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
-            "priority": 23
+            "id": 235,
+            "name": "YouTube Free",
+            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
+            "priority": 101
           },
           {
-            "id": 635,
-            "name": "AMC+ Roku Premium Channel",
-            "logo": "/xMyod7PSWlER7Q8FLDqVckKeyyB.png",
-            "priority": 36
-          },
-          {
-            "id": 80,
-            "name": "AMC",
-            "logo": "/4lMb5R5cpg7o2GZOxI7CgxoU9Jr.png",
-            "priority": 50
+            "id": 73,
+            "name": "Tubi TV",
+            "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
+            "priority": 348
           }
         ],
-        "free": [],
         "rent": [
           {
             "id": 10,
@@ -14962,7 +15154,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/aNCN8xBOaEccXS0V93RBdLDSqFh.jpg"
+      "posterPath": "/aNCN8xBOaEccXS0V93RBdLDSqFh.jpg",
+      "related": [
+        {
+          "movieId": "the-princess-bride-1987"
+        }
+      ]
     },
     {
       "id": "night-of-the-living-dead-1990",
@@ -15046,7 +15243,12 @@
           }
         ]
       },
-      "posterPath": "/7WkSCClUvcAq8JNEp4pM4A9hiDU.jpg"
+      "posterPath": "/7WkSCClUvcAq8JNEp4pM4A9hiDU.jpg",
+      "related": [
+        {
+          "movieId": "the-thing-1982"
+        }
+      ]
     },
     {
       "id": "high-fidelity-2000",
@@ -15135,7 +15337,12 @@
           }
         ]
       },
-      "posterPath": "/e2LZGB62GMhv3Fo8tDZjY87I81a.jpg"
+      "posterPath": "/e2LZGB62GMhv3Fo8tDZjY87I81a.jpg",
+      "related": [
+        {
+          "movieId": "o-brother-where-art-thou-2000"
+        }
+      ]
     },
     {
       "id": "equilibrium-2002",
@@ -15237,7 +15444,15 @@
           }
         ]
       },
-      "posterPath": "/yQuovle5Ov6q69XSdTNdH52eANc.jpg"
+      "posterPath": "/yQuovle5Ov6q69XSdTNdH52eANc.jpg",
+      "related": [
+        {
+          "movieId": "oldboy-2003"
+        },
+        {
+          "movieId": "gladiator-2000"
+        }
+      ]
     },
     {
       "id": "popeye-1980",
@@ -15366,7 +15581,7 @@
       "tmdbId": 5925,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/5925-the-great-escape/watch?locale=US",
         "stream": [
           {
@@ -15406,7 +15621,14 @@
             "priority": 67
           }
         ],
-        "free": [],
+        "free": [
+          {
+            "id": 2383,
+            "name": "Philo",
+            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
+            "priority": 23
+          }
+        ],
         "rent": [
           {
             "id": 10,
@@ -15478,7 +15700,12 @@
           }
         ]
       },
-      "posterPath": "/gBH4H8UMFxl139HaLz6lRuvsel8.jpg"
+      "posterPath": "/gBH4H8UMFxl139HaLz6lRuvsel8.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "the-count-of-monte-cristo-2002",
@@ -15644,7 +15871,7 @@
       "tmdbId": 34647,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/34647-enter-the-void/watch?locale=US",
         "stream": [
           {
@@ -15652,12 +15879,6 @@
             "name": "Philo",
             "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
             "priority": 23
-          },
-          {
-            "id": 526,
-            "name": "AMC+",
-            "logo": "/wsCUflcmL4dCkzBUaGP8cj1cTkh.png",
-            "priority": 37
           },
           {
             "id": 99,
@@ -15795,7 +16016,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/3EcTuXjJT6PnAcJDJYI4WbiupCV.jpg"
+      "posterPath": "/3EcTuXjJT6PnAcJDJYI4WbiupCV.jpg",
+      "related": [
+        {
+          "movieId": "the-count-of-monte-cristo-2002"
+        }
+      ]
     },
     {
       "id": "the-fall-2008",
@@ -15874,7 +16100,12 @@
           }
         ]
       },
-      "posterPath": "/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg"
+      "posterPath": "/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg",
+      "related": [
+        {
+          "movieId": "mirrormask-2005"
+        }
+      ]
     },
     {
       "id": "dog-day-afternoon-1975",
@@ -16072,7 +16303,12 @@
           }
         ]
       },
-      "posterPath": "/xG1GEEQGgExKl0WT5sRo1Arst5D.jpg"
+      "posterPath": "/xG1GEEQGgExKl0WT5sRo1Arst5D.jpg",
+      "related": [
+        {
+          "movieId": "scream-1996"
+        }
+      ]
     },
     {
       "id": "dont-look-now-1973",
@@ -16092,14 +16328,32 @@
       "tmdbId": 931,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/931-don-t-look-now/watch?locale=US",
         "stream": [
           {
-            "id": 258,
-            "name": "Criterion Channel",
-            "logo": "/32XVilXkVbrwV96O3N5i0rtuyd6.png",
-            "priority": 46
+            "id": 257,
+            "name": "fuboTV",
+            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
+            "priority": 14
+          },
+          {
+            "id": 583,
+            "name": "MGM+ Amazon Channel",
+            "logo": "/gk7O3l9qHttE9F3hgDNnhbhlOs7.png",
+            "priority": 19
+          },
+          {
+            "id": 2383,
+            "name": "Philo",
+            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
+            "priority": 23
+          },
+          {
+            "id": 636,
+            "name": "MGM Plus Roku Premium Channel",
+            "logo": "/surh9i8VYeeq9186fKHnUg5Q5dg.png",
+            "priority": 38
           },
           {
             "id": 34,
@@ -16108,20 +16362,7 @@
             "priority": 55
           }
         ],
-        "free": [
-          {
-            "id": 191,
-            "name": "Kanopy",
-            "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
-            "priority": 41
-          },
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
-          }
-        ],
+        "free": [],
         "rent": [
           {
             "id": 10,
@@ -16214,7 +16455,7 @@
       "tmdbId": 16869,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/16869-inglourious-basterds/watch?locale=US",
         "stream": [
           {
@@ -16222,6 +16463,12 @@
             "name": "MovieSphere+ Amazon Channel",
             "logo": "/9GQLqBo5obK0r3nhZl24BadRKPq.png",
             "priority": 293
+          },
+          {
+            "id": 2754,
+            "name": "Howdy Amazon Channel",
+            "logo": "/dI7GHS1st3jWH8eW21x5YnJdUFN.png",
+            "priority": 371
           }
         ],
         "free": [],
@@ -16296,7 +16543,15 @@
           }
         ]
       },
-      "posterPath": "/aupnPtagH9JVBuMrGEanf4iqXEQ.jpg"
+      "posterPath": "/aupnPtagH9JVBuMrGEanf4iqXEQ.jpg",
+      "related": [
+        {
+          "movieId": "oldboy-2003"
+        },
+        {
+          "movieId": "gladiator-2000"
+        }
+      ]
     },
     {
       "id": "kon-tiki-2012",
@@ -16316,7 +16571,7 @@
       "tmdbId": 70667,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/70667-kon-tiki/watch?locale=US",
         "stream": [
           {
@@ -16429,7 +16684,15 @@
           }
         ]
       },
-      "posterPath": "/tphF7lJZys5ij9BHivbxsqmPiOo.jpg"
+      "posterPath": "/tphF7lJZys5ij9BHivbxsqmPiOo.jpg",
+      "related": [
+        {
+          "movieId": "time-after-time-1979"
+        },
+        {
+          "movieId": "leviathan-1989"
+        }
+      ]
     },
     {
       "id": "the-poseidon-adventure-1972",
@@ -16613,7 +16876,12 @@
           }
         ]
       },
-      "posterPath": "/extm7kFsxr0qMoi1G5F3w5Lwlt4.jpg"
+      "posterPath": "/extm7kFsxr0qMoi1G5F3w5Lwlt4.jpg",
+      "related": [
+        {
+          "movieId": "possession-1981"
+        }
+      ]
     },
     {
       "id": "mirrormask-2005",
@@ -16760,15 +17028,9 @@
       "tmdbId": 77,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/77-memento/watch?locale=US",
         "stream": [
-          {
-            "id": 8,
-            "name": "Netflix",
-            "logo": "/rK1KljqmbvO9HQa1PBFLILWah72.png",
-            "priority": 3
-          },
           {
             "id": 9,
             "name": "Amazon Prime Video",
@@ -16792,12 +17054,6 @@
             "name": "Sundance Now",
             "logo": "/uSoP5JLrUjHWDFikg9EJKcm7IvQ.png",
             "priority": 61
-          },
-          {
-            "id": 1796,
-            "name": "Netflix Standard with Ads",
-            "logo": "/eGUwOOIxcazwEBxqJpSN5sWEu6V.png",
-            "priority": 155
           },
           {
             "id": 2100,
@@ -17023,7 +17279,12 @@
           }
         ]
       },
-      "posterPath": "/wLO2TVjM4UUQUwOq7RqfS8PCdMC.jpg"
+      "posterPath": "/wLO2TVjM4UUQUwOq7RqfS8PCdMC.jpg",
+      "related": [
+        {
+          "movieId": "diabolique-1955"
+        }
+      ]
     },
     {
       "id": "project-hail-mary-2026",
@@ -17161,7 +17422,15 @@
           }
         ]
       },
-      "posterPath": "/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg"
+      "posterPath": "/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
+      "related": [
+        {
+          "movieId": "the-adventures-of-buckaroo-banzai-across-the-8th-dimension-1984"
+        },
+        {
+          "movieId": "o-brother-where-art-thou-2000"
+        }
+      ]
     },
     {
       "id": "strawberry-mansion-2021",
@@ -17183,7 +17452,7 @@
       "tmdbId": 776561,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/776561-strawberry-mansion/watch?locale=US",
         "stream": [
           {
@@ -17285,6 +17554,12 @@
             "priority": 130
           },
           {
+            "id": 1963,
+            "name": "Xumo Play",
+            "logo": "/n6E9OeoQicCDd43PnLsMpVIVYFK.png",
+            "priority": 170
+          },
+          {
             "id": 73,
             "name": "Tubi TV",
             "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
@@ -17376,7 +17651,7 @@
       "tmdbId": 98,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/98-gladiator/watch?locale=US",
         "stream": [
           {
@@ -17396,6 +17671,12 @@
             "name": "Paramount Plus Essential",
             "logo": "/uPWQPyF4nqwtfPNmGcFcenU57HG.png",
             "priority": 21
+          },
+          {
+            "id": 386,
+            "name": "Peacock Premium",
+            "logo": "/a1UIdq5BrkcAxnxcUhFsNbXnxeu.png",
+            "priority": 22
           },
           {
             "id": 582,
@@ -17420,28 +17701,15 @@
             "name": "Netflix Standard with Ads",
             "logo": "/eGUwOOIxcazwEBxqJpSN5sWEu6V.png",
             "priority": 155
-          }
-        ],
-        "free": [
-          {
-            "id": 191,
-            "name": "Kanopy",
-            "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
-            "priority": 41
           },
           {
-            "id": 212,
-            "name": "Hoopla",
-            "logo": "/gtjNBzAoGgUtYzt0UKXmwG34WWL.png",
-            "priority": 42
-          },
-          {
-            "id": 332,
-            "name": "Fandango at Home Free",
-            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
-            "priority": 45
+            "id": 387,
+            "name": "Peacock Premium Plus",
+            "logo": "/yrEwyMzEKdqAoGhaWUARtIxByol.png",
+            "priority": 216
           }
         ],
+        "free": [],
         "rent": [
           {
             "id": 10,
@@ -17525,7 +17793,12 @@
           }
         ]
       },
-      "posterPath": "/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg"
+      "posterPath": "/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg",
+      "related": [
+        {
+          "movieId": "death-of-a-salesman-1985"
+        }
+      ]
     },
     {
       "id": "groundhog-day-1993",
@@ -17545,7 +17818,7 @@
       "tmdbId": 137,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/137-groundhog-day/watch?locale=US",
         "stream": [
           {
@@ -17567,14 +17840,7 @@
             "priority": 370
           }
         ],
-        "free": [
-          {
-            "id": 73,
-            "name": "Tubi TV",
-            "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
-            "priority": 348
-          }
-        ],
+        "free": [],
         "rent": [
           {
             "id": 10,
@@ -17605,6 +17871,12 @@
             "name": "Fandango At Home",
             "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
             "priority": 43
+          },
+          {
+            "id": 331,
+            "name": "FlixFling",
+            "logo": "/hkw2s2Su8EyifB9EbbQP64Fj1xA.png",
+            "priority": 100
           },
           {
             "id": 486,
@@ -17677,7 +17949,7 @@
       "tmdbId": 20345,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/20345-l-uccello-dalle-piume-di-cristallo/watch?locale=US",
         "stream": [
           {
@@ -17685,6 +17957,12 @@
             "name": "Amazon Prime Video",
             "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
             "priority": 7
+          },
+          {
+            "id": 2383,
+            "name": "Philo",
+            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
+            "priority": 23
           },
           {
             "id": 258,
@@ -17904,7 +18182,15 @@
           }
         ]
       },
-      "posterPath": "/dpALRkwodEIT7TGX9SqTgwVNn0i.jpg"
+      "posterPath": "/dpALRkwodEIT7TGX9SqTgwVNn0i.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        },
+        {
+          "movieId": "dont-look-now-1973"
+        }
+      ]
     },
     {
       "id": "taxi-driver-1976",
@@ -17926,15 +18212,9 @@
       "tmdbId": 103,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/103-taxi-driver/watch?locale=US",
         "stream": [
-          {
-            "id": 361,
-            "name": "TCM",
-            "logo": "/7LA3wg2A01nyV3PCLN01WNOVhcT.png",
-            "priority": 103
-          },
           {
             "id": 2745,
             "name": "Sony Pictures Core Amazon Channel",
@@ -17942,14 +18222,7 @@
             "priority": 370
           }
         ],
-        "free": [
-          {
-            "id": 300,
-            "name": "Pluto TV",
-            "logo": "/fN4czqaMQNLeF6sSSIjGbAWzvwK.png",
-            "priority": 78
-          }
-        ],
+        "free": [],
         "rent": [
           {
             "id": 10,
@@ -18052,17 +18325,10 @@
       "tmdbId": 11527,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/11527-excalibur/watch?locale=US",
         "stream": [],
-        "free": [
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
-          }
-        ],
+        "free": [],
         "rent": [
           {
             "id": 10,
@@ -18128,7 +18394,12 @@
           }
         ]
       },
-      "posterPath": "/cTWF6zkr5mUOnheowKODIijWYcN.jpg"
+      "posterPath": "/cTWF6zkr5mUOnheowKODIijWYcN.jpg",
+      "related": [
+        {
+          "movieId": "o-brother-where-art-thou-2000"
+        }
+      ]
     },
     {
       "id": "black-narcissus-1947",
@@ -18267,7 +18538,12 @@
           }
         ]
       },
-      "posterPath": "/jSbFWWbkUq5N5ikewJHNATcWnxS.jpg"
+      "posterPath": "/jSbFWWbkUq5N5ikewJHNATcWnxS.jpg",
+      "related": [
+        {
+          "movieId": "the-count-of-monte-cristo-2002"
+        }
+      ]
     },
     {
       "id": "tiptoes-2003",
@@ -18354,22 +18630,9 @@
       "tmdbId": 1091,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/1091-the-thing/watch?locale=US",
-        "stream": [
-          {
-            "id": 9,
-            "name": "Amazon Prime Video",
-            "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
-            "priority": 7
-          },
-          {
-            "id": 2100,
-            "name": "Amazon Prime Video with Ads",
-            "logo": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
-            "priority": 204
-          }
-        ],
+        "stream": [],
         "free": [],
         "rent": [
           {
@@ -18442,7 +18705,12 @@
           }
         ]
       },
-      "posterPath": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg"
+      "posterPath": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+      "related": [
+        {
+          "movieId": "passengers-2016"
+        }
+      ]
     },
     {
       "id": "lord-of-illusions-1995",
@@ -18463,15 +18731,9 @@
       "tmdbId": 8973,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/8973-lord-of-illusions/watch?locale=US",
         "stream": [
-          {
-            "id": 9,
-            "name": "Amazon Prime Video",
-            "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
-            "priority": 7
-          },
           {
             "id": 583,
             "name": "MGM+ Amazon Channel",
@@ -18501,12 +18763,6 @@
             "name": "ScreenPix Apple TV channel",
             "logo": "/qUSKopZ7YFZ6N1dUpTbNhgZd5FH.png",
             "priority": 189
-          },
-          {
-            "id": 2100,
-            "name": "Amazon Prime Video with Ads",
-            "logo": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
-            "priority": 204
           },
           {
             "id": 2069,
@@ -18659,7 +18915,12 @@
           }
         ]
       },
-      "posterPath": "/pAIRGMIdN7ZdZhflazdV2ezuJ9f.jpg"
+      "posterPath": "/pAIRGMIdN7ZdZhflazdV2ezuJ9f.jpg",
+      "related": [
+        {
+          "movieId": "the-princess-bride-1987"
+        }
+      ]
     },
     {
       "id": "harlequin-1980",
@@ -18741,14 +19002,26 @@
       "tmdbId": 11893,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-13",
         "link": "https://www.themoviedb.org/movie/11893-runaway-train/watch?locale=US",
         "stream": [
+          {
+            "id": 9,
+            "name": "Amazon Prime Video",
+            "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
+            "priority": 7
+          },
           {
             "id": 268,
             "name": "History Vault",
             "logo": "/5VGoQun874KipwsAgtc8eagtIkc.png",
             "priority": 67
+          },
+          {
+            "id": 2100,
+            "name": "Amazon Prime Video with Ads",
+            "logo": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
+            "priority": 204
           }
         ],
         "free": [
@@ -18800,7 +19073,15 @@
           }
         ]
       },
-      "posterPath": "/yEvMuhIdwPhhEtikAihxUTM1u75.jpg"
+      "posterPath": "/yEvMuhIdwPhhEtikAihxUTM1u75.jpg",
+      "related": [
+        {
+          "movieId": "purple-rain-1984"
+        },
+        {
+          "movieId": "the-trial-1962"
+        }
+      ]
     },
     {
       "id": "the-texas-chainsaw-massacre-1974",
@@ -18820,7 +19101,7 @@
       "tmdbId": 30497,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/30497-the-texas-chain-saw-massacre/watch?locale=US",
         "stream": [
           {
@@ -18908,12 +19189,6 @@
             "name": "Amazon Prime Video Free with Ads",
             "logo": "/fuVBtr57kxnYzOILZ38xqSmBeyR.png",
             "priority": 145
-          },
-          {
-            "id": 1963,
-            "name": "Xumo Play",
-            "logo": "/n6E9OeoQicCDd43PnLsMpVIVYFK.png",
-            "priority": 170
           },
           {
             "id": 73,
@@ -19114,7 +19389,7 @@
       "tmdbId": 32051,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/32051-race-with-the-devil/watch?locale=US",
         "stream": [
           {
@@ -19122,6 +19397,12 @@
             "name": "Amazon Prime Video",
             "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
             "priority": 7
+          },
+          {
+            "id": 257,
+            "name": "fuboTV",
+            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
+            "priority": 14
           },
           {
             "id": 258,
@@ -19331,7 +19612,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/gpai5oUFyFGLHOCsYTvVMqlbY7A.jpg"
+      "posterPath": "/gpai5oUFyFGLHOCsYTvVMqlbY7A.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "the-notebook-2004",
@@ -19351,15 +19637,34 @@
       "tmdbId": 11036,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/11036-the-notebook/watch?locale=US",
-        "stream": [],
+        "stream": [
+          {
+            "id": 350,
+            "name": "Apple TV",
+            "logo": "/v9SnyvYt0U3KGgBH3Sbh3z4yODe.png",
+            "priority": 8
+          },
+          {
+            "id": 2243,
+            "name": "Apple TV Amazon Channel",
+            "logo": "/giKLP7saeUA0WykEPRyZUcOVv92.png",
+            "priority": 218
+          }
+        ],
         "free": [
           {
             "id": 300,
             "name": "Pluto TV",
             "logo": "/fN4czqaMQNLeF6sSSIjGbAWzvwK.png",
             "priority": 78
+          },
+          {
+            "id": 235,
+            "name": "YouTube Free",
+            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
+            "priority": 101
           }
         ],
         "rent": [
@@ -19433,7 +19738,12 @@
           }
         ]
       },
-      "posterPath": "/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg"
+      "posterPath": "/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg",
+      "related": [
+        {
+          "movieId": "the-shawshank-redemption-1994"
+        }
+      ]
     },
     {
       "id": "return-of-the-living-dead-3-1993",
@@ -19454,7 +19764,7 @@
       "tmdbId": 28260,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/28260-return-of-the-living-dead-iii/watch?locale=US",
         "stream": [
           {
@@ -19474,6 +19784,12 @@
             "name": "MovieSphere+ Amazon Channel",
             "logo": "/9GQLqBo5obK0r3nhZl24BadRKPq.png",
             "priority": 293
+          },
+          {
+            "id": 2754,
+            "name": "Howdy Amazon Channel",
+            "logo": "/dI7GHS1st3jWH8eW21x5YnJdUFN.png",
+            "priority": 371
           }
         ],
         "free": [
@@ -19623,7 +19939,7 @@
       "tmdbId": 1284120,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/1284120-den-stygge-stesosteren/watch?locale=US",
         "stream": [
           {
@@ -19643,12 +19959,6 @@
             "name": "AMC+ Amazon Channel",
             "logo": "/tg5ufQ1GkYDCMxSSxemfeKWcvRe.png",
             "priority": 34
-          },
-          {
-            "id": 526,
-            "name": "AMC+",
-            "logo": "/wsCUflcmL4dCkzBUaGP8cj1cTkh.png",
-            "priority": 37
           },
           {
             "id": 99,
@@ -19762,7 +20072,7 @@
       "tmdbId": 227,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/227-the-outsiders/watch?locale=US",
         "stream": [
           {
@@ -19796,14 +20106,7 @@
             "priority": 68
           }
         ],
-        "free": [
-          {
-            "id": 235,
-            "name": "YouTube Free",
-            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
-            "priority": 101
-          }
-        ],
+        "free": [],
         "rent": [
           {
             "id": 10,
@@ -19881,7 +20184,12 @@
           }
         ]
       },
-      "posterPath": "/fWoauna09D6J1HsFwSlj32L2pOd.jpg"
+      "posterPath": "/fWoauna09D6J1HsFwSlj32L2pOd.jpg",
+      "related": [
+        {
+          "movieId": "o-brother-where-art-thou-2000"
+        }
+      ]
     },
     {
       "id": "laura-1944",
@@ -19996,7 +20304,12 @@
           }
         ]
       },
-      "posterPath": "/utpUn9TdBIx6x2QX91YhYzFZxg1.jpg"
+      "posterPath": "/utpUn9TdBIx6x2QX91YhYzFZxg1.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "piranha-ii-the-spawning-1982",
@@ -20134,9 +20447,34 @@
       "tmdbId": 274870,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/274870-passengers/watch?locale=US",
-        "stream": [],
+        "stream": [
+          {
+            "id": 350,
+            "name": "Apple TV",
+            "logo": "/v9SnyvYt0U3KGgBH3Sbh3z4yODe.png",
+            "priority": 8
+          },
+          {
+            "id": 257,
+            "name": "fuboTV",
+            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
+            "priority": 14
+          },
+          {
+            "id": 2243,
+            "name": "Apple TV Amazon Channel",
+            "logo": "/giKLP7saeUA0WykEPRyZUcOVv92.png",
+            "priority": 218
+          },
+          {
+            "id": 2745,
+            "name": "Sony Pictures Core Amazon Channel",
+            "logo": "/uNyIRlzYb0Hf7Ix6Q3MKms0ERgA.png",
+            "priority": 370
+          }
+        ],
         "free": [],
         "rent": [
           {
@@ -20230,22 +20568,9 @@
       "tmdbId": 8852,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-07",
         "link": "https://www.themoviedb.org/movie/8852-prince-of-darkness/watch?locale=US",
-        "stream": [
-          {
-            "id": 9,
-            "name": "Amazon Prime Video",
-            "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
-            "priority": 7
-          },
-          {
-            "id": 2100,
-            "name": "Amazon Prime Video with Ads",
-            "logo": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
-            "priority": 204
-          }
-        ],
+        "stream": [],
         "free": [],
         "rent": [
           {
@@ -20338,7 +20663,7 @@
       "tmdbId": 38701,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/38701-the-devil-s-rain/watch?locale=US",
         "stream": [
           {
@@ -20390,6 +20715,12 @@
             "name": "Pluto TV",
             "logo": "/fN4czqaMQNLeF6sSSIjGbAWzvwK.png",
             "priority": 78
+          },
+          {
+            "id": 439,
+            "name": "Shout! Factory TV",
+            "logo": "/ezTLm8lPMse9QRKTYInPOBD2jUM.png",
+            "priority": 85
           },
           {
             "id": 538,
@@ -20812,7 +21143,12 @@
           }
         ]
       },
-      "posterPath": "/x5xCkGw4jutMcc8nmWLKNzbDKht.jpg"
+      "posterPath": "/x5xCkGw4jutMcc8nmWLKNzbDKht.jpg",
+      "related": [
+        {
+          "movieId": "the-usual-suspects-1995"
+        }
+      ]
     },
     {
       "id": "flight-of-the-navigator-1986",
@@ -20860,6 +21196,265 @@
         ]
       },
       "posterPath": "/tdRgQWMximj0tL6OWu9kRTtePmI.jpg"
+    },
+    {
+      "id": "home-alone-1990",
+      "title": "Home Alone",
+      "year": 1990,
+      "genre": "Comedy",
+      "categories": [
+        "cat-dark-comedy"
+      ],
+      "episodeIds": [
+        "Buzzsprout-20230242"
+      ],
+      "episodeTitle": "Home Alone",
+      "posterURL": null,
+      "isInfamous": false,
+      "hostRating": null,
+      "tmdbId": 771,
+      "streaming": {
+        "region": "US",
+        "updated": "2026-12-08",
+        "link": "https://www.themoviedb.org/movie/771-home-alone/watch?locale=US",
+        "stream": [
+          {
+            "id": 337,
+            "name": "Disney Plus",
+            "logo": "/5eZ872CghnHFLB1j8grszbrx0dx.png",
+            "priority": 9
+          },
+          {
+            "id": 257,
+            "name": "fuboTV",
+            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
+            "priority": 14
+          }
+        ],
+        "free": [],
+        "rent": [
+          {
+            "id": 10,
+            "name": "Amazon Video",
+            "logo": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+            "priority": 12
+          },
+          {
+            "id": 2,
+            "name": "Apple TV Store",
+            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+            "priority": 13
+          },
+          {
+            "id": 3,
+            "name": "Google Play Movies",
+            "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+            "priority": 26
+          },
+          {
+            "id": 192,
+            "name": "YouTube",
+            "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+            "priority": 27
+          },
+          {
+            "id": 7,
+            "name": "Fandango At Home",
+            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+            "priority": 43
+          }
+        ],
+        "buy": [
+          {
+            "id": 10,
+            "name": "Amazon Video",
+            "logo": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+            "priority": 12
+          },
+          {
+            "id": 2,
+            "name": "Apple TV Store",
+            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+            "priority": 13
+          },
+          {
+            "id": 3,
+            "name": "Google Play Movies",
+            "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+            "priority": 26
+          },
+          {
+            "id": 192,
+            "name": "YouTube",
+            "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+            "priority": 27
+          },
+          {
+            "id": 7,
+            "name": "Fandango At Home",
+            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+            "priority": 43
+          }
+        ]
+      },
+      "posterPath": "/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg",
+      "related": [
+        {
+          "movieId": "groundhog-day-1993"
+        }
+      ]
+    },
+    {
+      "id": "the-gate-1987",
+      "title": "The Gate",
+      "year": 1987,
+      "genre": "Horror",
+      "categories": [
+        "cat-cult",
+        "cat-horror"
+      ],
+      "episodeIds": [
+        "Buzzsprout-20267688"
+      ],
+      "episodeTitle": "The Gate",
+      "posterURL": null,
+      "isInfamous": false,
+      "hostRating": null,
+      "tmdbId": 6917,
+      "streaming": {
+        "region": "US",
+        "updated": "2026-12-15",
+        "link": "https://www.themoviedb.org/movie/6917-the-gate/watch?locale=US",
+        "stream": [
+          {
+            "id": 9,
+            "name": "Amazon Prime Video",
+            "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
+            "priority": 7
+          },
+          {
+            "id": 2100,
+            "name": "Amazon Prime Video with Ads",
+            "logo": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
+            "priority": 204
+          },
+          {
+            "id": 2445,
+            "name": "MovieSphere+ Amazon Channel",
+            "logo": "/9GQLqBo5obK0r3nhZl24BadRKPq.png",
+            "priority": 293
+          }
+        ],
+        "free": [
+          {
+            "id": 191,
+            "name": "Kanopy",
+            "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
+            "priority": 41
+          },
+          {
+            "id": 83,
+            "name": "The CW",
+            "logo": "/6fcYLKQIjGnrswtH7WxjjoSiyy3.png",
+            "priority": 40
+          },
+          {
+            "id": 235,
+            "name": "YouTube Free",
+            "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
+            "priority": 101
+          },
+          {
+            "id": 538,
+            "name": "Plex",
+            "logo": "/blAEhvx3XX8sV0fFVFk88FFjubs.png",
+            "priority": 130
+          },
+          {
+            "id": 613,
+            "name": "Amazon Prime Video Free with Ads",
+            "logo": "/fuVBtr57kxnYzOILZ38xqSmBeyR.png",
+            "priority": 145
+          },
+          {
+            "id": 73,
+            "name": "Tubi TV",
+            "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
+            "priority": 348
+          },
+          {
+            "id": 1898,
+            "name": "Amazon MX Player",
+            "logo": "/46U3TOB3PhVDjA7qaFOuYSaGMiq.png",
+            "priority": 380
+          }
+        ],
+        "rent": [
+          {
+            "id": 10,
+            "name": "Amazon Video",
+            "logo": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+            "priority": 12
+          },
+          {
+            "id": 2,
+            "name": "Apple TV Store",
+            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+            "priority": 13
+          },
+          {
+            "id": 3,
+            "name": "Google Play Movies",
+            "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+            "priority": 26
+          },
+          {
+            "id": 192,
+            "name": "YouTube",
+            "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+            "priority": 27
+          },
+          {
+            "id": 7,
+            "name": "Fandango At Home",
+            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+            "priority": 43
+          }
+        ],
+        "buy": [
+          {
+            "id": 10,
+            "name": "Amazon Video",
+            "logo": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+            "priority": 12
+          },
+          {
+            "id": 2,
+            "name": "Apple TV Store",
+            "logo": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+            "priority": 13
+          },
+          {
+            "id": 3,
+            "name": "Google Play Movies",
+            "logo": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+            "priority": 26
+          },
+          {
+            "id": 192,
+            "name": "YouTube",
+            "logo": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+            "priority": 27
+          },
+          {
+            "id": 7,
+            "name": "Fandango At Home",
+            "logo": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+            "priority": 43
+          }
+        ]
+      },
+      "posterPath": "/1yeeSTrQRLlQ9fmj2bjx0Gmpm83.jpg"
     }
   ],
   "offerLinks": {

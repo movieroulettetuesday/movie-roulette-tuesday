@@ -81,6 +81,8 @@ public struct TasteOffCatalogMovie: Codable, Hashable, Sendable {
     public var title: String
     public var year: Int
     public var genre: String
+    /// TMDB poster_path (1.3 UI only; not used for scoring). Absent in the shared fixtures.
+    public var posterPath: String?
 }
 
 public struct TasteCatalog: Codable, Sendable {
