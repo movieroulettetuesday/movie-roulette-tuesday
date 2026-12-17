@@ -110,6 +110,12 @@ struct ContentView: View {
             AppRouter.shared.pendingURL = nil
             handle(url)
         }
+        .onChange(of: AppRouter.shared.pendingTagFilter, initial: true) { _, tag in
+            guard tag != nil else { return }
+            splash?.skip()
+            if roulette.reveal != nil { roulette.reveal = nil }
+            selectedTab = .movies
+        }
         .onChange(of: selectedTab) { oldTab, newTab in
             // Leaving the wheel keeps the revealed pick (port decision 2).
             if oldTab == .roulette { TasteStore.shared.commitPending() }

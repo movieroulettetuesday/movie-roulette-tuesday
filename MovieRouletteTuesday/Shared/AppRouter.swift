@@ -25,9 +25,15 @@ final class AppRouter {
     var pendingWhereToWatchMovieID: String?
     /// Movies tab should switch to the Watchlist (multi-movie Where to Watch alert tap).
     var pendingWatchlist = false
+    /// Movies tab should activate this enrichment tag filter (tapped tag chip).
+    var pendingTagFilter: String?
     private init() {}
 
     func open(_ link: DeepLink) { pendingURL = link.url }
+
+    func openTagFilter(_ tag: String) {
+        pendingTagFilter = tag
+    }
 
     func handOffSpin(_ spin: PendingSpin) {
         pendingSpin = spin

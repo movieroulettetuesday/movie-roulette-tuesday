@@ -99,6 +99,10 @@
 		4C8E1F4AECDD48962B025295 /* NewEpisodeAlerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A42CD0BB872834C6AEFBE57 /* NewEpisodeAlerts.swift */; };
 		DA3C573DAB1B3058AA861FFC /* WhereToWatchAlerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B094C5C86719F5D174738642 /* WhereToWatchAlerts.swift */; };
 		4EC7D86A5DF16E84BE01AEF7 /* polls.json in Resources */ = {isa = PBXBuildFile; fileRef = 8DB13E25EE3F416E5B9585A5 /* polls.json */; };
+		E13C0DE00000000000000001 /* enrichment.json in Resources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000002 /* enrichment.json */; };
+		E13C0DE00000000000000011 /* EnrichmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000012 /* EnrichmentView.swift */; };
+		E13C0DE00000000000000021 /* EnrichmentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000022 /* EnrichmentTests.swift */; };
+		E13C0DE00000000000000031 /* EnrichmentUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000032 /* EnrichmentUITests.swift */; };
 		5836D8C8967D83D7A3B8E4E7 /* SpinFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C8100F899D15A27E769319 /* SpinFeedback.swift */; };
 		5B64184F4370C278BE378B9B /* ListenCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A37804115A7A51647DE324B /* ListenCard.swift */; };
 		5D2B0ADDDC9F26BA839B9D06 /* RouletteTaglines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F717EADE81CE670EACF4589 /* RouletteTaglines.swift */; };
@@ -320,6 +324,10 @@
 		8A37804115A7A51647DE324B /* ListenCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenCard.swift; sourceTree = "<group>"; };
 		8C001CB2DEEC27D9D42625A9 /* PersonalRatingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalRatingsTests.swift; sourceTree = "<group>"; };
 		8DB13E25EE3F416E5B9585A5 /* polls.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = polls.json; sourceTree = "<group>"; };
+		E13C0DE00000000000000002 /* enrichment.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = enrichment.json; sourceTree = "<group>"; };
+		E13C0DE00000000000000012 /* EnrichmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnrichmentView.swift; sourceTree = "<group>"; };
+		E13C0DE00000000000000022 /* EnrichmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnrichmentTests.swift; sourceTree = "<group>"; };
+		E13C0DE00000000000000032 /* EnrichmentUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnrichmentUITests.swift; sourceTree = "<group>"; };
 		910226E8C518E795A6FDD73C /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
 		9260DAC1F69FCBC65DE8899D /* ArtworkLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkLoader.swift; sourceTree = "<group>"; };
 		92E4CFC63F379359666F25D5 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -546,6 +554,7 @@
 				A150C7D509637343B85ECD76 /* Color+Hex.swift */,
 				DE80DAF59B7205B4463F132E /* DebugLaunch.swift */,
 				007576AE0D8D798E5AE8DEC6 /* NLSearchChips.swift */,
+				E13C0DE00000000000000012 /* EnrichmentView.swift */,
 				6E85E607BB402FA5E4E88DEA /* NLSearchParser.swift */,
 				0B2980209F35FA1552A97380 /* NLSearchModel.swift */,
 				7CE15704D05827C746AD662F /* LaunchSplashView.swift */,
@@ -567,6 +576,7 @@
 			children = (
 				F005DD41ED679AE3A903CADF /* ParityFeaturesTests.swift */,
 				A13C0DE000000000000000A2 /* ShareCardTests.swift */,
+				E13C0DE00000000000000022 /* EnrichmentTests.swift */,
 				434F0377400D51790562B74C /* ShareTextTests.swift */,
 				9F756FBAAAF6D706AD0CCD6B /* WhereToWatchRowsTests.swift */,
 				3C82F38A0BACBC40EB686FA1 /* CatalogUpdate12Tests.swift */,
@@ -625,6 +635,7 @@
 				A11E110000000000000000D1 /* AppIntentsUITests.swift */,
 				A11E110000000000000000E9 /* SuggestionUITests.swift */,
 				A13C0DE000000000000000B2 /* ShareCardUITests.swift */,
+				E13C0DE00000000000000032 /* EnrichmentUITests.swift */,
 				A11E11000000000000000101 /* RevealScrollUITests.swift */,
 				6973225CEBB21316B0E32CB1 /* SearchUITests.swift */,
 				B001D98B2461A325BE3AC4A3 /* NLSearchUITests.swift */,
@@ -671,6 +682,7 @@
 			children = (
 				26E04D0E6DC29070B52F4220 /* movies.json */,
 				8DB13E25EE3F416E5B9585A5 /* polls.json */,
+				E13C0DE00000000000000002 /* enrichment.json */,
 				BFC5EEE89669C6899654052B /* wheel-spin.m4a */,
 				BA11D20F0000000000000F01 /* ball-drop.m4a */,
 			);
@@ -837,6 +849,7 @@
 				FD62B08430047DD4D1992E12 /* LaunchScreen.storyboard in Resources */,
 				84F0C52CC5EFE7838748EBCE /* PrivacyInfo.xcprivacy in Resources */,
 				4EC7D86A5DF16E84BE01AEF7 /* polls.json in Resources */,
+				E13C0DE00000000000000001 /* enrichment.json in Resources */,
 				368F9E27B3ACA6BB32ACB9A2 /* wheel-spin.m4a in Resources */,
 				BA11D20F0000000000000B01 /* ball-drop.m4a in Resources */,
 			);
@@ -925,6 +938,7 @@
 			files = (
 				5549FAA3A3122371893B3054 /* ParityFeaturesTests.swift in Sources */,
 				A13C0DE000000000000000A1 /* ShareCardTests.swift in Sources */,
+				E13C0DE00000000000000021 /* EnrichmentTests.swift in Sources */,
 				168046F1D292A3505D52DD21 /* ShareTextTests.swift in Sources */,
 				4A0AC81767CC4D2BC4B05613 /* WhereToWatchRowsTests.swift in Sources */,
 				03D5EC301F86D2FBC9C5A606 /* CatalogUpdate12Tests.swift in Sources */,
@@ -987,6 +1001,7 @@
 				B7322637B2BF55F62DDAD3E0 /* TasteStore.swift in Sources */,
 				28F2C906CF418EC39E476BAB /* DesignSystem.swift in Sources */,
 				85EA680C62A49EF3A555A2BC /* NLSearchChips.swift in Sources */,
+				E13C0DE00000000000000011 /* EnrichmentView.swift in Sources */,
 				1806D28C90D75215CBDA3E33 /* NLSearchParser.swift in Sources */,
 				23E3384DE304A45AEE53F96A /* NLSearchModel.swift in Sources */,
 				88164BE60BF86F34E711E084 /* ContentView.swift in Sources */,
@@ -1065,6 +1080,7 @@
 				A11E110000000000000000D2 /* AppIntentsUITests.swift in Sources */,
 				A11E110000000000000000F9 /* SuggestionUITests.swift in Sources */,
 				A13C0DE000000000000000B1 /* ShareCardUITests.swift in Sources */,
+				E13C0DE00000000000000031 /* EnrichmentUITests.swift in Sources */,
 				A11E11000000000000000102 /* RevealScrollUITests.swift in Sources */,
 				2340DB379BA2AA5BA6ADDCD9 /* SearchUITests.swift in Sources */,
 				C1EA11000000000000000002 /* ClearRatingUITests.swift in Sources */,
