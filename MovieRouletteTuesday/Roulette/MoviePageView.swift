@@ -50,6 +50,8 @@ struct MoviePageView: View {
             VStack(alignment: .leading, spacing: CleanPro.spacing) {
                 header
 
+                synopsisSection
+
                 episodesSection
 
                 WhereToWatchSection(movie: movie, offerLinks: catalog?.offerLinks ?? [:])
@@ -236,6 +238,19 @@ struct MoviePageView: View {
     }
 
     static let artworkSide: CGFloat = 320
+
+    @ViewBuilder
+    private var synopsisSection: some View {
+        if let entry = AppEnrichment.shared.visibleEntry(forMovieID: movie.id) {
+            CleanProSection("Synopsis") {
+                EnrichmentContentView(
+                    entry: entry,
+                    tags: AppEnrichment.shared.visibleTags(forMovieID: movie.id),
+                    synopsisAccessibilityID: "movie-synopsis-text"
+                )
+            }
+        }
+    }
 
     private var episodesSection: some View {
         CleanProSection("Episodes") {

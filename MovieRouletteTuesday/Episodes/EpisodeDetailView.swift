@@ -67,6 +67,15 @@ struct EpisodeDetailView: View {
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+
+                        if let entry = AppEnrichment.shared.visibleEntry(forMovieID: movie.id) {
+                            Divider()
+                            EnrichmentContentView(
+                                entry: entry,
+                                tags: AppEnrichment.shared.visibleTags(forMovieID: movie.id),
+                                synopsisAccessibilityID: "episode-movie-synopsis-text"
+                            )
+                        }
                     }
                 }
 
