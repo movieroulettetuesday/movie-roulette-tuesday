@@ -1,0 +1,116 @@
+import SwiftUI
+import MRTCore
+
+/// Loads the bundled `enrichment.json` once for synopsis and tag chips.
+enum AppEnrichment {
+    static let shared: EnrichmentCatalog = load(from: .main)
+
+    static func load(from bundle: Bundle) -> EnrichmentCatalog {
+        guard let url = bundle.url(forResource: "enrichment", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let decoded = try? JSONDecoder().decode(EnrichmentCatalog.self, from: data) else {
+            return .empty
+        }
+        return decoded
+    }
+}
+
+/// Synopsis text followed by wrapping tappable tag chips, shared by MoviePageView
+/// and EpisodeDetailView's Movie Discussed card.
+struct EnrichmentContentView: View {
+    let entry: MovieEnrichment
+    let tags: [String]
+    var synopsisAccessibilityID: String = "movie-synopsis-text"
+    var onSelectTag: (String) -> Void = { AppRouter.shared.openTagFilter($0) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(entry.synopsis)
+                .font(.body)
+                .lineLimit(nil)
+                .fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier(synopsisAccessibilityID)
+
+            if !tags.isEmpty {
+                EnrichmentTagChipsView(tags: tags, onSelectTag: onSelectTag)
+            }
+        }
+    }
+}
+
+/// Wrapping flow of teal pill buttons for movie enrichment tags (preserves
+/// `enrichment.json` file order).
+struct EnrichmentTagChipsView: View {
+    let tags: [String]
+    let onSelectTag: (String) -> Void
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        TagWrapLayout(horizontalSpacing: 8, verticalSpacing: 8) {
+            ForEach(tags, id: \.self) { tag in
+                let label = EnrichmentCatalog.displayLabel(forTag: tag)
+                Button {
+                    onSelectTag(tag)
+                } label: {
+                    Text(label)
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(Brand.accentTeal)
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 6)
+                        .background(
+                            Brand.teal.opacity(colorScheme == .dark ? 0.22 : 0.14),
+                            in: Capsule()
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(label)
+                .accessibilityHint("Filters movies by \(label)")
+                .accessibilityIdentifier("tag-chip-\(tag)")
+            }
+        }
+    }
+}
+
+/// Left-to-right wrapping layout for tag chips.
+struct TagWrapLayout: Layout {
+    var horizontalSpacing: CGFloat = 8
+    var verticalSpacing: CGFloat = 8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let maxWidth = proposal.width ?? 320
+        var x: CGFloat = 0
+        var y: CGFloat = 0
+        var rowHeight: CGFloat = 0
+        for subview in subviews {
+            let size = subview.sizeThatFits(ProposedViewSize(width: maxWidth, height: nil))
+            if x > 0 && x + size.width > maxWidth {
+                x = 0
+                y += rowHeight + verticalSpacing
+                rowHeight = 0
+            }
+            x += size.width + horizontalSpacing
+            rowHeight = max(rowHeight, size.height)
+        }
+        return CGSize(width: maxWidth, height: y + rowHeight)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX
+        var y = bounds.minY
+        var rowHeight: CGFloat = 0
+        for subview in subviews {
+            let size = subview.sizeThatFits(ProposedViewSize(width: bounds.width, height: nil))
+            if x > bounds.minX && x + size.width > bounds.maxX {
+                x = bounds.minX
+                y += rowHeight + verticalSpacing
+                rowHeight = 0
+            }
+            subview.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
+            x += size.width + horizontalSpacing
+            rowHeight = max(rowHeight, size.height)
+        }
+    }
+}
