@@ -115,12 +115,13 @@ final class EnrichmentUITests: XCTestCase {
         XCTAssertFalse(app.descendants(matching: .any)["movie-synopsis-text"].firstMatch.exists,
                        "Low-confidence movie hides Synopsis card")
 
-        // Missing enrichment movie: The Gate (1987)
+        // The Gate (1987) was missing from enrichment.json when this PR was written;
+        // main (be0af3a) added it as high confidence, so its Synopsis card now shows.
         launch(extra: ["-MRTOpenMovie", "the-gate-1987"])
         let gateTitle = app.descendants(matching: .any)["movie-page-title"].firstMatch
         XCTAssertTrue(gateTitle.waitForExistence(timeout: 12), "The Gate page opens")
         XCTAssertEqual(gateTitle.label, "The Gate")
-        XCTAssertFalse(app.descendants(matching: .any)["movie-synopsis-text"].firstMatch.exists,
-                       "Missing-enrichment movie hides Synopsis card")
+        XCTAssertTrue(app.descendants(matching: .any)["movie-synopsis-text"].firstMatch.waitForExistence(timeout: 8),
+                      "The Gate now has a high-confidence entry, so Synopsis shows")
     }
 }

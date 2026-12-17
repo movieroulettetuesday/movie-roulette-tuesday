@@ -11,13 +11,13 @@ final class EnrichmentTests: XCTestCase {
     func testDecodeBundledEnrichmentJSON() throws {
         let catalog = AppEnrichment.load(from: .main)
         XCTAssertEqual(catalog.schemaVersion, 1)
-        XCTAssertEqual(catalog.count, 187)
-        XCTAssertEqual(catalog.enrichment.count, 187)
+        XCTAssertEqual(catalog.count, 188)
+        XCTAssertEqual(catalog.enrichment.count, 188)
 
         let highCount = catalog.enrichment.values.filter { $0.confidence == .high }.count
         let mediumCount = catalog.enrichment.values.filter { $0.confidence == .medium }.count
         let lowCount = catalog.enrichment.values.filter { $0.confidence == .low }.count
-        XCTAssertEqual(highCount, 167)
+        XCTAssertEqual(highCount, 168)
         XCTAssertEqual(mediumCount, 13)
         XCTAssertEqual(lowCount, 7)
 
@@ -47,9 +47,13 @@ final class EnrichmentTests: XCTestCase {
         XCTAssertNotNil(catalog.enrichment["dream-a-little-dream-1989"])
         XCTAssertNil(catalog.visibleEntry(forMovieID: "dream-a-little-dream-1989"))
 
-        // Missing entries are hidden
-        XCTAssertNil(catalog.visibleEntry(forMovieID: "the-gate-1987"))
-        XCTAssertTrue(catalog.visibleTags(forMovieID: "the-gate-1987").isEmpty)
+        // Missing entries are hidden (every current catalog movie has an entry,
+        // so an id absent from enrichment.json stands in for a missing one).
+        XCTAssertNil(catalog.enrichment["no-such-movie"])
+        XCTAssertNil(catalog.visibleEntry(forMovieID: "no-such-movie"))
+        XCTAssertTrue(catalog.visibleTags(forMovieID: "no-such-movie").isEmpty)
+        // The Gate gained a high-confidence entry on main (be0af3a), so it is visible.
+        XCTAssertEqual(catalog.visibleEntry(forMovieID: "the-gate-1987")?.confidence, .high)
     }
 
     func testTagFilteringExactCaseInsensitiveAndExcludesLowConfidence() throws {
