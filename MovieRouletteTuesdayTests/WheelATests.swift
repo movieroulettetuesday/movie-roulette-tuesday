@@ -207,8 +207,8 @@ final class WheelATests: XCTestCase {
 
     // MARK: Static art
 
-    /// Renders `wheel-static-A-{light,dark}-{512,1024}.png` from the app's Wheel A view. Set
-    /// `TEST_RUNNER_MRT_WHEEL_ART_DIR` to keep the files.
+    /// Renders `wheel-static-A-{light,dark}-{512,1024}[-nolabels].png` from the app's Wheel A view.
+    /// Set `TEST_RUNNER_MRT_WHEEL_ART_DIR` to keep the files.
     @MainActor
     func testStaticWheelArt() async throws {
         let url = Bundle.main.url(forResource: "movies", withExtension: "json")!
@@ -216,17 +216,28 @@ final class WheelATests: XCTestCase {
         let dir = ProcessInfo.processInfo.environment["MRT_WHEEL_ART_DIR"].map { URL(fileURLWithPath: $0) }
         for dark in [false, true] {
             for px in WheelAStaticArt.sizes {
-                let image = try XCTUnwrap(WheelAStaticArt.image(categories: catalog.categories, dark: dark, pixels: px))
-                let cg = try XCTUnwrap(image.cgImage)
-                XCTAssertEqual(cg.width, px); XCTAssertEqual(cg.height, px)
-                // Opaque wheel, transparent corners.
-                XCTAssertEqual(alpha(cg, x: px / 2, y: px / 2), 255)
-                XCTAssertEqual(alpha(cg, x: 1, y: 1), 0)
-                if let dir {
-                    try image.pngData()!.write(to: dir.appendingPathComponent(WheelAStaticArt.fileName(dark: dark, pixels: px)))
+                var data: [Bool: Data] = [:]
+                for labels in [true, false] {
+                    let image = try XCTUnwrap(WheelAStaticArt.image(categories: catalog.categories, dark: dark,
+                                                                    pixels: px, labels: labels))
+                    let cg = try XCTUnwrap(image.cgImage)
+                    XCTAssertEqual(cg.width, px); XCTAssertEqual(cg.height, px)
+                    // Opaque wheel, transparent corners.
+                    XCTAssertEqual(alpha(cg, x: px / 2, y: px / 2), 255)
+                    XCTAssertEqual(alpha(cg, x: 1, y: 1), 0)
+                    data[labels] = try XCTUnwrap(image.pngData())
+                    if let dir {
+                        try data[labels]!.write(to: dir.appendingPathComponent(
+                            WheelAStaticArt.fileName(dark: dark, pixels: px, labels: labels)))
+                    }
                 }
+                // The label-free art really drops the labels.
+                XCTAssertNotEqual(data[true], data[false])
             }
         }
+        XCTAssertEqual(WheelAStaticArt.fileName(dark: false, pixels: 512), "wheel-static-A-light-512.png")
+        XCTAssertEqual(WheelAStaticArt.fileName(dark: true, pixels: 1024, labels: false),
+                       "wheel-static-A-dark-1024-nolabels.png")
     }
 
     private func alpha(_ cg: CGImage, x: Int, y: Int) -> UInt8 {
