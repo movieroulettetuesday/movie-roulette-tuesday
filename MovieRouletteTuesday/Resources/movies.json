@@ -771,15 +771,9 @@
       "tmdbId": 674324,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/674324-the-banshees-of-inisherin/watch?locale=US",
         "stream": [
-          {
-            "id": 337,
-            "name": "Disney Plus",
-            "logo": "/5eZ872CghnHFLB1j8grszbrx0dx.png",
-            "priority": 9
-          },
           {
             "id": 15,
             "name": "Hulu",
@@ -1277,7 +1271,7 @@
       "tmdbId": 36299,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/36299-the-grave/watch?locale=US",
         "stream": [
           {
@@ -1335,12 +1329,6 @@
             "name": "Amazon Prime Video Free with Ads",
             "logo": "/fuVBtr57kxnYzOILZ38xqSmBeyR.png",
             "priority": 145
-          },
-          {
-            "id": 1963,
-            "name": "Xumo Play",
-            "logo": "/n6E9OeoQicCDd43PnLsMpVIVYFK.png",
-            "priority": 170
           },
           {
             "id": 73,
@@ -1714,7 +1702,12 @@
           }
         ]
       },
-      "posterPath": "/mdLDgQBD0va09npSQX5Zgo2evXM.jpg"
+      "posterPath": "/mdLDgQBD0va09npSQX5Zgo2evXM.jpg",
+      "related": [
+        {
+          "movieId": "oldboy-2003"
+        }
+      ]
     },
     {
       "id": "the-whale-2022",
@@ -2682,7 +2675,12 @@
           }
         ]
       },
-      "posterPath": "/tIRmjfaLmVHjGFaIcNGD3hggvbO.jpg"
+      "posterPath": "/tIRmjfaLmVHjGFaIcNGD3hggvbO.jpg",
+      "related": [
+        {
+          "movieId": "gladiator-2000"
+        }
+      ]
     },
     {
       "id": "tarantulas-the-deadly-cargo-1977",
@@ -4138,7 +4136,7 @@
       "tmdbId": 593643,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/593643-the-menu/watch?locale=US",
         "stream": [
           {
@@ -4146,12 +4144,6 @@
             "name": "Netflix",
             "logo": "/rK1KljqmbvO9HQa1PBFLILWah72.png",
             "priority": 3
-          },
-          {
-            "id": 337,
-            "name": "Disney Plus",
-            "logo": "/5eZ872CghnHFLB1j8grszbrx0dx.png",
-            "priority": 9
           },
           {
             "id": 257,
@@ -4968,7 +4960,7 @@
       "tmdbId": 482,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/482-shaft/watch?locale=US",
         "stream": [
           {
@@ -4984,6 +4976,12 @@
             "name": "Kanopy",
             "logo": "/cltb8XKan9ierp23ItPmCOcVLRa.png",
             "priority": 41
+          },
+          {
+            "id": 2383,
+            "name": "Philo",
+            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
+            "priority": 23
           }
         ],
         "rent": [
@@ -5179,15 +5177,9 @@
       "tmdbId": 820609,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/820609-no-one-will-save-you/watch?locale=US",
         "stream": [
-          {
-            "id": 337,
-            "name": "Disney Plus",
-            "logo": "/5eZ872CghnHFLB1j8grszbrx0dx.png",
-            "priority": 9
-          },
           {
             "id": 15,
             "name": "Hulu",
@@ -5224,7 +5216,7 @@
       "tmdbId": 899112,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/899112-violent-night/watch?locale=US",
         "stream": [
           {
@@ -5232,6 +5224,12 @@
             "name": "Netflix",
             "logo": "/rK1KljqmbvO9HQa1PBFLILWah72.png",
             "priority": 3
+          },
+          {
+            "id": 257,
+            "name": "fuboTV",
+            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
+            "priority": 14
           },
           {
             "id": 1796,
@@ -7551,7 +7549,12 @@
           }
         ]
       },
-      "posterPath": "/mWdfItjr9tZtsSgjkqB8YhORF8T.jpg"
+      "posterPath": "/mWdfItjr9tZtsSgjkqB8YhORF8T.jpg",
+      "related": [
+        {
+          "movieId": "excalibur-1981"
+        }
+      ]
     },
     {
       "id": "rudy-1993",
@@ -8688,7 +8691,12 @@
           }
         ]
       },
-      "posterPath": "/iS78MFtMDwWDP748juZQBK57C9o.jpg"
+      "posterPath": "/iS78MFtMDwWDP748juZQBK57C9o.jpg",
+      "related": [
+        {
+          "movieId": "the-odd-couple-1968"
+        }
+      ]
     },
     {
       "id": "unbroken-2014",
@@ -8891,7 +8899,7 @@
       "tmdbId": 44363,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-13",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/44363-frozen/watch?locale=US",
         "stream": [
           {
@@ -8937,12 +8945,6 @@
             "name": "Plex",
             "logo": "/blAEhvx3XX8sV0fFVFk88FFjubs.png",
             "priority": 130
-          },
-          {
-            "id": 1963,
-            "name": "Xumo Play",
-            "logo": "/n6E9OeoQicCDd43PnLsMpVIVYFK.png",
-            "priority": 170
           },
           {
             "id": 73,
@@ -9780,7 +9782,12 @@
           }
         ]
       },
-      "posterPath": "/2FC9L9MrjBoGHYjYZjdWQdopVYb.jpg"
+      "posterPath": "/2FC9L9MrjBoGHYjYZjdWQdopVYb.jpg",
+      "related": [
+        {
+          "movieId": "the-count-of-monte-cristo-2002"
+        }
+      ]
     },
     {
       "id": "the-bodyguard-1992",
@@ -9902,7 +9909,7 @@
       "tmdbId": 21588,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/21588-dellamorte-dellamore/watch?locale=US",
         "stream": [
           {
@@ -10044,6 +10051,12 @@
             "name": "Plex",
             "logo": "/blAEhvx3XX8sV0fFVFk88FFjubs.png",
             "priority": 130
+          },
+          {
+            "id": 559,
+            "name": "Filmzie",
+            "logo": "/6tVbNdx7Yzvi6LThNW5Wo1yov6A.png",
+            "priority": 135
           },
           {
             "id": 73,
@@ -10708,15 +10721,9 @@
       "tmdbId": 792307,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-07",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/792307-poor-things/watch?locale=US",
         "stream": [
-          {
-            "id": 337,
-            "name": "Disney Plus",
-            "logo": "/5eZ872CghnHFLB1j8grszbrx0dx.png",
-            "priority": 9
-          },
           {
             "id": 15,
             "name": "Hulu",
@@ -11383,7 +11390,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/kGhllBArW7ImDycSMIG5bj6GEPL.jpg"
+      "posterPath": "/kGhllBArW7ImDycSMIG5bj6GEPL.jpg",
+      "related": [
+        {
+          "movieId": "the-count-of-monte-cristo-2002"
+        }
+      ]
     },
     {
       "id": "defending-your-life-1991",
@@ -11712,7 +11724,7 @@
       "tmdbId": 7863,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/7863-shine/watch?locale=US",
         "stream": [],
         "free": [
@@ -11739,6 +11751,12 @@
             "name": "Xumo Play",
             "logo": "/n6E9OeoQicCDd43PnLsMpVIVYFK.png",
             "priority": 170
+          },
+          {
+            "id": 73,
+            "name": "Tubi TV",
+            "logo": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
+            "priority": 348
           }
         ],
         "rent": [
@@ -13319,7 +13337,7 @@
       "tmdbId": 11379,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-13",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/11379-the-adventures-of-buckaroo-banzai-across-the-8th-dimension/watch?locale=US",
         "stream": [
           {
@@ -13365,6 +13383,12 @@
             "name": "YouTube Free",
             "logo": "/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png",
             "priority": 101
+          },
+          {
+            "id": 1963,
+            "name": "Xumo Play",
+            "logo": "/n6E9OeoQicCDd43PnLsMpVIVYFK.png",
+            "priority": 170
           },
           {
             "id": 73,
@@ -13559,7 +13583,12 @@
           }
         ]
       },
-      "posterPath": "/wVbeL6fkbTKSmNfalj4VoAUUqJv.jpg"
+      "posterPath": "/wVbeL6fkbTKSmNfalj4VoAUUqJv.jpg",
+      "related": [
+        {
+          "movieId": "the-count-of-monte-cristo-2002"
+        }
+      ]
     },
     {
       "id": "final-destination-2000",
@@ -14737,7 +14766,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/uRliduDz4zOiN8POcQsQI13Zlff.jpg"
+      "posterPath": "/uRliduDz4zOiN8POcQsQI13Zlff.jpg",
+      "related": [
+        {
+          "movieId": "the-fall-2008"
+        }
+      ]
     },
     {
       "id": "double-indemnity-1944",
@@ -15410,7 +15444,15 @@
           }
         ]
       },
-      "posterPath": "/yQuovle5Ov6q69XSdTNdH52eANc.jpg"
+      "posterPath": "/yQuovle5Ov6q69XSdTNdH52eANc.jpg",
+      "related": [
+        {
+          "movieId": "oldboy-2003"
+        },
+        {
+          "movieId": "gladiator-2000"
+        }
+      ]
     },
     {
       "id": "popeye-1980",
@@ -15539,7 +15581,7 @@
       "tmdbId": 5925,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-13",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/5925-the-great-escape/watch?locale=US",
         "stream": [
           {
@@ -15553,6 +15595,12 @@
             "name": "MGM+ Amazon Channel",
             "logo": "/gk7O3l9qHttE9F3hgDNnhbhlOs7.png",
             "priority": 19
+          },
+          {
+            "id": 2383,
+            "name": "Philo",
+            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
+            "priority": 23
           },
           {
             "id": 636,
@@ -15968,7 +16016,12 @@
         "rent": [],
         "buy": []
       },
-      "posterPath": "/3EcTuXjJT6PnAcJDJYI4WbiupCV.jpg"
+      "posterPath": "/3EcTuXjJT6PnAcJDJYI4WbiupCV.jpg",
+      "related": [
+        {
+          "movieId": "the-count-of-monte-cristo-2002"
+        }
+      ]
     },
     {
       "id": "the-fall-2008",
@@ -16490,7 +16543,15 @@
           }
         ]
       },
-      "posterPath": "/aupnPtagH9JVBuMrGEanf4iqXEQ.jpg"
+      "posterPath": "/aupnPtagH9JVBuMrGEanf4iqXEQ.jpg",
+      "related": [
+        {
+          "movieId": "oldboy-2003"
+        },
+        {
+          "movieId": "gladiator-2000"
+        }
+      ]
     },
     {
       "id": "kon-tiki-2012",
@@ -18477,7 +18538,12 @@
           }
         ]
       },
-      "posterPath": "/jSbFWWbkUq5N5ikewJHNATcWnxS.jpg"
+      "posterPath": "/jSbFWWbkUq5N5ikewJHNATcWnxS.jpg",
+      "related": [
+        {
+          "movieId": "the-count-of-monte-cristo-2002"
+        }
+      ]
     },
     {
       "id": "tiptoes-2003",
@@ -19323,7 +19389,7 @@
       "tmdbId": 32051,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/32051-race-with-the-devil/watch?locale=US",
         "stream": [
           {
@@ -19331,6 +19397,12 @@
             "name": "Amazon Prime Video",
             "logo": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
             "priority": 7
+          },
+          {
+            "id": 257,
+            "name": "fuboTV",
+            "logo": "/3wF8xISfVlcrc8X3jaa3uMUFGAr.png",
+            "priority": 14
           },
           {
             "id": 258,
@@ -20000,7 +20072,7 @@
       "tmdbId": 227,
       "streaming": {
         "region": "US",
-        "updated": "2026-12-13",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/227-the-outsiders/watch?locale=US",
         "stream": [
           {
@@ -20020,12 +20092,6 @@
             "name": "Paramount Plus Essential",
             "logo": "/uPWQPyF4nqwtfPNmGcFcenU57HG.png",
             "priority": 21
-          },
-          {
-            "id": 2383,
-            "name": "Philo",
-            "logo": "/mfbhzQwmQKjm7bLZPF5CTeu3Ilc.png",
-            "priority": 23
           },
           {
             "id": 582,
@@ -20118,7 +20184,12 @@
           }
         ]
       },
-      "posterPath": "/fWoauna09D6J1HsFwSlj32L2pOd.jpg"
+      "posterPath": "/fWoauna09D6J1HsFwSlj32L2pOd.jpg",
+      "related": [
+        {
+          "movieId": "o-brother-where-art-thou-2000"
+        }
+      ]
     },
     {
       "id": "laura-1944",
@@ -20592,7 +20663,7 @@
       "tmdbId": 38701,
       "streaming": {
         "region": "US",
-        "updated": "2026-11-30",
+        "updated": "2026-12-17",
         "link": "https://www.themoviedb.org/movie/38701-the-devil-s-rain/watch?locale=US",
         "stream": [
           {
@@ -20644,6 +20715,12 @@
             "name": "Pluto TV",
             "logo": "/fN4czqaMQNLeF6sSSIjGbAWzvwK.png",
             "priority": 78
+          },
+          {
+            "id": 439,
+            "name": "Shout! Factory TV",
+            "logo": "/ezTLm8lPMse9QRKTYInPOBD2jUM.png",
+            "priority": 85
           },
           {
             "id": 538,
@@ -21220,7 +21297,12 @@
           }
         ]
       },
-      "posterPath": "/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg"
+      "posterPath": "/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg",
+      "related": [
+        {
+          "movieId": "groundhog-day-1993"
+        }
+      ]
     },
     {
       "id": "the-gate-1987",

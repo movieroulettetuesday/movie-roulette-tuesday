@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T19:07:53",
-  "count": 187,
+  "generatedAt": "2026-12-17T18:04:58",
+  "count": 188,
   "enrichment": {
     "the-unbearable-weight-of-massive-talent-2022": {
       "synopsis": "Down-on-his-luck action legend Nick Cage is paid a fortune to spend a weekend celebrating the birthday of his wealthiest superfan, a quirky billionaire collector. When the party turns into something far more dangerous, he's forced to play an exaggerated version of himself to survive.",
@@ -2052,6 +2052,17 @@
         "family",
         "slapstick",
         "90s-nostalgia"
+      ],
+      "confidence": "high"
+    },
+    "the-gate-1987": {
+      "synopsis": "While his parents are away for the summer, a lonely 12-year-old boy and his friend dig a hole in the backyard and unleash small demonic creatures that multiply and terrorize the neighborhood. Only the boy can sense what's happening, and he must find a way to close the gate before the demons take over.",
+      "tags": [
+        "80s-horror",
+        "supernatural",
+        "creature-feature",
+        "coming-of-age",
+        "kid-on-the-run"
       ],
       "confidence": "high"
     }
