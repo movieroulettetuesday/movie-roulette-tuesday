@@ -120,4 +120,46 @@ final class TVRouletteUITests: XCTestCase {
         XCTAssertTrue(spinAgain.waitForExistence(timeout: spinTimeout), "result appears with the holiday skin on")
         attachScreenshot("tv-roulette-holiday-result")
     }
+
+    /// Wheel A (1.3): walnut rim, brass turret, resting ball on idle, spins cleanly on Select,
+    /// and settles the ball into the winning category pocket.
+    func test7WheelASpinsAndLandsInPocket() {
+        app.terminate()
+        app.launchArguments = ["-MRTUITest", "-MRTWheelA"]
+        app.launch()
+        XCTAssertTrue(waitForFocus(spin, timeout: 30), "Spin is focused with Wheel A")
+        XCTAssertTrue(app.descendants(matching: .any)["tv.wheel"].exists, "Wheel A is rendered")
+        attachScreenshot("tv-wheel-a-home")
+
+        remote.press(.select)
+        XCTAssertTrue(waitForSpinning(), "Select starts a Wheel A spin")
+        Thread.sleep(forTimeInterval: 1.5)
+        attachScreenshot("tv-wheel-a-midspin")
+
+        XCTAssertTrue(spinAgain.waitForExistence(timeout: spinTimeout), "result appears after Wheel A spin")
+        XCTAssertTrue(waitForFocus(spinAgain), "Spin Again is focused on Wheel A result")
+        XCTAssertTrue(app.staticTexts["tv.result.title"].exists, "result shows movie title")
+        let pocket = app.descendants(matching: .any)["tv.wheel-a.ball-pocket"]
+        XCTAssertTrue(pocket.waitForExistence(timeout: 5), "Wheel A ball pocket element exists at rest")
+        XCTAssertFalse(pocket.label.isEmpty, "Wheel A ball pocket reports a category name")
+        attachScreenshot("tv-wheel-a-result")
+    }
+
+    /// Wheel A (1.3): Play/Pause stops a Wheel A spin early via the compressed drop path.
+    func test8WheelAPlayPauseStopsEarly() {
+        app.terminate()
+        app.launchArguments = ["-MRTUITest", "-MRTWheelA"]
+        app.launch()
+        XCTAssertTrue(waitForFocus(spin, timeout: 30), "Spin is focused with Wheel A")
+
+        remote.press(.select)
+        XCTAssertTrue(waitForSpinning(), "Select starts a Wheel A spin")
+        let pressed = Date()
+        remote.press(.playPause)
+        XCTAssertTrue(spinAgain.waitForExistence(timeout: spinTimeout), "stopped Wheel A spin still shows result")
+        XCTAssertLessThan(Date().timeIntervalSince(pressed), 5, "Play/Pause stopped Wheel A spin early")
+        XCTAssertTrue(waitForFocus(spinAgain))
+        let pocket = app.descendants(matching: .any)["tv.wheel-a.ball-pocket"]
+        XCTAssertTrue(pocket.waitForExistence(timeout: 5), "Wheel A ball pocket exists after stop-early")
+    }
 }

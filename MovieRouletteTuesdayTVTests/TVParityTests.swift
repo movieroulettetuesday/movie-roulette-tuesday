@@ -27,7 +27,7 @@ final class TVParityTests: XCTestCase {
         let store = TasteStore(defaults: nil)
         let ids = store.related(to: "a", catalog: MovieCatalog(categories: [], movies: Array(movies.prefix(2))),
                                 ratings: PersonalRatings(), services: MyServices())
-        XCTAssertEqual(ids, ["b"])
+        XCTAssertEqual(ids, [.catalog("b")])
         XCTAssertLessThanOrEqual(store.related(to: "a", catalog: MovieCatalog(categories: [], movies: movies),
                                                ratings: PersonalRatings(), services: MyServices()).count, 6)
     }

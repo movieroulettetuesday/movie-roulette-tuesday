@@ -1,5 +1,6 @@
 import SwiftUI
 import MRTCore
+import MRTShared
 
 /// Loads the bundled `enrichment.json` once for synopsis and tag chips.
 enum AppEnrichment {

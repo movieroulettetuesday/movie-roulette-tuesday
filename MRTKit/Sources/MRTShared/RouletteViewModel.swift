@@ -148,9 +148,9 @@ public final class RouletteViewModel {
     /// the first Wheel A spin and for spins without a scripted ball (short stress spins).
     public private(set) var ballSpin: BallSpin?
     /// Wheel A: the ball has left the track (Drop, 4.20 s on), or a stop is decelerating it.
-    private(set) var isSlowingDown = false
+    public private(set) var isSlowingDown = false
     /// Bumped each time the wheel lands (VoiceOver announces the landed category).
-    private(set) var landCount = 0
+    public private(set) var landCount = 0
     @ObservationIgnored private var slowDownTask: Task<Void, Never>?
 
     private let catalogSource: any MovieCatalogSource
@@ -159,7 +159,7 @@ public final class RouletteViewModel {
     /// A refreshed list that arrived mid-spin or while a reveal is up; applied when idle.
     @ObservationIgnored private var pendingCatalog: MovieCatalog?
     /// Called after a refreshed movie list is applied (Where to Watch alerts check).
-    @ObservationIgnored var onRefreshApplied: @MainActor (MovieCatalog) -> Void = { _ in }
+    @ObservationIgnored public var onRefreshApplied: @MainActor (MovieCatalog) -> Void = { _ in }
     @ObservationIgnored private var catalogRefreshTask: Task<Void, Never>?
     @ObservationIgnored private var lastCatalogRefresh: ContinuousClock.Instant?
     /// Launch + pull-to-refresh can fire together; refreshes closer than this are skipped.
@@ -194,8 +194,9 @@ public final class RouletteViewModel {
     /// DEBUG stress runs with the real, full-length clip-timed spins.
     @ObservationIgnored private var stressRealTiming = false
     private let settings: UserDefaults
+    private let sideEffects: RouletteSideEffects
     /// Read at the start of each spin (Spin options sheet, ratings, services). Set by RouletteView.
-    @ObservationIgnored var spinContext: @MainActor () -> SpinContext = { .classic }
+    @ObservationIgnored public var spinContext: @MainActor () -> SpinContext = { .classic }
     @ObservationIgnored private var activeContext = SpinContext.classic
     @ObservationIgnored private var aim: SpinPlanner.Aim?
 
@@ -813,3 +814,27 @@ extension RouletteViewModel {
                 lastProgress = clock.now
                 Self.stressLog("MRT-STRESS spin \(completed)/\(count)")
             } else if clock.now - lastProgress > .seconds(15) {
+                Self.stressLog("MRT-STRESS STUCK isSpinning=\(isSpinning) awaitingRespin=\(isAwaitingForcedRespin)")
+                break
+            }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        // Let the last spin finish and close its reveal.
+        for _ in 0..<120 where isSpinning || isAwaitingForcedRespin || reveal != nil {
+            if reveal != nil { try? await Task.sleep(for: .milliseconds(400)); reveal = nil }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        Self.stressLog("MRT-STRESS done \(completed) spins, totalSpins=\(history.totalSpins), detailed=\(history.results.count)")
+    }
+}
+#endif
+
+extension RouletteViewModel {
+    /// Bundled data + in-memory history, for SwiftUI previews.
+    public static func preview() -> RouletteViewModel {
+        RouletteViewModel(
+            catalogSource: BundleCatalogSource(),
+            history: SpinHistoryStore(fileStore: nil)
+        )
+    }
+}

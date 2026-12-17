@@ -26,18 +26,36 @@ public struct BallSpin {
 /// ball from `BallPlayback` (60 Hz keyframes, interpolated linearly). Every size is a fraction
 /// of the outer radius R = half the view's side (`WheelATheme`).
 public struct WheelAView: View {
-    let categories: [RouletteCategory]
-    let geometry: WheelGeometry
+    public let categories: [RouletteCategory]
+    public let geometry: WheelGeometry
     /// The wheel at rest (degrees). During a spin the frame clock drives the wheel instead, so the
     /// ball and its pocket never drift apart; `rotation` stays observed so the spin's animation
     /// (whose completion ends the spin) still runs.
-    var rotation: Double = 0
-    var ball: BallSpin? = nil
-    var isSpinning = false
+    public var rotation: Double = 0
+    public var ball: BallSpin? = nil
+    public var isSpinning = false
     /// Static art: the ball seated in this pocket, no spin.
-    var restingPocket: Int? = nil
+    public var restingPocket: Int? = nil
     /// False for the label-free static art (small widget, Lock Screen, Control Center).
-    var showsLabels = true
+    public var showsLabels = true
+
+    public init(
+        categories: [RouletteCategory],
+        geometry: WheelGeometry,
+        rotation: Double = 0,
+        ball: BallSpin? = nil,
+        isSpinning: Bool = false,
+        restingPocket: Int? = nil,
+        showsLabels: Bool = true
+    ) {
+        self.categories = categories
+        self.geometry = geometry
+        self.rotation = rotation
+        self.ball = ball
+        self.isSpinning = isSpinning
+        self.restingPocket = restingPocket
+        self.showsLabels = showsLabels
+    }
 
     @Environment(\.colorScheme) private var scheme
 
@@ -306,7 +324,7 @@ public enum WheelAStaticArt {
 
     /// The wheel at rest, ball seated in the Horror pocket under the pointer (also used by the share card).
     /// `labels` false gives the label-free art (small widget, Lock Screen).
-    @MainActor static func view(categories: [RouletteCategory], labels: Bool = true) -> WheelAView? {
+    @MainActor public static func view(categories: [RouletteCategory], labels: Bool = true) -> WheelAView? {
         let geometry = WheelGeometry(categories: categories)
         guard !geometry.segments.isEmpty else { return nil }
         let pocket = categories.firstIndex { $0.id == "cat-horror" } ?? 0

@@ -2,6 +2,7 @@ import XCTest
 import UIKit
 @testable import MovieRouletteTuesday
 @testable import MRTCore
+@testable import MRTShared
 
 /// Wheel A (1.3): the ball as the app plays it (`BallPlayback`): it ends in the winning pocket for
 /// every shared vector case, the stop-early path lands in the new winner, Reduce Motion only fades

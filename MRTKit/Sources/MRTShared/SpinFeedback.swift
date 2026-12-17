@@ -66,10 +66,12 @@ public final class SpinFeedback {
     }
 
     /// One fret strike of the ball (Wheel A), `intensity` 0...1.
-    func strike(intensity: Double) {
+    public func strike(intensity: Double) {
+        #if os(iOS)
         guard let impact else { return }
         impact.impactOccurred(intensity: CGFloat(min(max(intensity, 0), 1)))
         impact.prepare()
+        #endif
     }
 }
 

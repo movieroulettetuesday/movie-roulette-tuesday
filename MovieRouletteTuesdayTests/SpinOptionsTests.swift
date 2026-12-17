@@ -1,6 +1,7 @@
 import XCTest
 @testable import MovieRouletteTuesday
 @testable import MRTCore
+import MRTShared
 
 /// 1.3 Spin options (spec plan-1.3/spin-options-spec.md, Android #40): defaults,
 /// gating, storage outside the taste state, the services filter, the jackpot

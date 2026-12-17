@@ -211,3 +211,28 @@ struct HollySprig: View {
         .accessibilityHidden(true)
     }
 }
+
+/// Which wheel face the Roulette tab shows: classic through Jan 1, 2027 (the holiday skin runs
+/// on it), Wheel A (walnut, brass, ball) from Jan 2 onward. Matches iOS Shared/Holiday.swift.
+enum WheelStyle: Equatable {
+    case classic
+    case wheelA
+
+    /// Classic through Jan 1, 2027 (the holiday skin runs on it), Wheel A from Jan 2.
+    static func resolve(date: Date, calendar: Calendar = .current) -> WheelStyle {
+        var c = DateComponents()
+        c.year = 2027
+        c.month = 1
+        c.day = 2
+        guard let cutoff = calendar.date(from: c) else { return .classic }
+        return date >= cutoff ? .wheelA : .classic
+    }
+
+    /// Active wheel for this launch. `-MRTWheelA` forces Wheel A in DEBUG (tests, screenshots).
+    @MainActor static var current: WheelStyle {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-MRTWheelA") { return .wheelA }
+        #endif
+        return resolve(date: HolidaySeason.now)
+    }
+}

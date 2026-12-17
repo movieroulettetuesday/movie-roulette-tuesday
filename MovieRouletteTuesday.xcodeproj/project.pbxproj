@@ -1634,6 +1634,10 @@
 				A11E110000000000000000D2 /* AppIntentsUITests.swift in Sources */,
 				3D9801E14AAD1629D2343051 /* NLSearchUITests.swift in Sources */,
 				C1EA11000000000000000002 /* ClearRatingUITests.swift in Sources */,
+				2F17E571C2404BF8F100CEA1 /* SpinOptionsUITests.swift in Sources */,
+				A13C0DE000000000000000B1 /* ShareCardUITests.swift in Sources */,
+				E13C0DE00000000000000031 /* EnrichmentUITests.swift in Sources */,
+				F861CF1D0D348FBB6EE0B9BE /* WheelAUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1644,10 +1648,6 @@
 				D202B57124417052AAEC840C /* TVParityTests.swift in Sources */,
 				1D01B5ED0D6DB323A65CEB20 /* TVHolidayTests.swift in Sources */,
 				A11TVT000000000000000009 /* TVIntentsTests.swift in Sources */,
-				2F17E571C2404BF8F100CEA1 /* SpinOptionsUITests.swift in Sources */,
-				A13C0DE000000000000000B1 /* ShareCardUITests.swift in Sources */,
-				E13C0DE00000000000000031 /* EnrichmentUITests.swift in Sources */,
-				F861CF1D0D348FBB6EE0B9BE /* WheelAUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

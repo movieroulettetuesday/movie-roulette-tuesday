@@ -2,6 +2,7 @@ import BackgroundTasks
 import Foundation
 import UserNotifications
 import MRTCore
+import MRTShared
 
 /// Optional "Where to Watch alert" (Settings > Notifications, off by default; 1.3).
 ///

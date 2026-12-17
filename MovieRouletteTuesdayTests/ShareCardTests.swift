@@ -3,6 +3,7 @@ import SwiftUI
 import UIKit
 @testable import MovieRouletteTuesday
 @testable import MRTCore
+import MRTShared
 
 /// The 1.3 share card (Wheel A): follows the app's appearance (light or dark), the Infamous
 /// Jackpot card stays dark gold in both, and the export is always 1080×1350.
