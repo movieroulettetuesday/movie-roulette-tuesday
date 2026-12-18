@@ -68,6 +68,53 @@ final class DinnersUITests: XCTestCase {
         }
     }
 
+    /// Dismisses the search keyboard (on iPad it covers the lower half of the screen).
+    private func dismissKeyboard() {
+        let keyboard = app.keyboards.firstMatch
+        guard keyboard.exists else { return }
+        let search = keyboard.buttons.matching(NSPredicate(format: "label ==[c] 'search'")).firstMatch
+        if search.exists, search.isHittable {
+            search.tap()
+        } else {
+            // iPad floating/docked keyboard: tap a neutral spot in the detail pane.
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.66, dy: 0.12)).tap()
+        }
+        _ = keyboard.waitForNonExistence(timeout: 5)
+        if keyboard.exists {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.66, dy: 0.12)).tap()
+            _ = keyboard.waitForNonExistence(timeout: 5)
+        }
+    }
+
+    /// Drags the episode page vertically by 'points' (positive = content moves up).
+    private func dragPage(points: CGFloat) {
+        let detail = any("episode-detail")
+        let frame = detail.exists ? detail.frame : app.frame
+        let startY = frame.midY + points / 2
+        let endY = frame.midY - points / 2
+        let start = app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: frame.midX - app.frame.minX, dy: startY - app.frame.minY))
+        let end = app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: frame.midX - app.frame.minX, dy: endY - app.frame.minY))
+        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
+    }
+
+    /// Scrolls the episode page in small steps until 'anchor' sits near
+    /// 'targetFraction' of the screen height, so screenshots show the section
+    /// in context (About above, Movie Discussed below).
+    private func frameForShot(anchor: XCUIElement, targetFraction: CGFloat) {
+        dismissKeyboard()
+        let height = app.frame.height
+        for _ in 0..<8 {
+            guard anchor.exists else { app.swipeUp(); continue }
+            let delta = anchor.frame.minY - height * targetFraction
+            if abs(delta) < 40 { break }
+            let step = max(-height * 0.35, min(height * 0.35, delta))
+            dragPage(points: step)
+        }
+        dismissKeyboard()
+    }
+
     /// (1) S1E13 The Grave: mains + sides + dessert, card between About and Movie Discussed.
     func testDinnerWithMainSidesAndDessertBetweenAboutAndMovieDiscussed() {
         launch()
@@ -96,10 +143,8 @@ final class DinnersUITests: XCTestCase {
         XCTAssertLessThan(dinnerTitle.frame.minY, movie.frame.minY, "Dinner heading is above Movie Discussed")
         XCTAssertLessThan(dessert.frame.maxY, movie.frame.minY, "Dinner card ends before Movie Discussed")
 
-        // Frame the card between About and Movie Discussed for the screenshot.
-        if movie.frame.maxY > app.frame.maxY - 40 || about.frame.minY < 60 {
-            app.swipeUp()
-        }
+        frameForShot(anchor: dinnerTitle, targetFraction: 0.40)
+        XCTAssertTrue(dinnerTitle.isHittable, "dinner heading is fully visible for the screenshot")
         saveShot("dinner-full")
     }
 
@@ -117,6 +162,7 @@ final class DinnersUITests: XCTestCase {
         XCTAssertEqual(any("episode-dinner-row-sides").label,
                        "Sides: Salad and garlic bread, Pumpkin muffins with a caramel drizzle")
         reveal(header("Movie Discussed"))
+        frameForShot(anchor: dinnerTitle, targetFraction: 0.40)
         saveShot("dinner-no-dessert")
     }
 
@@ -132,6 +178,7 @@ final class DinnersUITests: XCTestCase {
         XCTAssertFalse(any("episode-dinner-row-sides").exists, "empty Sides row is omitted")
         XCTAssertFalse(any("episode-dinner-row-dessert").exists, "empty Dessert row is omitted")
         reveal(header("Movie Discussed"))
+        frameForShot(anchor: dinnerTitle, targetFraction: 0.45)
         saveShot("dinner-main-only")
     }
 
@@ -147,6 +194,7 @@ final class DinnersUITests: XCTestCase {
             for kind in ["main", "sides", "dessert"] {
                 XCTAssertFalse(any("episode-dinner-row-\(kind)").exists, "\(query): no \(kind) row")
             }
+            frameForShot(anchor: header("About"), targetFraction: 0.40)
             saveShot("dinner-hidden-\(query.lowercased())")
             app.terminate()
         }
