@@ -1,5 +1,6 @@
 import SwiftUI
 import MRTCore
+import MRTShared
 
 /// Loads the bundled `dinners.json` once for the episode page dinner card.
 enum AppDinners {
