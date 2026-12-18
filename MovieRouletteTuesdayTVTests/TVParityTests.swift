@@ -37,3 +37,103 @@ final class TVParityTests: XCTestCase {
         XCTAssertNotEqual(TVRootView.Page.forYou(rewatch: false), TVRootView.Page.settings)
     }
 }
+
+/// 1.3 off-catalog "If You Like This" on Apple TV: the same data model, mixed order and fallback
+/// colour rule as iOS (#88); strip only, Select does nothing.
+@MainActor
+final class TVOffCatalogTests: XCTestCase {
+    private func movie(_ id: String, _ title: String, _ year: Int, _ genre: String = "Horror", _ cats: [String] = ["h"]) -> Movie {
+        Movie(id: id, title: title, year: year, genre: genre, categories: cats)
+    }
+
+    /// Spec section 7 worked example: anchor Horror 2001.
+    private var fixture: MovieCatalog {
+        var a = movie("a", "Anchor", 2001)
+        a.related = [MovieRelatedRef(tmdbId: 111), MovieRelatedRef(tmdbId: 222), MovieRelatedRef(tmdbId: 999)]
+        return MovieCatalog(
+            categories: [RouletteCategory(id: "h", name: "Horror", colorHex: "#7A1F1F")],
+            movies: [a, movie("b", "Bee", 2004), movie("c", "Sea", 1995), movie("e", "Eee", 1985, "Comedy", ["c"])],
+            offCatalog: [
+                "tmdb:111": OffCatalogMovie(tmdbId: 111, title: "Midsommar", year: 2005, genre: "Horror", posterPath: "/mid.jpg"),
+                "tmdb:222": OffCatalogMovie(tmdbId: 222, title: "Old Laughs", year: 1985, genre: "Comedy"),
+            ])
+    }
+
+    private func items(_ catalog: MovieCatalog, _ id: String) -> [IfYouLikeThis.Item] {
+        var local = TasteLocalState()
+        local.personalize = false   // plain relatedness, no taste term
+        let st = TasteInputs.state(local: local, ratings: PersonalRatings(), recentSpins: [], serviceNames: [], now: Date())
+        return TVIfYouLikeThisRow.visibleItems(IfYouLikeThis.items(TasteInputs.catalog(catalog), st, movieId: id, nowDay: 20_000),
+                                               catalog: catalog)
+    }
+
+    func testOffCatalogMapDecodesTolerantlyOnTV() throws {
+        let json = """
+        {"categories": [], "movies": [], "offCatalog": {
+          "_note": "ignored",
+          "tmdb:530385": {"tmdbId": 530385, "title": "Midsommar", "year": 2019, "genre": "Horror", "posterPath": "/abc.jpg"},
+          "tmdb:1": {"tmdbId": 1, "title": "No Genre", "year": 2000},
+          "tmdb:2": {"tmdbId": 3, "title": "Key Mismatch", "year": 2000, "genre": "Drama"},
+          "tmdb:310131": {"tmdbId": 310131, "title": "The Witch", "year": 2015, "genre": "Horror"}}}
+        """
+        let c = try MovieCatalog.decode(from: Data(json.utf8))
+        XCTAssertEqual(Set(c.offCatalog.keys), ["tmdb:530385", "tmdb:310131"])
+        XCTAssertEqual(c.offCatalog["tmdb:310131"]?.posterPath, nil)
+        let none = try MovieCatalog.decode(from: Data(#"{"categories": [], "movies": []}"#.utf8))
+        XCTAssertTrue(none.offCatalog.isEmpty)
+    }
+
+    /// The bundled movies.json has no `offCatalog` yet (PR #89 held): every row is catalog-only.
+    func testLiveCatalogHasNoOffCatalogTiles() async throws {
+        let live = try await BundleCatalogSource(resourceName: "movies").loadCatalog()
+        XCTAssertTrue(live.offCatalog.isEmpty)
+        for m in live.movies.prefix(40) {
+            let row = items(live, m.id)
+            XCTAssertFalse(row.contains { if case .offCatalog = $0 { return true }; return false }, m.id)
+        }
+        let her = items(live, "hereditary-2018")
+        XCTAssertFalse(her.isEmpty)
+        XCTAssertLessThanOrEqual(her.count, 6)
+    }
+
+    func testOffCatalogFilmsMixByRelatednessOnTV() {
+        let row = items(fixture, "a")
+        XCTAssertEqual(row.count, 4)
+        guard row.count == 4 else { return }
+        XCTAssertEqual(row[0], .offCatalog(fixture.offCatalog["tmdb:111"]!))
+        XCTAssertEqual(row[1], .catalog("b"))
+        XCTAssertEqual(row[2], .catalog("c"))
+        XCTAssertEqual(row[3], .offCatalog(fixture.offCatalog["tmdb:222"]!))
+        // a ref with no offCatalog entry (tmdb:999) is skipped
+        XCTAssertFalse(row.contains(.offCatalog(OffCatalogMovie(tmdbId: 999, title: "", year: 0, genre: ""))))
+    }
+
+    func testRowWithoutOffCatalogDataIsUnchangedAndCappedAtSix() {
+        var plain = fixture
+        plain.offCatalog = [:]
+        let row = items(plain, "a")
+        XCTAssertFalse(row.isEmpty)
+        XCTAssertTrue(row.allSatisfy { if case .catalog = $0 { return true }; return false })
+        var many = fixture
+        for i in 300..<310 { many.offCatalog["tmdb:\(i)"] = OffCatalogMovie(tmdbId: i, title: "F\(i)", year: 2002, genre: "Horror") }
+        many.movies[0].related = (300..<310).map { MovieRelatedRef(tmdbId: $0) }
+        XCTAssertEqual(items(many, "a").count, 6)
+        XCTAssertEqual(TVIfYouLikeThisRow.visibleItems([.catalog("missing"), .catalog("b")], catalog: fixture), [.catalog("b")])
+    }
+
+    func testFallbackColourIsTheOpenMoviesFirstCategoryColour() {
+        XCTAssertEqual(TVIfYouLikeThisRow.offCatalogFallbackHex(anchorId: "a", catalog: fixture),
+                       TVForYouShelf.colorHex(fixture.movie(withId: "a")!, catalog: fixture))
+        XCTAssertEqual(TVIfYouLikeThisRow.offCatalogFallbackHex(anchorId: "nope", catalog: fixture), "#26343A")
+        XCTAssertEqual(TVIfYouLikeThisRow.offCatalogFallbackHex(anchorId: "a", catalog: nil), "#26343A")
+    }
+
+    func testPosterChoiceAndTileLabel() {
+        func film(_ path: String?) -> OffCatalogMovie { OffCatalogMovie(tmdbId: 1, title: "T", year: 2000, genre: "Drama", posterPath: path) }
+        XCTAssertEqual(film("/abc.jpg").poster, .remote(URL(string: "https://image.tmdb.org/t/p/w342/abc.jpg")!))
+        XCTAssertEqual(film(nil).poster, .fallback)
+        XCTAssertEqual(film("").poster, .fallback)
+        XCTAssertEqual(TVIfYouLikeThisRow.offCatalogLabel(OffCatalogMovie(tmdbId: 530385, title: "Midsommar", year: 2019, genre: "Horror")),
+                       "Midsommar, 2019, Not on the show yet")
+    }
+}

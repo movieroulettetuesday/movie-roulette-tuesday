@@ -248,7 +248,12 @@ struct TVForYouPageView: View {
 }
 
 /// 1.2 parity: "If You Like This" on the Apple TV movie and episode pages (approved mockup
-/// tv-if-you-like). Up to 6 catalog movies, shown with 1 or more.
+/// tv-if-you-like). Up to 6 movies, shown with 1 or more.
+///
+/// 1.3: films the hosts haven't covered (movies.json `offCatalog`) mix in by relatedness, the
+/// same shared rule and order as iPhone and Android (approved mockup off-catalog-iylt/tvos.png).
+/// tvOS shows the strip only: a "Not on the show yet" strip on the poster, no Suggest it button
+/// and no card. The off-catalog tile is focusable, but Select does nothing.
 struct TVIfYouLikeThisRow: View {
     let movieId: String
     let catalog: MovieCatalog?
@@ -259,16 +264,32 @@ struct TVIfYouLikeThisRow: View {
     @State private var taste = TasteStore.shared
     @AppStorage(MyServices.storageKey) private var myServicesRaw = ""
 
+    /// Off-catalog films have no category; their fallback tile uses the open movie's first
+    /// category colour (same rule as iOS), else `#26343A`.
+    static func offCatalogFallbackHex(anchorId: String, catalog: MovieCatalog?) -> String {
+        catalog?.movie(withId: anchorId).map { TVForYouShelf.colorHex($0, catalog: catalog) } ?? "#26343A"
+    }
+
+    /// The row's tiles: catalog films that exist, and off-catalog films, in the shared mixed order.
+    static func visibleItems(_ items: [IfYouLikeThis.Item], catalog: MovieCatalog?) -> [IfYouLikeThis.Item] {
+        items.filter {
+            if case .catalog(let id) = $0 { return catalog?.movie(withId: id) != nil }
+            return true
+        }
+    }
+
+    /// Accessibility label of an off-catalog tile: "<Title>, <Year>, Not on the show yet".
+    static func offCatalogLabel(_ film: OffCatalogMovie) -> String {
+        "\(film.title), \(String(film.year)), \(OffCatalogMovie.notOnShowYet)"
+    }
+
     var body: some View {
         let theme = TVTheme(scheme: scheme)
-        let ids = catalog.map {
+        let items = Self.visibleItems(catalog.map {
             taste.related(to: movieId, catalog: $0, ratings: personal.ratings, services: MyServices(serialized: myServicesRaw))
-        } ?? []
-        let movies = ids.compactMap { item -> Movie? in
-            if case .catalog(let id) = item { return catalog?.movie(withId: id) }
-            return nil
-        }
-        if !movies.isEmpty {
+        } ?? [], catalog: catalog)
+        let fallbackHex = Self.offCatalogFallbackHex(anchorId: movieId, catalog: catalog)
+        if !items.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(IfYouLikeThis.title)
@@ -282,14 +303,29 @@ struct TVIfYouLikeThisRow: View {
                 .accessibilityAddTraits(.isHeader)
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(alignment: .top, spacing: 36) {
-                        ForEach(movies) { movie in
-                            Button { onOpen(movie) } label: {
-                                TVPosterTile(movie: movie, colorHex: TVForYouShelf.colorHex(movie, catalog: catalog),
-                                             caption: String(movie.year), width: TVForYouShelf.tileWidth)
+                        ForEach(items, id: \.self) { item in
+                            switch item {
+                            case .catalog(let id):
+                                if let movie = catalog?.movie(withId: id) {
+                                    Button { onOpen(movie) } label: {
+                                        TVPosterTile(movie: movie, colorHex: TVForYouShelf.colorHex(movie, catalog: catalog),
+                                                     caption: String(movie.year), width: TVForYouShelf.tileWidth)
+                                    }
+                                    .buttonStyle(TVPlainButtonStyle())
+                                    .accessibilityLabel("\(movie.title), \(String(movie.year))")
+                                    .accessibilityIdentifier("tv.related.\(movie.id)")
+                                }
+                            case .offCatalog(let film):
+                                // Select is a clean no-op: no movie page, no card, no Suggest on Apple TV.
+                                Button {} label: {
+                                    TVOffCatalogTile(film: film, colorHex: fallbackHex, width: TVForYouShelf.tileWidth)
+                                }
+                                .buttonStyle(TVPlainButtonStyle())
+                                .accessibilityElement(children: .ignore)
+                                .accessibilityLabel(Self.offCatalogLabel(film))
+                                .accessibilityAddTraits(.isButton)
+                                .accessibilityIdentifier("tv.offcat-tile-\(film.tmdbId)")
                             }
-                            .buttonStyle(TVPlainButtonStyle())
-                            .accessibilityLabel("\(movie.title), \(String(movie.year))")
-                            .accessibilityIdentifier("tv.related.\(movie.id)")
                         }
                     }
                     .padding(.vertical, 24)
@@ -301,6 +337,83 @@ struct TVIfYouLikeThisRow: View {
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("tv.related")
         }
+    }
+}
+
+/// tvOS off-catalog tile: poster (real TMDB poster, else the fallback tile in the open movie's
+/// category colour) with the dark "Not on the show yet" strip along its bottom edge, then title
+/// and year like a catalog tile. Same focus feedback as `TVPosterTile` (brass ring, shadow, grows).
+struct TVOffCatalogTile: View {
+    let film: OffCatalogMovie
+    let colorHex: String
+    var width: CGFloat
+
+    @Environment(\.isFocused) private var isFocused
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let theme = TVTheme(scheme: scheme)
+        VStack(alignment: .leading, spacing: 10) {
+            TVOffCatalogPoster(film: film, colorHex: colorHex, width: width)
+                .overlay(
+                    RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous)
+                        .strokeBorder(isFocused ? DS.brassLight : .clear, lineWidth: 4)
+                )
+                .shadow(color: .black.opacity(isFocused ? 0.5 : 0), radius: isFocused ? 20 : 0, y: 10)
+            Text(film.title)
+                .font(.system(size: 24, weight: .semibold))
+                .foregroundStyle(theme.text)
+                .lineLimit(1)
+            Text(verbatim: String(film.year))
+                .font(.system(size: 20))
+                .foregroundStyle(theme.secondary)
+                .lineLimit(2)
+        }
+        .frame(width: width, alignment: .leading)
+        .scaleEffect(isFocused ? 1.08 : 1, anchor: .top)
+        .animation(.easeOut(duration: 0.15), value: isFocused)
+    }
+}
+
+/// Poster for a film not on the show yet (tvOS copy of the iOS `OffCatalogPosterView`).
+struct TVOffCatalogPoster: View {
+    let film: OffCatalogMovie
+    let colorHex: String
+    var width: CGFloat
+
+    var body: some View {
+        let height = width / CGFloat(DesignSpec.posterAspect)
+        let fallback = PosterFallbackTile(title: film.title, colorHex: colorHex, width: width)
+        Group {
+            switch film.poster {
+            case .remote(let url):
+                AsyncImage(url: url, transaction: Transaction(animation: .easeOut(duration: 0.2))) { phase in
+                    if case .success(let image) = phase {
+                        image.resizable().aspectRatio(contentMode: .fill)
+                            .frame(width: width, height: height)
+                            .clipShape(RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous))
+                    } else {
+                        fallback
+                    }
+                }
+            case .fallback:
+                fallback
+            }
+        }
+        .frame(width: width, height: height)
+        .overlay(alignment: .bottom) {
+            Text(OffCatalogMovie.notOnShowYet)
+                .font(.system(size: 18, weight: .semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .background(.black.opacity(0.72))
+                .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: DS.Radius.medium, bottomTrailingRadius: DS.Radius.medium, style: .continuous))
+                .accessibilityHidden(true)
+        }
+        .accessibilityHidden(true)
     }
 }
 
