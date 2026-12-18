@@ -166,10 +166,10 @@ final class TVOffCatalogUITests: XCTestCase {
         return false
     }
 
-    /// Live catalog (offCatalog data from PR #101): Hereditary's row mixes its catalog tile with the
-    /// 3 live off-catalog tiles, with the strip and no Suggest it. The Gate has no related picks, so
-    /// it shows no If You Like This section at all: no off-catalog tile and no empty section.
-    func testLiveOffCatalogTilesInMixedRowAndNoSectionWithoutRelatedPicks() {
+    /// Live catalog (offCatalog data from PR #101): Hereditary's row mixes its catalog tiles with the
+    /// 3 live off-catalog tiles, with the strip and no Suggest it. The Gate's row is catalog tiles
+    /// only: no off-catalog tile, no strip, and no Suggest it.
+    func testLiveOffCatalogTilesInMixedRowAndCatalogOnlyRowWithoutOffCatalogTiles() {
         app.launchArguments += ["-MRTOpenMovie", favorite]
         app.launch()
         XCTAssertTrue(element("tv.screen.movie").waitForExistence(timeout: 20))
@@ -187,9 +187,12 @@ final class TVOffCatalogUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(element("tv.screen.movie").waitForExistence(timeout: 20))
         XCTAssertEqual(element("tv.movie.title").label, "The Gate")
-        XCTAssertFalse(element("tv.related").waitForExistence(timeout: 3), "no If You Like This section without related picks")
-        XCTAssertEqual(offCatalogTiles.count, 0, "no off-catalog tiles without related picks")
-        XCTAssertFalse(app.staticTexts["Not on the show yet"].exists)
+        XCTAssertTrue(element("tv.related").waitForExistence(timeout: 10), "The Gate still shows If You Like This")
+        XCTAssertGreaterThanOrEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tv.related.'")).count, 1,
+                                    "The Gate's row shows catalog tiles")
+        XCTAssertEqual(offCatalogTiles.count, 0, "no off-catalog tiles on a catalog-only row")
+        XCTAssertFalse(app.staticTexts["Not on the show yet"].exists, "no strip without off-catalog tiles")
+        XCTAssertFalse(app.buttons["Suggest it"].exists, "no Suggest it on Apple TV")
         attach("tv-offcatalog-live-none")
     }
 
