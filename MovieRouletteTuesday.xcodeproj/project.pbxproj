@@ -100,6 +100,10 @@
 		DA3C573DAB1B3058AA861FFC /* WhereToWatchAlerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B094C5C86719F5D174738642 /* WhereToWatchAlerts.swift */; };
 		4EC7D86A5DF16E84BE01AEF7 /* polls.json in Resources */ = {isa = PBXBuildFile; fileRef = 8DB13E25EE3F416E5B9585A5 /* polls.json */; };
 		E13C0DE00000000000000001 /* enrichment.json in Resources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000002 /* enrichment.json */; };
+		D1A7E3000000000000000001 /* dinners.json in Resources */ = {isa = PBXBuildFile; fileRef = D1A7E3000000000000000002 /* dinners.json */; };
+		D1A7E3000000000000000011 /* DinnerSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A7E3000000000000000012 /* DinnerSection.swift */; };
+		D1A7E3000000000000000021 /* DinnersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A7E3000000000000000022 /* DinnersTests.swift */; };
+		D1A7E3000000000000000031 /* DinnersUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A7E3000000000000000032 /* DinnersUITests.swift */; };
 		E13C0DE00000000000000011 /* EnrichmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000012 /* EnrichmentView.swift */; };
 		E13C0DE00000000000000021 /* EnrichmentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000022 /* EnrichmentTests.swift */; };
 		E13C0DE00000000000000031 /* EnrichmentUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000032 /* EnrichmentUITests.swift */; };
@@ -325,6 +329,10 @@
 		8C001CB2DEEC27D9D42625A9 /* PersonalRatingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalRatingsTests.swift; sourceTree = "<group>"; };
 		8DB13E25EE3F416E5B9585A5 /* polls.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = polls.json; sourceTree = "<group>"; };
 		E13C0DE00000000000000002 /* enrichment.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = enrichment.json; sourceTree = "<group>"; };
+		D1A7E3000000000000000002 /* dinners.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = dinners.json; sourceTree = "<group>"; };
+		D1A7E3000000000000000012 /* DinnerSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DinnerSection.swift; sourceTree = "<group>"; };
+		D1A7E3000000000000000022 /* DinnersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DinnersTests.swift; sourceTree = "<group>"; };
+		D1A7E3000000000000000032 /* DinnersUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DinnersUITests.swift; sourceTree = "<group>"; };
 		E13C0DE00000000000000012 /* EnrichmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnrichmentView.swift; sourceTree = "<group>"; };
 		E13C0DE00000000000000022 /* EnrichmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnrichmentTests.swift; sourceTree = "<group>"; };
 		E13C0DE00000000000000032 /* EnrichmentUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnrichmentUITests.swift; sourceTree = "<group>"; };
@@ -427,6 +435,7 @@
 			isa = PBXGroup;
 			children = (
 				AC79E06844A6DE8C3D956B3D /* EpisodeDetailView.swift */,
+				D1A7E3000000000000000012 /* DinnerSection.swift */,
 				0D3DD92B98390366A61EC0CB /* EpisodeStore.swift */,
 				B29D2E0E727CA77F01422151 /* EpisodesView.swift */,
 				8A37804115A7A51647DE324B /* ListenCard.swift */,
@@ -577,6 +586,7 @@
 				F005DD41ED679AE3A903CADF /* ParityFeaturesTests.swift */,
 				A13C0DE000000000000000A2 /* ShareCardTests.swift */,
 				E13C0DE00000000000000022 /* EnrichmentTests.swift */,
+				D1A7E3000000000000000022 /* DinnersTests.swift */,
 				434F0377400D51790562B74C /* ShareTextTests.swift */,
 				9F756FBAAAF6D706AD0CCD6B /* WhereToWatchRowsTests.swift */,
 				3C82F38A0BACBC40EB686FA1 /* CatalogUpdate12Tests.swift */,
@@ -636,6 +646,7 @@
 				A11E110000000000000000E9 /* SuggestionUITests.swift */,
 				A13C0DE000000000000000B2 /* ShareCardUITests.swift */,
 				E13C0DE00000000000000032 /* EnrichmentUITests.swift */,
+				D1A7E3000000000000000032 /* DinnersUITests.swift */,
 				A11E11000000000000000101 /* RevealScrollUITests.swift */,
 				6973225CEBB21316B0E32CB1 /* SearchUITests.swift */,
 				B001D98B2461A325BE3AC4A3 /* NLSearchUITests.swift */,
@@ -683,6 +694,7 @@
 				26E04D0E6DC29070B52F4220 /* movies.json */,
 				8DB13E25EE3F416E5B9585A5 /* polls.json */,
 				E13C0DE00000000000000002 /* enrichment.json */,
+				D1A7E3000000000000000002 /* dinners.json */,
 				BFC5EEE89669C6899654052B /* wheel-spin.m4a */,
 				BA11D20F0000000000000F01 /* ball-drop.m4a */,
 			);
@@ -850,6 +862,7 @@
 				84F0C52CC5EFE7838748EBCE /* PrivacyInfo.xcprivacy in Resources */,
 				4EC7D86A5DF16E84BE01AEF7 /* polls.json in Resources */,
 				E13C0DE00000000000000001 /* enrichment.json in Resources */,
+				D1A7E3000000000000000001 /* dinners.json in Resources */,
 				368F9E27B3ACA6BB32ACB9A2 /* wheel-spin.m4a in Resources */,
 				BA11D20F0000000000000B01 /* ball-drop.m4a in Resources */,
 			);
@@ -939,6 +952,7 @@
 				5549FAA3A3122371893B3054 /* ParityFeaturesTests.swift in Sources */,
 				A13C0DE000000000000000A1 /* ShareCardTests.swift in Sources */,
 				E13C0DE00000000000000021 /* EnrichmentTests.swift in Sources */,
+				D1A7E3000000000000000021 /* DinnersTests.swift in Sources */,
 				168046F1D292A3505D52DD21 /* ShareTextTests.swift in Sources */,
 				4A0AC81767CC4D2BC4B05613 /* WhereToWatchRowsTests.swift in Sources */,
 				03D5EC301F86D2FBC9C5A606 /* CatalogUpdate12Tests.swift in Sources */,
@@ -1002,6 +1016,7 @@
 				28F2C906CF418EC39E476BAB /* DesignSystem.swift in Sources */,
 				85EA680C62A49EF3A555A2BC /* NLSearchChips.swift in Sources */,
 				E13C0DE00000000000000011 /* EnrichmentView.swift in Sources */,
+				D1A7E3000000000000000011 /* DinnerSection.swift in Sources */,
 				1806D28C90D75215CBDA3E33 /* NLSearchParser.swift in Sources */,
 				23E3384DE304A45AEE53F96A /* NLSearchModel.swift in Sources */,
 				88164BE60BF86F34E711E084 /* ContentView.swift in Sources */,
@@ -1081,6 +1096,7 @@
 				A11E110000000000000000F9 /* SuggestionUITests.swift in Sources */,
 				A13C0DE000000000000000B1 /* ShareCardUITests.swift in Sources */,
 				E13C0DE00000000000000031 /* EnrichmentUITests.swift in Sources */,
+				D1A7E3000000000000000031 /* DinnersUITests.swift in Sources */,
 				A11E11000000000000000102 /* RevealScrollUITests.swift in Sources */,
 				2340DB379BA2AA5BA6ADDCD9 /* SearchUITests.swift in Sources */,
 				C1EA11000000000000000002 /* ClearRatingUITests.swift in Sources */,
