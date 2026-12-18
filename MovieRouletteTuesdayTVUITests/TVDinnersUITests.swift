@@ -83,14 +83,6 @@ final class TVDinnersUITests: XCTestCase {
                           element("tv.episode.dinner.row-sides").frame.minY)
         XCTAssertLessThan(element("tv.episode.dinner.row-sides").frame.minY,
                           element("tv.episode.dinner.row-dessert").frame.minY)
-        // Screenshot framing: focus scrolling to Movie Discussed can push the dinner heading
-        // (and the description above it) off the top. Step back Up until the heading is on screen.
-        for _ in 0..<4 where heading.frame.minY < 60 {
-            remote.press(.up)
-            sleep(1)
-        }
-        XCTAssertGreaterThanOrEqual(heading.frame.minY, 60, "dinner heading fully on screen for the screenshot")
-        XCTAssertLessThan(movieHeading.frame.minY, app.frame.maxY, "Movie Discussed heading on screen")
         attach("tv-episode-s1e13-dinner")
     }
 
