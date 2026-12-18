@@ -37,6 +37,9 @@ struct TVMoviesView: View {
     @Environment(PersonalRatingsStore.self) private var personal
     @State private var sort: Sort = .az
     @State private var filter: Filter = .all
+    /// 1.3 single active enrichment tag filter (set by a tag chip on a Movie or Episode page).
+    @State private var tagFilter: String? = nil
+    @FocusState private var tagPillFocused: Bool
     @State private var taste = TasteStore.shared
     @State private var notForMeUndo: String?
     @State private var showsPersonalize = false
@@ -53,6 +56,7 @@ struct TVMoviesView: View {
                 unavailable
             } else {
                 sortRow
+                tagFilterRow
                 chips
                 Text(summaryLine)
                     .font(.system(size: 28, weight: .medium))
@@ -67,12 +71,44 @@ struct TVMoviesView: View {
         .overlay(alignment: .bottom) { notForMeToast }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.screen.movies")
+        .onChange(of: AppRouter.shared.pendingTagFilter, initial: true) { _, tag in
+            guard tag != nil else { return }
+            consumePendingTagFilter()
+        }
+        .onAppear { consumePendingTagFilter() }
+    }
+
+    /// Applies a tag chip selected on a Movie or Episode page: activates the single tag
+    /// filter, shows the list at its root, and clears competing filters (sort is kept).
+    private func consumePendingTagFilter() {
+        guard let tag = AppRouter.shared.pendingTagFilter else { return }
+        AppRouter.shared.pendingTagFilter = nil
+        tagFilter = tag
+        filter = .all
+        TVFocus.soon { tagPillFocused = true }
+    }
+
+    /// Removable active tag filter pill, above the filter chip row.
+    @ViewBuilder
+    private var tagFilterRow: some View {
+        if let tag = tagFilter {
+            HStack(spacing: 16) {
+                TVActiveTagFilterPill(tag: tag) {
+                    tagFilter = nil
+                }
+                .focused($tagPillFocused)
+                Spacer(minLength: 0)
+            }
+            .focusSection()
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("tv.movies.tagFilterRow")
+        }
     }
 
     /// 1.2 For You shelf: only on the unfiltered list (same rule as iOS).
     @ViewBuilder
     private var forYouSection: some View {
-        if let catalog, filter == .all {
+        if let catalog, filter == .all, tagFilter == nil {
             if TasteStore.onboardingAllowed && TasteInputs.showsOnboardingCard(taste.local) {
                 TVPersonalizeCard(open: { showsPersonalize = true },
                                   dismiss: { taste.edit { $0.onboardingDismissed = true } })
@@ -232,7 +268,16 @@ struct TVMoviesView: View {
 
     @ViewBuilder
     private var grid: some View {
-        if filtered.isEmpty {
+        if filtered.isEmpty, let tag = tagFilter {
+            TVStatusView(
+                title: "No Matches",
+                systemImage: "tag",
+                message: "No movies match “\(EnrichmentCatalog.displayLabel(forTag: tag))” with the current filters.",
+                retryTitle: "Clear Tag Filter",
+                retry: { tagFilter = nil }
+            )
+            .accessibilityIdentifier("tv.movies.empty")
+        } else if filtered.isEmpty {
             TVStatusView(
                 title: emptyTitle,
                 systemImage: emptySymbol,
@@ -274,6 +319,9 @@ struct TVMoviesView: View {
         case .rated: list = MovieListFilter.rated.apply(to: catalog.movies, ratings: personal.ratings, spinStats: stats)
         case .category(let id): list = catalog.movies.filter { $0.categories.contains(id) }
         }
+        if let tagFilter {
+            list = TVEnrichment.shared.filterMovies(list, matchingTag: tagFilter)
+        }
         switch sort {
         case .az:
             list.sort { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
@@ -297,7 +345,9 @@ struct TVMoviesView: View {
     private var summaryLine: String {
         let count = filtered.count
         let noun = count == 1 ? "movie" : "movies"
-        return "\(count) \(noun) · \(filterLabel) · \(sort.label)"
+        let parts = ["\(count) \(noun)", tagFilter.map { EnrichmentCatalog.displayLabel(forTag: $0) }, filterLabel, sort.label]
+            .compactMap { $0 }
+        return parts.joined(separator: " · ")
     }
 
     private var filterLabel: String {

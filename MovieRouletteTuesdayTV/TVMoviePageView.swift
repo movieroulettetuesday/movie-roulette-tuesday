@@ -13,6 +13,8 @@ struct TVMoviePageView: View {
     var onSuggest: () -> Void
     /// Opens a movie from If You Like This (1.2 parity).
     var onOpenRelated: (Movie) -> Void = { _ in }
+    /// 1.3: Select on a synopsis tag chip opens the Movies tab filtered by that tag.
+    var onSelectTag: (String) -> Void = { TVTagFilterRoute.open($0) }
     var onBack: () -> Void
 
     @Environment(\.colorScheme) private var scheme
@@ -68,6 +70,10 @@ struct TVMoviePageView: View {
                     rightColumn
                         .frame(width: 520)
                 }
+                // 1.3 Synopsis (high + medium enrichment only) sits under the header columns,
+                // before If You Like This. Hidden entries render nothing.
+                TVSynopsisCard(movieID: movie.id, onSelectTag: onSelectTag)
+                    .padding(.top, 10)
                 TVIfYouLikeThisRow(movieId: movie.id, catalog: catalog, onOpen: onOpenRelated)
                     .padding(.top, 24)
             }
