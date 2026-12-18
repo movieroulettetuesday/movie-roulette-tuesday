@@ -19,6 +19,12 @@ struct TVRouletteView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.openURL) private var openURL
+    @Environment(PersonalRatingsStore.self) private var personal
+    /// 1.3 Spin options: the stored switches and My Services, read for the indicator.
+    @AppStorage(SpinOptions.storageKey) private var spinOptionsRaw = ""
+    @AppStorage(MyServices.storageKey) private var myServicesRaw = ""
+    @State private var showingSpinOptions = false
+    @State private var taste = TasteStore.shared
     /// Rotates through all nine taglines, as on iOS: a random one at launch,
     /// a new one on every spin and after every result.
     @State private var tagline = RouletteTaglines.random()
@@ -35,7 +41,7 @@ struct TVRouletteView: View {
     }
     private var holidayWheelSkin: Bool { holidaySkin.active && wheelStyle == .classic }
 
-    enum Control: Hashable { case spin, spinAgain, moviePage }
+    enum Control: Hashable { case spin, spinOptions, spinAgain, moviePage }
 
     private var theme: TVTheme { TVTheme(scheme: colorScheme) }
     private var spinLocked: Bool { model.isSpinning || model.isAwaitingForcedRespin }
@@ -79,11 +85,20 @@ struct TVRouletteView: View {
         .animation(.spring(duration: 0.35), value: model.rareBanner)
         // tvOS puts the initial focus on the tab bar; .defaultFocus alone does
         // not move it into the tab, so Spin takes focus once the wheel is loaded.
-        .onAppear { if model.loadState == .loaded { focusPrimarySoon() } }
+        .onAppear {
+            installSpinContext()
+            if model.loadState == .loaded { focusPrimarySoon() }
+        }
         .onChange(of: model.loadState) { _, state in
             if state == .loaded { focusPrimarySoon() }
         }
-        .onPlayPauseCommand(perform: primaryAction)
+        .fullScreenCover(isPresented: $showingSpinOptions, onDismiss: closeSpinOptions) {
+            TVSpinOptionsView(personalize: taste.local.personalize,
+                              hasServices: !MyServices(serialized: myServicesRaw).isEmpty) {
+                showingSpinOptions = false
+            }
+        }
+        .onPlayPauseCommand(perform: { if !showingSpinOptions { primaryAction() } })
         // Re-check on each foreground: the skin turns itself off on Jan 2.
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active {
@@ -188,6 +203,8 @@ struct TVRouletteView: View {
             .accessibilityLabel(spinLocked ? "Stop" : "Spin")
             .accessibilityHint(spinLocked ? "Stops the wheel" : "Spins the wheel")
             .padding(.top, 70)
+            spinOptionsEntry
+                .padding(.top, 28)
             if spinLocked {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Spinning...")
@@ -201,11 +218,68 @@ struct TVRouletteView: View {
                 .padding(.top, 36)
             } else {
                 lastLanded
-                    .padding(.top, 80)
+                    .padding(.top, 44)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .focusSection()
+    }
+
+    private var effectiveSpinOptions: SpinOptions.Effective {
+        SpinOptions(serialized: spinOptionsRaw).effective(personalize: taste.local.personalize,
+                                                          hasServices: !MyServices(serialized: myServicesRaw).isEmpty)
+    }
+
+    /// 1.3 Spin options: a secondary pill under Spin, plus the options that are on.
+    private var spinOptionsEntry: some View {
+        let active = TVSpinOptions.activeLabels(effectiveSpinOptions)
+        return VStack(alignment: .leading, spacing: 18) {
+            Button { showingSpinOptions = true } label: {
+                HStack(spacing: 16) {
+                    Image(systemName: "slider.horizontal.3")
+                        .accessibilityHidden(true)
+                    Text(SpinOptions.Copy.entryLabel)
+                }
+            }
+            .buttonStyle(TVPillButtonStyle(primary: false, width: 520, height: 92, fontSize: 34))
+            .focused($focus, equals: .spinOptions)
+            .disabled(spinLocked)
+            .accessibilityIdentifier("tv.spinOptionsButton")
+            .accessibilityLabel(SpinOptions.Copy.entryLabel)
+            if !active.isEmpty {
+                HStack(spacing: 14) {
+                    ForEach(active, id: \.self) { label in
+                        Text(label)
+                            .font(.system(size: 26, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 8)
+                            .background(Capsule().fill(Brand.tealDark))
+                    }
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("On: " + active.joined(separator: ", "))
+                .accessibilityIdentifier("tv.spinOptionsActive")
+            }
+        }
+        .focusSection()
+    }
+
+    /// Spin options are read when each spin starts (classic when everything is off).
+    private func installSpinContext() {
+        TVSpinOptions.resetForUITests()
+        let personal = self.personal
+        model.spinContext = { [weak model] in
+            TVSpinOptions.context(model: model, ratings: personal.ratings)
+        }
+    }
+
+    private func closeSpinOptions() {
+        showingSpinOptions = false
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(250))
+            focus = .spinOptions
+        }
     }
 
     @ViewBuilder
@@ -255,6 +329,7 @@ struct TVRouletteView: View {
                     .font(.system(size: 32, weight: .semibold))
                     .foregroundStyle(theme.teal)
             }
+            if reveal.pickedForYou { spinForMePills(reveal).padding(.top, 14) }
             Text(reveal.movie.title)
                 .font(.system(size: 128, weight: .heavy))
                 .foregroundStyle(theme.text)
@@ -285,6 +360,29 @@ struct TVRouletteView: View {
             .focusSection()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// 1.3 Spin for me: "Picked for you", "Rewatch pick" and the user's own rating (as on iPhone).
+    private func spinForMePills(_ reveal: RouletteViewModel.Reveal) -> some View {
+        HStack(spacing: 16) {
+            pill(SpinOptions.Copy.pickedForYou, fg: .white, bg: Brand.tealDark, id: "tv.reveal.pickedForYou")
+            if reveal.isRewatch {
+                pill(SpinOptions.Copy.rewatchPick, fg: Brand.ink, bg: Brand.peach, id: "tv.reveal.rewatchPick")
+            }
+            if let half = reveal.userHalfStars, half > 0 {
+                pill(SpinOptions.Copy.youRated(halfStars: half), fg: Brand.ink, bg: Brand.jackpotGold, id: "tv.reveal.youRated")
+            }
+        }
+    }
+
+    private func pill(_ text: String, fg: Color, bg: Color, id: String) -> some View {
+        Text(text)
+            .font(.system(size: 28, weight: .semibold))
+            .foregroundStyle(fg)
+            .padding(.horizontal, 22)
+            .padding(.vertical, 8)
+            .background(bg, in: Capsule())
+            .accessibilityIdentifier(id)
     }
 
     @ViewBuilder

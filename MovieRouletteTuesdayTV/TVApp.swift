@@ -34,6 +34,7 @@ struct MovieRouletteTuesdayTVApp: App {
             UserDefaults.standard.removeObject(forKey: SpinHistoryStore.tvDefaultsKey)
             UserDefaults.standard.removeObject(forKey: PersonalRatingsStore.tvDefaultsKey)
             Self.seedUITestRatingIfRequested()
+            TVSpinOptions.resetForUITests()
         }
         let history = SpinHistoryStore(
             fileStore: nil,
