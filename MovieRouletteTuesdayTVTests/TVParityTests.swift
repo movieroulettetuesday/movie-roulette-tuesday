@@ -83,14 +83,43 @@ final class TVOffCatalogTests: XCTestCase {
         XCTAssertTrue(none.offCatalog.isEmpty)
     }
 
-    /// The bundled movies.json has no `offCatalog` yet (PR #89 held): every row is catalog-only.
-    func testLiveCatalogHasNoOffCatalogTiles() async throws {
+    /// The bundled movies.json carries the off-catalog films (PR #101): every `tmdbId` related ref
+    /// resolves to an `offCatalog` entry, and rows mix in off-catalog tiles that resolve the same way.
+    func testLiveCatalogHasOffCatalogTiles() async throws {
         let live = try await BundleCatalogSource(resourceName: "movies").loadCatalog()
-        XCTAssertTrue(live.offCatalog.isEmpty)
-        for m in live.movies.prefix(40) {
-            let row = items(live, m.id)
-            XCTAssertFalse(row.contains { if case .offCatalog = $0 { return true }; return false }, m.id)
+        XCTAssertEqual(live.movies.count, 188)
+        XCTAssertEqual(live.offCatalog.count, 450)
+        XCTAssertFalse(live.offCatalog.isEmpty)
+
+        var refs = 0
+        for m in live.movies {
+            for ref in m.related ?? [] {
+                guard let tid = ref.tmdbId else { continue }
+                refs += 1
+                XCTAssertNotNil(live.offCatalog["tmdb:\(tid)"], "\(m.id): broken off-catalog ref tmdb:\(tid)")
+            }
         }
+        XCTAssertEqual(refs, 555)
+
+        var rowsWithOffCatalog = 0
+        for m in live.movies {
+            let row = items(live, m.id)
+            XCTAssertLessThanOrEqual(row.count, 6, m.id)
+            var sawOffCatalog = false
+            for item in row {
+                switch item {
+                case .offCatalog(let film):
+                    sawOffCatalog = true
+                    XCTAssertEqual(live.offCatalog[film.id], film, "\(m.id): off-catalog tile \(film.id) does not resolve")
+                    XCTAssertFalse(film.title.isEmpty, film.id)
+                case .catalog(let id):
+                    XCTAssertNotNil(live.movie(withId: id), "\(m.id): catalog tile \(id) does not resolve")
+                }
+            }
+            if sawOffCatalog { rowsWithOffCatalog += 1 }
+        }
+        XCTAssertGreaterThan(rowsWithOffCatalog, 0)
+
         let her = items(live, "hereditary-2018")
         XCTAssertFalse(her.isEmpty)
         XCTAssertLessThanOrEqual(her.count, 6)
