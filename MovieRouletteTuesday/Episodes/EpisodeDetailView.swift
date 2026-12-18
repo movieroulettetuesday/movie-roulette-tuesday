@@ -43,6 +43,12 @@ struct EpisodeDetailView: View {
                     }
                 }
 
+                // 1.3 Dinners (Option A): between About and Movie Discussed. Hidden
+                // entirely for not_found, empty, or unmatched episodes.
+                if let dinner = AppDinners.shared.visibleDinner(season: episode.season, episode: episode.episode) {
+                    DinnerSection(dinner: dinner)
+                }
+
                 if showsFilmLink, let movie {
                     CleanProSection("Movie Discussed") {
                         NavigationLink {
