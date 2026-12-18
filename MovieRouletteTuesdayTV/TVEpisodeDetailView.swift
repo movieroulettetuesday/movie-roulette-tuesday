@@ -42,6 +42,12 @@ struct TVEpisodeDetailView: View {
                     .shadow(color: .black.opacity(0.35), radius: 24, y: 14)
                     details
                 }
+                // 1.3 Dinners (Option A): between the episode description and Movie Discussed.
+                // Hidden entirely (no heading, card or gap) for not_found, empty, or unmatched episodes.
+                if let dinner = TVDinners.shared.visibleDinner(season: episode.season, episode: episode.episode) {
+                    TVDinnerSection(dinner: dinner)
+                }
+
                 // 1.3 "Movie Discussed" (same placement rule as iPhone): skipped when this episode
                 // was opened from a movie page.
                 if showsRelated, let movie {

@@ -144,6 +144,10 @@
 		E13C0DE0000000000000A002 /* TVEnrichmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE0000000000000A003 /* TVEnrichmentView.swift */; };
 		E13C0DE0000000000000B002 /* TVSpinOptionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE0000000000000B003 /* TVSpinOptionsView.swift */; };
 		D1A7E3000000000000000001 /* dinners.json in Resources */ = {isa = PBXBuildFile; fileRef = D1A7E3000000000000000002 /* dinners.json */; };
+		D1A7E3000000000000000041 /* dinners.json in Resources */ = {isa = PBXBuildFile; fileRef = D1A7E3000000000000000002 /* dinners.json */; };
+		D1A7E3000000000000000043 /* TVDinnerSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A7E3000000000000000042 /* TVDinnerSection.swift */; };
+		D1A7E3000000000000000045 /* TVDinnersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A7E3000000000000000044 /* TVDinnersTests.swift */; };
+		D1A7E3000000000000000047 /* TVDinnersUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A7E3000000000000000046 /* TVDinnersUITests.swift */; };
 		D1A7E3000000000000000011 /* DinnerSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A7E3000000000000000012 /* DinnerSection.swift */; };
 		D1A7E3000000000000000021 /* DinnersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A7E3000000000000000022 /* DinnersTests.swift */; };
 		D1A7E3000000000000000031 /* DinnersUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A7E3000000000000000032 /* DinnersUITests.swift */; };
@@ -487,6 +491,9 @@
 		E13C0DE0000000000000A003 /* TVEnrichmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVEnrichmentView.swift; sourceTree = "<group>"; };
 		E13C0DE0000000000000B003 /* TVSpinOptionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVSpinOptionsView.swift; sourceTree = "<group>"; };
 		D1A7E3000000000000000002 /* dinners.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = dinners.json; sourceTree = "<group>"; };
+		D1A7E3000000000000000042 /* TVDinnerSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVDinnerSection.swift; sourceTree = "<group>"; };
+		D1A7E3000000000000000044 /* TVDinnersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVDinnersTests.swift; sourceTree = "<group>"; };
+		D1A7E3000000000000000046 /* TVDinnersUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVDinnersUITests.swift; sourceTree = "<group>"; };
 		D1A7E3000000000000000012 /* DinnerSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DinnerSection.swift; sourceTree = "<group>"; };
 		D1A7E3000000000000000022 /* DinnersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DinnersTests.swift; sourceTree = "<group>"; };
 		D1A7E3000000000000000032 /* DinnersUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DinnersUITests.swift; sourceTree = "<group>"; };
@@ -924,6 +931,7 @@
 				5C5BE13E59B0F02ED46CAE17 /* TVSearchView.swift */,
 				E20000000000000000000003 /* TVEpisodeDetailView.swift */,
 				E13C0DE0000000000000A003 /* TVEnrichmentView.swift */,
+				D1A7E3000000000000000042 /* TVDinnerSection.swift */,
 				E13C0DE0000000000000B003 /* TVSpinOptionsView.swift */,
 				E20000000000000000000004 /* TVMoviesView.swift */,
 				E20000000000000000000005 /* TVMoviePageView.swift */,
@@ -951,6 +959,7 @@
 			children = (
 				F548C97CA19D864FDDF40293 /* TVParityUITests.swift */,
 				E13C0DE0000000000000A007 /* TVEnrichmentUITests.swift */,
+				D1A7E3000000000000000046 /* TVDinnersUITests.swift */,
 				E13C0DE0000000000000B007 /* TVSpinOptionsUITests.swift */,
 				E2000000000000000000000C /* TVScreensUITests.swift */,
 				CEC803B0E7D8A8A0470F2A74 /* TVRouletteUITests.swift */,
@@ -1034,6 +1043,7 @@
 			children = (
 				BB970B2365F8E0FF3A9C8040 /* TVParityTests.swift */,
 				E13C0DE0000000000000A005 /* TVEnrichmentTests.swift */,
+				D1A7E3000000000000000044 /* TVDinnersTests.swift */,
 				E13C0DE0000000000000B005 /* TVSpinOptionsTests.swift */,
 				C6C759A1273C4D4CCC31B861 /* TVHolidayTests.swift */,
 				A11TVT000000000000000001 /* TVIntentsTests.swift */,
@@ -1304,6 +1314,7 @@
 			files = (
 				E10000000000000000000019 /* polls.json in Resources */,
 				E13C0DE0000000000000A001 /* enrichment.json in Resources */,
+				D1A7E3000000000000000041 /* dinners.json in Resources */,
 				163678659FE30E9306D67A12 /* Assets.xcassets in Resources */,
 				F7A1C0DE0000000000000002 /* PrivacyInfo.xcprivacy in Resources */,
 				3E729DC191713021C593E6E0 /* wheel-spin.m4a in Resources */,
@@ -1546,6 +1557,7 @@
 				7122B8141E9ED8EAB20019E9 /* TVSearchView.swift in Sources */,
 				E10000000000000000000003 /* TVEpisodeDetailView.swift in Sources */,
 				E13C0DE0000000000000A002 /* TVEnrichmentView.swift in Sources */,
+				D1A7E3000000000000000043 /* TVDinnerSection.swift in Sources */,
 				E13C0DE0000000000000B002 /* TVSpinOptionsView.swift in Sources */,
 				E10000000000000000000004 /* TVMoviesView.swift in Sources */,
 				E10000000000000000000005 /* TVMoviePageView.swift in Sources */,
@@ -1576,6 +1588,7 @@
 			files = (
 				6AAFE6AF061AB23F856806F2 /* TVParityUITests.swift in Sources */,
 				E13C0DE0000000000000A006 /* TVEnrichmentUITests.swift in Sources */,
+				D1A7E3000000000000000047 /* TVDinnersUITests.swift in Sources */,
 				E13C0DE0000000000000B006 /* TVSpinOptionsUITests.swift in Sources */,
 				E1000000000000000000000C /* TVScreensUITests.swift in Sources */,
 				14F5A0A9E5E244300E356896 /* TVRouletteUITests.swift in Sources */,
@@ -1687,6 +1700,7 @@
 			files = (
 				D202B57124417052AAEC840C /* TVParityTests.swift in Sources */,
 				E13C0DE0000000000000A004 /* TVEnrichmentTests.swift in Sources */,
+				D1A7E3000000000000000045 /* TVDinnersTests.swift in Sources */,
 				E13C0DE0000000000000B004 /* TVSpinOptionsTests.swift in Sources */,
 				1D01B5ED0D6DB323A65CEB20 /* TVHolidayTests.swift in Sources */,
 				A11TVT000000000000000009 /* TVIntentsTests.swift in Sources */,
