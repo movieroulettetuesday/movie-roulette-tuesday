@@ -22,6 +22,39 @@ final class TVParityUITests: XCTestCase {
         add(shot)
     }
 
+    private var catalogTiles: XCUIElementQuery {
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tv.related.'"))
+    }
+    private var rowTiles: XCUIElementQuery {
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tv.related.' OR identifier BEGINSWITH 'tv.offcat-tile-'"))
+    }
+
+    private func focused(_ query: XCUIElementQuery) -> Bool {
+        query.allElementsBoundByIndex.contains(where: { $0.hasFocus })
+    }
+
+    /// Moves Down into the If You Like This row, which interleaves catalog (`tv.related.*`) and
+    /// off-catalog (`tv.offcat-tile-*`) tiles since the live offCatalog data landed (PR #101), then
+    /// moves Right (then Left) past any off-catalog tile until a catalog tile has focus.
+    private func focusCatalogTileInRelatedRow() -> Bool {
+        var inRow = false
+        for _ in 0..<8 {
+            remote.press(.down)
+            sleep(1)
+            if focused(rowTiles) { inRow = true; break }
+        }
+        guard inRow else { return false }
+        if focused(catalogTiles) { return true }
+        for direction in [XCUIRemote.Button.right, .left] {
+            for _ in 0..<6 {
+                remote.press(direction)
+                sleep(1)
+                if focused(catalogTiles) { return true }
+            }
+        }
+        return false
+    }
+
     func testSeeAllOnTheForYouShelf() {
         app.launchArguments += ["-MRTStartTab", "movies"]
         app.launch()
@@ -58,16 +91,10 @@ final class TVParityUITests: XCTestCase {
         let row = element("tv.related")
         XCTAssertTrue(row.waitForExistence(timeout: 10), "If You Like This on the movie page")
         XCTAssertTrue(app.staticTexts["Similar genre, era and themes"].exists || row.label.contains("Similar genre, era and themes"))
-        let tiles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tv.related.'"))
-        XCTAssertGreaterThanOrEqual(tiles.count, 1)
-        XCTAssertLessThanOrEqual(tiles.count, 6)
-        var reached = false
-        for _ in 0..<8 {
-            remote.press(.down)
-            sleep(1)
-            if tiles.allElementsBoundByIndex.contains(where: { $0.hasFocus }) { reached = true; break }
-        }
-        XCTAssertTrue(reached, "focus moves Down into the related row (the page scrolls)")
+        XCTAssertGreaterThanOrEqual(catalogTiles.count, 1)
+        XCTAssertLessThanOrEqual(rowTiles.count, 6)
+        XCTAssertTrue(focusCatalogTileInRelatedRow(),
+                      "focus moves Down into the related row (the page scrolls) and lands on a catalog tile")
         attach("tv-if-you-like")
         remote.press(.select)
         XCTAssertTrue(app.buttons["Back to Hereditary"].waitForExistence(timeout: 10), "related tile opens a movie page")
@@ -81,15 +108,8 @@ final class TVParityUITests: XCTestCase {
         app.launchArguments += ["-MRTOpenMovie", favorite]
         app.launch()
         XCTAssertTrue(element("tv.screen.movie").waitForExistence(timeout: 20))
-        let tiles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tv.related.'"))
-        XCTAssertTrue(tiles.firstMatch.waitForExistence(timeout: 10))
-        var reached = false
-        for _ in 0..<8 {
-            remote.press(.down)
-            sleep(1)
-            if tiles.allElementsBoundByIndex.contains(where: { $0.hasFocus }) { reached = true; break }
-        }
-        XCTAssertTrue(reached, "focus reaches the related row")
+        XCTAssertTrue(catalogTiles.firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(focusCatalogTileInRelatedRow(), "focus reaches a catalog tile in the related row")
         remote.press(.select)
         XCTAssertTrue(app.buttons["Back to Hereditary"].waitForExistence(timeout: 10), "related tile opens a movie page")
         XCTAssertNotEqual(element("tv.movie.title").label, "Hereditary", "the related page is a different movie")
@@ -146,17 +166,33 @@ final class TVOffCatalogUITests: XCTestCase {
         return false
     }
 
-    /// Live catalog (no offCatalog data yet, PR #89 held): the row shows catalog tiles only, no
-    /// off-catalog tile, no Suggest it, and no empty section.
-    func testMoviePageWithoutOffCatalogDataShowsNoOffCatalogTiles() {
+    /// Live catalog (offCatalog data from PR #101): Hereditary's row mixes its catalog tiles with the
+    /// 3 live off-catalog tiles, with the strip and no Suggest it. The Gate's row is catalog tiles
+    /// only: no off-catalog tile, no strip, and no Suggest it.
+    func testLiveOffCatalogTilesInMixedRowAndCatalogOnlyRowWithoutOffCatalogTiles() {
         app.launchArguments += ["-MRTOpenMovie", favorite]
         app.launch()
         XCTAssertTrue(element("tv.screen.movie").waitForExistence(timeout: 20))
         XCTAssertTrue(element("tv.related").waitForExistence(timeout: 10), "If You Like This on the movie page")
-        XCTAssertGreaterThanOrEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tv.related.'")).count, 1)
-        XCTAssertEqual(offCatalogTiles.count, 0, "no off-catalog tiles without offCatalog data")
-        XCTAssertFalse(app.staticTexts["Not on the show yet"].exists)
-        XCTAssertFalse(app.buttons["Suggest it"].exists)
+        XCTAssertGreaterThanOrEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tv.related.'")).count, 1,
+                                    "catalog tiles still render in the mixed row")
+        XCTAssertEqual(offCatalogTiles.count, 3, "Hereditary's 3 live off-catalog tiles")
+        XCTAssertLessThanOrEqual(rowTiles.count, 6)
+        XCTAssertTrue(app.staticTexts["Not on the show yet"].exists, "the strip text is on the off-catalog posters")
+        XCTAssertFalse(app.buttons["Suggest it"].exists, "no Suggest it on Apple TV")
+        attach("tv-offcatalog-live-mixed")
+        app.terminate()
+
+        app.launchArguments = app.launchArguments.filter { $0 != favorite } + ["the-gate-1987"]
+        app.launch()
+        XCTAssertTrue(element("tv.screen.movie").waitForExistence(timeout: 20))
+        XCTAssertEqual(element("tv.movie.title").label, "The Gate")
+        XCTAssertTrue(element("tv.related").waitForExistence(timeout: 10), "The Gate still shows If You Like This")
+        XCTAssertGreaterThanOrEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tv.related.'")).count, 1,
+                                    "The Gate's row shows catalog tiles")
+        XCTAssertEqual(offCatalogTiles.count, 0, "no off-catalog tiles on a catalog-only row")
+        XCTAssertFalse(app.staticTexts["Not on the show yet"].exists, "no strip without off-catalog tiles")
+        XCTAssertFalse(app.buttons["Suggest it"].exists, "no Suggest it on Apple TV")
         attach("tv-offcatalog-live-none")
     }
 
