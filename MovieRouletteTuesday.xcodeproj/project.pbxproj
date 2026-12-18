@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		6AAFE6AF061AB23F856806F2 /* TVParityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F548C97CA19D864FDDF40293 /* TVParityUITests.swift */; };
 		D202B57124417052AAEC840C /* TVParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB970B2365F8E0FF3A9C8040 /* TVParityTests.swift */; };
+		E13C0DE0000000000000A004 /* TVEnrichmentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE0000000000000A005 /* TVEnrichmentTests.swift */; };
+		E13C0DE0000000000000A006 /* TVEnrichmentUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE0000000000000A007 /* TVEnrichmentUITests.swift */; };
 		CC1D00000000000000000B01 /* SpinControlIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1D00000000000000000F01 /* SpinControlIntent.swift */; };
 		CC1D00000000000000000B02 /* SpinControlIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1D00000000000000000F01 /* SpinControlIntent.swift */; };
 		CC1D00000000000000000B03 /* SpinControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1D00000000000000000F02 /* SpinControl.swift */; };
@@ -136,6 +138,8 @@
 		4EC7D86A5DF16E84BE01AEF7 /* polls.json in Resources */ = {isa = PBXBuildFile; fileRef = 8DB13E25EE3F416E5B9585A5 /* polls.json */; };
 		5B64184F4370C278BE378B9B /* ListenCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A37804115A7A51647DE324B /* ListenCard.swift */; };
 		E13C0DE00000000000000001 /* enrichment.json in Resources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000002 /* enrichment.json */; };
+		E13C0DE0000000000000A001 /* enrichment.json in Resources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000002 /* enrichment.json */; };
+		E13C0DE0000000000000A002 /* TVEnrichmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE0000000000000A003 /* TVEnrichmentView.swift */; };
 		E13C0DE00000000000000011 /* EnrichmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000012 /* EnrichmentView.swift */; };
 		E13C0DE00000000000000021 /* EnrichmentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000022 /* EnrichmentTests.swift */; };
 		E13C0DE00000000000000031 /* EnrichmentUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000032 /* EnrichmentUITests.swift */; };
@@ -330,6 +334,8 @@
 /* Begin PBXFileReference section */
 		F548C97CA19D864FDDF40293 /* TVParityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TVParityUITests.swift"; sourceTree = "<group>"; };
 		BB970B2365F8E0FF3A9C8040 /* TVParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TVParityTests.swift"; sourceTree = "<group>"; };
+		E13C0DE0000000000000A005 /* TVEnrichmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVEnrichmentTests.swift; sourceTree = "<group>"; };
+		E13C0DE0000000000000A007 /* TVEnrichmentUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVEnrichmentUITests.swift; sourceTree = "<group>"; };
 		CC1D00000000000000000F01 /* SpinControlIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinControlIntent.swift; sourceTree = "<group>"; };
 		CC1D00000000000000000F02 /* SpinControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinControl.swift; sourceTree = "<group>"; };
 		CC1D00000000000000000F03 /* WidgetAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = WidgetAssets.xcassets; sourceTree = "<group>"; };
@@ -469,6 +475,7 @@
 		8C001CB2DEEC27D9D42625A9 /* PersonalRatingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalRatingsTests.swift; sourceTree = "<group>"; };
 		8DB13E25EE3F416E5B9585A5 /* polls.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = polls.json; sourceTree = "<group>"; };
 		E13C0DE00000000000000002 /* enrichment.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = enrichment.json; sourceTree = "<group>"; };
+		E13C0DE0000000000000A003 /* TVEnrichmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVEnrichmentView.swift; sourceTree = "<group>"; };
 		E13C0DE00000000000000012 /* EnrichmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnrichmentView.swift; sourceTree = "<group>"; };
 		E13C0DE00000000000000022 /* EnrichmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnrichmentTests.swift; sourceTree = "<group>"; };
 		E13C0DE00000000000000032 /* EnrichmentUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnrichmentUITests.swift; sourceTree = "<group>"; };
@@ -899,6 +906,7 @@
 				E20000000000000000000002 /* TVEpisodesView.swift */,
 				5C5BE13E59B0F02ED46CAE17 /* TVSearchView.swift */,
 				E20000000000000000000003 /* TVEpisodeDetailView.swift */,
+				E13C0DE0000000000000A003 /* TVEnrichmentView.swift */,
 				E20000000000000000000004 /* TVMoviesView.swift */,
 				E20000000000000000000005 /* TVMoviePageView.swift */,
 				E20000000000000000000006 /* TVStatsView.swift */,
@@ -924,6 +932,7 @@
 			isa = PBXGroup;
 			children = (
 				F548C97CA19D864FDDF40293 /* TVParityUITests.swift */,
+				E13C0DE0000000000000A007 /* TVEnrichmentUITests.swift */,
 				E2000000000000000000000C /* TVScreensUITests.swift */,
 				CEC803B0E7D8A8A0470F2A74 /* TVRouletteUITests.swift */,
 			);
@@ -1004,6 +1013,7 @@
 			isa = PBXGroup;
 			children = (
 				BB970B2365F8E0FF3A9C8040 /* TVParityTests.swift */,
+				E13C0DE0000000000000A005 /* TVEnrichmentTests.swift */,
 				C6C759A1273C4D4CCC31B861 /* TVHolidayTests.swift */,
 				A11TVT000000000000000001 /* TVIntentsTests.swift */,
 			);
@@ -1272,6 +1282,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E10000000000000000000019 /* polls.json in Resources */,
+				E13C0DE0000000000000A001 /* enrichment.json in Resources */,
 				163678659FE30E9306D67A12 /* Assets.xcassets in Resources */,
 				F7A1C0DE0000000000000002 /* PrivacyInfo.xcprivacy in Resources */,
 				3E729DC191713021C593E6E0 /* wheel-spin.m4a in Resources */,
@@ -1511,6 +1522,7 @@
 				E10000000000000000000002 /* TVEpisodesView.swift in Sources */,
 				7122B8141E9ED8EAB20019E9 /* TVSearchView.swift in Sources */,
 				E10000000000000000000003 /* TVEpisodeDetailView.swift in Sources */,
+				E13C0DE0000000000000A002 /* TVEnrichmentView.swift in Sources */,
 				E10000000000000000000004 /* TVMoviesView.swift in Sources */,
 				E10000000000000000000005 /* TVMoviePageView.swift in Sources */,
 				E10000000000000000000006 /* TVStatsView.swift in Sources */,
@@ -1539,6 +1551,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6AAFE6AF061AB23F856806F2 /* TVParityUITests.swift in Sources */,
+				E13C0DE0000000000000A006 /* TVEnrichmentUITests.swift in Sources */,
 				E1000000000000000000000C /* TVScreensUITests.swift in Sources */,
 				14F5A0A9E5E244300E356896 /* TVRouletteUITests.swift in Sources */,
 			);
@@ -1646,6 +1659,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D202B57124417052AAEC840C /* TVParityTests.swift in Sources */,
+				E13C0DE0000000000000A004 /* TVEnrichmentTests.swift in Sources */,
 				1D01B5ED0D6DB323A65CEB20 /* TVHolidayTests.swift in Sources */,
 				A11TVT000000000000000009 /* TVIntentsTests.swift in Sources */,
 			);

@@ -64,6 +64,14 @@ struct TVRootView: View {
         .onChange(of: AppRouter.shared.pendingURL) { _, url in
             if let url { open(url) }
         }
+        // 1.3: a tag chip selected on a Movie or Episode page opens the Movies tab filtered
+        // by that tag, with the detail stack popped to the root.
+        .onChange(of: AppRouter.shared.pendingTagFilter) { _, tag in
+            guard tag != nil else { return }
+            showsSuggest = false
+            pages = []
+            tab = .movies
+        }
         .task {
             if let url = AppRouter.shared.pendingURL { open(url) }
             await roulette.load()
@@ -202,6 +210,7 @@ struct TVRootView: View {
                     showsRelated: !openedFromMoviePage,
                     onOpenMovie: { openMovie($0, breadcrumb: "Episodes") },
                     onOpenRelated: { openMovie($0, breadcrumb: episode.title) },
+                    onSelectTag: { TVTagFilterRoute.open($0) },
                     onBack: pop
                 )
             } else if case .failed(let message) = episodes.loadState, episodes.episodes.isEmpty {
@@ -225,6 +234,7 @@ struct TVRootView: View {
                     breadcrumb: breadcrumb,
                     onSuggest: { showsSuggest = true },
                     onOpenRelated: { openMovie($0, breadcrumb: movie.title) },
+                    onSelectTag: { TVTagFilterRoute.open($0) },
                     onBack: pop
                 )
             } else if case .failed(let message) = roulette.loadState {

@@ -12,6 +12,8 @@ struct TVEpisodeDetailView: View {
     var showsRelated = true
     var onOpenMovie: (Movie) -> Void
     var onOpenRelated: (Movie) -> Void = { _ in }
+    /// 1.3: Select on a tag chip in Movie Discussed opens the Movies tab filtered by that tag.
+    var onSelectTag: (String) -> Void = { TVTagFilterRoute.open($0) }
     var onBack: () -> Void
 
     @Environment(\.colorScheme) private var scheme
@@ -40,7 +42,10 @@ struct TVEpisodeDetailView: View {
                     .shadow(color: .black.opacity(0.35), radius: 24, y: 14)
                     details
                 }
+                // 1.3 "Movie Discussed" (same placement rule as iPhone): skipped when this episode
+                // was opened from a movie page.
                 if showsRelated, let movie {
+                    movieDiscussed(movie)
                     TVIfYouLikeThisRow(movieId: movie.id, catalog: catalog, onOpen: onOpenRelated)
                 }
                 Text("MENU Back to Episodes")
@@ -117,6 +122,53 @@ struct TVEpisodeDetailView: View {
                 .accessibilityIdentifier("tv.episode.listenHint")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// "Movie Discussed" card: the movie row (opens the movie page) and, when the movie has a
+    /// visible (high + medium) enrichment entry, a divider plus its synopsis and tag chips.
+    /// Low-confidence or missing entries leave the card as the plain movie row.
+    private func movieDiscussed(_ movie: Movie) -> some View {
+        let entry = TVEnrichment.shared.visibleEntry(forMovieID: movie.id)
+        return VStack(alignment: .leading, spacing: 18) {
+            Text("Movie Discussed")
+                .font(.system(size: 40, weight: .bold))
+                .foregroundStyle(theme.text)
+                .accessibilityIdentifier("tv.episode.movieDiscussed.heading")
+            VStack(alignment: .leading, spacing: 22) {
+                Button { onOpenMovie(movie) } label: {
+                    HStack(spacing: 20) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(movie.title)
+                                .font(.system(size: 34, weight: .semibold))
+                            Text(verbatim: catalog?.subtitle(for: movie) ?? "\(movie.year) · \(movie.genre)")
+                                .font(.system(size: 26, weight: .medium))
+                        }
+                        Spacer(minLength: 8)
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 26, weight: .bold))
+                    }
+                }
+                .buttonStyle(TVRowButtonStyle())
+                .accessibilityIdentifier("tv.episode.movieDiscussed.movie")
+
+                if let entry {
+                    Rectangle()
+                        .fill(theme.cardStroke)
+                        .frame(height: 2)
+                    TVEnrichmentContentView(
+                        entry: entry,
+                        tags: TVEnrichment.shared.visibleTags(forMovieID: movie.id),
+                        synopsisAccessibilityID: "tv.episode.movieSynopsis.text",
+                        onSelectTag: onSelectTag
+                    )
+                }
+            }
+            .padding(28)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(theme.card))
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("tv.episode.movieDiscussed")
     }
 
     private func listen() {

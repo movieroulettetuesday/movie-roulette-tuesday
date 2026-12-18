@@ -21,7 +21,8 @@ struct TVSearchView: View {
 
     private var movieHits: [Movie] {
         guard let catalog, !trimmed.isEmpty else { return [] }
-        return CatalogSearch.movies(catalog.movies, matching: trimmed, catalog: catalog, episodesByGUID: episodes.episodesByGUID)
+        return CatalogSearch.movies(catalog.movies, matching: trimmed, catalog: catalog, episodesByGUID: episodes.episodesByGUID,
+                                               enrichment: TVEnrichment.shared)
             .map(\.movie)
     }
 
