@@ -2020,6 +2020,28 @@
     "timestamp": "28:59"
   },
   {
+    "episode_id": "S02E45",
+    "season": 2,
+    "episode": 45,
+    "title": "Drive-In Massacre",
+    "file": "S02E45-Drive-In Massacre.txt",
+    "status": "found",
+    "line": 359,
+    "trigger": "What did we have for dinner",
+    "score": 178,
+    "timestamp_seconds": 2477.98,
+    "segment": "What did we have for dinner? We had, I mean, was it officially baked ziti? That was like a baked ziti with like a pumpkin cream sauce and sausage and spinach and cheese. It was delicious. Carl liked it. He took one bite. One bite and I was like, oh my God. This is fantastic. Yeah. There's some nice garlic bread. Yeah. And some salad. Yeah. And then we're going to have drive-in treats. Drive-in treats? I can't wait for popcorn and candy. So I like candy. Bubble gum and taffy. So if you want to watch. Rest of it if you want. No, don't. Candy. I'm your humcron and you're my Jessica candy. I like candy. Oh, candy. No one knows what we're talking about. No. Some people do. If you do know what we're talking about. You know, you know. Good on you. That's right. So if you want to watch along, as I mentioned, this is actually on YouTube. Just search for drive-in massacre and look for a video that's about 74 minutes. This episode is probably going to be longer than the actual movie. Unless it's our podcast episode. We're more than halfway there. Yeah. Okay. This is also on 2B. It's on Plex. It looks like MGM+. If you have a subscription to that. As of the time of this recording, it's on there. You can also rent it on Amazon Prime. Just a hint for those of you who actually do go searching for these things to watch. Even if you don't use Plex as a service, they're a great resource for finding where things are streaming. So I know that there are other websites out there like Just Watch. IMDB. Stream. IMDB has all the places. You can watch whatever. Not necessarily all of them. But if that works for you, great. But Plex is another option. It works. They tend to have a lot of different services on there. I usually go there to see if I can find something streaming or not. Even though I don't use them. There you go. So anyway. Nice. Plex. We are not sponsored by Plex. No. Yet. Yet. So let's get massacred. Massacred. Massacred. All right. But not before we watch some, you know. Yeah. I'm excited for these trailers. I know why. I hope. I really hope that Funky Fanfare plays. We'll see. We'll see. All right, everybody. All right.",
+    "description": "We had, was it officially baked ziti? — Salad",
+    "mains": [
+      "We had, was it officially baked ziti?"
+    ],
+    "sides": [
+      "Salad"
+    ],
+    "dessert": [],
+    "timestamp": "41:17"
+  },
+  {
     "episode_id": "S02E46",
     "season": 2,
     "episode": 46,
@@ -2575,6 +2597,29 @@
     ],
     "dessert": [],
     "timestamp": "38:59"
+  },
+  {
+    "episode_id": "S03E23",
+    "season": 3,
+    "episode": 23,
+    "title": "Final Destination",
+    "file": "S03E23-Final Destination.txt",
+    "status": "found",
+    "line": 301,
+    "trigger": "Carl, what do we\nhave for dinner",
+    "score": 233,
+    "timestamp_seconds": 2058.0,
+    "segment": "Carl, what do we have for dinner? Chili pasta. Chili pasta. I like chili pasta. I know. It's not glamorous. No. And then we have, what do we have for dessert? Do you remember? You didn't tell me. I did. We talked about it. A chocolate babka. We talked about it with the kids. Oh, I didn't. You heard it. I did not eavesdrop. You zoned out. You were right there at the table. I did. Okay. The first thing was when your mom came over for dinner and My mother. Yeah. Yeah. She was there and she walked by. Your mom isn't allowed in the kitchen for various reasons. No. But she shouldn't be allowed in her kitchen. But she does pass by and she saw something on the counter and she's like, oh, what's that? Is that a babka for dessert? And I'm like, no, that's a rotisserie chicken. It was a rotisserie chicken. I'm like, what are you seeing here? How did she mistake it? I don't know. I don't know. She just, that's the world. Mercury is forever in retrograde from my mother. She chose to see a babka? Yeah. That's what she wanted, apparently. Does she listen to the show? Sometimes. Not recently, I don't think. Okay. Sporadic, whatever. She knows. You're fine in the kitchen. It's Rachel's mom. You're fine. Yeah. But not our kitchen. Not our kitchen. Sit down at the table. Not allowed. No. Don't help. Anyway. All right. Let's do this. All right. And we are back. We are back. We survived. We made it through death's grand design. It's still coming though. It's still, yeah. It's, well, it's inevitable. It's still coming. Still coming. It's inevitable. So what do you guys think? I like this movie. I liked it when I first saw it. I still enjoy it. It's fun. Yeah. 100% it's fun. Yeah. Oh, before I forget, I have to correct something. I said that. Allie Lutter was from Lost. And I was mistaken there. I think it was because she kind of looks like Shannon. They both have resting bitch face. Yes, they do. They do. And Lost and this film opened with a plane incident. True. Yes. Is that what made y",
+    "description": "Chili pasta — Chocolate babka",
+    "mains": [
+      "Chili pasta"
+    ],
+    "sides": [
+      "Chocolate babka",
+      "Rotisserie chicken"
+    ],
+    "dessert": [],
+    "timestamp": "34:18"
   },
   {
     "episode_id": "S03E24",
