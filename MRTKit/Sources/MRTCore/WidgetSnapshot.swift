@@ -118,3 +118,19 @@ public struct WidgetSnapshotStore: Sendable {
         return true
     }
 }
+
+/// Guards foreground widget reloads so the app refreshes the widget once on
+/// launch (healing stale or post-update state) and again when the local day
+/// changes, without burning WidgetKit's daily reload budget on quick app switches.
+public struct WidgetForegroundReloadGate: Sendable {
+    private var lastReloadedDayKey: String?
+
+    public init() {}
+
+    public mutating func shouldReload(at date: Date, calendar: Calendar = .current) -> Bool {
+        let key = SpinOfTheDay.dayKey(for: date, calendar: calendar)
+        guard lastReloadedDayKey != key else { return false }
+        lastReloadedDayKey = key
+        return true
+    }
+}

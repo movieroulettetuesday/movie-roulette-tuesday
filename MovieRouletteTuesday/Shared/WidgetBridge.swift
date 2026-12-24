@@ -7,6 +7,9 @@ import MRTCore
 /// signing team selected yet) this does nothing, and the widget shows only
 /// Spin of the Day.
 enum WidgetBridge {
+    private static let foregroundGateLock = NSLock()
+    nonisolated(unsafe) private static var foregroundGate = WidgetForegroundReloadGate()
+
     static func publishLatestEpisode(from episodes: [PodcastEpisode]) {
         guard let latest = WidgetSnapshot.latest(in: episodes) else { return }
         update { $0.latestEpisode = WidgetSnapshot.EpisodeInfo(episode: latest) }
@@ -28,6 +31,17 @@ enum WidgetBridge {
     /// A refreshed movie list was cached in the App Group; let the widget re-read it.
     static func catalogUpdated() {
         WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    /// Nudges WidgetKit once per launch and whenever the local calendar day rolls over,
+    /// healing stale or post-update widgets without spamming the daily reload budget.
+    static func refreshOnForeground(now: Date = Date(), calendar: Calendar = .current) {
+        let shouldReload: Bool = foregroundGateLock.withLock {
+            foregroundGate.shouldReload(at: now, calendar: calendar)
+        }
+        if shouldReload {
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 
     private static func update(_ mutate: (inout WidgetSnapshot) -> Void) {

@@ -1,25 +1,56 @@
 {
-  "images" : [
+  "images": [
     {
-      "filename" : "wheel-static-A-light-512.png",
-      "idiom" : "universal"
+      "filename": "wheel-static-A-light-160.png",
+      "idiom": "universal",
+      "scale": "1x"
     },
     {
-      "appearances" : [
+      "filename": "wheel-static-A-dark-160.png",
+      "idiom": "universal",
+      "scale": "1x",
+      "appearances": [
         {
-          "appearance" : "luminosity",
-          "value" : "dark"
+          "appearance": "luminosity",
+          "value": "dark"
         }
-      ],
-      "filename" : "wheel-static-A-dark-512.png",
-      "idiom" : "universal"
+      ]
+    },
+    {
+      "filename": "wheel-static-A-light-320.png",
+      "idiom": "universal",
+      "scale": "2x"
+    },
+    {
+      "filename": "wheel-static-A-dark-320.png",
+      "idiom": "universal",
+      "scale": "2x",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
+    },
+    {
+      "filename": "wheel-static-A-light-420.png",
+      "idiom": "universal",
+      "scale": "3x"
+    },
+    {
+      "filename": "wheel-static-A-dark-420.png",
+      "idiom": "universal",
+      "scale": "3x",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
     }
   ],
-  "info" : {
-    "author" : "xcode",
-    "version" : 1
-  },
-  "properties" : {
-    "preserves-vector-representation" : false
+  "info": {
+    "author": "xcode",
+    "version": 1
   }
 }

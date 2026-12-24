@@ -1,25 +1,56 @@
 {
-  "images" : [
+  "images": [
     {
-      "filename" : "wheel-static-A-light-512-nolabels.png",
-      "idiom" : "universal"
+      "filename": "wheel-static-A-light-120-nolabels.png",
+      "idiom": "universal",
+      "scale": "1x"
     },
     {
-      "appearances" : [
+      "filename": "wheel-static-A-dark-120-nolabels.png",
+      "idiom": "universal",
+      "scale": "1x",
+      "appearances": [
         {
-          "appearance" : "luminosity",
-          "value" : "dark"
+          "appearance": "luminosity",
+          "value": "dark"
         }
-      ],
-      "filename" : "wheel-static-A-dark-512-nolabels.png",
-      "idiom" : "universal"
+      ]
+    },
+    {
+      "filename": "wheel-static-A-light-240-nolabels.png",
+      "idiom": "universal",
+      "scale": "2x"
+    },
+    {
+      "filename": "wheel-static-A-dark-240-nolabels.png",
+      "idiom": "universal",
+      "scale": "2x",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
+    },
+    {
+      "filename": "wheel-static-A-light-360-nolabels.png",
+      "idiom": "universal",
+      "scale": "3x"
+    },
+    {
+      "filename": "wheel-static-A-dark-360-nolabels.png",
+      "idiom": "universal",
+      "scale": "3x",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
     }
   ],
-  "info" : {
-    "author" : "xcode",
-    "version" : 1
-  },
-  "properties" : {
-    "preserves-vector-representation" : false
+  "info": {
+    "author": "xcode",
+    "version": 1
   }
 }
