@@ -293,7 +293,7 @@ struct MyServicesView: View {
     }
 }
 
-/// Credits & About: TMDB attribution (required by the TMDB API terms).
+/// Credits & About: TMDB attribution (required by the TMDB API terms) and CC BY 4.0 sound attribution.
 struct CreditsView: View {
     var body: some View {
         List {
@@ -315,6 +315,20 @@ struct CreditsView: View {
                     Link("themoviedb.org", destination: url)
                 }
             } header: { Text("Streaming Data") }
+            Section {
+                Text("Roulette ball-drop audio adapted from “Ruletti / Roulette, a few rolls, close sound” by YleArkisto (Yle, Finnish Broadcasting Company), trimmed and edited for the roulette wheel drop cue.")
+                    .font(.callout)
+                    .accessibilityIdentifier("ball-sound-notice")
+                Text("Licensed under CC BY 4.0.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                if let url = URL(string: "https://freesound.org/people/YleArkisto/sounds/280200/") {
+                    Link("Freesound — YleArkisto", destination: url)
+                }
+                if let url = URL(string: "https://creativecommons.org/licenses/by/4.0/") {
+                    Link("Creative Commons Attribution 4.0 (CC BY 4.0)", destination: url)
+                }
+            } header: { Text("Sound Effects") }
             Section {
                 Text("The official companion app from the hosts of Movie Roulette Tuesday: The Podcast.")
                     .font(.callout)
