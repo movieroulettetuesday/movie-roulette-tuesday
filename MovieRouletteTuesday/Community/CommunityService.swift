@@ -39,9 +39,13 @@ final class CommunityService {
     /// rating back on the server.
     private var ratingGeneration: [String: Int] = [:]
 
-    let pollOverrides: PollOverrides?
+    private(set) var pollOverrides: PollOverrides?
 
     private let store: any CommunityStore
+    private let pollsRefresher: RemoteResourceRefresher<PollOverrides>?
+    @ObservationIgnored private var pollsRefreshTask: Task<Void, Never>?
+    @ObservationIgnored private var lastPollsRefresh: ContinuousClock.Instant?
+    static let pollsRefreshMinInterval: Duration = .seconds(15)
     private let defaults: UserDefaults
     @ObservationIgnored private var pollCache = TimedCache<String, [String: String]>(ttl: 60)
     @ObservationIgnored private var ratingCache = TimedCache<String, [String: Int]>(ttl: 60)
@@ -67,12 +71,22 @@ final class CommunityService {
     /// (that key order). Local only, until the CloudKit record is gone. Not a server field.
     private static let withdrawalsKey = "community.withdrawnListenerRatings"
 
-    init(store: any CommunityStore, defaults: UserDefaults = .standard, bundle: Bundle = .main) {
+    init(
+        store: any CommunityStore,
+        defaults: UserDefaults = .standard,
+        bundle: Bundle = .main,
+        pollsCache: RemoteResourceCache? = nil,
+        pollsRefresher: RemoteResourceRefresher<PollOverrides>? = nil
+    ) {
         self.store = store
         self.defaults = defaults
-        self.pollOverrides = bundle.url(forResource: "polls", withExtension: "json")
-            .flatMap { try? Data(contentsOf: $0) }
-            .flatMap { try? PollOverrides.decode($0) }
+        self.pollsRefresher = pollsRefresher
+        self.pollOverrides = LocalRemoteResource.loadSync(
+            cache: pollsCache,
+            bundle: bundle,
+            resourceName: "polls",
+            decode: PollOverridesValidator.decodeValidated
+        )
         votedPolls = Self.load(Self.votedPollsKey, from: defaults) ?? [:]
         if let half: [String: LocalSubmission<Int>] = Self.load(Self.listenerHalfStarsKey, from: defaults) {
             listenerRatings = half
@@ -86,6 +100,24 @@ final class CommunityService {
         withdrawals = Self.load(Self.withdrawalsKey, from: defaults) ?? [:]
         // Last known listener aggregates, so the first spin is weighted offline.
         ratingAggregates = ListenerRatingsSnapshot.load(from: defaults)?.aggregates ?? [:]
+    }
+
+    /// Refreshes `polls.json` from GitHub (throttled, best-effort).
+    /// Failures keep the current cached/bundled poll overrides.
+    func refreshRemotePolls(force: Bool = false) async {
+        guard let pollsRefresher else { return }
+        if let pollsRefreshTask { await pollsRefreshTask.value; return }
+        let now = ContinuousClock.now
+        if !force, let last = lastPollsRefresh, now - last < Self.pollsRefreshMinInterval { return }
+        lastPollsRefresh = now
+        let task = Task { [weak self] in
+            guard let fresh = try? await pollsRefresher.refresh() else { return }
+            guard let self, fresh != self.pollOverrides else { return }
+            self.pollOverrides = fresh
+        }
+        pollsRefreshTask = task
+        await task.value
+        pollsRefreshTask = nil
     }
 
     // MARK: Account
@@ -467,7 +499,11 @@ extension CommunityService {
             return preview()
         }
         #if canImport(CloudKit)
-        return CommunityService(store: CloudKitCommunityStore())
+        return CommunityService(
+            store: CloudKitCommunityStore(),
+            pollsCache: AppCatalog.pollsCache(),
+            pollsRefresher: AppCatalog.pollsRefresher()
+        )
         #else
         return preview()
         #endif
