@@ -23,28 +23,28 @@ final class TVDinnersTests: XCTestCase {
         try DinnerCatalog.decode(bundledData())
     }
 
-    /// dinners.json is in the Apple TV app bundle (Copy Bundle Resources) and 190 records parse.
-    func testDinnersJSONIsBundledInTheTVAppAndParses190Records() throws {
+    /// dinners.json is in the Apple TV app bundle (Copy Bundle Resources) and all records parse.
+    func testDinnersJSONIsBundledInTheTVAppAndParsesAllRecords() throws {
         let data = try bundledData()
         XCTAssertFalse(data.isEmpty)
         let catalog = try bundledCatalog()
-        XCTAssertEqual(catalog.records.count, 190)
-        XCTAssertEqual(TVDinners.shared.records.count, 190, "TVDinners loads the bundled file")
+        XCTAssertGreaterThanOrEqual(catalog.records.count, 193)
+        XCTAssertEqual(TVDinners.shared.records.count, catalog.records.count, "TVDinners loads the bundled file")
 
         let raw = try JSONDecoder().decode([RawRecord].self, from: data)
-        XCTAssertEqual(Set(raw.map(\.episode_id)).count, 190, "episode ids are unique")
+        XCTAssertEqual(Set(raw.map(\.episode_id)).count, raw.count, "episode ids are unique")
         for r in raw {
             XCTAssertEqual(r.episode_id, DinnerCatalog.episodeKey(season: r.season, episode: r.episode))
         }
         XCTAssertEqual(Set(raw.map(\.status)), ["found", "not_found"])
-        XCTAssertEqual(raw.filter { $0.status == "found" }.count, 186)
+        XCTAssertGreaterThanOrEqual(raw.filter { $0.status == "found" }.count, 189)
         XCTAssertEqual(raw.filter { $0.status == "not_found" }.count, 4)
     }
 
-    /// 179 visible, 4 not_found hidden, 7 found-but-empty hidden.
-    func testVisibilityCounts179Visible4NotFound7EmptyHidden() throws {
+    /// Visible, not_found hidden, and found-but-empty hidden counts stay consistent.
+    func testVisibilityCountsVisibleNotFoundAndEmptyHidden() throws {
         let catalog = TVDinners.shared
-        XCTAssertEqual(catalog.records.count, 190)
+        XCTAssertGreaterThanOrEqual(catalog.records.count, 193)
         var visible = 0
         var notFoundIDs: [String] = [], emptyIDs: [String] = []
         for record in catalog.records {
@@ -56,7 +56,8 @@ final class TVDinnersTests: XCTestCase {
                 emptyIDs.append(record.episodeID)
             }
         }
-        XCTAssertEqual(visible, 179)
+        XCTAssertGreaterThanOrEqual(visible, 182)
+        XCTAssertEqual(visible + notFoundIDs.count + emptyIDs.count, catalog.records.count)
         XCTAssertEqual(notFoundIDs, ["S01E01", "S01E51", "S02E49", "S03E45"])
         XCTAssertEqual(emptyIDs, ["S01E02", "S01E22", "S01E37", "S01E38", "S02E12", "S02E48", "S03E03"])
         XCTAssertNil(catalog.visibleDinner(season: 9, episode: 1), "unknown episode hides the card")
@@ -92,5 +93,94 @@ final class TVDinnersTests: XCTestCase {
                 XCTAssertFalse(row.items.isEmpty, "\(record.episodeID) \(row.label)")
             }
         }
+    }
+
+
+    // MARK: - Live GitHub fetch + cache + bundled fallback
+
+    func testLiveDinnersEnrichmentAndPollsRefreshCacheAndFallbackOnTV() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("mrt-tv-live-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        func remote(url: URL, status: Int = 200, body: Data) -> RemoteCatalogSource {
+            RemoteCatalogSource(url: url) { request in
+                let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!
+                return (body, response)
+            }
+        }
+        func offline(url: URL) -> RemoteCatalogSource {
+            RemoteCatalogSource(url: url) { _ in throw URLError(.notConnectedToInternet) }
+        }
+
+        // 1. Dinners store: bundled fallback -> live update -> cache persistence -> offline fallback.
+        let dCache = RemoteResourceCache(fileURL: dir.appendingPathComponent(RemoteResourceCache.dinnersFileName), build: "20")
+        let dFresh = Data("""
+        [{"episode_id":"S09E01","season":9,"episode":1,"title":"TV Live","status":"found","mains":["Steak"],"sides":["Fries"],"dessert":[]}]
+        """.utf8)
+        let dStore = DinnerCatalogStore(
+            cache: dCache,
+            refresher: .dinners(remote: remote(url: RemoteCatalog.dinnersURL, body: dFresh), cache: dCache),
+            bundle: .main
+        )
+        XCTAssertGreaterThanOrEqual(dStore.catalog.records.count, 193)
+        await dStore.refresh(force: true)
+        XCTAssertEqual(dStore.catalog.visibleDinner(season: 9, episode: 1)?.mains, ["Steak"])
+
+        // Next launch offline uses cached live data; failing refresh preserves it.
+        let dCachedStore = DinnerCatalogStore(
+            cache: dCache,
+            refresher: .dinners(remote: offline(url: RemoteCatalog.dinnersURL), cache: dCache),
+            bundle: .main
+        )
+        XCTAssertEqual(dCachedStore.catalog.visibleDinner(season: 9, episode: 1)?.mains, ["Steak"])
+        await dCachedStore.refresh(force: true)
+        XCTAssertEqual(dCachedStore.catalog.visibleDinner(season: 9, episode: 1)?.mains, ["Steak"])
+
+        // Different build invalidates cache and falls back to bundled dinners.json.
+        let dOtherBuild = RemoteResourceCache(fileURL: dir.appendingPathComponent(RemoteResourceCache.dinnersFileName), build: "21")
+        let dFallbackStore = DinnerCatalogStore(cache: dOtherBuild, refresher: nil, bundle: .main)
+        XCTAssertNil(dFallbackStore.catalog.record(season: 9, episode: 1))
+        XCTAssertNotNil(dFallbackStore.catalog.record(season: 4, episode: 34))
+
+        // 2. Enrichment store: bundled fallback -> live update -> bad JSON keeps cache.
+        let eCache = RemoteResourceCache(fileURL: dir.appendingPathComponent(RemoteResourceCache.enrichmentFileName), build: "20")
+        let eFresh = Data("""
+        {"schemaVersion":1,"count":1,"enrichment":{"tv-live-2026":{"synopsis":"Live TV synopsis.","tags":["80s-nostalgia"],"confidence":"high"}}}
+        """.utf8)
+        let eStore = EnrichmentCatalogStore(
+            cache: eCache,
+            refresher: .enrichment(remote: remote(url: RemoteCatalog.enrichmentURL, body: eFresh), cache: eCache),
+            bundle: .main
+        )
+        XCTAssertNotNil(eStore.catalog.visibleEntry(forMovieID: "the-outsiders-1983"))
+        await eStore.refresh(force: true)
+        XCTAssertEqual(eStore.catalog.visibleEntry(forMovieID: "tv-live-2026")?.synopsis, "Live TV synopsis.")
+
+        let eBadStore = EnrichmentCatalogStore(
+            cache: eCache,
+            refresher: .enrichment(remote: remote(url: RemoteCatalog.enrichmentURL, body: Data("bad".utf8)), cache: eCache),
+            bundle: .main
+        )
+        await eBadStore.refresh(force: true)
+        XCTAssertEqual(eBadStore.catalog.visibleEntry(forMovieID: "tv-live-2026")?.synopsis, "Live TV synopsis.")
+
+        // 3. CommunityService live polls.json refresh + cache + fallback.
+        let pCache = RemoteResourceCache(fileURL: dir.appendingPathComponent(RemoteResourceCache.pollsFileName), build: "20")
+        let pFresh = Data("""
+        {"polls":[{"episodeGuid":"Buzzsprout-888","question":"Favorite scene?","options":["Opening","Finale"],"id":"ep888.scene"}]}
+        """.utf8)
+        let suite = "mrt-tv-polls-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let community = CommunityService(
+            store: InMemoryCommunityStore(currentUser: "tv-user"),
+            defaults: defaults,
+            bundle: .main,
+            pollsCache: pCache,
+            pollsRefresher: .polls(remote: remote(url: RemoteCatalog.pollsURL, body: pFresh), cache: pCache)
+        )
+        await community.refreshRemotePolls(force: true)
+        XCTAssertEqual(community.poll(forEpisode: "Buzzsprout-888", show: .mrt).question, "Favorite scene?")
     }
 }

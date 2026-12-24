@@ -2,9 +2,19 @@ import SwiftUI
 import MRTCore
 import MRTShared
 
-/// Loads the bundled `enrichment.json` once for synopsis and tag chips.
+/// App-wide enrichment catalog: cached remote copy or bundled `enrichment.json` fallback,
+/// refreshed from GitHub in the background.
 enum AppEnrichment {
-    static let shared: EnrichmentCatalog = load(from: .main)
+    @MainActor static let store = EnrichmentCatalogStore(
+        cache: AppCatalog.enrichmentCache(),
+        refresher: AppCatalog.enrichmentRefresher()
+    )
+
+    @MainActor static var shared: EnrichmentCatalog { store.catalog }
+
+    @MainActor static func refreshRemote() async {
+        await store.refresh()
+    }
 
     static func load(from bundle: Bundle) -> EnrichmentCatalog {
         guard let url = bundle.url(forResource: "enrichment", withExtension: "json"),

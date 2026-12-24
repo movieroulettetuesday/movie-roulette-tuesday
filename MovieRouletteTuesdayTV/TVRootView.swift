@@ -81,7 +81,7 @@ struct TVRootView: View {
                 spinCount: roulette.history.totalSpins,
                 services: MyServices(serialized: UserDefaults.standard.string(forKey: MyServices.storageKey) ?? "")
             )
-            await roulette.refreshRemoteCatalog()
+            await refreshAllRemoteCatalogs()
             await episodes.load()
             await community.refreshAccountStatus()
             if tab == .episodes { episodes.markViewed() }
@@ -100,7 +100,18 @@ struct TVRootView: View {
         .onChange(of: episodes.episodes.count) { _, _ in
             if tab == .episodes, pages.isEmpty { episodes.markViewed() }
         }
-        .onChange(of: episodes.lastFetchedAt) { _, _ in publishShelf() }
+        .onChange(of: episodes.lastFetchedAt) { _, _ in
+            Task { await refreshAllRemoteCatalogs() }
+            publishShelf()
+        }
+    }
+
+    private func refreshAllRemoteCatalogs() async {
+        async let movies: Void = roulette.refreshRemoteCatalog()
+        async let dinners: Void = TVDinners.refreshRemote()
+        async let enrichment: Void = TVEnrichment.refreshRemote()
+        async let polls: Void = community.refreshRemotePolls()
+        _ = await (movies, dinners, enrichment, polls)
     }
 
     private var tabs: some View {

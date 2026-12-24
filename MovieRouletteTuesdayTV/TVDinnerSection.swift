@@ -2,9 +2,20 @@ import SwiftUI
 import MRTCore
 import MRTShared
 
-/// Loads the bundled `dinners.json` once (same resource and rules as iOS `AppDinners`).
+/// App-wide Apple TV dinner catalog: cached remote copy or bundled `dinners.json` fallback,
+/// refreshed from GitHub in the background. Reading `shared` inside a SwiftUI view
+/// tracks updates automatically via `DinnerCatalogStore`.
 enum TVDinners {
-    static let shared: DinnerCatalog = load(from: .main)
+    @MainActor static let store = DinnerCatalogStore(
+        cache: AppCatalog.dinnersCache(),
+        refresher: AppCatalog.dinnersRefresher()
+    )
+
+    @MainActor static var shared: DinnerCatalog { store.catalog }
+
+    @MainActor static func refreshRemote() async {
+        await store.refresh()
+    }
 
     static func load(from bundle: Bundle) -> DinnerCatalog {
         guard let url = bundle.url(forResource: "dinners", withExtension: "json"),
