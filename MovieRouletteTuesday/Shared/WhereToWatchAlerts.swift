@@ -85,6 +85,7 @@ enum WhereToWatchAlerts {
     static func checkInBackground() async {
         guard isEnabled, let refresher = AppCatalog.refresher(),
               let fresh = try? await refresher.refresh() else { return }
+        WidgetBridge.catalogUpdated()
         await check(fresh.deduplicated())
     }
 }

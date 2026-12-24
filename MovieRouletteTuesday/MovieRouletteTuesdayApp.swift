@@ -67,9 +67,18 @@ struct MovieRouletteTuesdayApp: App {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background {
+            switch phase {
+            case .active:
+                WidgetBridge.refreshOnForeground()
+                Task {
+                    await episodes.load()
+                    await roulette.refreshRemoteCatalog()
+                }
+            case .background:
                 NewEpisodeAlerts.scheduleIfEnabled()
                 WhereToWatchAlerts.scheduleIfEnabled()
+            default:
+                break
             }
         }
         // New-episode alert (opt-in): iOS wakes the app now and then to check the RSS feed.

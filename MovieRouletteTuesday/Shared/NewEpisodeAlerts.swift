@@ -87,6 +87,7 @@ enum NewEpisodeAlerts {
         do {
             let feed = try await EpisodeFeedIO.fetchRemote()
             let episodes = feed.episodes
+            WidgetBridge.publishLatestEpisode(from: episodes)
             let mark = loadWatermark()
             let new = NewEpisodeDiff.newEpisodes(in: episodes, since: mark)
             if mark == nil || !new.isEmpty { markSeen(episodes) }

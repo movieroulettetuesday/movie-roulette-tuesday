@@ -24,10 +24,30 @@ struct SpinOfTheDayProvider: TimelineProvider {
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<SpinOfTheDayEntry>) -> Void) {
         let now = Date()
-        let entry = makeEntry(for: now)
-        // Midnight brings a new Spin of the Day. The app also asks for a reload when it
-        // publishes a new episode or spin.
-        completion(Timeline(entries: [entry], policy: .after(SpinOfTheDay.nextRefresh(after: now))))
+        let snapshot = WidgetSnapshotStore.appGroup()?.load()
+        guard let catalog = Self.loadCatalog() else {
+            let fallback = SpinOfTheDayEntry(
+                date: now,
+                pick: nil,
+                latestEpisode: snapshot?.latestEpisode,
+                lastSpin: snapshot?.lastSpin
+            )
+            completion(Timeline(entries: [fallback], policy: .after(now.addingTimeInterval(SpinOfTheDay.fallbackRetryInterval))))
+            return
+        }
+        // Pre-populate a week of deterministic daily entries at local midnight so the widget
+        // never stays stuck on yesterday's pick if iOS defers an overnight reload.
+        // The app also triggers an immediate reload whenever episodes, spins, or catalog change.
+        let schedule = SpinOfTheDay.timelineSchedule(from: now)
+        let entries = schedule.dates.map { entryDate in
+            SpinOfTheDayEntry(
+                date: entryDate,
+                pick: SpinOfTheDay.pick(for: entryDate, in: catalog),
+                latestEpisode: snapshot?.latestEpisode,
+                lastSpin: snapshot?.lastSpin
+            )
+        }
+        completion(Timeline(entries: entries, policy: .after(schedule.refreshAfter)))
     }
 
     private func makeEntry(for date: Date) -> SpinOfTheDayEntry {
@@ -140,7 +160,7 @@ struct SpinOfTheDayContent: View {
             AccessoryView(entry: entry)
         case .systemLarge:
             VStack(alignment: .leading, spacing: 10) {
-                WheelArt(labels: true)
+                WheelArt(style: .labeled)
                     .frame(maxWidth: .infinity, maxHeight: 160)
                 HStack(alignment: .top, spacing: 12) {
                     PickView(pick: entry.pick, titleFont: .title3.weight(.semibold), titleLines: 2)
@@ -159,7 +179,7 @@ struct SpinOfTheDayContent: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         case .systemMedium:
             HStack(alignment: .center, spacing: 12) {
-                WheelArt(labels: true)
+                WheelArt(style: .labeled)
                 VStack(alignment: .leading, spacing: 5) {
                     PickView(pick: entry.pick, titleFont: .headline, titleLines: 1)
                     Divider()
@@ -169,7 +189,7 @@ struct SpinOfTheDayContent: View {
             }
         default:
             VStack(spacing: 6) {
-                WheelArt(labels: false)
+                WheelArt(style: .unlabeled)
                 Text("SPIN OF THE DAY")
                     .font(.caption2.weight(.heavy))
                     .foregroundStyle(palette.accent)
@@ -189,12 +209,27 @@ struct SpinOfTheDayContent: View {
     }
 }
 
-/// Wheel A at rest (exported from the app's Wheel A view; light and dark in WidgetAssets).
+/// Wheel A at rest (exported from the app's Wheel A view; light and dark in WidgetAssets,
+/// sized per widget family and scale to stay well under WidgetKit's image pixel-area cap).
 private struct WheelArt: View {
-    let labels: Bool
+    enum Style {
+        case labeled
+        case unlabeled
+        case accessory
+
+        var assetName: String {
+            switch self {
+            case .labeled: "WheelA"
+            case .unlabeled: "WheelANoLabels"
+            case .accessory: "WheelAAccessory"
+            }
+        }
+    }
+
+    let style: Style
 
     var body: some View {
-        Image(labels ? "WheelA" : "WheelANoLabels")
+        Image(style.assetName)
             .resizable()
             .interpolation(.high)
             .scaledToFit()
@@ -318,7 +353,7 @@ private struct AccessoryView: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            WheelArt(labels: false)
+            WheelArt(style: .accessory)
                 .frame(width: 44, height: 44)
             VStack(alignment: .leading, spacing: 0) {
                 Text("Spin of the Day")

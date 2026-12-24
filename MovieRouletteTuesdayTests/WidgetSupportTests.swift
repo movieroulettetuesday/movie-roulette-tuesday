@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 @testable import MovieRouletteTuesday
 @testable import MRTCore
 
@@ -88,5 +89,80 @@ final class WidgetSupportTests: XCTestCase {
 
         try Data("junk".utf8).write(to: store.fileURL)
         XCTAssertNil(store.load())
+    }
+
+    func testTimelineScheduleSpansSevenDaysAtLocalMidnight() {
+        // 2026-10-08 12:00:00 UTC
+        let noon = Date(timeIntervalSince1970: 1_791_460_800)
+        let schedule = SpinOfTheDay.timelineSchedule(from: noon, calendar: utc)
+        XCTAssertEqual(schedule.dates.count, 7)
+        XCTAssertEqual(schedule.dates[0], noon)
+        // Next 6 entries are exact UTC midnights (2026-10-09 .. 2026-10-14 00:00 UTC)
+        let oct9Midnight = Date(timeIntervalSince1970: 1_791_504_000)
+        for offset in 1..<7 {
+            XCTAssertEqual(
+                schedule.dates[offset],
+                oct9Midnight.addingTimeInterval(Double(offset - 1) * 86_400),
+                "day offset \(offset) should fall on local midnight"
+            )
+        }
+        XCTAssertEqual(schedule.refreshAfter, oct9Midnight.addingTimeInterval(6 * 86_400))
+
+        // days < 1 clamps to 1
+        let clamped = SpinOfTheDay.timelineSchedule(from: noon, days: 0, calendar: utc)
+        XCTAssertEqual(clamped.dates, [noon])
+        XCTAssertEqual(clamped.refreshAfter, oct9Midnight)
+    }
+
+    func testTimelineScheduleProducesDistinctDayKeysAcrossWeek() throws {
+        let noon = Date(timeIntervalSince1970: 1_791_460_800)
+        let schedule = SpinOfTheDay.timelineSchedule(from: noon, calendar: utc)
+        let picks = try schedule.dates.map { try XCTUnwrap(SpinOfTheDay.pick(for: $0, in: catalog, calendar: utc)) }
+        XCTAssertEqual(picks.map(\.dayKey), [
+            "2026-10-08", "2026-10-09", "2026-10-10", "2026-10-11",
+            "2026-10-12", "2026-10-13", "2026-10-14",
+        ])
+    }
+
+    func testForegroundReloadGateReloadsOncePerDayAndOnFirstLaunch() {
+        var gate = WidgetForegroundReloadGate()
+        let morning = Date(timeIntervalSince1970: 1_791_417_600 + 3600) // 2026-10-08 01:00 UTC
+        let evening = Date(timeIntervalSince1970: 1_791_417_600 + 72_000) // 2026-10-08 20:00 UTC
+        let nextDay = Date(timeIntervalSince1970: 1_791_504_000 + 60) // 2026-10-09 00:01 UTC
+
+        XCTAssertTrue(gate.shouldReload(at: morning, calendar: utc), "first foreground should reload")
+        XCTAssertFalse(gate.shouldReload(at: evening, calendar: utc), "same-day foreground should not spam reloads")
+        XCTAssertTrue(gate.shouldReload(at: nextDay, calendar: utc), "new local day should trigger a reload")
+        XCTAssertFalse(gate.shouldReload(at: nextDay.addingTimeInterval(3600), calendar: utc))
+    }
+
+    func testWidgetExtensionAssetsStayWithinWidgetKitPixelLimits() throws {
+        // Verify the embedded widget extension's compiled Assets.car has properly scaled
+        // wheel assets well below WidgetKit's per-family image area limits.
+        guard let plugInsURL = Bundle.main.builtInPlugInsURL else {
+            XCTFail("Missing PlugIns directory in host app bundle")
+            return
+        }
+        let appexURL = plugInsURL.appendingPathComponent("MovieRouletteTuesdayWidgetExtension.appex")
+        let widgetBundle = try XCTUnwrap(Bundle(url: appexURL), "Widget extension should be embedded in app")
+        XCTAssertNotNil(widgetBundle.url(forResource: "movies", withExtension: "json"), "Widget bundle must contain fallback movies.json")
+
+        let checks: [(name: String, limitForScale: (CGFloat) -> Int)] = [
+            ("WheelA", { $0 >= 3 ? 420 : ($0 >= 2 ? 320 : 160) }),
+            ("WheelANoLabels", { $0 >= 3 ? 360 : ($0 >= 2 ? 240 : 120) }),
+            ("WheelAAccessory", { $0 >= 3 ? 132 : ($0 >= 2 ? 88 : 44) }),
+        ]
+        for check in checks {
+            let image = try XCTUnwrap(
+                UIImage(named: check.name, in: widgetBundle, compatibleWith: nil),
+                "Missing widget asset \(check.name)"
+            )
+            let limit = check.limitForScale(image.scale)
+            let pxW = Int((image.size.width * image.scale).rounded())
+            let pxH = Int((image.size.height * image.scale).rounded())
+            XCTAssertGreaterThan(pxW, 0)
+            XCTAssertLessThanOrEqual(pxW, limit, "\(check.name) width \(pxW)px exceeds \(limit)px at \(image.scale)x")
+            XCTAssertLessThanOrEqual(pxH, limit, "\(check.name) height \(pxH)px exceeds \(limit)px at \(image.scale)x")
+        }
     }
 }

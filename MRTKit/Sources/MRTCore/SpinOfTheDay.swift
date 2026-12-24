@@ -15,6 +15,25 @@ public enum SpinOfTheDay {
         }
     }
 
+    /// Pre-computed timeline entry dates (starting now, then each local midnight)
+    /// plus the midnight after the final entry for WidgetKit's refresh policy.
+    public struct Schedule: Equatable, Sendable {
+        public let dates: [Date]
+        public let refreshAfter: Date
+
+        public init(dates: [Date], refreshAfter: Date) {
+            self.dates = dates
+            self.refreshAfter = refreshAfter
+        }
+    }
+
+    /// Default number of daily entries pre-populated in a widget timeline so the
+    /// widget rolls over at exact local midnight even if iOS defers background reloads.
+    public static let defaultTimelineDays = 7
+
+    /// Retry interval when the widget couldn't load a catalog, instead of waiting until midnight.
+    public static let fallbackRetryInterval: TimeInterval = 60 * 60
+
     /// "2026-10-08" in the given calendar's time zone.
     public static func dayKey(for date: Date, calendar: Calendar = .current) -> String {
         let c = calendar.dateComponents([.year, .month, .day], from: date)
@@ -55,5 +74,26 @@ public enum SpinOfTheDay {
     public static func nextRefresh(after date: Date, calendar: Calendar = .current) -> Date {
         calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: date))
             ?? date.addingTimeInterval(6 * 60 * 60)
+    }
+
+    /// Builds a multi-day schedule: `date` immediately, then each subsequent local
+    /// midnight for `days - 1` days, with `refreshAfter` at the midnight after the last day.
+    public static func timelineSchedule(
+        from date: Date,
+        days: Int = defaultTimelineDays,
+        calendar: Calendar = .current
+    ) -> Schedule {
+        let count = max(1, days)
+        let startOfToday = calendar.startOfDay(for: date)
+        var dates: [Date] = [date]
+        dates.reserveCapacity(count)
+        for offset in 1..<count {
+            if let midnight = calendar.date(byAdding: .day, value: offset, to: startOfToday) {
+                dates.append(midnight)
+            }
+        }
+        let refreshAfter = calendar.date(byAdding: .day, value: count, to: startOfToday)
+            ?? nextRefresh(after: date, calendar: calendar)
+        return Schedule(dates: dates, refreshAfter: refreshAfter)
     }
 }
