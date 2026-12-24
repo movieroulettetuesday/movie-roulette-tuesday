@@ -39,6 +39,30 @@ enum AppCatalog {
     static func refresher() -> CatalogRefresher? {
         bundledOnly ? nil : CatalogRefresher(cache: cache())
     }
+
+    static func dinnersCache() -> RemoteResourceCache? {
+        bundledOnly ? nil : RemoteResourceCache.standard(fileName: RemoteResourceCache.dinnersFileName, build: build)
+    }
+
+    static func dinnersRefresher() -> RemoteResourceRefresher<DinnerCatalog>? {
+        bundledOnly ? nil : .dinners(cache: dinnersCache())
+    }
+
+    static func enrichmentCache() -> RemoteResourceCache? {
+        bundledOnly ? nil : RemoteResourceCache.standard(fileName: RemoteResourceCache.enrichmentFileName, build: build)
+    }
+
+    static func enrichmentRefresher() -> RemoteResourceRefresher<EnrichmentCatalog>? {
+        bundledOnly ? nil : .enrichment(cache: enrichmentCache())
+    }
+
+    static func pollsCache() -> RemoteResourceCache? {
+        bundledOnly ? nil : RemoteResourceCache.standard(fileName: RemoteResourceCache.pollsFileName, build: build)
+    }
+
+    static func pollsRefresher() -> RemoteResourceRefresher<PollOverrides>? {
+        bundledOnly ? nil : .polls(cache: pollsCache())
+    }
 }
 
 #if DEBUG

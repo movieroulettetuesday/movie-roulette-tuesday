@@ -175,3 +175,219 @@ final class RemoteCatalogTests: XCTestCase {
         XCTAssertNoThrow(try CatalogValidator.decodeValidated(Data(json.utf8)))
     }
 }
+
+
+// MARK: - Live Dinners, Enrichment & Polls
+
+/// Remote auxiliary catalogs (`dinners.json`, `enrichment.json`, `polls.json`):
+/// GitHub live fetch, validation, on-device cache, build invalidation, and bundled fallback.
+final class RemoteResourcesTests: XCTestCase {
+    private var dir: URL!
+
+    override func setUpWithError() throws {
+        dir = FileManager.default.temporaryDirectory.appendingPathComponent("mrt-remote-res-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    }
+
+    override func tearDownWithError() throws {
+        try? FileManager.default.removeItem(at: dir)
+    }
+
+    private func resourceCache(_ fileName: String, build: String = "24") -> RemoteResourceCache {
+        RemoteResourceCache(fileURL: dir.appendingPathComponent(fileName), build: build)
+    }
+
+    private func remoteSource(url: URL, status: Int = 200, body: Data) -> RemoteCatalogSource {
+        RemoteCatalogSource(url: url) { request in
+            XCTAssertEqual(request.httpMethod, "GET")
+            XCTAssertNil(request.httpBody)
+            let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!
+            return (body, response)
+        }
+    }
+
+    private func offlineSource(url: URL) -> RemoteCatalogSource {
+        RemoteCatalogSource(url: url) { _ in throw URLError(.notConnectedToInternet) }
+    }
+
+    func testRawURLsPointAtRepoResources() {
+        let base = "https://raw.githubusercontent.com/movieroulettetuesday/movie-roulette-tuesday/main/MovieRouletteTuesday/Resources/"
+        XCTAssertEqual(RemoteCatalog.dinnersURL.absoluteString, base + "dinners.json")
+        XCTAssertEqual(RemoteCatalog.enrichmentURL.absoluteString, base + "enrichment.json")
+        XCTAssertEqual(RemoteCatalog.pollsURL.absoluteString, base + "polls.json")
+    }
+
+    func testBundledAuxiliaryResourcesPassValidation() throws {
+        let dinners = try XCTUnwrap(LocalRemoteResource.loadSync(
+            cache: nil, bundle: .main, resourceName: "dinners", decode: DinnersValidator.decodeValidated))
+        XCTAssertGreaterThanOrEqual(dinners.records.count, 193)
+
+        let enrichment = try XCTUnwrap(LocalRemoteResource.loadSync(
+            cache: nil, bundle: .main, resourceName: "enrichment", decode: EnrichmentValidator.decodeValidated))
+        XCTAssertEqual(enrichment.schemaVersion, 1)
+        XCTAssertGreaterThanOrEqual(enrichment.enrichment.count, 188)
+
+        let polls = try XCTUnwrap(LocalRemoteResource.loadSync(
+            cache: nil, bundle: .main, resourceName: "polls", decode: PollOverridesValidator.decodeValidated))
+        XCTAssertNotNil(polls.polls)
+    }
+
+    func testDinnersLiveFetchCachesAndFallsBackOnFailure() async throws {
+        let cache = resourceCache(RemoteResourceCache.dinnersFileName)
+        let freshJSON = Data("""
+        [{"episode_id":"S09E99","season":9,"episode":99,"title":"Live Episode","status":"found","mains":["Tacos"],"sides":["Chips"],"dessert":["Churros"]}]
+        """.utf8)
+        let refresher = RemoteResourceRefresher.dinners(
+            remote: remoteSource(url: RemoteCatalog.dinnersURL, body: freshJSON),
+            cache: cache
+        )
+
+        let got = try await refresher.refresh(now: Date(timeIntervalSince1970: 2_000))
+        XCTAssertEqual(got.visibleDinner(season: 9, episode: 99)?.mains, ["Tacos"])
+        XCTAssertEqual(cache.fetchedAt, Date(timeIntervalSince1970: 2_000))
+
+        // Offline local load prefers cached remote data over bundled fallback.
+        let cached = try XCTUnwrap(LocalRemoteResource.loadSync(
+            cache: cache, bundle: .main, resourceName: "dinners", decode: DinnersValidator.decodeValidated))
+        XCTAssertEqual(cached.visibleDinner(season: 9, episode: 99)?.mains, ["Tacos"])
+
+        // Offline / HTTP 500 / malformed / empty payload all throw and leave cache intact.
+        for bad in [
+            offlineSource(url: RemoteCatalog.dinnersURL),
+            remoteSource(url: RemoteCatalog.dinnersURL, status: 500, body: freshJSON),
+            remoteSource(url: RemoteCatalog.dinnersURL, body: Data("not-json".utf8)),
+            remoteSource(url: RemoteCatalog.dinnersURL, body: Data("[]".utf8))
+        ] {
+            do {
+                _ = try await RemoteResourceRefresher.dinners(remote: bad, cache: cache).refresh()
+                XCTFail("Expected refresh failure")
+            } catch {
+                // expected
+            }
+            let stillCached = try XCTUnwrap(LocalRemoteResource.loadSync(
+                cache: cache, bundle: .main, resourceName: "dinners", decode: DinnersValidator.decodeValidated))
+            XCTAssertEqual(stillCached.visibleDinner(season: 9, episode: 99)?.mains, ["Tacos"])
+        }
+
+        // Cache from a different app build is ignored and falls back to bundled dinners.json.
+        let otherBuild = resourceCache(RemoteResourceCache.dinnersFileName, build: "25")
+        let fallback = try XCTUnwrap(LocalRemoteResource.loadSync(
+            cache: otherBuild, bundle: .main, resourceName: "dinners", decode: DinnersValidator.decodeValidated))
+        XCTAssertNil(fallback.record(season: 9, episode: 99))
+        XCTAssertNotNil(fallback.record(season: 4, episode: 34))
+    }
+
+    func testEnrichmentLiveFetchCachesAndRejectsUnsupportedSchema() async throws {
+        let cache = resourceCache(RemoteResourceCache.enrichmentFileName)
+        let freshJSON = Data("""
+        {"schemaVersion":1,"count":1,"enrichment":{"live-movie-2026":{"synopsis":"Live synopsis.","tags":["cult-classic"],"confidence":"high"}}}
+        """.utf8)
+        let refresher = RemoteResourceRefresher.enrichment(
+            remote: remoteSource(url: RemoteCatalog.enrichmentURL, body: freshJSON),
+            cache: cache
+        )
+
+        let got = try await refresher.refresh()
+        XCTAssertEqual(got.visibleEntry(forMovieID: "live-movie-2026")?.synopsis, "Live synopsis.")
+
+        let cached = try XCTUnwrap(LocalRemoteResource.loadSync(
+            cache: cache, bundle: .main, resourceName: "enrichment", decode: EnrichmentValidator.decodeValidated))
+        XCTAssertEqual(cached.visibleTags(forMovieID: "live-movie-2026"), ["cult-classic"])
+
+        // Unsupported schema version and empty map are rejected without clobbering cache.
+        let badSchema = Data(#"{"schemaVersion":99,"count":1,"enrichment":{"a":{"synopsis":"x","tags":[],"confidence":"high"}}}"#.utf8)
+        let emptyMap = Data(#"{"schemaVersion":1,"count":0,"enrichment":{}}"#.utf8)
+        for body in [badSchema, emptyMap] {
+            do {
+                _ = try await RemoteResourceRefresher.enrichment(
+                    remote: remoteSource(url: RemoteCatalog.enrichmentURL, body: body),
+                    cache: cache
+                ).refresh()
+                XCTFail("Expected validation failure")
+            } catch {
+                // expected
+            }
+        }
+        let stillCached = try XCTUnwrap(LocalRemoteResource.loadSync(
+            cache: cache, bundle: .main, resourceName: "enrichment", decode: EnrichmentValidator.decodeValidated))
+        XCTAssertNotNil(stillCached.visibleEntry(forMovieID: "live-movie-2026"))
+    }
+
+    @MainActor
+    func testDinnerAndEnrichmentStoresUpdateReactivelyAndFallbackGracefully() async throws {
+        let dCache = resourceCache(RemoteResourceCache.dinnersFileName)
+        let dFresh = Data("""
+        [{"episode_id":"S08E01","season":8,"episode":1,"title":"Fresh","status":"found","mains":["Pizza"],"sides":[],"dessert":[]}]
+        """.utf8)
+        let dStore = DinnerCatalogStore(
+            cache: dCache,
+            refresher: .dinners(remote: remoteSource(url: RemoteCatalog.dinnersURL, body: dFresh), cache: dCache),
+            bundle: .main
+        )
+        // Starts with bundled fallback.
+        XCTAssertNotNil(dStore.catalog.record(season: 4, episode: 34))
+        XCTAssertNil(dStore.catalog.record(season: 8, episode: 1))
+
+        await dStore.refresh(force: true)
+        XCTAssertEqual(dStore.catalog.visibleDinner(season: 8, episode: 1)?.mains, ["Pizza"])
+
+        // Failing store keeps bundled data without blanking.
+        let offlineDStore = DinnerCatalogStore(
+            cache: nil,
+            refresher: .dinners(remote: offlineSource(url: RemoteCatalog.dinnersURL), cache: nil),
+            bundle: .main
+        )
+        let initialCount = offlineDStore.catalog.records.count
+        await offlineDStore.refresh(force: true)
+        XCTAssertEqual(offlineDStore.catalog.records.count, initialCount)
+
+        let eCache = resourceCache(RemoteResourceCache.enrichmentFileName)
+        let eFresh = Data("""
+        {"schemaVersion":1,"count":1,"enrichment":{"fresh-film-2026":{"synopsis":"Brand new.","tags":["noir"],"confidence":"high"}}}
+        """.utf8)
+        let eStore = EnrichmentCatalogStore(
+            cache: eCache,
+            refresher: .enrichment(remote: remoteSource(url: RemoteCatalog.enrichmentURL, body: eFresh), cache: eCache),
+            bundle: .main
+        )
+        XCTAssertNotNil(eStore.catalog.visibleEntry(forMovieID: "the-outsiders-1983"))
+        await eStore.refresh(force: true)
+        XCTAssertEqual(eStore.catalog.visibleEntry(forMovieID: "fresh-film-2026")?.synopsis, "Brand new.")
+    }
+
+    @MainActor
+    func testCommunityServiceRefreshesLivePollsAndFallsBack() async throws {
+        let pCache = resourceCache(RemoteResourceCache.pollsFileName)
+        let pFresh = Data("""
+        {"polls":[{"episodeGuid":"Buzzsprout-777","question":"Best snack?","options":["Popcorn","Nachos"],"id":"ep777.snack"}]}
+        """.utf8)
+        let suite = "mrt-polls-test-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let service = CommunityService(
+            store: InMemoryCommunityStore(currentUser: "test-user"),
+            defaults: defaults,
+            bundle: .main,
+            pollsCache: pCache,
+            pollsRefresher: .polls(remote: remoteSource(url: RemoteCatalog.pollsURL, body: pFresh), cache: pCache)
+        )
+        XCTAssertNil(service.pollOverrides?.entry(forEpisode: "Buzzsprout-777"))
+
+        await service.refreshRemotePolls(force: true)
+        XCTAssertEqual(service.pollOverrides?.entry(forEpisode: "Buzzsprout-777")?.question, "Best snack?")
+        XCTAssertEqual(service.poll(forEpisode: "Buzzsprout-777", show: .mrt).question, "Best snack?")
+
+        // Next launch offline reads the cached polls override.
+        let reloaded = CommunityService(
+            store: InMemoryCommunityStore(currentUser: "test-user"),
+            defaults: defaults,
+            bundle: .main,
+            pollsCache: pCache,
+            pollsRefresher: .polls(remote: offlineSource(url: RemoteCatalog.pollsURL), cache: pCache)
+        )
+        XCTAssertEqual(reloaded.poll(forEpisode: "Buzzsprout-777", show: .mrt).question, "Best snack?")
+        await reloaded.refreshRemotePolls(force: true)
+        XCTAssertEqual(reloaded.poll(forEpisode: "Buzzsprout-777", show: .mrt).question, "Best snack?")
+    }
+}

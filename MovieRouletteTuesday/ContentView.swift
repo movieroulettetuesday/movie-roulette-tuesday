@@ -86,8 +86,8 @@ struct ContentView: View {
             // All listener ratings in one read, for the infamous jackpot weighting
             // (silent; cached values are used until it lands).
             Task { await community.refreshAllListenerRatings(movieIds: roulette.catalog?.movies.map(\.id) ?? []) }
-            // Then (in the background, short timeout) check GitHub for a newer movie list.
-            await roulette.refreshRemoteCatalog()
+            // Then (in the background, short timeout) check GitHub for newer catalog data.
+            await refreshAllRemoteCatalogs()
         }
         .task {
             // Warm the episode cache in parallel with roulette's catalog load.
@@ -128,15 +128,23 @@ struct ContentView: View {
         .onChange(of: episodes.lastFetchedAt) { _, _ in
             // New episodes arriving while the tab is on screen count as seen.
             if selectedTab == .episodes { episodes.markViewed() }
-            // Pull-to-refresh (and other episode fetches) also re-check the movie list,
-            // so a new episode's movie shows up with it. Throttled in the model.
-            Task { await roulette.refreshRemoteCatalog() }
+            // Pull-to-refresh (and other episode fetches) also re-check live catalog data
+            // (movies, dinners, enrichment, polls). Throttled per store.
+            Task { await refreshAllRemoteCatalogs() }
             // Listener ratings too (throttled in CommunityService).
             Task { await community.refreshAllListenerRatings(movieIds: roulette.catalog?.movies.map(\.id) ?? []) }
             // Episodes already in the app never trigger a new-episode alert later.
             if NewEpisodeAlerts.isEnabled { NewEpisodeAlerts.markSeen(episodes.episodes) }
             Task { await CatalogSpotlight.reindex(catalog: roulette.catalog, episodes: episodes.episodes) }
         }
+    }
+
+    private func refreshAllRemoteCatalogs() async {
+        async let movies: Void = roulette.refreshRemoteCatalog()
+        async let dinners: Void = AppDinners.refreshRemote()
+        async let enrichment: Void = AppEnrichment.refreshRemote()
+        async let polls: Void = community.refreshRemotePolls()
+        _ = await (movies, dinners, enrichment, polls)
     }
 
     /// A question that names the other list (NL search) moves there.

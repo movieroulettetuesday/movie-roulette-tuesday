@@ -1,9 +1,62 @@
 import SwiftUI
 import MRTCore
 
-/// Loads the bundled `dinners.json` once for the episode page dinner card.
+/// Holds the live `dinners.json` catalog: initializes immediately from the cached
+/// remote copy (or bundled fallback), then refreshes from GitHub in the background.
+@MainActor
+@Observable
+final class DinnerCatalogStore {
+    private(set) var catalog: DinnerCatalog
+    private let refresher: RemoteResourceRefresher<DinnerCatalog>?
+    @ObservationIgnored private var refreshTask: Task<Void, Never>?
+    @ObservationIgnored private var lastRefresh: ContinuousClock.Instant?
+    static let refreshMinInterval: Duration = .seconds(15)
+
+    init(
+        cache: RemoteResourceCache? = nil,
+        refresher: RemoteResourceRefresher<DinnerCatalog>? = nil,
+        bundle: Bundle = .main
+    ) {
+        self.refresher = refresher
+        self.catalog = LocalRemoteResource.loadSync(
+            cache: cache,
+            bundle: bundle,
+            resourceName: "dinners",
+            decode: DinnersValidator.decodeValidated
+        ) ?? .empty
+    }
+
+    func refresh(force: Bool = false) async {
+        guard let refresher else { return }
+        if let refreshTask { await refreshTask.value; return }
+        let now = ContinuousClock.now
+        if !force, let last = lastRefresh, now - last < Self.refreshMinInterval { return }
+        lastRefresh = now
+        let task = Task { [weak self] in
+            guard let fresh = try? await refresher.refresh() else { return }
+            guard let self, fresh != self.catalog else { return }
+            self.catalog = fresh
+        }
+        refreshTask = task
+        await task.value
+        refreshTask = nil
+    }
+}
+
+/// App-wide dinner catalog: cached remote copy or bundled `dinners.json` fallback,
+/// refreshed from GitHub in the background. Reading `shared` inside a SwiftUI view
+/// tracks updates automatically via `DinnerCatalogStore`.
 enum AppDinners {
-    static let shared: DinnerCatalog = load(from: .main)
+    @MainActor static let store = DinnerCatalogStore(
+        cache: AppCatalog.dinnersCache(),
+        refresher: AppCatalog.dinnersRefresher()
+    )
+
+    @MainActor static var shared: DinnerCatalog { store.catalog }
+
+    @MainActor static func refreshRemote() async {
+        await store.refresh()
+    }
 
     static func load(from bundle: Bundle) -> DinnerCatalog {
         guard let url = bundle.url(forResource: "dinners", withExtension: "json"),
