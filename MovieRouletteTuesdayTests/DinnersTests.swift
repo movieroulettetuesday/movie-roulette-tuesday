@@ -3,6 +3,7 @@ import MRTCore
 @testable import MovieRouletteTuesday
 
 /// 1.3 Dinners episode UI: bundled `dinners.json`, matching, visibility, rows and formatting.
+@MainActor
 final class DinnersTests: XCTestCase {
     private func bundledData() throws -> Data {
         let url = try XCTUnwrap(Bundle.main.url(forResource: "dinners", withExtension: "json"),
@@ -24,22 +25,22 @@ final class DinnersTests: XCTestCase {
         let dessert: [String]?
     }
 
-    func testBundledDinnersJSONParsesAll190Records() throws {
+    func testBundledDinnersJSONParsesAllRecords() throws {
         let catalog = try bundledCatalog()
-        XCTAssertEqual(catalog.records.count, 190)
-        XCTAssertEqual(AppDinners.shared.records.count, 190, "AppDinners loads the bundled file")
+        XCTAssertGreaterThanOrEqual(catalog.records.count, 193)
+        XCTAssertEqual(AppDinners.shared.records.count, catalog.records.count, "AppDinners loads the bundled file")
 
         let raw = try JSONDecoder().decode([RawRecord].self, from: bundledData())
-        XCTAssertEqual(Set(raw.map(\.episode_id)).count, 190, "episode ids are unique")
+        XCTAssertEqual(Set(raw.map(\.episode_id)).count, raw.count, "episode ids are unique")
         for r in raw {
             XCTAssertEqual(r.episode_id, DinnerCatalog.episodeKey(season: r.season, episode: r.episode))
         }
         XCTAssertEqual(Set(raw.map(\.status)), ["found", "not_found"])
-        XCTAssertEqual(raw.filter { $0.status == "found" }.count, 186)
+        XCTAssertGreaterThanOrEqual(raw.filter { $0.status == "found" }.count, 189)
         XCTAssertEqual(raw.filter { $0.status == "not_found" }.count, 4)
     }
 
-    func testVisibilityCounts179Visible4NotFound7EmptyHidden() throws {
+    func testVisibilityCountsVisibleNotFoundAndEmptyHidden() throws {
         let catalog = try bundledCatalog()
         var visible = 0, notFound = 0, emptyFound = 0
         var notFoundIDs: [String] = [], emptyIDs: [String] = []
@@ -55,9 +56,10 @@ final class DinnersTests: XCTestCase {
                 emptyIDs.append(record.episodeID)
             }
         }
-        XCTAssertEqual(visible, 179)
+        XCTAssertGreaterThanOrEqual(visible, 182)
         XCTAssertEqual(notFound, 4)
         XCTAssertEqual(emptyFound, 7)
+        XCTAssertEqual(visible + notFound + emptyFound, catalog.records.count)
         XCTAssertEqual(notFoundIDs, ["S01E01", "S01E51", "S02E49", "S03E45"])
         XCTAssertEqual(emptyIDs, ["S01E02", "S01E22", "S01E37", "S01E38", "S02E12", "S02E48", "S03E03"])
     }

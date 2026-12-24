@@ -1,9 +1,62 @@
 import SwiftUI
 import MRTCore
 
-/// Loads the bundled `enrichment.json` once for synopsis and tag chips.
+/// Holds the live `enrichment.json` catalog: initializes immediately from the cached
+/// remote copy (or bundled fallback), then refreshes from GitHub in the background.
+@MainActor
+@Observable
+final class EnrichmentCatalogStore {
+    private(set) var catalog: EnrichmentCatalog
+    private let refresher: RemoteResourceRefresher<EnrichmentCatalog>?
+    @ObservationIgnored private var refreshTask: Task<Void, Never>?
+    @ObservationIgnored private var lastRefresh: ContinuousClock.Instant?
+    static let refreshMinInterval: Duration = .seconds(15)
+
+    init(
+        cache: RemoteResourceCache? = nil,
+        refresher: RemoteResourceRefresher<EnrichmentCatalog>? = nil,
+        bundle: Bundle = .main
+    ) {
+        self.refresher = refresher
+        self.catalog = LocalRemoteResource.loadSync(
+            cache: cache,
+            bundle: bundle,
+            resourceName: "enrichment",
+            decode: EnrichmentValidator.decodeValidated
+        ) ?? .empty
+    }
+
+    func refresh(force: Bool = false) async {
+        guard let refresher else { return }
+        if let refreshTask { await refreshTask.value; return }
+        let now = ContinuousClock.now
+        if !force, let last = lastRefresh, now - last < Self.refreshMinInterval { return }
+        lastRefresh = now
+        let task = Task { [weak self] in
+            guard let fresh = try? await refresher.refresh() else { return }
+            guard let self, fresh != self.catalog else { return }
+            self.catalog = fresh
+        }
+        refreshTask = task
+        await task.value
+        refreshTask = nil
+    }
+}
+
+/// App-wide enrichment catalog: cached remote copy or bundled `enrichment.json` fallback,
+/// refreshed from GitHub in the background. Reading `shared` inside a SwiftUI view
+/// tracks updates automatically via `EnrichmentCatalogStore`.
 enum AppEnrichment {
-    static let shared: EnrichmentCatalog = load(from: .main)
+    @MainActor static let store = EnrichmentCatalogStore(
+        cache: AppCatalog.enrichmentCache(),
+        refresher: AppCatalog.enrichmentRefresher()
+    )
+
+    @MainActor static var shared: EnrichmentCatalog { store.catalog }
+
+    @MainActor static func refreshRemote() async {
+        await store.refresh()
+    }
 
     static func load(from bundle: Bundle) -> EnrichmentCatalog {
         guard let url = bundle.url(forResource: "enrichment", withExtension: "json"),
