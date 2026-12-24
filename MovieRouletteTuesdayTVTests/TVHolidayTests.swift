@@ -32,9 +32,13 @@ final class TVHolidayTests: XCTestCase {
         XCTAssertEqual(WheelStyle.resolve(date: day(2027, 6, 15), calendar: cal), .wheelA)
     }
 
-    func testBallDropSoundBundledInTVApp() {
-        let url = Bundle.main.url(forResource: "ball-drop", withExtension: "m4a")
-        XCTAssertNotNil(url, "ball-drop.m4a must be bundled in MovieRouletteTuesdayTV.app")
+    func testBallDropSoundBundledInTVApp() throws {
+        let url = try XCTUnwrap(
+            Bundle.main.url(forResource: "ball-drop", withExtension: "m4a"),
+            "ball-drop.m4a must be bundled in MovieRouletteTuesdayTV.app"
+        )
+        let data = try Data(contentsOf: url)
+        XCTAssertGreaterThan(data.count, 0, "ball-drop.m4a must not be empty")
     }
 
     @MainActor

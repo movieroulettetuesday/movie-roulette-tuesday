@@ -161,6 +161,18 @@ struct TVSettingsView: View {
                     .accessibilityIdentifier("tv.settings.tmdbNotice")
             }
             .accessibilityElement(children: .combine)
+            // CC BY 4.0 attribution for the roulette ball-drop sound effect.
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Sound Effects")
+                    .font(.system(size: 30, weight: .semibold))
+                    .foregroundStyle(theme.text)
+                Text("Roulette ball-drop audio adapted from “Ruletti / Roulette, a few rolls, close sound” by YleArkisto (Yle, Finnish Broadcasting Company), trimmed and edited for the roulette wheel drop cue. Licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/). Source: freesound.org/people/YleArkisto/sounds/280200/")
+                    .font(.system(size: 24))
+                    .foregroundStyle(theme.secondary)
+                    .accessibilityIdentifier("tv.settings.soundAttribution")
+            }
+            .accessibilityElement(children: .combine)
+            .padding(.top, 8)
             Text("Appearance follows your Apple TV’s Light/Dark setting.")
                 .font(.system(size: 26))
                 .foregroundStyle(theme.secondary)
