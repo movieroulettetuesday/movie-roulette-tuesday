@@ -176,6 +176,15 @@ final class WheelATests: XCTestCase {
         XCTAssertEqual(SpinAudio.ballDropResource, "ball-drop")
     }
 
+    func testBallDropSoundBundledAndNonEmpty() throws {
+        let url = try XCTUnwrap(
+            Bundle.main.url(forResource: SpinAudio.ballDropResource, withExtension: "m4a"),
+            "ball-drop.m4a must be bundled in MovieRouletteTuesday.app"
+        )
+        let data = try Data(contentsOf: url)
+        XCTAssertGreaterThan(data.count, 0, "ball-drop.m4a must not be empty")
+    }
+
     // MARK: Holiday switch, labels
 
     func testWheelATakesOverAfterTheHolidaySkin() {
