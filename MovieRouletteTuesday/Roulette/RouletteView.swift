@@ -41,6 +41,10 @@ struct RouletteView: View {
     @State private var holidayInSeason = false
     /// Classic through Jan 1, 2027 (the holiday skin runs on it), Wheel A from Jan 2 (`WheelStyle`).
     @State private var wheelStyle = WheelStyle.current
+    /// Valentine's Day 2027 theme (Feb 7-15, 2027), set at the app root (`ContentView`).
+    @Environment(\.valentinesTheme) private var valentinesTheme
+    /// The Valentine's theme goes on Wheel A only.
+    private var valentines: Bool { valentinesTheme && wheelStyle == .wheelA }
     @Environment(PersonalRatingsStore.self) private var personal
     @Environment(CommunityService.self) private var community
 
@@ -65,6 +69,9 @@ struct RouletteView: View {
             // Magic Tap (two-finger double tap) spins from anywhere on the screen.
             .accessibilityAction(.magicTap) { model.canStop ? model.stopEarly() : spinFromUser() }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay {
+                if valentines { ValentinesDecorations() }
+            }
             .overlay(alignment: .top) {
                 if holidaySkin.active {
                     HolidaySnow(animate: holidaySkin.animate)
@@ -370,6 +377,11 @@ struct RouletteView: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
+            if valentines {
+                ValentinesBadge()
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 8)
+            }
         }
         .multilineTextAlignment(.leading)
         // Keep the wheel a sensible size: the header stops growing at the
@@ -430,7 +442,7 @@ struct RouletteView: View {
             Group {
                 if wheelStyle == .wheelA {
                     // Wheel A draws its own brass pointer in the bowl.
-                    SpinningWheelA(model: model)
+                    SpinningWheelA(model: model, valentines: valentines)
                 } else {
                     SpinningWheel(model: model)
                 }
@@ -643,6 +655,7 @@ private struct SpinningWheel: View {
 /// on the frame clock; at rest the wheel shows `rotation`.
 private struct SpinningWheelA: View {
     let model: RouletteViewModel
+    var valentines = false
 
     var body: some View {
         WheelAView(
@@ -650,7 +663,8 @@ private struct SpinningWheelA: View {
             geometry: model.geometry,
             rotation: model.rotation,
             ball: model.ballSpin,
-            isSpinning: model.isSpinning
+            isSpinning: model.isSpinning,
+            valentines: valentines
         )
     }
 }

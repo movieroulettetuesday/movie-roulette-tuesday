@@ -31,6 +31,8 @@ struct WheelAView: View {
     var restingPocket: Int? = nil
     /// False for the label-free static art (small widget, Lock Screen, Control Center).
     var showsLabels = true
+    /// Valentine's Day 2027 theme: velvet rim and hub, champagne metal and pointer.
+    var valentines = false
 
     @Environment(\.colorScheme) private var scheme
 
@@ -74,7 +76,7 @@ struct WheelAView: View {
 
     private func content(side: CGFloat, pose: Pose) -> some View {
         let dark = scheme == .dark
-        let theme = WheelATheme.forDarkMode(dark)
+        let theme = valentines ? WheelATheme.valentines(dark: dark) : WheelATheme.forDarkMode(dark)
         return ZStack {
             WheelABowl(theme: theme).equatable()
             ZStack {
@@ -169,8 +171,12 @@ private struct WheelABowl: View, Equatable {
                 layer.fill(Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r + y, width: r * 2, height: r * 2)),
                            with: .color(.black.opacity(theme.shadowOpacity)))
             }
+            // `rimStops` run outer to inner; the gradient runs inner (start) to outer (end).
+            let rimColors = theme.rimStops.isEmpty
+                ? [Color(hex: theme.rimInner), Color(hex: theme.rimOuter)]
+                : theme.rimStops.reversed().map { Color(hex: $0) }
             gc.fill(ring(c, r * WheelATheme.rimInnerRadius, r), with: .radialGradient(
-                Gradient(colors: [Color(hex: theme.rimInner), Color(hex: theme.rimOuter)]), center: c,
+                Gradient(colors: rimColors), center: c,
                 startRadius: r * WheelATheme.rimInnerRadius, endRadius: r), style: FillStyle(eoFill: true))
             var grain = Path()
             for a in stride(from: 0.0, to: 360, by: WheelATheme.grainStep) {
@@ -299,18 +305,19 @@ enum WheelAStaticArt {
 
     /// The wheel at rest, ball seated in the Horror pocket under the pointer (also used by the share card).
     /// `labels` false gives the label-free art (small widget, Lock Screen).
-    @MainActor static func view(categories: [RouletteCategory], labels: Bool = true) -> WheelAView? {
+    @MainActor static func view(categories: [RouletteCategory], labels: Bool = true,
+                                valentines: Bool = false) -> WheelAView? {
         let geometry = WheelGeometry(categories: categories)
         guard !geometry.segments.isEmpty else { return nil }
         let pocket = categories.firstIndex { $0.id == "cat-horror" } ?? 0
         return WheelAView(categories: categories, geometry: geometry,
                           rotation: -geometry.segments[pocket].midAngle, restingPocket: pocket,
-                          showsLabels: labels)
+                          showsLabels: labels, valentines: valentines)
     }
 
     @MainActor static func image(categories: [RouletteCategory], dark: Bool, pixels: Int,
-                                 labels: Bool = true) -> UIImage? {
-        guard let wheel = view(categories: categories, labels: labels) else { return nil }
+                                 labels: Bool = true, valentines: Bool = false) -> UIImage? {
+        guard let wheel = view(categories: categories, labels: labels, valentines: valentines) else { return nil }
         let view = wheel
             .frame(width: CGFloat(pixels), height: CGFloat(pixels))
             .environment(\.colorScheme, dark ? .dark : .light)

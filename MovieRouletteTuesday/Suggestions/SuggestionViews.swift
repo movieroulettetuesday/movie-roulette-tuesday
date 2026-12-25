@@ -12,6 +12,8 @@ enum PickForMeCopy {
 
 struct PickForMeButton: View {
     var action: () -> Void
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.valentinesTheme) private var valentines
 
     var body: some View {
         VStack(spacing: 6) {
@@ -20,7 +22,7 @@ struct PickForMeButton: View {
                     .font(.headline.weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
-                    .background(Brand.teal, in: Capsule())
+                    .background(valentines ? ValentinesPalette.accent(dark: colorScheme == .dark) : Brand.teal, in: Capsule())
                     .foregroundStyle(.white)
             }
             .buttonStyle(.plain)

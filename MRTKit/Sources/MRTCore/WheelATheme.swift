@@ -16,6 +16,25 @@ public struct WheelATheme: Equatable, Sendable {
     public let pointer: String
     /// Opacity of the one drop shadow under the wheel.
     public let shadowOpacity: Double
+    /// Optional rim gradient stops, outer edge to inner edge (Valentine's Day velvet rim).
+    /// Empty keeps the two-stop `rimInner` -> `rimOuter` gradient.
+    public let rimStops: [String]
+
+    public init(rimOuter: String, rimInner: String, metal: String, metalHighlight: String,
+                trackOuter: String, trackInner: String, hubOuter: String, hubInner: String,
+                pointer: String, shadowOpacity: Double, rimStops: [String] = []) {
+        self.rimOuter = rimOuter
+        self.rimInner = rimInner
+        self.metal = metal
+        self.metalHighlight = metalHighlight
+        self.trackOuter = trackOuter
+        self.trackInner = trackInner
+        self.hubOuter = hubOuter
+        self.hubInner = hubInner
+        self.pointer = pointer
+        self.shadowOpacity = shadowOpacity
+        self.rimStops = rimStops
+    }
 
     public static let light = WheelATheme(
         rimOuter: "#3E2716", rimInner: "#7A4E2C", metal: "#B8913A", metalHighlight: "#F1D9A0",

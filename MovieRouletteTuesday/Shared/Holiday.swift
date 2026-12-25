@@ -264,3 +264,176 @@ struct HollySprig: View {
         .accessibilityHidden(true)
     }
 }
+
+
+// MARK: - Valentine's Day 2027 theme (1.4)
+// Approved mockups: /workspace/mrt-app/drafts/1.4-valentines/README.md. Shared tokens with Android.
+// Feb 7 through Feb 15, 2027, inclusive, local time. Uses the same Settings > Holidays switch
+// as the December skin. Wheel A only (Wheel A is the default from Jan 2, 2027).
+
+/// Pure, so tests can pin any date.
+enum ValentinesSeason {
+    static let year = 2027
+    static let firstDay = 7
+    static let lastDay = 15
+
+    static func isActive(_ date: Date, calendar: Calendar = .current) -> Bool {
+        let c = calendar.dateComponents([.year, .month, .day], from: date)
+        guard c.year == year, c.month == 2, let day = c.day else { return false }
+        return (firstDay...lastDay).contains(day)
+    }
+
+    /// Debug builds show the theme only when a test or screenshot pins a date with
+    /// `-MRTHolidayDate yyyy-MM-dd`, like the December skin. Release builds follow the calendar.
+    @MainActor static var isActiveNow: Bool {
+        #if DEBUG
+        guard DebugLaunch.value(for: "-MRTHolidayDate") != nil else { return false }
+        #endif
+        return isActive(HolidaySeason.now)
+    }
+
+    /// The theme is on: in the window and the Holidays switch is on.
+    @MainActor static func isOn(themeOn: Bool) -> Bool { themeOn && isActiveNow }
+}
+
+/// Approved Light/Dark hex tokens. Colors are "#RRGGBB".
+enum ValentinesPalette {
+    static let backgroundTopLight = "#FEF9F7"
+    static let backgroundBottomLight = "#F1E0DE"
+    static let backgroundTopDark = "#100C0F"
+    static let backgroundBottomDark = "#2E0B0F"
+    static let accentLight = "#9B3A50"
+    static let accentDark = "#A7425A"
+    static let velvet = "#6E2A3A"
+    /// Velvet rim, outer edge to inner edge.
+    static let rimStops = ["#441A24", "#551F2C", "#662735", "#732B3C"]
+    static let champagneLight = "#BB8F45"
+    static let champagneDark = "#CDA155"
+    static let champagneHighlight = "#F6E6C4"
+    static let pointerLight = "#E1C18B"
+    static let pointerDark = "#E7CB96"
+    static let badgeFillLight = "#FBECEE"
+    static let badgeFillDark = "#2A1A20"
+    static let badgeOutline = "#C9A46A"
+    static let badgeTextLight = "#8A3044"
+    static let badgeTextDark = "#F1C9D1"
+    static let heartLight = "#B8455E"
+    static let heartDark = "#E08A9C"
+    static let bokehLight = ["#E7A9B6", "#E9CF9C"]
+    static let bokehDark = ["#B8506A", "#D9B36E"]
+    static let chipFillLight = "#F7E3E6"
+    static let chipTextLight = "#69273A"
+    /// Dark Mode chips were not mocked: the badge fill and text, which pass AA (11.06:1).
+    static let chipFillDark = badgeFillDark
+    static let chipTextDark = badgeTextDark
+
+    static func backgroundHexes(dark: Bool) -> [String] {
+        dark ? [backgroundTopDark, backgroundBottomDark] : [backgroundTopLight, backgroundBottomLight]
+    }
+    static func accentHex(dark: Bool) -> String { dark ? accentDark : accentLight }
+    static func accent(dark: Bool) -> Color { Color(hex: accentHex(dark: dark)) }
+}
+
+extension WheelATheme {
+    /// Wheel A with the walnut rim and hub shifted to velvet rose (grain and shading kept) and the
+    /// brass bead, spokes, hub metal, frets and deflectors, and the pointer in champagne gold.
+    /// Track, ball and slice colors are the unchanged Wheel A ones.
+    static let valentinesLight = WheelATheme(
+        rimOuter: ValentinesPalette.rimStops[0], rimInner: ValentinesPalette.rimStops[3],
+        metal: ValentinesPalette.champagneLight, metalHighlight: ValentinesPalette.champagneHighlight,
+        trackOuter: light.trackOuter, trackInner: light.trackInner,
+        hubOuter: ValentinesPalette.rimStops[0], hubInner: ValentinesPalette.rimStops[3],
+        pointer: ValentinesPalette.pointerLight, shadowOpacity: light.shadowOpacity,
+        rimStops: ValentinesPalette.rimStops)
+    static let valentinesDark = WheelATheme(
+        rimOuter: ValentinesPalette.rimStops[0], rimInner: ValentinesPalette.rimStops[3],
+        metal: ValentinesPalette.champagneDark, metalHighlight: ValentinesPalette.champagneHighlight,
+        trackOuter: dark.trackOuter, trackInner: dark.trackInner,
+        hubOuter: ValentinesPalette.rimStops[0], hubInner: ValentinesPalette.rimStops[3],
+        pointer: ValentinesPalette.pointerDark, shadowOpacity: dark.shadowOpacity,
+        rimStops: ValentinesPalette.rimStops)
+
+    static func valentines(dark: Bool) -> WheelATheme { dark ? .valentinesDark : .valentinesLight }
+}
+
+private struct ValentinesThemeKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// True while the Valentine's Day 2027 theme is on (set once at the root of the app).
+    var valentinesTheme: Bool {
+        get { self[ValentinesThemeKey.self] }
+        set { self[ValentinesThemeKey.self] = newValue }
+    }
+}
+
+/// Small "♥ Valentine's Day" capsule under the Roulette subtitle. Decorative.
+struct ValentinesBadge: View {
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let dark = scheme == .dark
+        HStack(spacing: 5) {
+            Image(systemName: "heart.fill")
+            Text("Valentine's Day")
+        }
+        .font(.footnote.weight(.semibold))
+        .foregroundStyle(Color(hex: dark ? ValentinesPalette.badgeTextDark : ValentinesPalette.badgeTextLight))
+        .padding(.horizontal, 12)
+        .padding(.vertical, 5)
+        .background(Capsule().fill(Color(hex: dark ? ValentinesPalette.badgeFillDark : ValentinesPalette.badgeFillLight)))
+        .overlay(Capsule().strokeBorder(Color(hex: ValentinesPalette.badgeOutline), lineWidth: 1))
+        .accessibilityHidden(true)
+        .accessibilityIdentifier("valentines-badge")
+    }
+}
+
+/// A few small hearts and soft bokeh circles in the header band and side margins. Placed as
+/// fractions of the screen so they stay clear of the wheel and the text. Static (no motion).
+struct ValentinesDecorations: View {
+    @Environment(\.colorScheme) private var scheme
+
+    private struct Spot { let x, y, size: Double; let heart: Bool; let tone: Int }
+    /// x, y: centre as a fraction of width/height. size: diameter as a fraction of width.
+    private static let spots: [Spot] = [
+        Spot(x: 0.07, y: 0.165, size: 0.030, heart: true, tone: 0),
+        Spot(x: 0.93, y: 0.175, size: 0.024, heart: true, tone: 0),
+        Spot(x: 0.16, y: 0.150, size: 0.070, heart: false, tone: 0),
+        Spot(x: 0.86, y: 0.145, size: 0.080, heart: false, tone: 1),
+        Spot(x: 0.035, y: 0.66, size: 0.022, heart: true, tone: 0),
+        Spot(x: 0.965, y: 0.70, size: 0.026, heart: true, tone: 0),
+        Spot(x: 0.03, y: 0.60, size: 0.060, heart: false, tone: 1),
+        Spot(x: 0.97, y: 0.63, size: 0.055, heart: false, tone: 0),
+    ]
+
+    var body: some View {
+        let dark = scheme == .dark
+        let heart = Color(hex: dark ? ValentinesPalette.heartDark : ValentinesPalette.heartLight)
+        let bokeh = (dark ? ValentinesPalette.bokehDark : ValentinesPalette.bokehLight).map { Color(hex: $0) }
+        GeometryReader { proxy in
+            let w = proxy.size.width, h = proxy.size.height
+            ForEach(Array(Self.spots.enumerated()), id: \.offset) { _, spot in
+                let d = w * spot.size
+                Group {
+                    if spot.heart {
+                        Image(systemName: "heart.fill")
+                            .resizable()
+                            .scaledToFit()
+                            .foregroundStyle(heart.opacity(dark ? 0.55 : 0.45))
+                    } else {
+                        Circle()
+                            .fill(bokeh[spot.tone].opacity(dark ? 0.22 : 0.30))
+                            .blur(radius: d * 0.25)
+                    }
+                }
+                .frame(width: d, height: d)
+                .position(x: w * spot.x, y: h * spot.y)
+            }
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
