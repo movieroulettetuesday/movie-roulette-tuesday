@@ -162,10 +162,10 @@ final class ValentinesThemeTests: XCTestCase {
         let (end, cal2) = date(2027, 2, 16, hour: 0)
         XCTAssertFalse(ValentinesSeason.isActive(end, calendar: cal2))
         XCTAssertTrue(ValentinesSeason.isActive(end.addingTimeInterval(-1), calendar: cal2))
-        // Same instant, different zones: Honolulu is still Feb 6 while New York is Feb 7.
-        let (honolulu, hcal) = date(2027, 2, 7, hour: 0, tz: "Pacific/Honolulu")
-        XCTAssertTrue(ValentinesSeason.isActive(honolulu, calendar: hcal))
-        XCTAssertFalse(ValentinesSeason.isActive(honolulu, calendar: cal))
+        // Same instant, different zones: Tokyo is already Feb 7 while New York is still Feb 6.
+        let (tokyo, tcal) = date(2027, 2, 7, hour: 0, tz: "Asia/Tokyo")
+        XCTAssertTrue(ValentinesSeason.isActive(tokyo, calendar: tcal))
+        XCTAssertFalse(ValentinesSeason.isActive(tokyo, calendar: cal))
     }
 
     func testNoOverlapWithDecemberHolidaySeason() {
