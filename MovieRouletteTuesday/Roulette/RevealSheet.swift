@@ -46,10 +46,15 @@ struct RevealSheet: View {
                     LinearGradient(colors: CleanProColors.backgroundDark.map { Color(hex: $0) },
                                    startPoint: .top, endPoint: .bottom)
                         .ignoresSafeArea()
+                } else if LiquidGlassChrome.current == .liquidGlass {
+                    // 1.4 Liquid Glass sheet chrome (iOS 26+): no opaque wash behind the card.
+                    Color.clear
                 } else {
                     CleanProBackground()
                 }
             }
+            // 1.4: on iOS 26+ the sheet's Liquid Glass chrome shows; the result card stays opaque.
+            .lgSheetChrome(opaqueBackdrop: reveal.isJackpot)
             .environment(\.colorScheme, reveal.isJackpot ? .dark : colorScheme)
             .overlay {
                 ConfettiView()
@@ -123,8 +128,7 @@ struct RevealSheet: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Brand.tealDark)
+                .lgProminentActionButton(tint: Brand.tealDark)
                 .controlSize(.large)
                 .accessibilityIdentifier("reveal-spin-again")
 
@@ -137,7 +141,7 @@ struct RevealSheet: View {
                         Label("Movie page", systemImage: "film")
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.bordered)
+                    .lgActionButton(tint: Brand.accentTeal)
                     .controlSize(.large)
                     .accessibilityIdentifier("reveal-movie-page")
                 }
@@ -194,8 +198,7 @@ struct RevealSheet: View {
                 Label("Share", systemImage: "square.and.arrow.up")
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.bordered)
-            .tint(Brand.accentTeal)
+            .lgActionButton(tint: Brand.accentTeal)
             .controlSize(.large)
             .accessibilityIdentifier("reveal-share")
             .accessibilityLabel("Share")
@@ -204,8 +207,7 @@ struct RevealSheet: View {
                 Label("Share", systemImage: "square.and.arrow.up")
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.bordered)
-            .tint(Brand.accentTeal)
+            .lgActionButton(tint: Brand.accentTeal)
             .controlSize(.large)
             .disabled(true)
             .accessibilityHidden(true)

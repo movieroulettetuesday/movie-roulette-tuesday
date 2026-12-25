@@ -156,3 +156,119 @@ struct MoviePoster: View {
         }
     }
 }
+
+// MARK: - 1.4 Liquid Glass chrome (targeted pass)
+
+/// 1.4 targeted Liquid Glass pass: chrome, floating controls, filter chips and
+/// sheet chrome only. Content (wheel art, posters, synopsis, rows, provider
+/// tiles, the reveal result card) never uses these helpers and stays opaque.
+/// iOS 26+ uses native Liquid Glass; iOS 17-25 keeps the existing Clean Pro
+/// fills / materials, so layout, sizes and hit targets do not change.
+enum LiquidGlassChrome {
+    enum Treatment: String, Equatable {
+        /// Native `.glassEffect` / glass button styles (iOS 26+).
+        case liquidGlass
+        /// Existing Clean Pro chrome or material fallback (iOS 17-25).
+        case cleanProFallback
+    }
+
+    /// First OS major version with Liquid Glass.
+    static let firstLiquidGlassMajorVersion = 26
+
+    static func treatment(osMajorVersion: Int) -> Treatment {
+        osMajorVersion >= firstLiquidGlassMajorVersion ? .liquidGlass : .cleanProFallback
+    }
+
+    /// Treatment for the OS this process runs on.
+    static var current: Treatment {
+        treatment(osMajorVersion: ProcessInfo.processInfo.operatingSystemVersion.majorVersion)
+    }
+}
+
+/// Groups neighbouring glass chrome (filter chip rows) so the glass shapes
+/// blend on iOS 26+. Passes the content through unchanged before iOS 26.
+struct LiquidGlassChromeGroup<Content: View>: View {
+    var spacing: CGFloat? = nil
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        if #available(iOS 26.0, *) {
+            GlassEffectContainer(spacing: spacing) { content }
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    /// Floating chrome surface (mini-player bar, undo toast): regular Liquid
+    /// Glass on iOS 26+, the existing Clean Pro card before.
+    @ViewBuilder
+    func lgFloatingChrome(cornerRadius: CGFloat) -> some View {
+        if #available(iOS 26.0, *) {
+            glassEffect(.regular, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        } else {
+            background { CleanProCardBackground(cornerRadius: cornerRadius) }
+        }
+    }
+
+    /// Filter chip capsule. `selectedFill` is the chip's current selected fill
+    /// (kept as the glass tint on iOS 26+); unselected chips keep thin material.
+    @ViewBuilder
+    func lgFilterChip(selected: Bool, selectedFill: Color) -> some View {
+        if #available(iOS 26.0, *) {
+            if selected {
+                glassEffect(.regular.tint(selectedFill).interactive(), in: Capsule())
+            } else {
+                glassEffect(.regular.interactive(), in: Capsule())
+            }
+        } else {
+            background(selected ? AnyShapeStyle(selectedFill) : AnyShapeStyle(.thinMaterial), in: Capsule())
+        }
+    }
+
+    /// Small round chrome button drawn over content (sheet close button).
+    @ViewBuilder
+    func lgCircleChrome() -> some View {
+        if #available(iOS 26.0, *) {
+            glassEffect(.regular.interactive(), in: Circle())
+        } else {
+            background(.thinMaterial, in: Circle())
+        }
+    }
+
+    /// Sheet chrome: on iOS 26+ the sheet's own Liquid Glass background shows
+    /// (the opaque Clean Pro fill and navigation bar background are hidden).
+    /// Jackpot sheets keep their dark backdrop. iOS 17-25 is unchanged.
+    @ViewBuilder
+    func lgSheetChrome(opaqueBackdrop: Bool = false) -> some View {
+        if #available(iOS 26.0, *), !opaqueBackdrop {
+            scrollContentBackground(.hidden)
+                .toolbarBackground(.hidden, for: .navigationBar)
+        } else {
+            self
+        }
+    }
+
+    /// Primary sheet action (reveal "Spin again"): tinted prominent glass on
+    /// iOS 26+, the current bordered prominent button before.
+    @ViewBuilder
+    func lgProminentActionButton(tint: Color) -> some View {
+        if #available(iOS 26.0, *) {
+            buttonStyle(.glassProminent).tint(tint)
+        } else {
+            buttonStyle(.borderedProminent).tint(tint)
+        }
+    }
+
+    /// Secondary sheet action (reveal "Share" / "Movie page"): glass on
+    /// iOS 26+, the current bordered button before.
+    @ViewBuilder
+    func lgActionButton(tint: Color) -> some View {
+        if #available(iOS 26.0, *) {
+            buttonStyle(.glass).tint(tint)
+        } else {
+            buttonStyle(.bordered).tint(tint)
+        }
+    }
+}

@@ -104,7 +104,7 @@ struct SuggestMovieSheet: View {
                     .accessibilityIdentifier("suggest-email")
                 }
             }
-            .cleanProListScreen()
+            .cleanProSheetScreen()
             .navigationTitle("Suggest a Movie")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

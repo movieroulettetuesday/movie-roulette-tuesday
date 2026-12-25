@@ -44,6 +44,7 @@ struct SpinOptionsSheet: View {
                     Text(SpinOptions.Copy.footer)
                 }
             }
+            .lgSheetChrome()
             .navigationTitle(SpinOptions.Copy.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -47,7 +47,7 @@ struct SpinHistoryView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .cleanProListScreen()
+            .cleanProSheetScreen()
             .navigationDestination(for: MoviesRoute.self) { destination(for: $0, stats: stats) }
             .navigationTitle("Spin History")
             .navigationBarTitleDisplayMode(.large)
