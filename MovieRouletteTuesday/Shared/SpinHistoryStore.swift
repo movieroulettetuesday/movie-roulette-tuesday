@@ -18,6 +18,10 @@ final class SpinHistoryStore {
     private(set) var stats = SpinStats(history: [])
     private(set) var lastError: String?
 
+    /// Invoked after local mutations (never after applying remote Watch sync)
+    /// so `WatchSyncManager` can push updates without ping-pong loops.
+    @ObservationIgnored var onLocalChange: (() -> Void)?
+
     private let fileStore: SpinHistoryFileStore?
     private let detailLimit: Int
 
@@ -42,11 +46,29 @@ final class SpinHistoryStore {
         log.append(result, detailLimit: detailLimit)
         apply(log)
         persist()
+        onLocalChange?()
     }
 
     func clear() {
         apply(SpinHistoryLog())
         persist()
+        onLocalChange?()
+    }
+
+    /// Merges spin results synced from Apple Watch without losing offline spins
+    /// made on either device.
+    @discardableResult
+    func mergeRemoteSpins(_ remoteSpins: [SpinResult]) -> Bool {
+        let current = SpinHistoryLog(results: results, archive: archive)
+        let merged = WatchSyncMerge.mergeSpinLog(
+            local: current,
+            remoteSpins: remoteSpins,
+            detailLimit: detailLimit
+        )
+        guard merged.changed else { return false }
+        apply(merged.log)
+        persist()
+        return true
     }
 
     private func apply(_ log: SpinHistoryLog) {

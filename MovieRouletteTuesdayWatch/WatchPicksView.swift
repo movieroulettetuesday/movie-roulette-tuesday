@@ -3,6 +3,25 @@ import MRTCore
 
 struct WatchPicksView: View {
     let catalogStore: WatchCatalogStore
+    let personalStore: WatchPersonalRatingsStore
+    @Binding var deepLinkedMovieID: String?
+
+    init(
+        catalogStore: WatchCatalogStore,
+        personalStore: WatchPersonalRatingsStore,
+        deepLinkedMovieID: Binding<String?> = .constant(nil)
+    ) {
+        self.catalogStore = catalogStore
+        self.personalStore = personalStore
+        self._deepLinkedMovieID = deepLinkedMovieID
+    }
+
+    private var watchlistMovies: [Movie] {
+        let ids = personalStore.watchlistMovieIDs
+        return catalogStore.movies
+            .filter { ids.contains($0.id) }
+            .sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+    }
 
     var body: some View {
         List {
@@ -12,7 +31,8 @@ struct WatchPicksView: View {
                         WatchMovieDetailView(
                             movie: pick.movie,
                             category: pick.category,
-                            catalogStore: catalogStore
+                            catalogStore: catalogStore,
+                            personalStore: personalStore
                         )
                     } label: {
                         VStack(alignment: .leading, spacing: 4) {
@@ -37,8 +57,38 @@ struct WatchPicksView: View {
                 }
             }
 
+            if !watchlistMovies.isEmpty {
+                Section("Watchlist") {
+                    ForEach(watchlistMovies.prefix(10)) { movie in
+                        let category = movie.categories.first.flatMap { catalogStore.category(for: $0) }
+                        NavigationLink {
+                            WatchMovieDetailView(
+                                movie: movie,
+                                category: category,
+                                catalogStore: catalogStore,
+                                personalStore: personalStore
+                            )
+                        } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: "bookmark.fill")
+                                    .font(.caption2)
+                                    .foregroundStyle(WatchTheme.teal)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(movie.title)
+                                        .font(.footnote.weight(.medium))
+                                        .lineLimit(1)
+                                    Text(String(movie.year))
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             if !catalogStore.recentSpins.isEmpty {
-                Section("Recent Watch Picks") {
+                Section("Recent Picks") {
                     ForEach(catalogStore.recentSpins.prefix(10)) { spin in
                         if let movie = catalogStore.movie(for: spin.movieId) {
                             let category = catalogStore.category(for: spin.categoryId)
@@ -46,7 +96,8 @@ struct WatchPicksView: View {
                                 WatchMovieDetailView(
                                     movie: movie,
                                     category: category,
-                                    catalogStore: catalogStore
+                                    catalogStore: catalogStore,
+                                    personalStore: personalStore
                                 )
                             } label: {
                                 HStack(spacing: 8) {
@@ -73,7 +124,7 @@ struct WatchPicksView: View {
 
             Section("Catalog") {
                 NavigationLink {
-                    WatchCatalogBrowseView(catalogStore: catalogStore)
+                    WatchCatalogBrowseView(catalogStore: catalogStore, personalStore: personalStore)
                 } label: {
                     HStack {
                         Label("Browse Movies", systemImage: "film.stack")
@@ -87,11 +138,27 @@ struct WatchPicksView: View {
             }
         }
         .navigationTitle("Picks")
+        .navigationDestination(item: $deepLinkedMovieID) { movieID in
+            if let movie = catalogStore.movie(for: movieID) {
+                let category = movie.categories.first.flatMap { catalogStore.category(for: $0) }
+                WatchMovieDetailView(
+                    movie: movie,
+                    category: category,
+                    catalogStore: catalogStore,
+                    personalStore: personalStore
+                )
+            } else {
+                Text("Movie not found")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
     }
 }
 
 struct WatchCatalogBrowseView: View {
     let catalogStore: WatchCatalogStore
+    let personalStore: WatchPersonalRatingsStore
     @State private var selectedCategoryId: String? = nil
 
     private var filteredMovies: [Movie] {
@@ -136,7 +203,8 @@ struct WatchCatalogBrowseView: View {
                         WatchMovieDetailView(
                             movie: movie,
                             category: category,
-                            catalogStore: catalogStore
+                            catalogStore: catalogStore,
+                            personalStore: personalStore
                         )
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
@@ -174,6 +242,19 @@ struct WatchMovieDetailView: View {
     let movie: Movie
     let category: RouletteCategory?
     let catalogStore: WatchCatalogStore
+    let personalStore: WatchPersonalRatingsStore?
+
+    init(
+        movie: Movie,
+        category: RouletteCategory?,
+        catalogStore: WatchCatalogStore,
+        personalStore: WatchPersonalRatingsStore? = nil
+    ) {
+        self.movie = movie
+        self.category = category
+        self.catalogStore = catalogStore
+        self.personalStore = personalStore
+    }
 
     var body: some View {
         ScrollView {
@@ -195,6 +276,22 @@ struct WatchMovieDetailView: View {
                 Text("\(String(movie.year)) • \(movie.genre)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+
+                if let personalStore {
+                    let onWatchlist = personalStore.status(for: movie.id) == .wantToWatch
+                    Button {
+                        personalStore.toggleWatchlist(for: movie.id)
+                    } label: {
+                        Label(
+                            onWatchlist ? "On Watchlist" : "Want to Watch",
+                            systemImage: onWatchlist ? "bookmark.fill" : "bookmark"
+                        )
+                        .font(.caption2.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(onWatchlist ? WatchTheme.teal : Color.white.opacity(0.18))
+                }
 
                 if let episodeTitle = movie.episodeTitle, !episodeTitle.isEmpty {
                     VStack(alignment: .leading, spacing: 2) {

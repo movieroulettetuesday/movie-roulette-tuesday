@@ -183,6 +183,17 @@
 		A1A10000000000000000000B /* MovieRouletteTuesdayWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A1A10000000000000000010B /* MovieRouletteTuesdayWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A1A10000000000000000000C /* WatchAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A10000000000000000010C /* WatchAppTests.swift */; };
 		A1A10000000000000000000D /* MRTCore in Frameworks */ = {isa = PBXBuildFile; productRef = A1A100000000000000000402 /* MRTCore */; };
+		A1B200000000000000000001 /* WatchSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200000000000000000101 /* WatchSyncManager.swift */; };
+		A1B200000000000000000002 /* WatchSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200000000000000000102 /* WatchSyncTests.swift */; };
+		A1B200000000000000000003 /* WatchPersonalRatingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200000000000000000103 /* WatchPersonalRatingsStore.swift */; };
+		A1B200000000000000000004 /* WatchSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200000000000000000104 /* WatchSyncManager.swift */; };
+		A1B200000000000000000005 /* WatchComplicationsAndSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200000000000000000105 /* WatchComplicationsAndSyncTests.swift */; };
+		A1B200000000000000000006 /* MovieRouletteTuesdayWatchWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200000000000000000109 /* MovieRouletteTuesdayWatchWidgetsBundle.swift */; };
+		A1B200000000000000000007 /* WatchMiniWheelGraphic.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B20000000000000000010A /* WatchMiniWheelGraphic.swift */; };
+		A1B200000000000000000008 /* WatchSpinOfTheDayComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B20000000000000000010B /* WatchSpinOfTheDayComplication.swift */; };
+		A1B200000000000000000009 /* WatchQuickSpinComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B20000000000000000010C /* WatchQuickSpinComplication.swift */; };
+		A1B20000000000000000000A /* MRTCore in Frameworks */ = {isa = PBXBuildFile; productRef = A1B200000000000000000401 /* MRTCore */; };
+		A1B20000000000000000000B /* MovieRouletteTuesdayWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1B20000000000000000010D /* MovieRouletteTuesdayWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -221,6 +232,13 @@
 			remoteGlobalIDString = A1A100000000000000000601;
 			remoteInfo = MovieRouletteTuesdayWatch;
 		};
+		A1B200000000000000000501 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1B200000000000000000601;
+			remoteInfo = MovieRouletteTuesdayWatchWidgets;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -244,6 +262,17 @@
 				A1A10000000000000000000B /* MovieRouletteTuesdayWatch.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B200000000000000000301 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A1B20000000000000000000B /* MovieRouletteTuesdayWatchWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -431,6 +460,19 @@
 		A1A10000000000000000010B /* MovieRouletteTuesdayWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MovieRouletteTuesdayWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1A10000000000000000010C /* WatchAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchAppTests.swift; sourceTree = "<group>"; };
 		A1A10000000000000000010D /* MovieRouletteTuesdayWatchTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MovieRouletteTuesdayWatchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B200000000000000000101 /* WatchSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncManager.swift; sourceTree = "<group>"; };
+		A1B200000000000000000102 /* WatchSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncTests.swift; sourceTree = "<group>"; };
+		A1B200000000000000000103 /* WatchPersonalRatingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchPersonalRatingsStore.swift; sourceTree = "<group>"; };
+		A1B200000000000000000104 /* WatchSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncManager.swift; sourceTree = "<group>"; };
+		A1B200000000000000000105 /* WatchComplicationsAndSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchComplicationsAndSyncTests.swift; sourceTree = "<group>"; };
+		A1B200000000000000000106 /* MovieRouletteTuesdayWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MovieRouletteTuesdayWatch.entitlements; sourceTree = "<group>"; };
+		A1B200000000000000000107 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1B200000000000000000108 /* MovieRouletteTuesdayWatchWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MovieRouletteTuesdayWatchWidgets.entitlements; sourceTree = "<group>"; };
+		A1B200000000000000000109 /* MovieRouletteTuesdayWatchWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieRouletteTuesdayWatchWidgetsBundle.swift; sourceTree = "<group>"; };
+		A1B20000000000000000010A /* WatchMiniWheelGraphic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchMiniWheelGraphic.swift; sourceTree = "<group>"; };
+		A1B20000000000000000010B /* WatchSpinOfTheDayComplication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSpinOfTheDayComplication.swift; sourceTree = "<group>"; };
+		A1B20000000000000000010C /* WatchQuickSpinComplication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchQuickSpinComplication.swift; sourceTree = "<group>"; };
+		A1B20000000000000000010D /* MovieRouletteTuesdayWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MovieRouletteTuesdayWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -477,6 +519,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1A10000000000000000000D /* MRTCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B200000000000000000305 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B20000000000000000000A /* MRTCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -541,6 +591,7 @@
 				C1EA11000000000000000003 /* MovieRouletteTuesdayUITests.xctest */,
 				A1A10000000000000000010B /* MovieRouletteTuesdayWatch.app */,
 				A1A10000000000000000010D /* MovieRouletteTuesdayWatchTests.xctest */,
+				A1B20000000000000000010D /* MovieRouletteTuesdayWatchWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -653,6 +704,7 @@
 				09B0C5460E510564FB287D8C /* SuggestMovieSheet.swift */,
 				CC1D00000000000000000F01 /* SpinControlIntent.swift */,
 				7D0A07A06B2C39EB1AEBB959 /* WidgetBridge.swift */,
+				A1B200000000000000000101 /* WatchSyncManager.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -684,6 +736,7 @@
 				42A1D1705C870623937EA427 /* AppearancePreferenceTests.swift */,
 				E1829E1F65466A6B902F7183 /* ArtworkTests.swift */,
 				89981D55DC937AB6C2C9A029 /* CatalogTests.swift */,
+				A1B200000000000000000102 /* WatchSyncTests.swift */,
 				0573A1DA6C9FAF0B433CD15E /* CommunityTests.swift */,
 				344715B1FACA833038072F89 /* LaunchSplashTests.swift */,
 				E0FA2879C4335C305F845BF8 /* MovieSelectorTests.swift */,
@@ -741,6 +794,7 @@
 				6F98916CD850D454BF47F10E /* MovieRouletteTuesday */,
 				4DAFA329EA98A4B4FC953D2A /* MovieRouletteTuesdayWidget */,
 				A1A100000000000000000201 /* MovieRouletteTuesdayWatch */,
+				A1B200000000000000000201 /* MovieRouletteTuesdayWatchWidgets */,
 				A1A100000000000000000202 /* MovieRouletteTuesdayWatchTests */,
 				881F03B52209C743175B2D8A /* MovieRouletteTuesdayTests */,
 				C1EA1100000000000000000D /* MovieRouletteTuesdayUITests */,
@@ -803,6 +857,9 @@
 				A1A100000000000000000108 /* WatchEpisodeView.swift */,
 				A1A100000000000000000109 /* Assets.xcassets */,
 				A1A10000000000000000010A /* Info.plist */,
+				A1B200000000000000000106 /* MovieRouletteTuesdayWatch.entitlements */,
+				A1B200000000000000000103 /* WatchPersonalRatingsStore.swift */,
+				A1B200000000000000000104 /* WatchSyncManager.swift */,
 			);
 			path = MovieRouletteTuesdayWatch;
 			sourceTree = "<group>";
@@ -811,8 +868,22 @@
 			isa = PBXGroup;
 			children = (
 				A1A10000000000000000010C /* WatchAppTests.swift */,
+				A1B200000000000000000105 /* WatchComplicationsAndSyncTests.swift */,
 			);
 			path = MovieRouletteTuesdayWatchTests;
+			sourceTree = "<group>";
+		};
+		A1B200000000000000000201 /* MovieRouletteTuesdayWatchWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				A1B200000000000000000107 /* Info.plist */,
+				A1B200000000000000000108 /* MovieRouletteTuesdayWatchWidgets.entitlements */,
+				A1B200000000000000000109 /* MovieRouletteTuesdayWatchWidgetsBundle.swift */,
+				A1B20000000000000000010A /* WatchMiniWheelGraphic.swift */,
+				A1B20000000000000000010B /* WatchSpinOfTheDayComplication.swift */,
+				A1B20000000000000000010C /* WatchQuickSpinComplication.swift */,
+			);
+			path = MovieRouletteTuesdayWatchWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -908,10 +979,12 @@
 				A1A100000000000000000305 /* Frameworks */,
 				A1A100000000000000000307 /* Resources */,
 				A1A100000000000000000302 /* Minify movies.json */,
+				A1B200000000000000000301 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A1B200000000000000000502 /* PBXTargetDependency */,
 			);
 			name = MovieRouletteTuesdayWatch;
 			packageProductDependencies = (
@@ -941,6 +1014,27 @@
 			productName = MovieRouletteTuesdayWatchTests;
 			productReference = A1A10000000000000000010D /* MovieRouletteTuesdayWatchTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A1B200000000000000000601 /* MovieRouletteTuesdayWatchWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B200000000000000000703 /* Build configuration list for PBXNativeTarget "MovieRouletteTuesdayWatchWidgets" */;
+			buildPhases = (
+				A1B200000000000000000303 /* Sources */,
+				A1B200000000000000000305 /* Frameworks */,
+				A1B200000000000000000307 /* Resources */,
+				A1B200000000000000000302 /* Minify movies.json */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MovieRouletteTuesdayWatchWidgets;
+			packageProductDependencies = (
+				A1B200000000000000000401 /* MRTCore */,
+			);
+			productName = MovieRouletteTuesdayWatchWidgets;
+			productReference = A1B20000000000000000010D /* MovieRouletteTuesdayWatchWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -973,6 +1067,9 @@
 						CreatedOnToolsVersion = 27.3;
 						TestTargetID = A1A100000000000000000601;
 					};
+					A1B200000000000000000601 = {
+						CreatedOnToolsVersion = 27.3;
+					};
 				};
 			};
 			buildConfigurationList = 12D04D787E90C9B967248BFD /* Build configuration list for PBXProject "MovieRouletteTuesday" */;
@@ -997,6 +1094,7 @@
 				C1EA11000000000000000007 /* MovieRouletteTuesdayUITests */,
 				A1A100000000000000000601 /* MovieRouletteTuesdayWatch */,
 				A1A100000000000000000602 /* MovieRouletteTuesdayWatchTests */,
+				A1B200000000000000000601 /* MovieRouletteTuesdayWatchWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -1052,6 +1150,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A1A100000000000000000308 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B200000000000000000307 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1124,6 +1229,27 @@
 			shellPath = /bin/sh;
 			shellScript = "\"$SRCROOT/tools/catalog-build/minify-movies-json.sh\"\n";
 		};
+		A1B200000000000000000302 /* Minify movies.json */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/MovieRouletteTuesday/Resources/movies.json",
+				"$(SRCROOT)/tools/catalog-build/minify-movies-json.sh",
+			);
+			name = "Minify movies.json";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/movies.json",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/tools/catalog-build/minify-movies-json.sh\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -1166,6 +1292,7 @@
 				905262973D07D24863F16C22 /* AppearancePreferenceTests.swift in Sources */,
 				0874193F58BD2D04B1B62B7A /* ArtworkTests.swift in Sources */,
 				76654956F2CC47267149D4F5 /* CatalogTests.swift in Sources */,
+				A1B200000000000000000002 /* WatchSyncTests.swift in Sources */,
 				A576FAC81EC23FE220AF9A47 /* CommunityTests.swift in Sources */,
 				F70B7798DDA1A90129934316 /* LaunchSplashTests.swift in Sources */,
 				B493AE402F0DDF09C787E9D6 /* MovieSelectorTests.swift in Sources */,
@@ -1277,6 +1404,7 @@
 				D48AFAE50BF5C5C2542A93BD /* StarRatingView.swift in Sources */,
 				0A639418B6C9BB403C64A0F2 /* SuggestMovieSheet.swift in Sources */,
 				A90CF49AA2F52CA0E39F7528 /* WidgetBridge.swift in Sources */,
+				A1B200000000000000000001 /* WatchSyncManager.swift in Sources */,
 				CC1D00000000000000000B01 /* SpinControlIntent.swift in Sources */,
 				CBF788697EB279CA0156255C /* StatsView.swift in Sources */,
 			);
@@ -1314,6 +1442,8 @@
 				A1A100000000000000000006 /* WatchSpinView.swift in Sources */,
 				A1A100000000000000000007 /* WatchPicksView.swift in Sources */,
 				A1A100000000000000000008 /* WatchEpisodeView.swift in Sources */,
+				A1B200000000000000000003 /* WatchPersonalRatingsStore.swift in Sources */,
+				A1B200000000000000000004 /* WatchSyncManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1322,6 +1452,18 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1A10000000000000000000C /* WatchAppTests.swift in Sources */,
+				A1B200000000000000000005 /* WatchComplicationsAndSyncTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B200000000000000000303 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B200000000000000000006 /* MovieRouletteTuesdayWatchWidgetsBundle.swift in Sources */,
+				A1B200000000000000000007 /* WatchMiniWheelGraphic.swift in Sources */,
+				A1B200000000000000000008 /* WatchSpinOfTheDayComplication.swift in Sources */,
+				A1B200000000000000000009 /* WatchQuickSpinComplication.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1352,6 +1494,11 @@
 			isa = PBXTargetDependency;
 			target = A1A100000000000000000601 /* MovieRouletteTuesdayWatch */;
 			targetProxy = A1A100000000000000000503 /* PBXContainerItemProxy */;
+		};
+		A1B200000000000000000502 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1B200000000000000000601 /* MovieRouletteTuesdayWatchWidgets */;
+			targetProxy = A1B200000000000000000501 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1679,6 +1826,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MovieRouletteTuesdayWatch/MovieRouletteTuesdayWatch.entitlements;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 12;
@@ -1710,6 +1858,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MovieRouletteTuesdayWatch/MovieRouletteTuesdayWatch.entitlements;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 12;
@@ -1779,6 +1928,66 @@
 			};
 			name = Release;
 		};
+		A1B200000000000000000701 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MovieRouletteTuesdayWatchWidgets/MovieRouletteTuesdayWatchWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 12;
+				DEVELOPMENT_TEAM = 5M2694W54X;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MovieRouletteTuesdayWatchWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Movie Roulette";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.movieroulettetuesday.app.watchkitapp.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		A1B200000000000000000702 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MovieRouletteTuesdayWatchWidgets/MovieRouletteTuesdayWatchWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 12;
+				DEVELOPMENT_TEAM = 5M2694W54X;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MovieRouletteTuesdayWatchWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Movie Roulette";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.movieroulettetuesday.app.watchkitapp.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -1805,6 +2014,11 @@
 			productName = MRTCore;
 		};
 		A1A100000000000000000402 /* MRTCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C5E70C7D7E7F2531615C863B /* XCLocalSwiftPackageReference "MRTKit" */;
+			productName = MRTCore;
+		};
+		A1B200000000000000000401 /* MRTCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = C5E70C7D7E7F2531615C863B /* XCLocalSwiftPackageReference "MRTKit" */;
 			productName = MRTCore;
@@ -1871,6 +2085,15 @@
 			buildConfigurations = (
 				A1A100000000000000000704 /* Debug */,
 				A1A100000000000000000705 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B200000000000000000703 /* Build configuration list for PBXNativeTarget "MovieRouletteTuesdayWatchWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B200000000000000000701 /* Debug */,
+				A1B200000000000000000702 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

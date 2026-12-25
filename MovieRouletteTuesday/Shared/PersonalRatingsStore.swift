@@ -3,12 +3,17 @@ import Observation
 import MRTCore
 
 /// Observable wrapper around the local personal-ratings JSON (Application
-/// Support). Never leaves the device.
+/// Support). Syncs only with the user's paired Apple Watch over WatchConnectivity.
 @MainActor
 @Observable
 final class PersonalRatingsStore {
     private(set) var ratings = PersonalRatings()
+    private(set) var clearedTimestamps: [String: Date] = [:]
     private(set) var lastError: String?
+
+    /// Invoked after local mutations (never after applying remote Watch sync)
+    /// so `WatchSyncManager` can push updates without ping-pong loops.
+    @ObservationIgnored var onLocalChange: (() -> Void)?
 
     private let fileStore: PersonalRatingsFileStore?
 
@@ -39,27 +44,46 @@ final class PersonalRatingsStore {
     func halfStars(for movieId: String) -> Int? { ratings.halfStars(for: movieId) }
 
     func setHalfStars(_ halfStars: Int?, for movieId: String) {
+        let hadEntry = ratings.entry(for: movieId) != nil
         ratings.setHalfStars(halfStars, for: movieId)
+        recordTombstoneDelta(movieId: movieId, hadEntry: hadEntry)
         persist()
+        onLocalChange?()
     }
 
     func setRating(_ stars: Int?, for movieId: String) {
+        let hadEntry = ratings.entry(for: movieId) != nil
         ratings.setRating(stars, for: movieId)
+        recordTombstoneDelta(movieId: movieId, hadEntry: hadEntry)
         persist()
+        onLocalChange?()
     }
 
     func setStatus(_ status: WatchStatus?, for movieId: String) {
+        let hadEntry = ratings.entry(for: movieId) != nil
         ratings.setStatus(status, for: movieId)
+        recordTombstoneDelta(movieId: movieId, hadEntry: hadEntry)
         persist()
+        onLocalChange?()
     }
 
     /// Applies one edit and saves it. Used by the watchlist intents so the
     /// value-type change and the on-screen store stay the same object.
     func edit(_ body: (inout PersonalRatings) -> Void) {
+        let beforeKeys = Set(ratings.entries.keys)
         var copy = ratings
         body(&copy)
         ratings = copy
+        let afterKeys = Set(ratings.entries.keys)
+        let now = Date()
+        for removed in beforeKeys.subtracting(afterKeys) {
+            clearedTimestamps[removed] = now
+        }
+        for present in afterKeys {
+            clearedTimestamps.removeValue(forKey: present)
+        }
         persist()
+        onLocalChange?()
     }
 
     /// Letterboxd import: fills gaps from the shared result in one write.
@@ -70,8 +94,41 @@ final class PersonalRatingsStore {
         let n = copy.applyLetterboxd(result)
         guard n > 0 else { return 0 }
         ratings = copy
+        for present in ratings.entries.keys {
+            clearedTimestamps.removeValue(forKey: present)
+        }
         persist()
+        onLocalChange?()
         return n
+    }
+
+    /// Merges personal ratings & watchlist entries synced from Apple Watch.
+    @discardableResult
+    func mergeRemoteEntries(
+        _ remoteEntries: [String: PersonalMovieEntry],
+        tombstones: [String: Date] = [:]
+    ) -> Bool {
+        let merged = WatchSyncMerge.mergePersonalRatings(
+            local: ratings,
+            remote: remoteEntries,
+            localTombstones: clearedTimestamps,
+            remoteTombstones: tombstones
+        )
+        guard merged.changed else { return false }
+        ratings = merged.ratings
+        clearedTimestamps = merged.tombstones
+        persist()
+        return true
+    }
+
+    private func recordTombstoneDelta(movieId: String, hadEntry: Bool) {
+        if ratings.entry(for: movieId) == nil {
+            if hadEntry {
+                clearedTimestamps[movieId] = Date()
+            }
+        } else {
+            clearedTimestamps.removeValue(forKey: movieId)
+        }
     }
 
     private func persist() {
