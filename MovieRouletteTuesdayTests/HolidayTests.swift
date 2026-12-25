@@ -9,10 +9,11 @@ final class HolidayTests: XCTestCase {
         return (cal.date(from: DateComponents(year: y, month: m, day: d, hour: hour))!, cal)
     }
 
-    func testSeasonRunsDecemberFirstThroughJanuaryFirst() {
+    func testSeasonRunsDecemberFirstThroughDecemberThirtieth() {
         let cases: [(Int, Int, Int, Bool)] = [
-            (2026, 11, 30, false), (2026, 12, 1, true), (2026, 12, 25, true), (2026, 12, 31, true),
-            (2027, 1, 1, true), (2027, 1, 2, false), (2028, 2, 29, false), (2026, 7, 4, false),
+            (2026, 11, 30, false), (2026, 12, 1, true), (2026, 12, 25, true), (2026, 12, 30, true),
+            (2026, 12, 31, false), (2027, 1, 1, false), (2027, 1, 2, false), (2028, 2, 29, false),
+            (2026, 7, 4, false),
         ]
         for (y, m, d, expected) in cases {
             let (dt, cal) = date(y, m, d)
@@ -24,9 +25,10 @@ final class HolidayTests: XCTestCase {
         let (start, cal) = date(2026, 12, 1, hour: 0)
         XCTAssertTrue(HolidaySeason.isActive(start, calendar: cal))
         XCTAssertFalse(HolidaySeason.isActive(start.addingTimeInterval(-1), calendar: cal))
-        let (end, cal2) = date(2027, 1, 2, hour: 0)
+        let (end, cal2) = date(2026, 12, 31, hour: 0)
         XCTAssertFalse(HolidaySeason.isActive(end, calendar: cal2))
         XCTAssertTrue(HolidaySeason.isActive(end.addingTimeInterval(-1), calendar: cal2))
+        XCTAssertTrue(SeasonalTheme.newYear.isActive(end, calendar: cal2), "New Year starts as the winter skin ends")
         // Same instant, different zones: Tokyo is already in December.
         let (tokyo, tcal) = date(2026, 12, 1, hour: 0, tz: "Asia/Tokyo")
         XCTAssertTrue(HolidaySeason.isActive(tokyo, calendar: tcal))
@@ -294,9 +296,11 @@ final class SeasonalThemeTests: XCTestCase {
             XCTAssertLessThanOrEqual(seasonal.count, 1, "\(day) \(seasonal)")
             if let theme = seasonal.first {
                 XCTAssertEqual(SeasonalTheme.resolve(day, calendar: cal), theme)
-                XCTAssertEqual(WheelStyle.resolve(day, calendar: cal) == .classic,
-                               HolidaySeason.isActive(day, calendar: cal) && day < cal.date(from: WheelStyle.cutover)!,
-                               "Wheel A from Jan 2, 2027")
+                XCTAssertFalse(HolidaySeason.isActive(day, calendar: cal),
+                               "winter skin must be off whenever a Wheel A holiday is on: \(day)")
+            }
+            if HolidaySeason.isActive(day, calendar: cal) {
+                XCTAssertNil(SeasonalTheme.resolve(day, calendar: cal), "\(day)")
             }
             day = cal.date(byAdding: .day, value: 1, to: day)!
         }
@@ -307,12 +311,21 @@ final class SeasonalThemeTests: XCTestCase {
         XCTAssertNil(SeasonalTheme.resolve(dec30, calendar: cal30))
 
         let (dec31, cal31) = date(2026, 12, 31)
+        XCTAssertFalse(HolidaySeason.isActive(dec31, calendar: cal31), "Dec 31 is not the winter skin")
         XCTAssertTrue(SeasonalTheme.newYear.isActive(dec31, calendar: cal31), "Dec 31 is New Year")
         XCTAssertEqual(SeasonalTheme.resolve(dec31, calendar: cal31), .newYear)
+
+        let (jan1, calJan1) = date(2027, 1, 1)
+        XCTAssertFalse(HolidaySeason.isActive(jan1, calendar: calJan1), "Jan 1 is not the winter skin")
+        XCTAssertTrue(SeasonalTheme.newYear.isActive(jan1, calendar: calJan1), "Jan 1 is New Year")
 
         let (jan2, calJan2) = date(2027, 1, 2)
         XCTAssertTrue(SeasonalTheme.newYear.isActive(jan2, calendar: calJan2))
         XCTAssertFalse(HolidaySeason.isActive(jan2, calendar: calJan2), "Jan 2 is after Christmas")
+
+        let (jan3, calJan3) = date(2027, 1, 3)
+        XCTAssertFalse(HolidaySeason.isActive(jan3, calendar: calJan3))
+        XCTAssertFalse(SeasonalTheme.newYear.isActive(jan3, calendar: calJan3))
 
         let (mar18, calMar18) = date(2027, 3, 18)
         XCTAssertTrue(SeasonalTheme.stPatricks.isActive(mar18, calendar: calMar18))
@@ -446,10 +459,10 @@ final class SeasonalThemeTests: XCTestCase {
         XCTAssertEqual(WheelATheme.valentines(dark: false).rimStops, ValentinesPalette.rimStops)
     }
 
-    func testChristmasSeasonStaysDecemberFirstThroughJanuaryFirst() {
+    func testChristmasSeasonStaysDecemberFirstThroughDecemberThirtieth() {
         let cases: [(Int, Int, Int, Bool)] = [
             (2026, 11, 30, false), (2026, 12, 1, true), (2026, 12, 30, true),
-            (2026, 12, 31, true), (2027, 1, 1, true), (2027, 1, 2, false),
+            (2026, 12, 31, false), (2027, 1, 1, false), (2027, 1, 2, false),
         ]
         for (y, m, d, expected) in cases {
             let (dt, cal) = date(y, m, d)

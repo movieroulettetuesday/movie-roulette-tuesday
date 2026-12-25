@@ -5,11 +5,13 @@ import MRTCore
 // December holiday skin (1.1.1). Shared values with Android: /workspace/mrt-shared/holiday/README.md
 // (bulb colors, 24 bulbs, 2.4 s twinkle, 36 flakes from seed 1225).
 
-/// Dec 1 through Jan 1, local time. Pure, so tests can pin any date.
+/// Dec 1 through Dec 30, local time. Pure, so tests can pin any date.
+/// New Year owns Dec 31 through Jan 2, so the winter skin stops on Dec 30.
 enum HolidaySeason {
     static func isActive(_ date: Date, calendar: Calendar = .current) -> Bool {
         let c = calendar.dateComponents([.month, .day], from: date)
-        return c.month == 12 || (c.month == 1 && c.day == 1)
+        guard c.month == 12, let day = c.day else { return false }
+        return (1...30).contains(day)
     }
 
     /// The season a date belongs to, named by its December's year (Jan 1 2027 -> 2026).
@@ -43,7 +45,7 @@ enum HolidaySeason {
     }
 }
 
-/// Which wheel the Roulette tab draws. The December skin keeps running on the classic wheel through
+/// Which wheel the Roulette tab draws. The classic wheel stays the default through
 /// Jan 1, 2027; from Jan 2, 2027 (local time) Wheel A (walnut and brass, with the ball) is the default.
 enum WheelStyle: Equatable {
     case classic

@@ -17,7 +17,7 @@ enum AppSettings {
     /// When on, setting "my rating" also submits the anonymous listener rating.
     static let autoShareRatings = "settings.autoShareRatings"
 
-    /// Settings > Holidays: the Dec 1 to Jan 1 lights and snow.
+    /// Settings > Holidays: the Dec 1 to Dec 30 lights and snow.
     static let holidayTheme = "settings.holidayTheme"
     /// Season year (December's year) in which the holiday icon was offered / the switch back was asked.
     static let holidayIconOfferedYear = "holiday.iconOfferedYear"

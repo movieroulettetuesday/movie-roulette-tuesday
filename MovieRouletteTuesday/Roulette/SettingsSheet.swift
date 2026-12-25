@@ -379,7 +379,7 @@ struct HolidaySettingsSection: View {
         } header: {
             Text("Holidays")
         } footer: {
-            Text("From Dec 1 through Jan 1 the wheel gets a string of lights and a little snow falls. It stays still when Reduce Motion or Low Power Mode is on. The holiday icon works any time of year.")
+            Text("From Dec 1 through Dec 30 the wheel gets a string of lights and a little snow falls. It stays still when Reduce Motion or Low Power Mode is on. The holiday icon works any time of year.")
         }
         .onAppear { usingHolidayIcon = HolidayIcon.isInUse }
     }

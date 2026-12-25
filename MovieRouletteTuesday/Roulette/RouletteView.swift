@@ -39,11 +39,12 @@ struct RouletteView: View {
     @State private var motion = HolidayMotion(lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled)
     @State private var holidayPrompt: HolidayIconPrompt?
     @State private var holidayInSeason = false
-    /// Classic through Jan 1, 2027 (the holiday skin runs on it), Wheel A from Jan 2 (`WheelStyle`).
+    /// Classic through Jan 1, 2027, Wheel A from Jan 2 (`WheelStyle`). The December skin runs Dec 1–30.
     @State private var wheelStyle = WheelStyle.current
     /// Wheel A seasonal theme, set at the app root (`ContentView`).
     @Environment(\.seasonalTheme) private var seasonalTheme
-    /// Seasonal themes go on Wheel A only.
+    /// Wheel recoloring is Wheel A only. New Year still owns Dec 31–Jan 2 on the classic wheel
+    /// (badge, background, accent) because Wheel A starts Jan 2, 2027.
     private var wheelATheme: SeasonalTheme? { wheelStyle == .wheelA ? seasonalTheme : nil }
     @Environment(PersonalRatingsStore.self) private var personal
     @Environment(CommunityService.self) private var community
@@ -379,7 +380,7 @@ struct RouletteView: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
-            if let theme = wheelATheme {
+            if let theme = seasonalTheme {
                 SeasonalBadge(theme: theme)
                     .frame(maxWidth: .infinity)
                     .padding(.top, 8)
@@ -528,7 +529,7 @@ struct RouletteView: View {
         HolidaySkin.resolve(inSeason: holidayInSeason, themeOn: holidayThemeOn, reduceMotion: reduceMotion, lowPower: motion.lowPower)
     }
 
-    /// Re-checks the date on each foreground (the skin turns itself off on Jan 2) and shows
+    /// Re-checks the date on each foreground (the skin turns itself off on Dec 31) and shows
     /// at most one icon prompt per season. In DEBUG the prompt needs `-MRTHolidayOffer`.
     private func refreshHoliday() {
         holidayInSeason = HolidaySeason.isActiveNow
