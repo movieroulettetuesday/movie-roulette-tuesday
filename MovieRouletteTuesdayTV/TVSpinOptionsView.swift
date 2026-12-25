@@ -82,6 +82,8 @@ struct TVSpinOptionsView: View {
     var body: some View {
         ZStack {
             TVBackground()
+            // 1.4: dark Liquid Glass panel behind the options (tvOS 26+); rows stay opaque.
+            tvGlassPanel
             VStack(alignment: .leading, spacing: 22) {
                 Text(SpinOptions.Copy.title)
                     .font(.system(size: 76, weight: .bold))
@@ -137,6 +139,18 @@ struct TVSpinOptionsView: View {
             }
         }
         .onExitCommand(perform: onDone)
+    }
+
+    @ViewBuilder
+    private var tvGlassPanel: some View {
+        if #available(tvOS 26.0, *) {
+            Color.clear
+                .glassEffect(.regular.tint(Color.black.opacity(0.3)),
+                             in: RoundedRectangle(cornerRadius: 48, style: .continuous))
+                .frame(width: 1400)
+                .padding(.vertical, 60)
+                .accessibilityHidden(true)
+        }
     }
 
     private func row(_ title: String, _ subtitle: String, on: Bool, enabled: Bool,

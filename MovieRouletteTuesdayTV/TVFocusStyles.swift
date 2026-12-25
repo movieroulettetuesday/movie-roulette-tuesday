@@ -56,15 +56,32 @@ struct TVPillButtonStyle: ButtonStyle {
                 .font(.system(size: fontSize, weight: .bold))
                 .foregroundStyle(text)
                 .frame(width: width, height: height)
-                .background(Capsule().fill(fill))
+                .background { pillFill(fill) }
                 .overlay(Capsule().strokeBorder(TVPalette.teal.opacity(isFocused ? 0.9 : 0), lineWidth: 4))
                 .shadow(color: TVPalette.teal.opacity(isFocused ? 0.7 : 0), radius: isFocused ? 24 : 0)
                 .scaleEffect(isFocused ? (configuration.isPressed ? 1.04 : 1.08) : 1)
                 .animation(.easeOut(duration: 0.15), value: isFocused)
                 .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
+            }
+
+            /// 1.4 Liquid Glass: on tvOS 26+ the focused pill is frosted glass and the
+            /// unfocused secondary pill ("Spin options", "Movie Page") is dark glass.
+            /// The unfocused primary pill keeps its light fill so it still leads.
+            /// tvOS 17-25 keep the Clean Pro fills. Sizes are unchanged.
+            @ViewBuilder
+            private func pillFill(_ fill: Color) -> some View {
+                if #available(tvOS 26.0, *), isFocused {
+                    Color.clear
+                        .glassEffect(.regular.tint(TVPalette.white.opacity(0.6)).interactive(), in: Capsule())
+                } else if #available(tvOS 26.0, *), !primary {
+                    Color.clear
+                        .glassEffect(.regular.tint(Color.black.opacity(0.35)).interactive(), in: Capsule())
+                } else {
+                    Capsule().fill(fill)
+                }
+            }
         }
     }
-}
 
 /// Full-width row that turns white under focus (episode rows, settings, recent spins).
 struct TVRowButtonStyle: ButtonStyle {
