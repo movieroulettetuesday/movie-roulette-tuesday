@@ -41,10 +41,10 @@ struct RouletteView: View {
     @State private var holidayInSeason = false
     /// Classic through Jan 1, 2027 (the holiday skin runs on it), Wheel A from Jan 2 (`WheelStyle`).
     @State private var wheelStyle = WheelStyle.current
-    /// Valentine's Day 2027 theme (Feb 7-15, 2027), set at the app root (`ContentView`).
-    @Environment(\.valentinesTheme) private var valentinesTheme
-    /// The Valentine's theme goes on Wheel A only.
-    private var valentines: Bool { valentinesTheme && wheelStyle == .wheelA }
+    /// Wheel A seasonal theme, set at the app root (`ContentView`).
+    @Environment(\.seasonalTheme) private var seasonalTheme
+    /// Seasonal themes go on Wheel A only.
+    private var wheelATheme: SeasonalTheme? { wheelStyle == .wheelA ? seasonalTheme : nil }
     @Environment(PersonalRatingsStore.self) private var personal
     @Environment(CommunityService.self) private var community
 
@@ -70,7 +70,9 @@ struct RouletteView: View {
             .accessibilityAction(.magicTap) { model.canStop ? model.stopEarly() : spinFromUser() }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay {
-                if valentines { ValentinesDecorations() }
+                if let theme = wheelATheme, theme.showsMarginDecorations {
+                    SeasonalDecorations(theme: theme)
+                }
             }
             .overlay(alignment: .top) {
                 if holidaySkin.active {
@@ -377,8 +379,8 @@ struct RouletteView: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
-            if valentines {
-                ValentinesBadge()
+            if let theme = wheelATheme {
+                SeasonalBadge(theme: theme)
                     .frame(maxWidth: .infinity)
                     .padding(.top, 8)
             }
@@ -442,7 +444,7 @@ struct RouletteView: View {
             Group {
                 if wheelStyle == .wheelA {
                     // Wheel A draws its own brass pointer in the bowl.
-                    SpinningWheelA(model: model, valentines: valentines)
+                    SpinningWheelA(model: model, seasonalTheme: wheelATheme)
                 } else {
                     SpinningWheel(model: model)
                 }
@@ -655,7 +657,7 @@ private struct SpinningWheel: View {
 /// on the frame clock; at rest the wheel shows `rotation`.
 private struct SpinningWheelA: View {
     let model: RouletteViewModel
-    var valentines = false
+    var seasonalTheme: SeasonalTheme? = nil
 
     var body: some View {
         WheelAView(
@@ -664,7 +666,7 @@ private struct SpinningWheelA: View {
             rotation: model.rotation,
             ball: model.ballSpin,
             isSpinning: model.isSpinning,
-            valentines: valentines
+            seasonalTheme: seasonalTheme
         )
     }
 }
