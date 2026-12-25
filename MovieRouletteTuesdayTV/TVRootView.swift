@@ -59,6 +59,7 @@ struct TVRootView: View {
                 tabs
             }
         }
+        .safeAreaInset(edge: .bottom, spacing: 0) { TVEpisodeNowPlayingBar() }
         .tint(valentinesActive ? Color(hex: ValentinesPalette.accentHex(dark: colorScheme == .dark)) : nil)
         .environment(\.valentinesTheme, valentinesActive)
         .onChange(of: scenePhase, initial: true) { _, phase in

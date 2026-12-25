@@ -102,10 +102,15 @@ struct TVEpisodesView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     ForEach(episodes) { episode in
-                        Button { onOpen(episode) } label: { row(episode) }
-                            .buttonStyle(TVRowButtonStyle())
-                            .focused($focusedGUID, equals: episode.guid)
-                            .accessibilityIdentifier("tv.episode.\(episode.guid)")
+                        // Select on the row opens the episode; Right moves to its "Play episode" button.
+                        HStack(spacing: 20) {
+                            Button { onOpen(episode) } label: { row(episode) }
+                                .buttonStyle(TVRowButtonStyle())
+                                .focused($focusedGUID, equals: episode.guid)
+                                .accessibilityIdentifier("tv.episode.\(episode.guid)")
+                            TVEpisodePlayButton(episode: episode, showArtworkURL: store.showArtworkURL)
+                        }
+                        .accessibilityElement(children: .contain)
                     }
                 }
                 .padding(.vertical, 8)

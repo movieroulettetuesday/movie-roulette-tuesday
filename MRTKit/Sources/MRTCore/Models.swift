@@ -452,7 +452,11 @@ public struct PodcastEpisode: Codable, Hashable, Identifiable, Sendable {
     /// Buzzsprout "Send us Fan Mail" link from the show-notes HTML. Optional so
     /// older feed caches still decode (as nil).
     public var fanMailURL: URL?
-    /// `itunes:duration` in seconds. Optional so older feed caches still decode.
+    /// Episode audio stream URL from RSS `<enclosure url="..." type="audio/..."/>`.
+    /// Optional so older feed caches still decode (as nil).
+    public var audioURL: URL?
+    /// Episode duration in seconds from `<itunes:duration>`. Optional so older
+    /// feed caches still decode (as nil).
     public var duration: TimeInterval?
 
     public init(
@@ -466,6 +470,7 @@ public struct PodcastEpisode: Codable, Hashable, Identifiable, Sendable {
         summary: String = "",
         imageURL: URL? = nil,
         fanMailURL: URL? = nil,
+        audioURL: URL? = nil,
         duration: TimeInterval? = nil
     ) {
         self.guid = guid
@@ -478,6 +483,7 @@ public struct PodcastEpisode: Codable, Hashable, Identifiable, Sendable {
         self.summary = summary
         self.imageURL = imageURL
         self.fanMailURL = fanMailURL
+        self.audioURL = audioURL
         self.duration = duration
     }
 

@@ -24,6 +24,7 @@ import MRTShared
 struct MovieRouletteTuesdayTVApp: App {
     @State private var roulette: RouletteViewModel
     @State private var episodes: EpisodeStore
+    @State private var audioPlayer = TVEpisodeAudioPlayer()
     @State private var personal: PersonalRatingsStore
     @State private var community: CommunityService
 
@@ -82,6 +83,7 @@ struct MovieRouletteTuesdayTVApp: App {
                 .environment(personal)
                 .environment(community)
                 .environment(roulette.history)
+                .environment(audioPlayer)
         }
     }
 }

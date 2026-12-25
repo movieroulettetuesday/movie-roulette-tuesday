@@ -50,6 +50,11 @@ struct TVMoviePageView: View {
     private var episode: PodcastEpisode? {
         movie.episodeIds.compactMap { episodesByGUID[$0] }.first
     }
+    /// Episodes that discussed this movie and have a playable audio URL.
+    private var discussedEpisodes: [PodcastEpisode] {
+        movie.episodeIds.compactMap { episodesByGUID[$0] }
+            .filter { EpisodePlaybackCore.audioURL(for: $0) != nil }
+    }
     private var poll: PollDefinition? {
         guard let guid = movie.episodeIds.first else { return nil }
         return community.poll(forEpisode: guid, show: catalog?.showInfo ?? .mrt)
@@ -121,6 +126,24 @@ struct TVMoviePageView: View {
                     .font(.system(size: 28))
                     .foregroundStyle(theme.secondary)
                     .lineLimit(2)
+            }
+            // In-app playback for the episode(s) that discussed this movie.
+            if !discussedEpisodes.isEmpty {
+                VStack(alignment: .leading, spacing: 14) {
+                    ForEach(discussedEpisodes) { ep in
+                        HStack(spacing: 20) {
+                            TVEpisodePlayButton(episode: ep)
+                            if discussedEpisodes.count > 1 {
+                                Text(ep.seasonEpisodeLabel ?? ep.title)
+                                    .font(.system(size: 26, weight: .medium))
+                                    .foregroundStyle(theme.secondary)
+                                    .lineLimit(1)
+                            }
+                        }
+                        .accessibilityElement(children: .contain)
+                    }
+                }
+                .focusSection()
             }
             whereToWatch
             // Your Rating is on the left, under the first Where to Watch tile.
