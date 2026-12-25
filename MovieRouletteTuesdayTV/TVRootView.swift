@@ -28,13 +28,14 @@ struct TVRootView: View {
     /// Search text, kept here so it survives opening a result and coming back.
     @State private var searchQuery = ""
     @State private var taste = TasteStore.shared
-    /// Valentine's Day 2027 theme (Feb 7-15, 2027), behind the Settings > Holidays switch.
+    /// Wheel A seasonal themes (Valentine's plus the six 2027 holidays), behind Settings > Holidays.
     @AppStorage(HolidaySettings.theme) private var holidayThemeOn = true
-    @State private var valentinesOn = ValentinesSeason.isActiveNow
+    @State private var seasonalHoliday = SeasonalHolidayClock.wheelAHolidayNow
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
 
-    private var valentinesActive: Bool { holidayThemeOn && valentinesOn }
+    private var seasonalActive: SeasonalHoliday? { holidayThemeOn ? seasonalHoliday : nil }
+    private var valentinesActive: Bool { seasonalActive == .valentines }
 
     init(roulette: RouletteViewModel, episodes: EpisodeStore) {
         self.roulette = roulette
@@ -48,7 +49,7 @@ struct TVRootView: View {
     var body: some View {
         ZStack {
             TVBackground()
-            if valentinesActive { ValentinesDecorations() }
+            if let holiday = seasonalActive { SeasonalDecorations(holiday: holiday) }
             if showsSuggest {
                 TVSuggestView(url: TVSuggestView.fanMailURL(in: episodes.episodes)) {
                     showsSuggest = false
@@ -60,11 +61,12 @@ struct TVRootView: View {
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { TVEpisodeNowPlayingBar() }
-        .tint(valentinesActive ? Color(hex: ValentinesPalette.accentHex(dark: colorScheme == .dark)) : nil)
+        .tint(seasonalTint)
+        .environment(\.seasonalHoliday, seasonalActive)
         .environment(\.valentinesTheme, valentinesActive)
         .onChange(of: scenePhase, initial: true) { _, phase in
-            // Re-check the date on each foreground (the theme turns itself off on Feb 16).
-            if phase == .active { valentinesOn = ValentinesSeason.isActiveNow }
+            // Re-check the date on each foreground (each theme turns itself off the day after its window).
+            if phase == .active { seasonalHoliday = SeasonalHolidayClock.wheelAHolidayNow }
         }
         // 1.2 onboarding: new installs only, once, after the catalog loads (UI tests opt in with -MRTOnboarding).
         .fullScreenCover(isPresented: Binding(
@@ -119,6 +121,11 @@ struct TVRootView: View {
             Task { await refreshAllRemoteCatalogs() }
             publishShelf()
         }
+    }
+
+    private var seasonalTint: Color? {
+        guard let holiday = seasonalActive, let palette = SeasonalTheme.palette(for: holiday) else { return nil }
+        return Color(hex: palette.accentHex(dark: colorScheme == .dark))
     }
 
     private func refreshAllRemoteCatalogs() async {

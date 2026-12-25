@@ -40,6 +40,8 @@ public struct WheelAView: View {
     public var showsLabels = true
     /// Valentine's Day 2027 theme: velvet rim and hub, champagne metal and pointer.
     public var valentines = false
+    /// Any Wheel A seasonal theme (Valentine's plus the six 2027 holidays). Overrides `valentines`.
+    public var seasonalHoliday: SeasonalHoliday? = nil
 
     public init(
         categories: [RouletteCategory],
@@ -49,7 +51,8 @@ public struct WheelAView: View {
         isSpinning: Bool = false,
         restingPocket: Int? = nil,
         showsLabels: Bool = true,
-        valentines: Bool = false
+        valentines: Bool = false,
+        seasonalHoliday: SeasonalHoliday? = nil
     ) {
         self.categories = categories
         self.geometry = geometry
@@ -59,6 +62,7 @@ public struct WheelAView: View {
         self.restingPocket = restingPocket
         self.showsLabels = showsLabels
         self.valentines = valentines
+        self.seasonalHoliday = seasonalHoliday
     }
 
     @Environment(\.colorScheme) private var scheme
@@ -103,7 +107,8 @@ public struct WheelAView: View {
 
     private func content(side: CGFloat, pose: Pose) -> some View {
         let dark = scheme == .dark
-        let theme = valentines ? WheelATheme.valentines(dark: dark) : WheelATheme.forDarkMode(dark)
+        let holiday = seasonalHoliday ?? (valentines ? .valentines : nil)
+        let theme = holiday.flatMap { SeasonalTheme.wheelA(for: $0, dark: dark) } ?? WheelATheme.forDarkMode(dark)
         return ZStack {
             WheelABowl(theme: theme).equatable()
             ZStack {
