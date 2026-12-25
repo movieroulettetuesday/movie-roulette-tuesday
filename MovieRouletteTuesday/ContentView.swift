@@ -6,7 +6,14 @@ struct ContentView: View {
     let episodes: EpisodeStore
 
     enum Tab: Hashable { case roulette, episodes, movies, stats }
+
+    private var valentinesActive: Bool { holidayThemeOn && valentinesOn }
     @State private var selectedTab: Tab = .roulette
+    /// Valentine's Day 2027 theme (Feb 7-15, 2027), behind the Settings > Holidays switch.
+    @AppStorage(AppSettings.holidayTheme) private var holidayThemeOn = true
+    @State private var valentinesOn = ValentinesSeason.isActiveNow
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.colorScheme) private var colorScheme
     @State private var taste = TasteStore.shared
     /// Movie id from an `mrt://movie/<id>` link, handed to the Movies tab.
     @State private var pendingMovieID: String?
@@ -55,6 +62,12 @@ struct ContentView: View {
                 .safeAreaInset(edge: .bottom, spacing: 0) { EpisodeMiniPlayerBar() }
                 .tabItem { Label("Stats", systemImage: "chart.bar") }
                 .tag(Tab.stats)
+        }
+        .tint(valentinesActive ? ValentinesPalette.accent(dark: colorScheme == .dark) : nil)
+        .environment(\.valentinesTheme, valentinesActive)
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            // Re-check the date on each foreground (the theme turns itself off on Feb 16).
+            if phase == .active { valentinesOn = ValentinesSeason.isActiveNow }
         }
         #if DEBUG
         .task {

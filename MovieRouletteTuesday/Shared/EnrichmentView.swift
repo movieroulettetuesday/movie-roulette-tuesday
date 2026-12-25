@@ -100,8 +100,10 @@ struct EnrichmentTagChipsView: View {
     let onSelectTag: (String) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.valentinesTheme) private var valentines
 
     var body: some View {
+        let dark = colorScheme == .dark
         TagWrapLayout(horizontalSpacing: 8, verticalSpacing: 8) {
             ForEach(tags, id: \.self) { tag in
                 let label = EnrichmentCatalog.displayLabel(forTag: tag)
@@ -110,11 +112,15 @@ struct EnrichmentTagChipsView: View {
                 } label: {
                     Text(label)
                         .font(.footnote.weight(.medium))
-                        .foregroundStyle(Brand.accentTeal)
+                        .foregroundStyle(valentines
+                            ? Color(hex: dark ? ValentinesPalette.chipTextDark : ValentinesPalette.chipTextLight)
+                            : Brand.accentTeal)
                         .padding(.horizontal, 11)
                         .padding(.vertical, 6)
                         .background(
-                            Brand.teal.opacity(colorScheme == .dark ? 0.22 : 0.14),
+                            valentines
+                            ? Color(hex: dark ? ValentinesPalette.chipFillDark : ValentinesPalette.chipFillLight)
+                            : Brand.teal.opacity(dark ? 0.22 : 0.14),
                             in: Capsule()
                         )
                 }
