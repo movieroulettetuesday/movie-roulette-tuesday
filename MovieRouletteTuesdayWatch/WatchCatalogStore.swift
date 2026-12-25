@@ -1,6 +1,9 @@
 import Foundation
 import Observation
 import MRTCore
+#if canImport(WidgetKit)
+import WidgetKit
+#endif
 
 struct WatchSpinOutcome: Identifiable, Equatable, Sendable {
     let id: UUID
@@ -20,9 +23,15 @@ struct WatchSpinOutcome: Identifiable, Equatable, Sendable {
 @Observable
 final class WatchCatalogStore {
     private(set) var catalog: MovieCatalog?
+    /// Full chronological spin history (oldest first), bounded to `SpinHistoryLog.defaultDetailLimit`.
+    private(set) var allSpins: [SpinResult] = []
+    /// Most recent spins (newest first, up to 25) for Watch UI lists.
     private(set) var recentSpins: [SpinResult] = []
     private(set) var isRefreshing = false
     private(set) var loadError: String?
+
+    /// Invoked after local spins (never after applying remote iPhone sync).
+    @ObservationIgnored var onLocalChange: (() -> Void)?
 
     private let selector: MovieSelector
     private let historyStore: SpinHistoryFileStore?
@@ -55,7 +64,9 @@ final class WatchCatalogStore {
         self.refresher = refresher ?? (Self.isRunningTests ? nil : CatalogRefresher(cache: cache))
         self.historyStore = historyStore ?? (try? SpinHistoryFileStore.applicationSupport())
         self.selector = selector
-        self.recentSpins = (try? self.historyStore?.load().reversed()) ?? []
+        let loaded = (try? self.historyStore?.load()) ?? []
+        self.allSpins = loaded
+        self.recentSpins = Array(loaded.reversed().prefix(25))
     }
 
     var categories: [RouletteCategory] {
@@ -91,6 +102,7 @@ final class WatchCatalogStore {
         if let fresh = try? await refresher.refresh().deduplicated() {
             catalog = fresh
             loadError = nil
+            reloadComplicationsIfNeeded()
         }
     }
 
@@ -116,28 +128,49 @@ final class WatchCatalogStore {
         guard catalog.categories.indices.contains(landedIndex) else { return nil }
         let category = catalog.categories[landedIndex]
 
-        let chronologicalHistory = Array(recentSpins.reversed())
         guard let movie = selector.selectMovie(
             from: category,
             in: catalog,
-            history: chronologicalHistory,
+            history: allSpins,
             using: &generator
         ) else {
             return nil
         }
 
         let record = SpinResult(movieId: movie.id, categoryId: category.id, timestamp: Date())
-        recentSpins.insert(record, at: 0)
-        if recentSpins.count > 25 {
-            recentSpins = Array(recentSpins.prefix(25))
+        allSpins.append(record)
+        if allSpins.count > SpinHistoryLog.defaultDetailLimit {
+            allSpins = Array(allSpins.suffix(SpinHistoryLog.defaultDetailLimit))
         }
+        recentSpins = Array(allSpins.reversed().prefix(25))
         persistHistory()
+        writeWidgetSnapshot(lastSpin: record, movie: movie, category: category)
+        reloadComplicationsIfNeeded()
+        onLocalChange?()
 
         return WatchSpinOutcome(
             movie: movie,
             category: category,
             targetRotation: targetRotation
         )
+    }
+
+    /// Merges spin history synced from iPhone without losing offline Watch spins.
+    @discardableResult
+    func mergeRemoteSpins(_ remoteSpins: [SpinResult]) -> Bool {
+        let merged = WatchSyncMerge.mergeSpinResults(
+            local: allSpins,
+            remote: remoteSpins,
+            limit: SpinHistoryLog.defaultDetailLimit
+        )
+        guard merged.changed else { return false }
+        allSpins = merged.results
+        recentSpins = Array(allSpins.reversed().prefix(25))
+        persistHistory()
+        if let latest = allSpins.last, let movie = movie(for: latest.movieId) {
+            writeWidgetSnapshot(lastSpin: latest, movie: movie, category: category(for: latest.categoryId))
+        }
+        return true
     }
 
     func movie(for id: String) -> Movie? {
@@ -150,7 +183,31 @@ final class WatchCatalogStore {
 
     private func persistHistory() {
         guard let historyStore else { return }
-        let chronological = Array(recentSpins.reversed())
-        try? historyStore.save(chronological)
+        try? historyStore.save(allSpins)
+    }
+
+    private func writeWidgetSnapshot(lastSpin: SpinResult, movie: Movie, category: RouletteCategory?) {
+        guard !Self.isRunningTests, let store = WidgetSnapshotStore.appGroup() else { return }
+        let colorHex = category.map {
+            CategoryPalette.hex(forCategoryId: $0.id, catalogHex: $0.colorHex)
+        } ?? CleanProColors.hubTealDark
+        let info = WidgetSnapshot.SpinInfo(
+            movieId: movie.id,
+            title: movie.title,
+            year: movie.year,
+            categoryName: category?.displayName ?? movie.genre,
+            colorHex: colorHex,
+            timestamp: lastSpin.timestamp
+        )
+        _ = try? store.update { snapshot in
+            snapshot.lastSpin = info
+        }
+    }
+
+    private func reloadComplicationsIfNeeded() {
+        #if canImport(WidgetKit)
+        guard !Self.isRunningTests else { return }
+        WidgetCenter.shared.reloadAllTimelines()
+        #endif
     }
 }

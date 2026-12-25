@@ -18,8 +18,10 @@ struct MovieRouletteTuesdayApp: App {
         #if DEBUG
         UITestRatingSeed.applyIfRequested()
         #endif
-        _personal = State(initialValue: PersonalRatingsStore.shared)
+        let personalStore = PersonalRatingsStore.shared
+        _personal = State(initialValue: personalStore)
         let history = SpinHistoryStore.shared
+        WatchSyncManager.shared.start(history: history, personal: personalStore)
         UNUserNotificationCenter.current().delegate = NotificationRouter.shared
         _episodes = State(initialValue: EpisodeStore())
         let community = CommunityService.makeDefault()
@@ -72,6 +74,7 @@ struct MovieRouletteTuesdayApp: App {
             switch phase {
             case .active:
                 WidgetBridge.refreshOnForeground()
+                WatchSyncManager.shared.syncOnForeground()
                 Task {
                     await episodes.load()
                     await roulette.refreshRemoteCatalog()
