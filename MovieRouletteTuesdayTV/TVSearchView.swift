@@ -81,9 +81,13 @@ struct TVSearchView: View {
                             .accessibilityIdentifier("tv.search.episodes")
                         LazyVStack(spacing: 16) {
                             ForEach(shows) { episode in
-                                Button { onOpenEpisode(episode) } label: { row(episode) }
-                                    .buttonStyle(TVRowButtonStyle())
-                                    .accessibilityIdentifier("tv.search.episode.\(episode.guid)")
+                                HStack(spacing: 20) {
+                                    Button { onOpenEpisode(episode) } label: { row(episode) }
+                                        .buttonStyle(TVRowButtonStyle())
+                                        .accessibilityIdentifier("tv.search.episode.\(episode.guid)")
+                                    TVEpisodePlayButton(episode: episode, showArtworkURL: episodes.showArtworkURL)
+                                }
+                                .accessibilityElement(children: .contain)
                             }
                         }
                     }

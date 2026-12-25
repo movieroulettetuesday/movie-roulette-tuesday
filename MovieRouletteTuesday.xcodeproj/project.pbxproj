@@ -40,6 +40,9 @@
 		E10000000000000000000005 /* TVMoviePageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000005 /* TVMoviePageView.swift */; };
 		E10000000000000000000006 /* TVStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000006 /* TVStatsView.swift */; };
 		7D11DA0000000000000000A2 /* TVHoliday.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D11DA0000000000000000A1 /* TVHoliday.swift */; };
+		C14PB0000000000000000001 /* TVEpisodeAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14PB0000000000000000002 /* TVEpisodeAudioPlayer.swift */; };
+		C14PB0000000000000000003 /* TVEpisodePlaybackControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14PB0000000000000000004 /* TVEpisodePlaybackControls.swift */; };
+		C14PB0000000000000000005 /* TVEpisodePlaybackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14PB0000000000000000006 /* TVEpisodePlaybackTests.swift */; };
 		E10000000000000000000007 /* TVSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000007 /* TVSettingsView.swift */; };
 		E10000000000000000000008 /* TVSuggestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000008 /* TVSuggestView.swift */; };
 		E10000000000000000000009 /* TVProviderLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000009 /* TVProviderLink.swift */; };
@@ -375,6 +378,9 @@
 		E20000000000000000000005 /* TVMoviePageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVMoviePageView.swift; sourceTree = "<group>"; };
 		E20000000000000000000006 /* TVStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVStatsView.swift; sourceTree = "<group>"; };
 		7D11DA0000000000000000A1 /* TVHoliday.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVHoliday.swift; sourceTree = "<group>"; };
+		C14PB0000000000000000002 /* TVEpisodeAudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVEpisodeAudioPlayer.swift; sourceTree = "<group>"; };
+		C14PB0000000000000000004 /* TVEpisodePlaybackControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVEpisodePlaybackControls.swift; sourceTree = "<group>"; };
+		C14PB0000000000000000006 /* TVEpisodePlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVEpisodePlaybackTests.swift; sourceTree = "<group>"; };
 		E20000000000000000000007 /* TVSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVSettingsView.swift; sourceTree = "<group>"; };
 		E20000000000000000000008 /* TVSuggestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVSuggestView.swift; sourceTree = "<group>"; };
 		E20000000000000000000009 /* TVProviderLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVProviderLink.swift; sourceTree = "<group>"; };
@@ -937,6 +943,8 @@
 				E20000000000000000000005 /* TVMoviePageView.swift */,
 				E20000000000000000000006 /* TVStatsView.swift */,
 				7D11DA0000000000000000A1 /* TVHoliday.swift */,
+				C14PB0000000000000000002 /* TVEpisodeAudioPlayer.swift */,
+				C14PB0000000000000000004 /* TVEpisodePlaybackControls.swift */,
 				E20000000000000000000007 /* TVSettingsView.swift */,
 				E20000000000000000000008 /* TVSuggestView.swift */,
 				E20000000000000000000009 /* TVProviderLink.swift */,
@@ -1046,6 +1054,7 @@
 				D1A7E3000000000000000044 /* TVDinnersTests.swift */,
 				E13C0DE0000000000000B005 /* TVSpinOptionsTests.swift */,
 				C6C759A1273C4D4CCC31B861 /* TVHolidayTests.swift */,
+				C14PB0000000000000000006 /* TVEpisodePlaybackTests.swift */,
 				A11TVT000000000000000001 /* TVIntentsTests.swift */,
 			);
 			path = MovieRouletteTuesdayTVTests;
@@ -1563,6 +1572,8 @@
 				E10000000000000000000005 /* TVMoviePageView.swift in Sources */,
 				E10000000000000000000006 /* TVStatsView.swift in Sources */,
 				7D11DA0000000000000000A2 /* TVHoliday.swift in Sources */,
+				C14PB0000000000000000001 /* TVEpisodeAudioPlayer.swift in Sources */,
+				C14PB0000000000000000003 /* TVEpisodePlaybackControls.swift in Sources */,
 				E10000000000000000000007 /* TVSettingsView.swift in Sources */,
 				E10000000000000000000008 /* TVSuggestView.swift in Sources */,
 				E10000000000000000000009 /* TVProviderLink.swift in Sources */,
@@ -1703,6 +1714,7 @@
 				D1A7E3000000000000000045 /* TVDinnersTests.swift in Sources */,
 				E13C0DE0000000000000B004 /* TVSpinOptionsTests.swift in Sources */,
 				1D01B5ED0D6DB323A65CEB20 /* TVHolidayTests.swift in Sources */,
+				C14PB0000000000000000005 /* TVEpisodePlaybackTests.swift in Sources */,
 				A11TVT000000000000000009 /* TVIntentsTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

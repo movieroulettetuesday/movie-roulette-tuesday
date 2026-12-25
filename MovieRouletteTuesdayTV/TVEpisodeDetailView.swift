@@ -21,11 +21,16 @@ struct TVEpisodeDetailView: View {
     @State private var openNote: String?
     @FocusState private var focus: Control?
 
-    private enum Control: Hashable { case listen, movie }
+    @Environment(TVEpisodeAudioPlayer.self) private var audioPlayer: TVEpisodeAudioPlayer?
+    private enum Control: Hashable { case play, listen, movie }
     private var theme: TVTheme { TVTheme(scheme: scheme) }
     private var show: ShowInfo { catalog?.showInfo ?? .mrt }
     private var movie: Movie? { catalog?.movie(forEpisodeGuid: episode.guid) }
     private var apple: AppleEpisodeLinks { .shared }
+    /// Land on "Play episode" when the episode can stream in the app, else on "Listen".
+    private var initialControl: Control {
+        EpisodePlaybackCore.audioURL(for: episode) != nil ? .play : .listen
+    }
 
     var body: some View {
         ScrollView(.vertical) {
@@ -66,8 +71,8 @@ struct TVEpisodeDetailView: View {
         .scrollClipDisabled()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.screen.episode")
-        .defaultFocus($focus, .listen)
-        .onAppear { focus = .listen }
+        .defaultFocus($focus, initialControl)
+        .onAppear { focus = initialControl }
         .onExitCommand(perform: onBack)
         .task(id: episode.guid) { await apple.ensure(guid: episode.guid, show: show) }
     }
@@ -107,6 +112,8 @@ struct TVEpisodeDetailView: View {
                 .foregroundStyle(theme.secondary)
                 .lineLimit(6)
             HStack(spacing: 28) {
+                TVEpisodePlayButton(episode: episode, showArtworkURL: showArtworkURL, style: .prominent)
+                    .focused($focus, equals: .play)
                 Button(action: listen) {
                     Label("Listen", systemImage: "play.fill")
                 }
@@ -122,6 +129,12 @@ struct TVEpisodeDetailView: View {
             }
             .padding(.top, 8)
             .focusSection()
+            if let audioPlayer, audioPlayer.isCurrent(episode), let error = audioPlayer.errorMessage {
+                Text(error)
+                    .font(.system(size: 26))
+                    .foregroundStyle(.red)
+                    .accessibilityIdentifier("tv.episode.playError")
+            }
             Label(openNote ?? "Opens in Apple Podcasts", systemImage: "apple.logo")
                 .font(.system(size: 26, weight: .medium))
                 .foregroundStyle(theme.secondary)
