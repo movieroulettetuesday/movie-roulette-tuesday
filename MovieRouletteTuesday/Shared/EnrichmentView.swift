@@ -100,7 +100,7 @@ struct EnrichmentTagChipsView: View {
     let onSelectTag: (String) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.valentinesTheme) private var valentines
+    @Environment(\.seasonalTheme) private var seasonalTheme
 
     var body: some View {
         let dark = colorScheme == .dark
@@ -112,15 +112,13 @@ struct EnrichmentTagChipsView: View {
                 } label: {
                     Text(label)
                         .font(.footnote.weight(.medium))
-                        .foregroundStyle(valentines
-                            ? Color(hex: dark ? ValentinesPalette.chipTextDark : ValentinesPalette.chipTextLight)
-                            : Brand.accentTeal)
+                        .foregroundStyle(seasonalTheme.map { Color(hex: $0.palette.chipText(dark: dark)) }
+                            ?? Brand.accentTeal)
                         .padding(.horizontal, 11)
                         .padding(.vertical, 6)
                         .background(
-                            valentines
-                            ? Color(hex: dark ? ValentinesPalette.chipFillDark : ValentinesPalette.chipFillLight)
-                            : Brand.teal.opacity(dark ? 0.22 : 0.14),
+                            seasonalTheme.map { Color(hex: $0.palette.chipFill(dark: dark)) }
+                            ?? Brand.teal.opacity(dark ? 0.22 : 0.14),
                             in: Capsule()
                         )
                 }

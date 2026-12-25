@@ -13,7 +13,7 @@ enum PickForMeCopy {
 struct PickForMeButton: View {
     var action: () -> Void
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.valentinesTheme) private var valentines
+    @Environment(\.seasonalTheme) private var seasonalTheme
 
     var body: some View {
         VStack(spacing: 6) {
@@ -22,7 +22,7 @@ struct PickForMeButton: View {
                     .font(.headline.weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
-                    .modifier(PickForMeCapsule(fill: valentines ? ValentinesPalette.accent(dark: colorScheme == .dark) : Brand.teal))
+                    .modifier(PickForMeCapsule(fill: seasonalTheme.map { $0.palette.accent(dark: colorScheme == .dark) } ?? Brand.teal))
                     .foregroundStyle(.white)
             }
             .buttonStyle(.plain)
@@ -40,7 +40,7 @@ struct PickForMeButton: View {
 }
 
 /// "Pick for Me" capsule: tinted prominent Liquid Glass on iOS 26+ (brand teal,
-/// or the Valentine's Day accent while that theme is on). iOS 17-25 keep the
+/// or the seasonal accent while a Wheel A holiday theme is on). iOS 17-25 keep the
 /// solid Clean Pro capsule.
 private struct PickForMeCapsule: ViewModifier {
     let fill: Color

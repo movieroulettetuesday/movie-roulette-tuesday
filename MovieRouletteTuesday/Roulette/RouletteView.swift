@@ -39,12 +39,13 @@ struct RouletteView: View {
     @State private var motion = HolidayMotion(lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled)
     @State private var holidayPrompt: HolidayIconPrompt?
     @State private var holidayInSeason = false
-    /// Classic through Jan 1, 2027 (the holiday skin runs on it), Wheel A from Jan 2 (`WheelStyle`).
+    /// Classic through Jan 1, 2027, Wheel A from Jan 2 (`WheelStyle`). The December skin runs Dec 1–30.
     @State private var wheelStyle = WheelStyle.current
-    /// Valentine's Day 2027 theme (Feb 7-15, 2027), set at the app root (`ContentView`).
-    @Environment(\.valentinesTheme) private var valentinesTheme
-    /// The Valentine's theme goes on Wheel A only.
-    private var valentines: Bool { valentinesTheme && wheelStyle == .wheelA }
+    /// Wheel A seasonal theme, set at the app root (`ContentView`).
+    @Environment(\.seasonalTheme) private var seasonalTheme
+    /// Wheel recoloring is Wheel A only. New Year still owns Dec 31–Jan 2 on the classic wheel
+    /// (badge, background, accent) because Wheel A starts Jan 2, 2027.
+    private var wheelATheme: SeasonalTheme? { wheelStyle == .wheelA ? seasonalTheme : nil }
     @Environment(PersonalRatingsStore.self) private var personal
     @Environment(CommunityService.self) private var community
 
@@ -70,7 +71,9 @@ struct RouletteView: View {
             .accessibilityAction(.magicTap) { model.canStop ? model.stopEarly() : spinFromUser() }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay {
-                if valentines { ValentinesDecorations() }
+                if let theme = wheelATheme, theme.showsMarginDecorations {
+                    SeasonalDecorations(theme: theme)
+                }
             }
             .overlay(alignment: .top) {
                 if holidaySkin.active {
@@ -377,8 +380,8 @@ struct RouletteView: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
-            if valentines {
-                ValentinesBadge()
+            if let theme = seasonalTheme {
+                SeasonalBadge(theme: theme)
                     .frame(maxWidth: .infinity)
                     .padding(.top, 8)
             }
@@ -442,7 +445,7 @@ struct RouletteView: View {
             Group {
                 if wheelStyle == .wheelA {
                     // Wheel A draws its own brass pointer in the bowl.
-                    SpinningWheelA(model: model, valentines: valentines)
+                    SpinningWheelA(model: model, seasonalTheme: wheelATheme)
                 } else {
                     SpinningWheel(model: model)
                 }
@@ -526,7 +529,7 @@ struct RouletteView: View {
         HolidaySkin.resolve(inSeason: holidayInSeason, themeOn: holidayThemeOn, reduceMotion: reduceMotion, lowPower: motion.lowPower)
     }
 
-    /// Re-checks the date on each foreground (the skin turns itself off on Jan 2) and shows
+    /// Re-checks the date on each foreground (the skin turns itself off on Dec 31) and shows
     /// at most one icon prompt per season. In DEBUG the prompt needs `-MRTHolidayOffer`.
     private func refreshHoliday() {
         holidayInSeason = HolidaySeason.isActiveNow
@@ -655,7 +658,7 @@ private struct SpinningWheel: View {
 /// on the frame clock; at rest the wheel shows `rotation`.
 private struct SpinningWheelA: View {
     let model: RouletteViewModel
-    var valentines = false
+    var seasonalTheme: SeasonalTheme? = nil
 
     var body: some View {
         WheelAView(
@@ -664,7 +667,7 @@ private struct SpinningWheelA: View {
             rotation: model.rotation,
             ball: model.ballSpin,
             isSpinning: model.isSpinning,
-            valentines: valentines
+            seasonalTheme: seasonalTheme
         )
     }
 }

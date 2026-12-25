@@ -16,7 +16,7 @@ public struct WheelATheme: Equatable, Sendable {
     public let pointer: String
     /// Opacity of the one drop shadow under the wheel.
     public let shadowOpacity: Double
-    /// Optional rim gradient stops, outer edge to inner edge (Valentine's Day velvet rim).
+    /// Optional rim gradient stops, outer edge to inner edge (seasonal walnut / velvet rims).
     /// Empty keeps the two-stop `rimInner` -> `rimOuter` gradient.
     public let rimStops: [String]
 

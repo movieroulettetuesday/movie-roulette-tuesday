@@ -31,8 +31,14 @@ struct WheelAView: View {
     var restingPocket: Int? = nil
     /// False for the label-free static art (small widget, Lock Screen, Control Center).
     var showsLabels = true
+    /// Wheel A seasonal theme: tinted rim and hub, theme metal and pointer.
+    var seasonalTheme: SeasonalTheme? = nil
     /// Valentine's Day 2027 theme: velvet rim and hub, champagne metal and pointer.
     var valentines = false
+
+    private var resolvedSeasonalTheme: SeasonalTheme? {
+        seasonalTheme ?? (valentines ? .valentines : nil)
+    }
 
     @Environment(\.colorScheme) private var scheme
 
@@ -76,7 +82,7 @@ struct WheelAView: View {
 
     private func content(side: CGFloat, pose: Pose) -> some View {
         let dark = scheme == .dark
-        let theme = valentines ? WheelATheme.valentines(dark: dark) : WheelATheme.forDarkMode(dark)
+        let theme = resolvedSeasonalTheme.map { WheelATheme.seasonal($0, dark: dark) } ?? WheelATheme.forDarkMode(dark)
         return ZStack {
             WheelABowl(theme: theme).equatable()
             ZStack {
@@ -306,18 +312,20 @@ enum WheelAStaticArt {
     /// The wheel at rest, ball seated in the Horror pocket under the pointer (also used by the share card).
     /// `labels` false gives the label-free art (small widget, Lock Screen).
     @MainActor static func view(categories: [RouletteCategory], labels: Bool = true,
-                                valentines: Bool = false) -> WheelAView? {
+                                valentines: Bool = false, seasonalTheme: SeasonalTheme? = nil) -> WheelAView? {
         let geometry = WheelGeometry(categories: categories)
         guard !geometry.segments.isEmpty else { return nil }
         let pocket = categories.firstIndex { $0.id == "cat-horror" } ?? 0
         return WheelAView(categories: categories, geometry: geometry,
                           rotation: -geometry.segments[pocket].midAngle, restingPocket: pocket,
-                          showsLabels: labels, valentines: valentines)
+                          showsLabels: labels, seasonalTheme: seasonalTheme, valentines: valentines)
     }
 
     @MainActor static func image(categories: [RouletteCategory], dark: Bool, pixels: Int,
-                                 labels: Bool = true, valentines: Bool = false) -> UIImage? {
-        guard let wheel = view(categories: categories, labels: labels, valentines: valentines) else { return nil }
+                                 labels: Bool = true, valentines: Bool = false,
+                                 seasonalTheme: SeasonalTheme? = nil) -> UIImage? {
+        guard let wheel = view(categories: categories, labels: labels, valentines: valentines,
+                               seasonalTheme: seasonalTheme) else { return nil }
         let view = wheel
             .frame(width: CGFloat(pixels), height: CGFloat(pixels))
             .environment(\.colorScheme, dark ? .dark : .light)

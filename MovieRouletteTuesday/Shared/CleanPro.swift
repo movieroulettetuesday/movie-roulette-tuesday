@@ -30,12 +30,11 @@ enum CleanPro {
 /// Full-screen tinted gradient (ignores safe areas).
 struct CleanProBackground: View {
     @Environment(\.colorScheme) private var scheme
-    @Environment(\.valentinesTheme) private var valentines
+    @Environment(\.seasonalTheme) private var seasonalTheme
 
     var body: some View {
-        let colors = valentines
-            ? ValentinesPalette.backgroundHexes(dark: scheme == .dark).map { Color(hex: $0) }
-            : CleanPro.backgroundColors(scheme)
+        let colors = seasonalTheme.map { $0.palette.backgroundHexes(dark: scheme == .dark).map { Color(hex: $0) } }
+            ?? CleanPro.backgroundColors(scheme)
         LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom)
             .ignoresSafeArea()
     }

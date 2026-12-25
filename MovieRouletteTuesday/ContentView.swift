@@ -7,11 +7,12 @@ struct ContentView: View {
 
     enum Tab: Hashable { case roulette, episodes, movies, stats }
 
-    private var valentinesActive: Bool { holidayThemeOn && valentinesOn }
+    private var seasonalActive: SeasonalTheme? { holidayThemeOn ? seasonalThemeNow : nil }
     @State private var selectedTab: Tab = .roulette
-    /// Valentine's Day 2027 theme (Feb 7-15, 2027), behind the Settings > Holidays switch.
+    /// Wheel A seasonal themes (Valentine's Day 2027 and the other approved 2027 holidays),
+    /// behind the Settings > Holidays switch.
     @AppStorage(AppSettings.holidayTheme) private var holidayThemeOn = true
-    @State private var valentinesOn = ValentinesSeason.isActiveNow
+    @State private var seasonalThemeNow = SeasonalTheme.activeNow
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
     @State private var taste = TasteStore.shared
@@ -63,11 +64,11 @@ struct ContentView: View {
                 .tabItem { Label("Stats", systemImage: "chart.bar") }
                 .tag(Tab.stats)
         }
-        .tint(valentinesActive ? ValentinesPalette.accent(dark: colorScheme == .dark) : nil)
-        .environment(\.valentinesTheme, valentinesActive)
+        .tint(seasonalActive.map { $0.palette.accent(dark: colorScheme == .dark) })
+        .environment(\.seasonalTheme, seasonalActive)
         .onChange(of: scenePhase, initial: true) { _, phase in
-            // Re-check the date on each foreground (the theme turns itself off on Feb 16).
-            if phase == .active { valentinesOn = ValentinesSeason.isActiveNow }
+            // Re-check the date on each foreground (each theme turns itself off the day after its window).
+            if phase == .active { seasonalThemeNow = SeasonalTheme.activeNow }
         }
         #if DEBUG
         .task {

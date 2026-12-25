@@ -194,8 +194,10 @@ final class WheelATests: XCTestCase {
             cal.date(from: DateComponents(year: y, month: m, day: d, hour: h, minute: min))!
         }
         XCTAssertEqual(WheelStyle.resolve(day(2026, 12, 10), calendar: cal), .classic)
+        XCTAssertTrue(HolidaySeason.isActive(day(2026, 12, 30, 23, 59), calendar: cal))
+        XCTAssertFalse(HolidaySeason.isActive(day(2026, 12, 31, 0, 0), calendar: cal))
         XCTAssertEqual(WheelStyle.resolve(day(2027, 1, 1, 23, 59), calendar: cal), .classic)
-        XCTAssertTrue(HolidaySeason.isActive(day(2027, 1, 1, 23, 59), calendar: cal))
+        XCTAssertFalse(HolidaySeason.isActive(day(2027, 1, 1, 23, 59), calendar: cal))
         XCTAssertEqual(WheelStyle.resolve(day(2027, 1, 2, 0, 0), calendar: cal), .wheelA)
         XCTAssertFalse(HolidaySeason.isActive(day(2027, 1, 2, 0, 0), calendar: cal))
         XCTAssertEqual(WheelStyle.resolve(day(2027, 6, 1), calendar: cal), .wheelA)
