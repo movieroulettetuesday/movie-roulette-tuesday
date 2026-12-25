@@ -265,7 +265,7 @@ struct OffCatalogCard: View {
                 Image(systemName: "xmark")
                     .font(.footnote.weight(.bold))
                     .padding(8)
-                    .background(.thinMaterial, in: Circle())
+                    .lgCircleChrome()
             }
             .buttonStyle(.plain)
             .padding(DS.Space.m)

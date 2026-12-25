@@ -400,7 +400,7 @@ struct MoviesView: View {
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(Color.white)
                         .padding(.horizontal, 14).padding(.vertical, 7)
-                        .background(Brand.tealDark, in: Capsule())
+                        .lgFilterChip(selected: true, selectedFill: Brand.tealDark)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Tag: \(label)")
@@ -428,6 +428,7 @@ struct MoviesView: View {
                     }
                     .accessibilityIdentifier("chip-available-first")
                 }
+                LiquidGlassChromeGroup(spacing: 8) {
                 Group {
                     if dynamicTypeSize.isAccessibilitySize {
                         // Stacked: both chips fully visible, no sideways scrolling.
@@ -438,6 +439,7 @@ struct MoviesView: View {
                             HStack(spacing: 8) { chips }
                         }
                     }
+                }
                 }
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
@@ -456,7 +458,7 @@ struct MoviesView: View {
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(on ? Color.white : Color.primary)
                 .padding(.horizontal, 14).padding(.vertical, 7)
-                .background(on ? AnyShapeStyle(Brand.tealDark) : AnyShapeStyle(.thinMaterial), in: Capsule())
+                .lgFilterChip(selected: on, selectedFill: Brand.tealDark)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
@@ -541,7 +543,7 @@ struct MoviesView: View {
                 .accessibilityIdentifier("notforme-undo")
             }
             .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.m)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous))
+            .lgFloatingChrome(cornerRadius: DS.Radius.medium)
             .padding(.horizontal, DS.Space.l)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .task(id: id) {

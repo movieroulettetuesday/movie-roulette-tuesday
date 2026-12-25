@@ -26,3 +26,21 @@ final class DesignSpecTests: XCTestCase {
         }
     }
 }
+
+/// 1.4 Liquid Glass pass: native glass from iOS 26, Clean Pro fallback on iOS 17-25.
+final class LiquidGlassChromeTests: XCTestCase {
+    func testLiquidGlassStartsAtOS26() {
+        XCTAssertEqual(LiquidGlassChrome.firstLiquidGlassMajorVersion, 26)
+        for major in [17, 18, 25] {
+            XCTAssertEqual(LiquidGlassChrome.treatment(osMajorVersion: major), .cleanProFallback, "iOS \(major)")
+        }
+        for major in [26, 27, 28] {
+            XCTAssertEqual(LiquidGlassChrome.treatment(osMajorVersion: major), .liquidGlass, "iOS \(major)")
+        }
+    }
+
+    func testCurrentTreatmentMatchesRuntimeOS() {
+        let major = ProcessInfo.processInfo.operatingSystemVersion.majorVersion
+        XCTAssertEqual(LiquidGlassChrome.current, major >= 26 ? .liquidGlass : .cleanProFallback)
+    }
+}

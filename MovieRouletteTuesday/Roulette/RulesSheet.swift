@@ -28,7 +28,7 @@ struct RulesSheet: View {
                     .labelStyle(RuleLabelStyle())
                 }
             }
-            .cleanProListScreen()
+            .cleanProSheetScreen()
             .accessibilityIdentifier("house-rules-list")
             .navigationTitle("House Rules")
             .navigationBarTitleDisplayMode(.large)

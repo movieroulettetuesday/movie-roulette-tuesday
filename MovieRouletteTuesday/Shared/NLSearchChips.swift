@@ -25,13 +25,14 @@ struct NLSearchChipsSection: View {
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(Color.white)
                         .padding(.horizontal, 14).padding(.vertical, 7)
-                        .background(Brand.tealDark, in: Capsule())
+                        .lgFilterChip(selected: true, selectedFill: Brand.tealDark)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(chip.label)
                     .accessibilityHint("Removes this filter")
                     .accessibilityIdentifier("nl-chip-\(chip.id)")
                 }
+                LiquidGlassChromeGroup(spacing: 8) {
                 Group {
                     if dynamicTypeSize.isAccessibilitySize {
                         VStack(alignment: .leading, spacing: 8) { row }
@@ -41,6 +42,7 @@ struct NLSearchChipsSection: View {
                             HStack(spacing: 8) { row }
                         }
                     }
+                }
                 }
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))

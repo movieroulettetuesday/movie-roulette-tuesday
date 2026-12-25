@@ -155,7 +155,7 @@ struct SettingsSheet: View {
                         .font(.callout)
                 }
             }
-            .cleanProListScreen()
+            .cleanProSheetScreen()
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.large)
             .sheet(isPresented: $showsSuggest) {

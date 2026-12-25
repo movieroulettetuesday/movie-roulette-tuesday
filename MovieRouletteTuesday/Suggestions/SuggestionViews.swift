@@ -22,7 +22,7 @@ struct PickForMeButton: View {
                     .font(.headline.weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
-                    .background(valentines ? ValentinesPalette.accent(dark: colorScheme == .dark) : Brand.teal, in: Capsule())
+                    .modifier(PickForMeCapsule(fill: valentines ? ValentinesPalette.accent(dark: colorScheme == .dark) : Brand.teal))
                     .foregroundStyle(.white)
             }
             .buttonStyle(.plain)
@@ -35,6 +35,21 @@ struct PickForMeButton: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("pick-for-me-subtitle")
+        }
+    }
+}
+
+/// "Pick for Me" capsule: tinted prominent Liquid Glass on iOS 26+ (brand teal,
+/// or the Valentine's Day accent while that theme is on). iOS 17-25 keep the
+/// solid Clean Pro capsule.
+private struct PickForMeCapsule: ViewModifier {
+    let fill: Color
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) {
+            content.glassEffect(.regular.tint(fill).interactive(), in: Capsule())
+        } else {
+            content.background(fill, in: Capsule())
         }
     }
 }
@@ -54,7 +69,14 @@ struct SuggestionSheet: View {
                     content
                 }
             }
-            .background { CleanProBackground() }
+            .background {
+                if LiquidGlassChrome.current == .liquidGlass {
+                    Color.clear
+                } else {
+                    CleanProBackground()
+                }
+            }
+            .lgSheetChrome()
             .navigationTitle(PickForMeCopy.sheetTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

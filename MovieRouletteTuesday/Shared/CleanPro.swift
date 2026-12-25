@@ -102,6 +102,22 @@ extension View {
         self.scrollContentBackground(.hidden)
             .background { CleanProBackground() }
     }
+
+    /// Root list/form of a presented sheet. Same as `cleanProListScreen()`, except
+    /// on iOS 26+ where the sheet's Liquid Glass chrome shows instead of the
+    /// opaque Clean Pro gradient. Rows keep their opaque card fill. Apply only
+    /// to a sheet's root screen, never to pages pushed inside it.
+    func cleanProSheetScreen() -> some View {
+        self.scrollContentBackground(.hidden)
+            .background {
+                if LiquidGlassChrome.current == .liquidGlass {
+                    Color.clear
+                } else {
+                    CleanProBackground()
+                }
+            }
+            .lgSheetChrome()
+    }
 }
 
 /// Film-badge hub mark (teal reel disc with a peach frame), shared by the
