@@ -16,6 +16,25 @@ public struct WheelATheme: Equatable, Sendable {
     public let pointer: String
     /// Opacity of the one drop shadow under the wheel.
     public let shadowOpacity: Double
+    /// Optional rim gradient stops, outer edge to inner edge (Valentine's Day velvet rim).
+    /// Empty keeps the two-stop `rimInner` -> `rimOuter` gradient.
+    public let rimStops: [String]
+
+    public init(rimOuter: String, rimInner: String, metal: String, metalHighlight: String,
+                trackOuter: String, trackInner: String, hubOuter: String, hubInner: String,
+                pointer: String, shadowOpacity: Double, rimStops: [String] = []) {
+        self.rimOuter = rimOuter
+        self.rimInner = rimInner
+        self.metal = metal
+        self.metalHighlight = metalHighlight
+        self.trackOuter = trackOuter
+        self.trackInner = trackInner
+        self.hubOuter = hubOuter
+        self.hubInner = hubInner
+        self.pointer = pointer
+        self.shadowOpacity = shadowOpacity
+        self.rimStops = rimStops
+    }
 
     public static let light = WheelATheme(
         rimOuter: "#3E2716", rimInner: "#7A4E2C", metal: "#B8913A", metalHighlight: "#F1D9A0",
@@ -83,4 +102,66 @@ public struct WheelATheme: Equatable, Sendable {
     public static func labelText(_ name: String) -> String {
         name.count > labelSplitLength ? name.replacingOccurrences(of: " ", with: "\n") : name
     }
+}
+
+// MARK: - Valentine's Day 2027 theme (1.4)
+// Approved mockups: /workspace/mrt-app/drafts/1.4-valentines/README.md. Shared tokens with iOS and Android.
+
+/// Approved Light/Dark hex tokens. Colors are "#RRGGBB".
+public enum ValentinesPalette {
+    public static let backgroundTopLight = "#FEF9F7"
+    public static let backgroundBottomLight = "#F1E0DE"
+    public static let backgroundTopDark = "#100C0F"
+    public static let backgroundBottomDark = "#2E0B0F"
+    public static let accentLight = "#9B3A50"
+    public static let accentDark = "#A7425A"
+    public static let velvet = "#6E2A3A"
+    /// Velvet rim, outer edge to inner edge.
+    public static let rimStops = ["#441A24", "#551F2C", "#662735", "#732B3C"]
+    public static let champagneLight = "#BB8F45"
+    public static let champagneDark = "#CDA155"
+    public static let champagneHighlight = "#F6E6C4"
+    public static let pointerLight = "#E1C18B"
+    public static let pointerDark = "#E7CB96"
+    public static let badgeFillLight = "#FBECEE"
+    public static let badgeFillDark = "#2A1A20"
+    public static let badgeOutline = "#C9A46A"
+    public static let badgeTextLight = "#8A3044"
+    public static let badgeTextDark = "#F1C9D1"
+    public static let heartLight = "#B8455E"
+    public static let heartDark = "#E08A9C"
+    public static let bokehLight = ["#E7A9B6", "#E9CF9C"]
+    public static let bokehDark = ["#B8506A", "#D9B36E"]
+    public static let chipFillLight = "#F7E3E6"
+    public static let chipTextLight = "#69273A"
+    /// Dark Mode chips were not mocked: the badge fill and text, which pass AA (11.06:1).
+    public static let chipFillDark = badgeFillDark
+    public static let chipTextDark = badgeTextDark
+
+    public static func backgroundHexes(dark: Bool) -> [String] {
+        dark ? [backgroundTopDark, backgroundBottomDark] : [backgroundTopLight, backgroundBottomLight]
+    }
+    public static func accentHex(dark: Bool) -> String { dark ? accentDark : accentLight }
+}
+
+extension WheelATheme {
+    /// Wheel A with the walnut rim and hub shifted to velvet rose (grain and shading kept) and the
+    /// brass bead, spokes, hub metal, frets and deflectors, and the pointer in champagne gold.
+    /// Track, ball and slice colors are the unchanged Wheel A ones.
+    public static let valentinesLight = WheelATheme(
+        rimOuter: ValentinesPalette.rimStops[0], rimInner: ValentinesPalette.rimStops[3],
+        metal: ValentinesPalette.champagneLight, metalHighlight: ValentinesPalette.champagneHighlight,
+        trackOuter: light.trackOuter, trackInner: light.trackInner,
+        hubOuter: ValentinesPalette.rimStops[0], hubInner: ValentinesPalette.rimStops[3],
+        pointer: ValentinesPalette.pointerLight, shadowOpacity: light.shadowOpacity,
+        rimStops: ValentinesPalette.rimStops)
+    public static let valentinesDark = WheelATheme(
+        rimOuter: ValentinesPalette.rimStops[0], rimInner: ValentinesPalette.rimStops[3],
+        metal: ValentinesPalette.champagneDark, metalHighlight: ValentinesPalette.champagneHighlight,
+        trackOuter: dark.trackOuter, trackInner: dark.trackInner,
+        hubOuter: ValentinesPalette.rimStops[0], hubInner: ValentinesPalette.rimStops[3],
+        pointer: ValentinesPalette.pointerDark, shadowOpacity: dark.shadowOpacity,
+        rimStops: ValentinesPalette.rimStops)
+
+    public static func valentines(dark: Bool) -> WheelATheme { dark ? .valentinesDark : .valentinesLight }
 }
