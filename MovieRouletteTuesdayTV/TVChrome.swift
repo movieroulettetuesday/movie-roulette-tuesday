@@ -5,10 +5,14 @@ import MRTShared
 /// The mockups' backdrop: Clean Pro gradient plus a faint teal glow, top right.
 struct TVBackground: View {
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.valentinesTheme) private var valentines
 
     var body: some View {
+        let colors = valentines
+            ? ValentinesPalette.backgroundHexes(dark: scheme == .dark).map { Color(hex: $0) }
+            : CleanPro.backgroundColors(scheme)
         ZStack {
-            LinearGradient(colors: CleanPro.backgroundColors(scheme), startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom)
             RadialGradient(
                 colors: [Brand.teal.opacity(scheme == .dark ? 0.35 : 0.16), .clear],
                 center: .topTrailing, startRadius: 0, endRadius: 900

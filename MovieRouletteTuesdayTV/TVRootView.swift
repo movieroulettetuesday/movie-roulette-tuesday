@@ -28,6 +28,13 @@ struct TVRootView: View {
     /// Search text, kept here so it survives opening a result and coming back.
     @State private var searchQuery = ""
     @State private var taste = TasteStore.shared
+    /// Valentine's Day 2027 theme (Feb 7-15, 2027), behind the Settings > Holidays switch.
+    @AppStorage(HolidaySettings.theme) private var holidayThemeOn = true
+    @State private var valentinesOn = ValentinesSeason.isActiveNow
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var valentinesActive: Bool { holidayThemeOn && valentinesOn }
 
     init(roulette: RouletteViewModel, episodes: EpisodeStore) {
         self.roulette = roulette
@@ -41,6 +48,7 @@ struct TVRootView: View {
     var body: some View {
         ZStack {
             TVBackground()
+            if valentinesActive { ValentinesDecorations() }
             if showsSuggest {
                 TVSuggestView(url: TVSuggestView.fanMailURL(in: episodes.episodes)) {
                     showsSuggest = false
@@ -50,6 +58,12 @@ struct TVRootView: View {
             } else {
                 tabs
             }
+        }
+        .tint(valentinesActive ? Color(hex: ValentinesPalette.accentHex(dark: colorScheme == .dark)) : nil)
+        .environment(\.valentinesTheme, valentinesActive)
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            // Re-check the date on each foreground (the theme turns itself off on Feb 16).
+            if phase == .active { valentinesOn = ValentinesSeason.isActiveNow }
         }
         // 1.2 onboarding: new installs only, once, after the catalog loads (UI tests opt in with -MRTOnboarding).
         .fullScreenCover(isPresented: Binding(

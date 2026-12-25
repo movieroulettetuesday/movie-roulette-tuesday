@@ -1,3 +1,4 @@
+import MRTCore
 import SwiftUI
 import MRTShared
 
@@ -236,3 +237,111 @@ enum WheelStyle: Equatable {
         return resolve(date: HolidaySeason.now)
     }
 }
+
+
+// MARK: - Valentine's Day 2027 theme (tvOS 1.4)
+// Same theme as iOS: Feb 7 through Feb 15, 2027, inclusive, local time, behind the Holidays switch.
+// Tokens live in MRTCore (`ValentinesPalette`).
+
+/// Pure, so tests can pin any date.
+enum ValentinesSeason {
+    static let year = 2027
+    static let firstDay = 7
+    static let lastDay = 15
+
+    static func isActive(_ date: Date, calendar: Calendar = .current) -> Bool {
+        let c = calendar.dateComponents([.year, .month, .day], from: date)
+        guard c.year == year, c.month == 2, let day = c.day else { return false }
+        return (firstDay...lastDay).contains(day)
+    }
+
+    /// Debug builds show the theme only when a test or screenshot pins a date with
+    /// `-MRTHolidayDate yyyy-MM-dd`, like the December skin. Release builds follow the calendar.
+    @MainActor static var isActiveNow: Bool {
+        #if DEBUG
+        guard holidayDateArgument != nil else { return false }
+        #endif
+        return isActive(HolidaySeason.now)
+    }
+}
+
+private struct ValentinesThemeKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// True while the Valentine's Day 2027 theme is on (set once at the root of the TV app).
+    var valentinesTheme: Bool {
+        get { self[ValentinesThemeKey.self] }
+        set { self[ValentinesThemeKey.self] = newValue }
+    }
+}
+
+/// Small "heart Valentine's Day" capsule under the home tagline. Decorative.
+struct ValentinesBadge: View {
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let dark = scheme == .dark
+        HStack(spacing: 12) {
+            Image(systemName: "heart.fill")
+            Text("Valentine's Day")
+        }
+        .font(.system(size: 30, weight: .semibold))
+        .foregroundStyle(Color(hex: dark ? ValentinesPalette.badgeTextDark : ValentinesPalette.badgeTextLight))
+        .padding(.horizontal, 28)
+        .padding(.vertical, 12)
+        .background(Capsule().fill(Color(hex: dark ? ValentinesPalette.badgeFillDark : ValentinesPalette.badgeFillLight)))
+        .overlay(Capsule().strokeBorder(Color(hex: ValentinesPalette.badgeOutline), lineWidth: 2))
+        .accessibilityHidden(true)
+        .accessibilityIdentifier("tv.valentines.badge")
+    }
+}
+
+/// A few small hearts and soft bokeh circles along the top band and screen edges, clear of the
+/// wheel and the text. Static (no motion).
+struct ValentinesDecorations: View {
+    @Environment(\.colorScheme) private var scheme
+
+    private struct Spot { let x, y, size: Double; let heart: Bool; let tone: Int }
+    private static let spots: [Spot] = [
+        Spot(x: 0.05, y: 0.08, size: 0.018, heart: true, tone: 0),
+        Spot(x: 0.95, y: 0.09, size: 0.016, heart: true, tone: 0),
+        Spot(x: 0.12, y: 0.06, size: 0.045, heart: false, tone: 0),
+        Spot(x: 0.88, y: 0.05, size: 0.050, heart: false, tone: 1),
+        Spot(x: 0.025, y: 0.62, size: 0.014, heart: true, tone: 0),
+        Spot(x: 0.975, y: 0.66, size: 0.016, heart: true, tone: 0),
+        Spot(x: 0.02, y: 0.52, size: 0.040, heart: false, tone: 1),
+        Spot(x: 0.98, y: 0.55, size: 0.038, heart: false, tone: 0),
+    ]
+
+    var body: some View {
+        let dark = scheme == .dark
+        let heart = Color(hex: dark ? ValentinesPalette.heartDark : ValentinesPalette.heartLight)
+        let bokeh = (dark ? ValentinesPalette.bokehDark : ValentinesPalette.bokehLight).map { Color(hex: $0) }
+        GeometryReader { proxy in
+            let w = proxy.size.width, h = proxy.size.height
+            ForEach(Array(Self.spots.enumerated()), id: \.offset) { _, spot in
+                let d = w * spot.size
+                Group {
+                    if spot.heart {
+                        Image(systemName: "heart.fill")
+                            .resizable()
+                            .scaledToFit()
+                            .foregroundStyle(heart.opacity(dark ? 0.55 : 0.45))
+                    } else {
+                        Circle()
+                            .fill(bokeh[spot.tone].opacity(dark ? 0.22 : 0.30))
+                            .blur(radius: d * 0.25)
+                    }
+                }
+                .frame(width: d, height: d)
+                .position(x: w * spot.x, y: h * spot.y)
+            }
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+

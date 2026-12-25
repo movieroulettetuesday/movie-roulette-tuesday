@@ -36,6 +36,10 @@ struct TVRouletteView: View {
     @State private var motion = HolidayMotion()
     /// Classic through Jan 1, 2027 (the holiday skin runs on it), Wheel A from Jan 2 (`WheelStyle`).
     @State private var wheelStyle = WheelStyle.current
+    /// Valentine's Day 2027 theme (Feb 7-15, 2027), set at the app root (`TVRootView`).
+    @Environment(\.valentinesTheme) private var valentinesTheme
+    /// The Valentine's theme goes on Wheel A only.
+    private var valentines: Bool { valentinesTheme && wheelStyle == .wheelA }
     private var holidaySkin: HolidaySkin {
         HolidaySkin.resolve(inSeason: holidayInSeason, themeOn: holidayThemeOn, reduceMotion: reduceMotion)
     }
@@ -184,6 +188,10 @@ struct TVRouletteView: View {
                 .font(.system(size: 40))
                 .foregroundStyle(theme.secondary)
                 .padding(.top, 8)
+            if valentines {
+                ValentinesBadge()
+                    .padding(.top, 24)
+            }
             Button(action: spinButtonAction) {
                 if spinLocked {
                     HStack(spacing: 16) {
@@ -429,7 +437,7 @@ struct TVRouletteView: View {
             Group {
                 if wheelStyle == .wheelA {
                     // Wheel A draws its own brass pointer in the bowl.
-                    TVSpinningWheelA(model: model)
+                    TVSpinningWheelA(model: model, valentines: valentines)
                 } else {
                     TVSpinningWheel(model: model)
                 }
@@ -569,6 +577,7 @@ private struct TVSpinningWheel: View {
 /// Its own view so `ballSpin` has its own observer (as on iOS).
 private struct TVSpinningWheelA: View {
     let model: RouletteViewModel
+    var valentines = false
 
     var body: some View {
         WheelAView(
@@ -576,7 +585,8 @@ private struct TVSpinningWheelA: View {
             geometry: model.geometry,
             rotation: model.rotation,
             ball: model.ballSpin,
-            isSpinning: model.isSpinning
+            isSpinning: model.isSpinning,
+            valentines: valentines
         )
     }
 }

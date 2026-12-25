@@ -38,6 +38,8 @@ public struct WheelAView: View {
     public var restingPocket: Int? = nil
     /// False for the label-free static art (small widget, Lock Screen, Control Center).
     public var showsLabels = true
+    /// Valentine's Day 2027 theme: velvet rim and hub, champagne metal and pointer.
+    public var valentines = false
 
     public init(
         categories: [RouletteCategory],
@@ -46,7 +48,8 @@ public struct WheelAView: View {
         ball: BallSpin? = nil,
         isSpinning: Bool = false,
         restingPocket: Int? = nil,
-        showsLabels: Bool = true
+        showsLabels: Bool = true,
+        valentines: Bool = false
     ) {
         self.categories = categories
         self.geometry = geometry
@@ -55,6 +58,7 @@ public struct WheelAView: View {
         self.isSpinning = isSpinning
         self.restingPocket = restingPocket
         self.showsLabels = showsLabels
+        self.valentines = valentines
     }
 
     @Environment(\.colorScheme) private var scheme
@@ -99,7 +103,7 @@ public struct WheelAView: View {
 
     private func content(side: CGFloat, pose: Pose) -> some View {
         let dark = scheme == .dark
-        let theme = WheelATheme.forDarkMode(dark)
+        let theme = valentines ? WheelATheme.valentines(dark: dark) : WheelATheme.forDarkMode(dark)
         return ZStack {
             WheelABowl(theme: theme).equatable()
             ZStack {
@@ -194,8 +198,12 @@ private struct WheelABowl: View, Equatable {
                 layer.fill(Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r + y, width: r * 2, height: r * 2)),
                            with: .color(.black.opacity(theme.shadowOpacity)))
             }
+            // `rimStops` run outer to inner; the gradient runs inner (start) to outer (end).
+            let rimColors = theme.rimStops.isEmpty
+                ? [Color(hex: theme.rimInner), Color(hex: theme.rimOuter)]
+                : theme.rimStops.reversed().map { Color(hex: $0) }
             gc.fill(ring(c, r * WheelATheme.rimInnerRadius, r), with: .radialGradient(
-                Gradient(colors: [Color(hex: theme.rimInner), Color(hex: theme.rimOuter)]), center: c,
+                Gradient(colors: rimColors), center: c,
                 startRadius: r * WheelATheme.rimInnerRadius, endRadius: r), style: FillStyle(eoFill: true))
             var grain = Path()
             for a in stride(from: 0.0, to: 360, by: WheelATheme.grainStep) {
