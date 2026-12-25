@@ -106,21 +106,20 @@ struct TVTagChipButtonStyle: ButtonStyle {
         let configuration: ButtonStyleConfiguration
         @Environment(\.isFocused) private var isFocused
         @Environment(\.colorScheme) private var scheme
-        @Environment(\.valentinesTheme) private var valentines
+        @Environment(\.seasonalHoliday) private var seasonalHoliday
 
         var body: some View {
             let theme = TVTheme(scheme: scheme)
+            let palette = seasonalHoliday.flatMap { SeasonalTheme.palette(for: $0) }
+            let dark = scheme == .dark
             configuration.label
                 .font(.system(size: 28, weight: .medium))
-                .foregroundStyle(isFocused ? theme.ink : (valentines
-                    ? Color(hex: scheme == .dark ? ValentinesPalette.chipTextDark : ValentinesPalette.chipTextLight)
-                    : Brand.accentTeal))
+                .foregroundStyle(isFocused ? theme.ink : (palette.map { Color(hex: $0.chipTextHex(dark: dark)) } ?? Brand.accentTeal))
                 .padding(.horizontal, 24)
                 .padding(.vertical, 12)
                 .background(
-                    Capsule().fill(isFocused ? Color.white : (valentines
-                        ? Color(hex: scheme == .dark ? ValentinesPalette.chipFillDark : ValentinesPalette.chipFillLight)
-                        : Brand.teal.opacity(scheme == .dark ? 0.22 : 0.14)))
+                    Capsule().fill(isFocused ? Color.white : (palette.map { Color(hex: $0.chipFillHex(dark: dark)) }
+                        ?? Brand.teal.opacity(scheme == .dark ? 0.22 : 0.14)))
                 )
                 .overlay(Capsule().strokeBorder(theme.teal.opacity(isFocused ? 0.9 : 0), lineWidth: 4))
                 .shadow(color: theme.teal.opacity(isFocused ? 0.7 : 0), radius: isFocused ? 20 : 0)

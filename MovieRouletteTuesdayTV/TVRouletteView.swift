@@ -36,12 +36,14 @@ struct TVRouletteView: View {
     @State private var motion = HolidayMotion()
     /// Classic through Jan 1, 2027 (the holiday skin runs on it), Wheel A from Jan 2 (`WheelStyle`).
     @State private var wheelStyle = WheelStyle.current
-    /// Valentine's Day 2027 theme (Feb 7-15, 2027), set at the app root (`TVRootView`).
-    @Environment(\.valentinesTheme) private var valentinesTheme
-    /// The Valentine's theme goes on Wheel A only.
-    private var valentines: Bool { valentinesTheme && wheelStyle == .wheelA }
+    /// Wheel A seasonal theme, set at the app root (`TVRootView`).
+    @Environment(\.seasonalHoliday) private var seasonalHoliday
+    /// Seasonal themes go on Wheel A only.
+    private var wheelAHoliday: SeasonalHoliday? { wheelStyle == .wheelA ? seasonalHoliday : nil }
     private var holidaySkin: HolidaySkin {
-        HolidaySkin.resolve(inSeason: holidayInSeason, themeOn: holidayThemeOn, reduceMotion: reduceMotion)
+        // New Year owns Dec 31–Jan 2, so the December snow/lights skin yields on those days.
+        let christmasOn = holidayInSeason && seasonalHoliday != .newYear
+        return HolidaySkin.resolve(inSeason: christmasOn, themeOn: holidayThemeOn, reduceMotion: reduceMotion)
     }
     private var holidayWheelSkin: Bool { holidaySkin.active && wheelStyle == .classic }
 
@@ -188,8 +190,8 @@ struct TVRouletteView: View {
                 .font(.system(size: 40))
                 .foregroundStyle(theme.secondary)
                 .padding(.top, 8)
-            if valentines {
-                ValentinesBadge()
+            if let holiday = wheelAHoliday {
+                SeasonalBadge(holiday: holiday)
                     .padding(.top, 24)
             }
             Button(action: spinButtonAction) {
@@ -437,7 +439,7 @@ struct TVRouletteView: View {
             Group {
                 if wheelStyle == .wheelA {
                     // Wheel A draws its own brass pointer in the bowl.
-                    TVSpinningWheelA(model: model, valentines: valentines)
+                    TVSpinningWheelA(model: model, seasonalHoliday: wheelAHoliday)
                 } else {
                     TVSpinningWheel(model: model)
                 }
@@ -577,7 +579,7 @@ private struct TVSpinningWheel: View {
 /// Its own view so `ballSpin` has its own observer (as on iOS).
 private struct TVSpinningWheelA: View {
     let model: RouletteViewModel
-    var valentines = false
+    var seasonalHoliday: SeasonalHoliday? = nil
 
     var body: some View {
         WheelAView(
@@ -586,7 +588,8 @@ private struct TVSpinningWheelA: View {
             rotation: model.rotation,
             ball: model.ballSpin,
             isSpinning: model.isSpinning,
-            valentines: valentines
+            valentines: seasonalHoliday == .valentines,
+            seasonalHoliday: seasonalHoliday
         )
     }
 }
