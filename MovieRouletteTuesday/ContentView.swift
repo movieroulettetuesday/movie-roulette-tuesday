@@ -21,6 +21,7 @@ struct ContentView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             RouletteView(model: roulette, episodesByGUID: episodes.episodesByGUID, showArtworkURL: episodes.showArtworkURL)
+                .safeAreaInset(edge: .bottom, spacing: 0) { EpisodeMiniPlayerBar() }
                 .tabItem { Label("Roulette", image: "roulette.wheel") }
                 .tag(Tab.roulette)
 
@@ -31,6 +32,7 @@ struct ContentView: View {
                 pendingEpisodeGUID: $pendingEpisodeGUID,
                 switchTab: switchSearchTab
             )
+                .safeAreaInset(edge: .bottom, spacing: 0) { EpisodeMiniPlayerBar() }
                 .tabItem { Label("Episodes", systemImage: "mic") }
                 .tag(Tab.episodes)
                 // 0 hides the badge.
@@ -45,10 +47,12 @@ struct ContentView: View {
                 pendingMovieID: $pendingMovieID,
                 switchTab: switchSearchTab
             )
+            .safeAreaInset(edge: .bottom, spacing: 0) { EpisodeMiniPlayerBar() }
             .tabItem { Label("Movies", systemImage: "film.stack") }
             .tag(Tab.movies)
 
             StatsView(history: roulette.history, catalog: roulette.catalog)
+                .safeAreaInset(edge: .bottom, spacing: 0) { EpisodeMiniPlayerBar() }
                 .tabItem { Label("Stats", systemImage: "chart.bar") }
                 .tag(Tab.stats)
         }
