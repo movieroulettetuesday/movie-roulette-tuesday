@@ -420,6 +420,8 @@ private struct EpisodeRow: View {
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
             }
+            EpisodePlayButton(episode: episode, showArtworkURL: showArtworkURL, style: .compact)
+                .padding(.top, 2)
         }
         .padding(.vertical, 4)
     }

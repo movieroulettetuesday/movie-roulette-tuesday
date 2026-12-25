@@ -6,6 +6,7 @@ import MRTCore
 @main
 struct MovieRouletteTuesdayApp: App {
     @State private var episodes = EpisodeStore()
+    @State private var audioPlayer = EpisodeAudioPlayer()
     @State private var roulette: RouletteViewModel
     @State private var personal: PersonalRatingsStore
     @State private var community: CommunityService
@@ -49,6 +50,7 @@ struct MovieRouletteTuesdayApp: App {
                     .environment(community)
                     .environment(splash)
                     .environment(roulette.history)
+                    .environment(audioPlayer)
                 // Pure overlay: ContentView (and its data loading) runs underneath from the first frame.
                 if splash.isActive {
                     SplashCover(state: splash)

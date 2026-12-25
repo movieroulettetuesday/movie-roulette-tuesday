@@ -13,6 +13,7 @@ struct EpisodeDetailView: View {
     var showsFilmLink = true
 
     @Environment(CommunityService.self) private var community
+    @Environment(EpisodeAudioPlayer.self) private var audioPlayer: EpisodeAudioPlayer?
 
     private var movie: Movie? { catalog?.movie(forEpisodeGuid: episode.guid) }
     private var knownEpisodes: [String: PodcastEpisode] { episodesByGUID.merging([episode.guid: episode]) { _, mine in mine } }
@@ -21,6 +22,18 @@ struct EpisodeDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: CleanPro.spacing) {
                 header
+
+                if EpisodePlaybackCore.audioURL(for: episode) != nil {
+                    VStack(spacing: 6) {
+                        EpisodePlayButton(episode: episode, showArtworkURL: showArtworkURL, style: .prominent)
+                        if let audioPlayer, audioPlayer.isCurrent(episode), let error = audioPlayer.errorMessage {
+                            Text(error)
+                                .font(.footnote)
+                                .foregroundStyle(.red)
+                                .multilineTextAlignment(.center)
+                        }
+                    }
+                }
 
                 if !episode.displaySummary.isEmpty || episode.fanMailURL != nil {
                     CleanProSection("About") {

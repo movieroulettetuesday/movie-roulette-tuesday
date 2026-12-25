@@ -260,21 +260,26 @@ struct MoviePageView: View {
             } else {
                 ForEach(Array(movie.episodeIds.enumerated()), id: \.element) { index, guid in
                     if index > 0 { Divider() }
-                    if linksEpisodes {
-                        NavigationLink(value: MoviesRoute.episode(guid)) {
-                            HStack {
-                                episodeRow(guid)
-                                Spacer(minLength: 8)
-                                Image(systemName: "chevron.right")
-                                    .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(.tertiary)
+                    VStack(alignment: .leading, spacing: 8) {
+                        if linksEpisodes {
+                            NavigationLink(value: MoviesRoute.episode(guid)) {
+                                HStack {
+                                    episodeRow(guid)
+                                    Spacer(minLength: 8)
+                                    Image(systemName: "chevron.right")
+                                        .font(.footnote.weight(.semibold))
+                                        .foregroundStyle(.tertiary)
+                                }
+                                .contentShape(Rectangle())
                             }
-                            .contentShape(Rectangle())
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("movie-episode-\(guid)")
+                        } else {
+                            episodeRow(guid)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("movie-episode-\(guid)")
-                    } else {
-                        episodeRow(guid)
+                        if let ep = episodesByGUID[guid], EpisodePlaybackCore.audioURL(for: ep) != nil {
+                            EpisodePlayButton(episode: ep, showArtworkURL: showArtworkURL, style: .compact)
+                        }
                     }
                 }
             }

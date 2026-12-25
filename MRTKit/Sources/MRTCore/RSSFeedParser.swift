@@ -122,6 +122,9 @@ private final class FeedDelegate: NSObject, XMLParserDelegate {
     private var itemEpisodeType = ""
     private var itemImage = ""
     private var itemHTML = ""
+    private var itemAudioURL = ""
+    private var itemAudioIsExplicit = false
+    private var itemDuration = ""
     private var inItem = false
 
     func parser(
@@ -139,6 +142,21 @@ private final class FeedDelegate: NSObject, XMLParserDelegate {
             itemTitle = ""; itemGUID = ""; itemLink = ""; itemPubDate = ""
             itemDescription = ""; itemSeason = ""; itemEpisode = ""; itemEpisodeType = ""
             itemImage = ""; itemHTML = ""; itemSummary = ""
+            itemAudioURL = ""; itemAudioIsExplicit = false; itemDuration = ""
+        }
+        // RSS <enclosure url="..." type="audio/..."/> carries the episode audio stream.
+        if inItem, name == "enclosure",
+           let urlAttr = attributeDict["url"] ?? attributeDict["URL"] {
+            let mimeType = attributeDict["type"] ?? attributeDict["TYPE"]
+            if EpisodePlaybackCore.isAudioEnclosureType(mimeType),
+               EpisodePlaybackCore.validatedAudioURL(string: urlAttr) != nil {
+                let explicitAudio = mimeType?.trimmingCharacters(in: .whitespacesAndNewlines)
+                    .lowercased().hasPrefix("audio/") == true
+                if itemAudioURL.isEmpty || (explicitAudio && !itemAudioIsExplicit) {
+                    itemAudioURL = urlAttr.trimmingCharacters(in: .whitespacesAndNewlines)
+                    itemAudioIsExplicit = explicitAudio
+                }
+            }
         }
         // itunes:image carries the URL in an attribute (`href`); RSS <image> has none.
         if name == "image", let href = attributeDict["href"] ?? attributeDict["HREF"] {
@@ -187,6 +205,8 @@ private final class FeedDelegate: NSObject, XMLParserDelegate {
             case "episode":
                 if Int(value) != nil { itemEpisode = value }
             case "episodetype": itemEpisodeType = value
+            case "duration":
+                if itemDuration.isEmpty, !value.isEmpty { itemDuration = value }
             case "item":
                 let guid = itemGUID.isEmpty ? itemLink : itemGUID
                 if !guid.isEmpty, !itemTitle.isEmpty {
@@ -202,7 +222,9 @@ private final class FeedDelegate: NSObject, XMLParserDelegate {
                             [itemDescription, itemHTML, itemSummary].map { ShowNotes.strippingFanMail(stripHTML($0)) }
                         ),
                         imageURL: ArtworkResolver.usableURL(itemImage),
-                        fanMailURL: ShowNotes.fanMailURL(inHTML: itemHTML)
+                        fanMailURL: ShowNotes.fanMailURL(inHTML: itemHTML),
+                        audioURL: EpisodePlaybackCore.validatedAudioURL(string: itemAudioURL),
+                        duration: EpisodePlaybackCore.parseDuration(itemDuration)
                     ))
                 }
                 inItem = false
