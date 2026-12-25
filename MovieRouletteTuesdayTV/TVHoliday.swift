@@ -7,7 +7,8 @@ import MRTShared
 // Shared values with Android: /workspace/mrt-shared/holiday/README.md
 // (bulb colors, 24 bulbs, 2.4 s twinkle, 36 flakes from seed 1225).
 
-/// Dec 1 through Jan 1, local time. Pure, so tests can pin any date.
+/// Dec 1 through Dec 30, local time. Pure, so tests can pin any date.
+/// New Year owns Dec 31–Jan 2, so the December winter skin ends on Dec 30.
 /// Holiday theme switch (same key as iOS Settings > Holidays).
 enum HolidaySettings {
     static let theme = "settings.holidayTheme"
@@ -22,12 +23,13 @@ enum HolidaySettings {
 #endif
 
 enum HolidaySeason {
+    /// December winter skin: Dec 1–30 inclusive. Off on Dec 31, Jan 1, and Jan 2.
     static func isActive(_ date: Date, calendar: Calendar = .current) -> Bool {
         let c = calendar.dateComponents([.month, .day], from: date)
-        return c.month == 12 || (c.month == 1 && c.day == 1)
+        return c.month == 12 && (1...30).contains(c.day ?? 0)
     }
 
-    /// The season a date belongs to, named by its December's year (Jan 1 2027 -> 2026).
+    /// The season a date belongs to, named by its December's year.
     static func seasonYear(_ date: Date, calendar: Calendar = .current) -> Int {
         let c = calendar.dateComponents([.year, .month], from: date)
         let year = c.year ?? 0
@@ -213,13 +215,13 @@ struct HollySprig: View {
     }
 }
 
-/// Which wheel face the Roulette tab shows: classic through Jan 1, 2027 (the holiday skin runs
-/// on it), Wheel A (walnut, brass, ball) from Jan 2 onward. Matches iOS Shared/Holiday.swift.
+/// Which wheel face the Roulette tab shows: classic through Jan 1, 2027, Wheel A (walnut, brass,
+/// ball) from Jan 2 onward. The December winter skin runs Dec 1–30 on the classic wheel.
 enum WheelStyle: Equatable {
     case classic
     case wheelA
 
-    /// Classic through Jan 1, 2027 (the holiday skin runs on it), Wheel A from Jan 2.
+    /// Classic through Jan 1, 2027, Wheel A from Jan 2.
     static func resolve(date: Date, calendar: Calendar = .current) -> WheelStyle {
         var c = DateComponents()
         c.year = 2027

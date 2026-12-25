@@ -376,19 +376,43 @@ final class TVSeasonalHolidayTests: XCTestCase {
         XCTAssertEqual(WheelStyle.resolve(date: patrick, calendar: cal), .wheelA)
     }
 
-    func testDecemberSkinYieldsToNewYearButStaysOnThroughDecemberThirtieth() {
-        let (dec30, cal) = date(2026, 12, 30)
-        XCTAssertTrue(HolidaySeason.isActive(dec30, calendar: cal), "Christmas skin stays on Dec 30")
-        XCTAssertEqual(SeasonalCalendar.holiday(on: dec30, calendar: cal), .christmas)
-        let (dec31, cal2) = date(2026, 12, 31)
-        XCTAssertTrue(HolidaySeason.isActive(dec31, calendar: cal2), "legacy skin window still includes Dec 31")
-        XCTAssertEqual(SeasonalCalendar.holiday(on: dec31, calendar: cal2), .newYear)
-        let (jan1, cal3) = date(2027, 1, 1)
-        XCTAssertTrue(HolidaySeason.isActive(jan1, calendar: cal3))
-        XCTAssertEqual(SeasonalCalendar.holiday(on: jan1, calendar: cal3), .newYear)
+    func testDecemberWinterSkinRunsDecemberFirstThroughThirtieth() {
+        let (dec1, cal1) = date(2026, 12, 1)
+        XCTAssertTrue(HolidaySeason.isActive(dec1, calendar: cal1), "winter skin starts Dec 1")
+        let (dec30, cal30) = date(2026, 12, 30)
+        XCTAssertTrue(HolidaySeason.isActive(dec30, calendar: cal30), "winter skin stays on Dec 30")
+        XCTAssertEqual(SeasonalCalendar.holiday(on: dec30, calendar: cal30), .christmas)
+
+        for (y, m, d) in [(2026, 12, 31), (2027, 1, 1), (2027, 1, 2),
+                          (2027, 12, 31), (2028, 1, 1), (2028, 1, 2)] {
+            let (dt, cal) = date(y, m, d)
+            XCTAssertFalse(HolidaySeason.isActive(dt, calendar: cal),
+                           "winter skin is off on \(y)-\(m)-\(d)")
+            XCTAssertEqual(SeasonalCalendar.holiday(on: dt, calendar: cal), .newYear,
+                           "New Year owns \(y)-\(m)-\(d)")
+            let skin = HolidaySkin.resolve(inSeason: HolidaySeason.isActive(dt, calendar: cal),
+                                           themeOn: true, reduceMotion: false)
+            XCTAssertFalse(skin.active, "snow, wheel lights, and holly stay off on \(y)-\(m)-\(d)")
+            XCTAssertFalse(skin.animate)
+        }
+
+        let (jan2, calJan2) = date(2027, 1, 2)
+        XCTAssertEqual(WheelStyle.resolve(date: jan2, calendar: calJan2), .wheelA)
+        XCTAssertEqual(SeasonalCalendar.wheelAHoliday(on: jan2, calendar: calJan2), .newYear)
+
         XCTAssertTrue(HolidaySkin.resolve(inSeason: true, themeOn: true, reduceMotion: true).active)
         XCTAssertFalse(HolidaySkin.resolve(inSeason: true, themeOn: true, reduceMotion: true).animate,
                        "Reduce Motion keeps holiday accents static")
+    }
+
+    func testDecemberWinterSkinUsesLocalMidnight() {
+        let (start, cal) = date(2026, 12, 1, hour: 0)
+        XCTAssertTrue(HolidaySeason.isActive(start, calendar: cal))
+        XCTAssertFalse(HolidaySeason.isActive(start.addingTimeInterval(-1), calendar: cal))
+        let (end, cal2) = date(2026, 12, 31, hour: 0)
+        XCTAssertFalse(HolidaySeason.isActive(end, calendar: cal2), "Dec 31 midnight ends the winter skin")
+        XCTAssertTrue(HolidaySeason.isActive(end.addingTimeInterval(-1), calendar: cal2), "last second of Dec 30")
+        XCTAssertEqual(SeasonalCalendar.holiday(on: end, calendar: cal2), .newYear)
     }
 
     private func assertMidnightWindow(_ holiday: SeasonalHoliday,

@@ -34,16 +34,14 @@ struct TVRouletteView: View {
     @AppStorage(HolidaySettings.theme) private var holidayThemeOn = true
     @State private var holidayInSeason = false
     @State private var motion = HolidayMotion()
-    /// Classic through Jan 1, 2027 (the holiday skin runs on it), Wheel A from Jan 2 (`WheelStyle`).
+    /// Classic through Jan 1, 2027, Wheel A from Jan 2 (`WheelStyle`). Winter skin is Dec 1–30.
     @State private var wheelStyle = WheelStyle.current
     /// Wheel A seasonal theme, set at the app root (`TVRootView`).
     @Environment(\.seasonalHoliday) private var seasonalHoliday
     /// Seasonal themes go on Wheel A only.
     private var wheelAHoliday: SeasonalHoliday? { wheelStyle == .wheelA ? seasonalHoliday : nil }
     private var holidaySkin: HolidaySkin {
-        // New Year owns Dec 31–Jan 2, so the December snow/lights skin yields on those days.
-        let christmasOn = holidayInSeason && seasonalHoliday != .newYear
-        return HolidaySkin.resolve(inSeason: christmasOn, themeOn: holidayThemeOn, reduceMotion: reduceMotion)
+        HolidaySkin.resolve(inSeason: holidayInSeason, themeOn: holidayThemeOn, reduceMotion: reduceMotion)
     }
     private var holidayWheelSkin: Bool { holidaySkin.active && wheelStyle == .classic }
 
@@ -105,7 +103,7 @@ struct TVRouletteView: View {
             }
         }
         .onPlayPauseCommand(perform: { if !showingSpinOptions { primaryAction() } })
-        // Re-check on each foreground: the skin turns itself off on Jan 2.
+        // Re-check on each foreground: the winter skin turns itself off on Dec 31.
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active {
                 // A TimelineView can stay paused after a background trip: rebuild the animations.

@@ -96,8 +96,7 @@ public enum SeasonalCalendar {
         ClosedStampRange(start: Stamp(year: 2027, month: 12, day: 31), end: Stamp(year: 2028, month: 1, day: 2)),
     ]
 
-    /// Approved 2027 Christmas window is Dec 1–30. The December snow/lights skin still
-    /// uses `HolidaySeason` (Dec 1–Jan 1); New Year takes precedence on Dec 31–Jan 1.
+    /// Approved Christmas window is Dec 1–30. New Year owns Dec 31–Jan 2.
     private static func christmasContains(month: Int, day: Int) -> Bool {
         month == 12 && (1...30).contains(day)
     }

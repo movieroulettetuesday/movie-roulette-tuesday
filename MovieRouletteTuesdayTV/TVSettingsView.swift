@@ -101,7 +101,7 @@ struct TVSettingsView: View {
             .accessibilityIdentifier("tv.settings.holidayTheme")
             .accessibilityValue(holidayThemeOn ? "On" : "Off")
             .accessibilityAddTraits(.isToggle)
-            Text("Lights and snow on the wheel, Dec 1 to Jan 1.")
+            Text("Lights and snow on the wheel, Dec 1 to Dec 30.")
                 .font(.system(size: 26))
                 .foregroundStyle(theme.secondary)
             sectionLabel("FOR YOU")
