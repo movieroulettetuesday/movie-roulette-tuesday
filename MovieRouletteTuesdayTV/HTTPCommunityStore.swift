@@ -47,12 +47,10 @@ actor HTTPCommunityStore: CommunityStore {
         guard CommunityContract.isOptionAllowed(pollId: pollId, option: option) else {
             throw CommunityError.invalidOption
         }
-        let secret = try await ensureRegistered()
-        _ = try await send(
+        _ = try await sendWrite(
             method: "PUT",
             path: "/v1/polls/\(encodePath(pollId))/vote",
             body: ["option": option] as [String: Any],
-            bearer: secret,
             expected: 200
         )
         // Empty name: CommunityService merge must not add this vote on top of
@@ -83,12 +81,10 @@ actor HTTPCommunityStore: CommunityStore {
         guard CommunityContract.isValidHalfStars(halfStars) else {
             throw CommunityError.invalidStars
         }
-        let secret = try await ensureRegistered()
-        _ = try await send(
+        _ = try await sendWrite(
             method: "PUT",
             path: "/v1/movies/\(encodePath(movieId))/rating",
             body: ["halfStars": halfStars] as [String: Any],
-            bearer: secret,
             expected: 200
         )
         return ""
@@ -99,11 +95,9 @@ actor HTTPCommunityStore: CommunityStore {
         guard CommunityContract.isValidMovieId(movieId) else {
             throw CommunityError.service("Invalid movieId.")
         }
-        let secret = try await ensureRegistered()
-        _ = try await send(
+        _ = try await sendWrite(
             method: "DELETE",
             path: "/v1/movies/\(encodePath(movieId))/rating",
-            bearer: secret,
             expected: 200
         )
         return ""
@@ -144,7 +138,6 @@ actor HTTPCommunityStore: CommunityStore {
         ) {
             throw CommunityError.service(problem)
         }
-        let secret = try await ensureRegistered()
         var body: [String: Any] = [
             "title": suggestion.trimmedTitle,
             "note": suggestion.trimmedNote,
@@ -152,11 +145,34 @@ actor HTTPCommunityStore: CommunityStore {
             "appVersion": appVersion,
         ]
         if let category = suggestion.trimmedCategory { body["category"] = category }
-        _ = try await send(
+        try await sendWrite(
             method: "POST",
             path: "/v1/suggestions",
             body: body,
-            bearer: secret,
+            expected: 201
+        )
+    }
+
+    func submitMail(_ mail: InAppListenerMail, appVersion: String) async throws {
+        if let problem = CommunityContract.validateMail(
+            message: mail.message,
+            subject: mail.subject,
+            creditName: mail.creditName,
+            appVersion: appVersion
+        ) {
+            throw CommunityError.service(problem)
+        }
+        var body: [String: Any] = [
+            "message": mail.trimmedMessage,
+        ]
+        if !mail.trimmedSubject.isEmpty { body["subject"] = mail.trimmedSubject }
+        if !mail.trimmedCreditName.isEmpty { body["creditName"] = mail.trimmedCreditName }
+        let trimmedVersion = appVersion.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmedVersion.isEmpty { body["appVersion"] = trimmedVersion }
+        _ = try await sendWrite(
+            method: "POST",
+            path: "/v1/mail",
+            body: body,
             expected: 201
         )
     }
@@ -201,6 +217,38 @@ actor HTTPCommunityStore: CommunityStore {
     }
 
     // MARK: HTTP
+
+    /// Registers on first write. A 401 re-registers once with the same secret
+    /// and retries, matching the install-secret contract.
+    @discardableResult
+    private func sendWrite(
+        method: String,
+        path: String,
+        body: [String: Any]? = nil,
+        expected: Int
+    ) async throws -> Data {
+        let secret = try await ensureRegistered()
+        do {
+            return try await send(
+                method: method,
+                path: path,
+                body: body,
+                bearer: secret,
+                expected: expected
+            )
+        } catch let error as CommunityError where error == .notSignedIn {
+            registeredSecret = nil
+            try await register(secret: secret)
+            registeredSecret = secret
+            return try await send(
+                method: method,
+                path: path,
+                body: body,
+                bearer: secret,
+                expected: expected
+            )
+        }
+    }
 
     @discardableResult
     private func send(

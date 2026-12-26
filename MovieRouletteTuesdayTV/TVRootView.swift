@@ -25,6 +25,7 @@ struct TVRootView: View {
     @State private var tab: Tab
     @State private var pages: [Page]
     @State private var showsSuggest: Bool
+    @State private var showsMail: Bool
     /// Search text, kept here so it survives opening a result and coming back.
     @State private var searchQuery = ""
     @State private var taste = TasteStore.shared
@@ -44,13 +45,18 @@ struct TVRootView: View {
         _tab = State(initialValue: Self.tab(from: args))
         _pages = State(initialValue: Self.pages(from: args))
         _showsSuggest = State(initialValue: args.contains("-MRTShowSuggest"))
+        _showsMail = State(initialValue: args.contains("-MRTShowMail"))
     }
 
     var body: some View {
         ZStack {
             TVBackground()
             if let holiday = seasonalActive { SeasonalDecorations(holiday: holiday) }
-            if showsSuggest {
+            if showsMail {
+                TVListenerMailView {
+                    showsMail = false
+                }
+            } else if showsSuggest {
                 TVSuggestView(url: TVSuggestView.fanMailURL(in: episodes.episodes)) {
                     showsSuggest = false
                 }
@@ -86,6 +92,7 @@ struct TVRootView: View {
         .onChange(of: AppRouter.shared.pendingTagFilter) { _, tag in
             guard tag != nil else { return }
             showsSuggest = false
+            showsMail = false
             pages = []
             tab = .movies
         }
@@ -284,6 +291,7 @@ struct TVRootView: View {
             }
         case .settings:
             TVSettingsView(onSuggest: { showsSuggest = true },
+                           onMail: { showsMail = true },
                            onPersonalization: { pages.append(.personalization) },
                            onBack: pop)
         case .personalization:
@@ -320,6 +328,7 @@ struct TVRootView: View {
     private func open(_ url: URL) {
         guard let link = DeepLink(url: url) else { return }
         showsSuggest = false
+        showsMail = false
         switch link {
         case .movie(let id):
             pages = [.movie(id, breadcrumb: "Movies")]

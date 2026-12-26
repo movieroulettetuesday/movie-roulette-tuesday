@@ -6,6 +6,7 @@ import MRTShared
 /// Spin sound, Apple Podcasts, Spotify, and Suggest. Appearance follows the system.
 struct TVSettingsView: View {
     var onSuggest: () -> Void
+    var onMail: () -> Void = {}
     var onPersonalization: () -> Void = {}
     var onBack: () -> Void
 
@@ -139,13 +140,26 @@ struct TVSettingsView: View {
             }
             .buttonStyle(TVRowButtonStyle())
             .accessibilityIdentifier("tv.settings.suggest")
+            Button(action: onMail) {
+                HStack {
+                    Image(systemName: "envelope")
+                        .font(.system(size: 28, weight: .bold))
+                    Text("Write to the Show")
+                        .font(.system(size: 34, weight: .semibold))
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 22, weight: .bold))
+                }
+            }
+            .buttonStyle(TVRowButtonStyle())
+            .accessibilityIdentifier("tv.settings.mail")
             if let openNote {
                 Text(openNote)
                     .font(.system(size: 26))
                     .foregroundStyle(.orange)
             }
             sectionLabel("COMMUNITY")
-            Text("Votes, listener ratings, and suggestions are stored anonymously on the show’s server. This Apple TV keeps a private install identity that never syncs to iCloud.")
+            Text("Votes, listener ratings, suggestions, and listener mail are stored anonymously on the show’s server. This Apple TV keeps a private install identity that never syncs to iCloud.")
                 .font(.system(size: 26))
                 .foregroundStyle(theme.secondary)
                 .accessibilityIdentifier("tv.settings.communityPrivacy")
@@ -217,7 +231,7 @@ struct TVSettingsView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This removes your votes, listener ratings, and suggestions from the show’s server and clears this Apple TV’s community identity.")
+            Text("This removes your votes, listener ratings, suggestions, and listener mail from the show’s server and clears this Apple TV’s community identity.")
         }
     }
 

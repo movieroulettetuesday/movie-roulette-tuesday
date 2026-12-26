@@ -465,6 +465,41 @@ final class CommunityService {
         }
     }
 
+    /// Posts listener mail to the show’s server. Returns nil on success, else a
+    /// friendly message (including a 429 wait when the Worker rate-limits).
+    func submitMail(_ mail: InAppListenerMail) async -> String? {
+        if mail.trimmedMessage.isEmpty {
+            return "Write a message (up to \(InAppListenerMail.messageLimit.formatted()) characters)."
+        }
+        if mail.trimmedMessage.count > InAppListenerMail.messageLimit {
+            return "Messages can be up to \(InAppListenerMail.messageLimit.formatted()) characters."
+        }
+        if mail.trimmedSubject.count > InAppListenerMail.subjectLimit {
+            return "Subject can be up to \(InAppListenerMail.subjectLimit) characters."
+        }
+        if mail.trimmedCreditName.count > InAppListenerMail.nameLimit {
+            return "Credit name can be up to \(InAppListenerMail.nameLimit) characters."
+        }
+        await refreshAccountStatus(force: true)
+        guard accountStatus.canWrite else {
+            #if os(tvOS)
+            return "The show’s server isn’t available. Try again later."
+            #else
+            return "Listener mail isn’t available right now. Try again later."
+            #endif
+        }
+        let version = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?")
+            + " (" + (Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?") + ")"
+        do {
+            try await store.submitMail(mail, appVersion: version)
+            return nil
+        } catch {
+            if error is CancellationError { return "Cancelled." }
+            if (error as? CommunityError) == .notSignedIn { accountStatus = .noAccount }
+            return (error as? LocalizedError)?.errorDescription ?? "Couldn’t send. Try again later."
+        }
+    }
+
     /// `DELETE /v1/me` plus local vote/rating caches. On Apple TV this also
     /// clears the Keychain install secret so the next write registers again.
     func deleteMyCommunityData() async -> String? {
