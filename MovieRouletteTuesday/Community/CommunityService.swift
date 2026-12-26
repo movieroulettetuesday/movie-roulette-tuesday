@@ -131,7 +131,12 @@ final class CommunityService {
     var accountMessage: String? {
         switch accountStatus {
         case .unknown, .available: return nil
-        case .noAccount: return "Sign in to iCloud in Settings to vote or rate."
+        case .noAccount:
+            #if os(tvOS)
+            return "The show’s server isn’t available right now. Results may still load."
+            #else
+            return "Sign in to iCloud in Settings to vote or rate."
+            #endif
         case .unavailable(let message): return message
         }
     }
@@ -442,7 +447,11 @@ final class CommunityService {
         guard suggestion.isValid else { return "Add a movie title (note up to \(InAppSuggestion.noteLimit) characters)." }
         await refreshAccountStatus(force: true)
         guard accountStatus.canWrite else {
+            #if os(tvOS)
+            return "The show’s server isn’t available. Try again later, or scan the QR code to send from your phone."
+            #else
             return "iCloud isn’t available. Sign in to iCloud in Settings, or use email instead."
+            #endif
         }
         let version = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?")
             + " (" + (Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?") + ")"
@@ -454,6 +463,35 @@ final class CommunityService {
             if (error as? CommunityError) == .notSignedIn { accountStatus = .noAccount }
             return (error as? LocalizedError)?.errorDescription ?? "Couldn’t send. Try email instead."
         }
+    }
+
+    /// `DELETE /v1/me` plus local vote/rating caches. On Apple TV this also
+    /// clears the Keychain install secret so the next write registers again.
+    func deleteMyCommunityData() async -> String? {
+        do {
+            try await store.deleteMyCommunityData()
+        } catch {
+            if error is CancellationError { return "Cancelled." }
+            return (error as? LocalizedError)?.errorDescription ?? "Couldn’t delete community data. Try again later."
+        }
+        votedPolls = [:]
+        listenerRatings = [:]
+        withdrawals = [:]
+        pollResults = [:]
+        ratingAggregates = [:]
+        errors = [:]
+        busy = []
+        defaults.removeObject(forKey: Self.votedPollsKey)
+        defaults.removeObject(forKey: Self.listenerRatingsKey)
+        defaults.removeObject(forKey: Self.listenerHalfStarsKey)
+        defaults.removeObject(forKey: Self.withdrawalsKey)
+        defaults.removeObject(forKey: ListenerRatingsSnapshot.defaultsKey)
+        pollCache = TimedCache<String, [String: String]>(ttl: 60)
+        ratingCache = TimedCache<String, [String: Int]>(ttl: 60)
+        backoff.reset()
+        accountStatus = .unknown
+        lastAccountCheck = nil
+        return nil
     }
 
     /// Friendly message for an error, or nil when it should be ignored
@@ -490,15 +528,24 @@ final class CommunityService {
 }
 
 extension CommunityService {
-    /// CloudKit in the app. In-memory when running SwiftUI previews or when
-    /// launched with `-MRTMockCommunity` (Scheme > Run > Arguments), so the app
-    /// runs without iCloud.
+    /// Apple TV talks to the show’s Cloudflare server. iPhone and iPad still
+    /// use CloudKit on this branch. In-memory when running SwiftUI previews,
+    /// unit tests, or `-MRTMockCommunity`, so those runs never hit the network.
     static func makeDefault() -> CommunityService {
         let info = ProcessInfo.processInfo
-        if info.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" || info.arguments.contains("-MRTMockCommunity") {
+        if info.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
+            || info.arguments.contains("-MRTMockCommunity")
+            || info.environment["XCTestConfigurationFilePath"] != nil
+            || NSClassFromString("XCTestCase") != nil {
             return preview()
         }
-        #if canImport(CloudKit)
+        #if os(tvOS)
+        return CommunityService(
+            store: HTTPCommunityStore(),
+            pollsCache: AppCatalog.pollsCache(),
+            pollsRefresher: AppCatalog.pollsRefresher()
+        )
+        #elseif canImport(CloudKit)
         return CommunityService(
             store: CloudKitCommunityStore(),
             pollsCache: AppCatalog.pollsCache(),

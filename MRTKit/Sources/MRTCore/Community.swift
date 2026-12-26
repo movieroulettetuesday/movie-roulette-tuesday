@@ -266,13 +266,27 @@ public enum CommunityError: Error, Equatable, LocalizedError, Sendable {
 
     public var errorDescription: String? {
         switch self {
-        case .notSignedIn: return "Sign in to iCloud in Settings to vote or rate."
+        case .notSignedIn:
+            #if os(tvOS)
+            return "Couldn’t reach the show’s server to vote or rate. Try again later."
+            #else
+            return "Sign in to iCloud in Settings to vote or rate."
+            #endif
         case .invalidOption: return "Something went wrong with that vote. Try again."
         case .invalidStars: return "Ratings are ½ to 5 stars."
         case .offline: return "You’re offline. Listener results will load when you’re back online."
         case .busy(let seconds?) where seconds > 0:
+            #if os(tvOS)
+            return "The show’s server is busy right now. Try again in \(seconds) second\(seconds == 1 ? "" : "s")."
+            #else
             return "iCloud is busy right now. Try again in \(seconds) second\(seconds == 1 ? "" : "s")."
-        case .busy: return "iCloud is busy right now. Try again in a moment."
+            #endif
+        case .busy:
+            #if os(tvOS)
+            return "The show’s server is busy right now. Try again in a moment."
+            #else
+            return "iCloud is busy right now. Try again in a moment."
+            #endif
         case .quotaExceeded: return "Listener features are temporarily unavailable. Please try again later."
         case .notSetUp: return "Listener polls and ratings aren’t available yet. Check back later."
         case .service(let message): return message
@@ -351,12 +365,19 @@ public protocol CommunityStore: Sendable {
     func myRating(movieId: String) async throws -> Int?
     /// Creates one `Suggestion` record (create-only; listeners can't read them).
     func submitSuggestion(_ suggestion: InAppSuggestion, appVersion: String) async throws
+    /// Deletes every server row for this install (`DELETE /v1/me` on the HTTP store).
+    func deleteMyCommunityData() async throws
 }
 
 extension CommunityStore {
     /// Stores that don't support withdrawing a rating fail closed (the clear
     /// stays local and is retried). In-memory and CloudKit stores override this.
     public func deleteRating(movieId: String) async throws -> String {
+        throw CommunityError.notSetUp
+    }
+
+    /// CloudKit stores have no install-wide delete; HTTP and in-memory stores override this.
+    public func deleteMyCommunityData() async throws {
         throw CommunityError.notSetUp
     }
 }
@@ -492,6 +513,13 @@ public actor InMemoryCommunityStore: CommunityStore {
         let name = CommunityRecordNames.rating(movieId: movieId, userRecordName: user)
         ratings[name] = nil
         return name
+    }
+
+    public func deleteMyCommunityData() async throws {
+        votes = [:]
+        ratings = [:]
+        suggestions = []
+        currentUser = nil
     }
 }
 
