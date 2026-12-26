@@ -403,7 +403,7 @@ struct TVRouletteView: View {
                     .foregroundStyle(theme.secondary)
                 HStack(spacing: DS.Space.l) {
                     ForEach(providers, id: \.id) { provider in
-                        TVProviderButton(provider: provider, movie: movie, side: 112) { launch in
+                        TVProviderButton(provider: provider, movie: movie, side: 120) { launch in
                             providerNote = launch.hint
                             TVOpen.first(of: launch.urls, with: openURL, failure: "Couldn’t open \(launch.appName).") {
                                 providerNote = $0

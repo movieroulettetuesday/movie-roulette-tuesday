@@ -436,10 +436,10 @@ struct TVPosterTile: View {
             MoviePoster(movie: movie, colorHex: colorHex, width: width)
                 .overlay(alignment: .bottomLeading) {
                     if rewatchHalfStars != nil || !movie.episodeIds.isEmpty {
-                        Label(rewatchHalfStars != nil ? "Rewatch" : "On the show",
-                              systemImage: rewatchHalfStars != nil ? "arrow.counterclockwise" : "mic.fill")
+                        Text(rewatchHalfStars != nil ? "Rewatch" : "On the show")
                             .font(.system(size: 23, weight: .semibold))
-                            .padding(.horizontal, DS.Space.m).padding(.vertical, DS.Space.xs)
+                            .lineLimit(1)
+                            .padding(.horizontal, DS.Space.s).padding(.vertical, DS.Space.xs)
                             .background(.black.opacity(0.6), in: Capsule())
                             .foregroundStyle(.white)
                             .padding(DS.Space.s)

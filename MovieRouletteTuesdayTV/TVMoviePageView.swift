@@ -176,18 +176,25 @@ struct TVMoviePageView: View {
                     .accessibilityIdentifier("tv.movie.streamingEmpty")
             } else {
                 ForEach(rows, id: \.kind) { r in
-                    HStack(alignment: .center, spacing: DS.Space.l) {
-                        ForEach(rowTiles(r), id: \.id) { provider in
-                            if opens(r.kind) && firstKind[provider.id] == r.kind {
-                                TVProviderButton(provider: provider, movie: movie, side: 92) { launch in
-                                    providerNote = launch.hint
-                                    TVOpen.first(of: launch.urls, with: openURL, failure: "Couldn’t open \(launch.appName).") {
-                                        providerNote = $0
+                    let tiles = rowTiles(r)
+                    HStack(alignment: .center, spacing: DS.Space.s) {
+                        VStack(alignment: .leading, spacing: DS.Space.s) {
+                            ForEach(Array(stride(from: 0, to: tiles.count, by: 3)), id: \.self) { start in
+                                HStack(spacing: DS.Space.s) {
+                                    ForEach(Array(tiles[start..<min(start + 3, tiles.count)]), id: \.id) { provider in
+                                        if opens(r.kind) && firstKind[provider.id] == r.kind {
+                                            TVProviderButton(provider: provider, movie: movie, side: 150) { launch in
+                                                providerNote = launch.hint
+                                                TVOpen.first(of: launch.urls, with: openURL, failure: "Couldn’t open \(launch.appName).") {
+                                                    providerNote = $0
+                                                }
+                                            }
+                                            .focused($providerFocus, equals: provider.id)
+                                        } else {
+                                            TVProviderStaticTile(provider: provider, movie: movie, side: 150)
+                                        }
                                     }
                                 }
-                                .focused($providerFocus, equals: provider.id)
-                            } else {
-                                TVProviderStaticTile(provider: provider, movie: movie, side: 92)
                             }
                         }
                         // Label trails the tiles so the first tile stays at the left edge, above
@@ -217,7 +224,8 @@ struct TVMoviePageView: View {
                         .compactMap { $0 }.joined(separator: " · "))
                     .font(.system(size: 23, weight: .medium))
                     .foregroundStyle(theme.secondary)
-                    .lineLimit(2)
+                    .lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("tv.movie.providerHint")
             }
         }
