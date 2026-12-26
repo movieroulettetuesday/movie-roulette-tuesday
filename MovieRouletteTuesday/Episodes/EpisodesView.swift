@@ -247,7 +247,7 @@ struct EpisodesView: View {
                 if dynamicTypeSize.isAccessibilitySize {
                     // Stack so neither the title nor the count has to break mid-word.
                     HStack(alignment: .firstTextBaseline) {
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: DS.Space.xs) {
                             Text(group.title)
                                 .font(.title3.weight(.bold))
                                 .foregroundStyle(.primary)
@@ -341,7 +341,7 @@ struct EpisodesView: View {
     }
 
     private var footer: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: DS.Space.xs) {
             let totals = EpisodeTotals(episodes: store.episodes, catalog: catalog)
             Text("\(totals.feedEpisodes) episodes")
             if let date = store.lastFetchedAt {
@@ -363,11 +363,11 @@ private struct EpisodeRow: View {
         let art = ArtworkImage(
             urls: ArtworkResolver.candidates(for: episode, showArtwork: showArtworkURL),
             pointSize: 56,
-            cornerRadius: 10,
+            cornerRadius: DS.Radius.medium,
             placeholderSymbol: "mic"
         )
         .frame(width: 56, height: 56)
-        .padding(.top, 2)
+        .padding(.top, DS.Space.xs)
         if dynamicTypeSize.isAccessibilitySize {
             // Full-width text at accessibility sizes (no letter-by-letter wrapping).
             VStack(alignment: .leading, spacing: 8) {
@@ -417,11 +417,11 @@ private struct EpisodeRow: View {
             }
             if let movie {
                 Text(verbatim: catalog?.subtitle(for: movie) ?? "\(movie.year) · \(movie.genre)")
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
             EpisodePlayButton(episode: episode, showArtworkURL: showArtworkURL, style: .compact)
-                .padding(.top, 2)
+                .padding(.top, DS.Space.xs)
         }
         .padding(.vertical, 4)
     }

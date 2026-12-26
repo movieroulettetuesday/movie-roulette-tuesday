@@ -21,7 +21,7 @@ struct StarRatingView: View {
     private var canClear: Bool { onChange != nil && halfStars != nil }
 
     var body: some View {
-        VStack(alignment: .trailing, spacing: 6) {
+        VStack(alignment: .trailing, spacing: DS.Space.s) {
             starRow
             if canClear {
                 Button(RatingClearAction.title) {

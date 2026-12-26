@@ -67,7 +67,7 @@ struct MoviePageView: View {
                 CleanProSection("Categories") {
                     ForEach(movie.categories, id: \.self) { id in
                         let cat = catalog?.category(withId: id)
-                        HStack(spacing: 10) {
+                        HStack(spacing: DS.Space.s) {
                             Circle()
                                 .fill(CleanPro.category(cat))
                                 .frame(width: 10, height: 10)
@@ -205,12 +205,12 @@ struct MoviePageView: View {
 
     /// Large artwork (from the movie's Buzzsprout episode) with the title under it.
     private var header: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: DS.Space.l) {
             Color.clear
                 .aspectRatio(1, contentMode: .fit)
                 .frame(maxWidth: Self.artworkSide)
                 .overlay {
-                    ArtworkImage(urls: artworkURLs, pointSize: Self.artworkSide, cornerRadius: 22)
+                    ArtworkImage(urls: artworkURLs, pointSize: Self.artworkSide, cornerRadius: DS.Radius.large)
                 }
                 .shadow(color: .black.opacity(0.10), radius: 3, y: 2)
                 .shadow(color: .black.opacity(0.22), radius: 20, y: 12)
@@ -296,7 +296,7 @@ struct MoviePageView: View {
                 )
                 .frame(width: 44, height: 44)
             }
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Text(EpisodeLabel.title(forEpisodeId: guid, movie: movie, episodesByGUID: episodesByGUID))
                     .font(.body.weight(.semibold))
                 if let se = ep?.seasonEpisodeLabel {
@@ -378,7 +378,7 @@ struct WhereToWatchSection: View {
                     Text(badge)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(r.kind == .yours ? Color.white : Color.primary)
-                        .padding(.horizontal, 10).padding(.vertical, 4)
+                        .padding(.horizontal, DS.Space.s).padding(.vertical, DS.Space.xs)
                         .background(r.kind == .yours ? AnyShapeStyle(Brand.tealDark) : AnyShapeStyle(.thinMaterial), in: Capsule())
                         .accessibilityIdentifier("streaming-badge-\(id)")
                 }
@@ -386,7 +386,7 @@ struct WhereToWatchSection: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .top, spacing: 12) {
                     ForEach(shown, id: \.id) { p in
-                        VStack(spacing: 2) {
+                        VStack(spacing: DS.Space.xs) {
                             // Shared rule (Android matches): your services and Free open the provider
                             // ("Watch on X"); Stream rows link only the official offer page; Rent or Buy has no link.
                             providerChip(p, row: id, opens: r.kind.opensProvider)
@@ -464,7 +464,7 @@ struct ProviderLogo: View {
                         .foregroundStyle(.white)
                         .multilineTextAlignment(.center)
                         .minimumScaleFactor(0.5)
-                        .padding(2)
+                        .padding(DS.Space.xs)
                 }
             }
         }

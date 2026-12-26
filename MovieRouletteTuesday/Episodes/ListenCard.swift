@@ -38,13 +38,14 @@ struct ListenCard: View {
 
     private func row(_ url: URL, _ title: String, _ detail: String, _ symbol: String, _ hex: String, id: String) -> some View {
         Link(destination: url) {
-            HStack(spacing: 14) {
+            HStack(spacing: DS.Space.l) {
                 Image(systemName: symbol)
                     .font(.system(size: 20, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: 40, height: 40)
-                    .background(Color(hex: hex), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                VStack(alignment: .leading, spacing: 2) {
+                    .background(Color(hex: hex), in: RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous))
+                    .dsClipNested(fallbackRadius: DS.Radius.medium)
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text(title).font(.body.weight(.semibold)).foregroundStyle(.primary)
                     Text(detail).font(.caption).foregroundStyle(.secondary)
                 }

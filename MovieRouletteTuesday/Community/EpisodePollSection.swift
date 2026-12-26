@@ -74,7 +74,7 @@ struct EpisodePollSection: View {
             guard !isMine else { return }
             Task { await community.vote(poll, option: row.option) }
         } label: {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: DS.Space.s) {
                 HStack {
                     Text(row.option.label)
                         .font(.body.weight(isMine ? .bold : .regular))

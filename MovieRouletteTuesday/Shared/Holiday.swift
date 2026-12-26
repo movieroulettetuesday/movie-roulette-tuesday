@@ -656,7 +656,7 @@ struct SeasonalBadge: View {
     var body: some View {
         let dark = scheme == .dark
         let palette = theme.palette
-        HStack(spacing: 5) {
+        HStack(spacing: DS.Space.xs) {
             if let symbol = theme.badgeSymbol {
                 Image(systemName: symbol)
             }
@@ -664,8 +664,8 @@ struct SeasonalBadge: View {
         }
         .font(.footnote.weight(.semibold))
         .foregroundStyle(Color(hex: palette.badgeText(dark: dark)))
-        .padding(.horizontal, 12)
-        .padding(.vertical, 5)
+        .padding(.horizontal, DS.Space.m)
+        .padding(.vertical, DS.Space.xs)
         .background(Capsule().fill(Color(hex: palette.badgeFill(dark: dark))))
         .overlay(Capsule().strokeBorder(Color(hex: palette.badgeOutline), lineWidth: 1))
         .accessibilityHidden(true)

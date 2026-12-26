@@ -18,8 +18,6 @@ struct SettingsSheet: View {
     var knownEpisodes: [PodcastEpisode] = []
     /// For My Services (providers found in the catalog).
     var movies: [Movie] = []
-    @State private var showsSuggest = false
-    @State private var showsMail = false
     @State private var alertNote: String?
     @Environment(CommunityService.self) private var community
     @State private var confirmDeleteCommunity = false
@@ -115,7 +113,7 @@ struct SettingsSheet: View {
                                 Image(systemName: link.symbol)
                                     .font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
                                     .frame(width: 28, height: 28)
-                                    .background(Color(hex: link.tileHex), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                                    .background(Color(hex: link.tileHex), in: RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous))
                                 Text(link.title).foregroundStyle(.primary)
                                 Spacer()
                                 Image(systemName: "arrow.up.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
@@ -129,35 +127,29 @@ struct SettingsSheet: View {
                 }
 
                 Section {
-                    Button {
-                        showsSuggest = true
+                    NavigationLink {
+                        SuggestMovieSheet(categories: categories, embedsInParentNavigation: true)
                     } label: {
-                        HStack {
-                            SettingsRowLabel("Suggest a movie for the show", symbol: "envelope.fill")
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                        }
-                        .foregroundStyle(.primary)
+                        SettingsRowLabel("Suggest a movie for the show", symbol: "envelope.fill")
                     }
-                    .tint(.primary)
                     .accessibilityIdentifier("settings-suggest")
-                    Button {
-                        showsMail = true
+                    NavigationLink {
+                        ListenerMailSheet(embedsInParentNavigation: true)
                     } label: {
-                        HStack {
-                            SettingsRowLabel("Write to the Show", symbol: "envelope.open.fill")
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                        }
-                        .foregroundStyle(.primary)
+                        SettingsRowLabel("Write to the Show", symbol: "envelope.open.fill")
                     }
-                    .tint(.primary)
                     .accessibilityIdentifier("settings-mail")
                 } footer: {
                     Text("Suggest a movie for a future episode, or send listener mail the hosts can read on air.")
                 }
 
                 Section {
+                    NavigationLink {
+                        RulesSheet(embedsInParentNavigation: true)
+                    } label: {
+                        SettingsRowLabel("House Rules", symbol: "list.bullet.clipboard")
+                    }
+                    .accessibilityIdentifier("settings-house-rules")
                     NavigationLink {
                         CreditsView()
                     } label: {
@@ -200,14 +192,6 @@ struct SettingsSheet: View {
             .cleanProSheetScreen()
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.large)
-            .sheet(isPresented: $showsSuggest) {
-                SuggestMovieSheet(categories: categories)
-                    .presentationDetents([.fraction(0.62), .large])
-            }
-            .sheet(isPresented: $showsMail) {
-                ListenerMailSheet()
-                    .presentationDetents([.large])
-            }
             .confirmationDialog(
                 "Delete My Community Data?",
                 isPresented: $confirmDeleteCommunity,
@@ -222,9 +206,7 @@ struct SettingsSheet: View {
             }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button { dismiss() } label: {
-                        Label("Done", systemImage: "checkmark")
-                    }
+                    SheetDoneButton { dismiss() }
                 }
             }
         }
@@ -318,7 +300,7 @@ struct SettingsRowLabel: View {
             Image(systemName: symbol)
                 .font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
                 .frame(width: 28, height: 28)
-                .background(Brand.tealDark, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                .background(Brand.tealDark, in: RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous))
                 .accessibilityHidden(true)
             Text(title)
         }
@@ -374,9 +356,9 @@ struct CreditsView: View {
     var body: some View {
         List {
             Section {
-                HStack(spacing: 14) {
+                HStack(spacing: DS.Space.l) {
                     TMDBMark()
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: DS.Space.xs) {
                         Text("The Movie Database (TMDB)").font(.headline)
                         Text("Streaming availability").font(.caption).foregroundStyle(.secondary)
                     }
@@ -426,7 +408,7 @@ private struct TMDBMark: View {
             .font(.system(size: 15, weight: .heavy, design: .rounded))
             .foregroundStyle(LinearGradient(colors: [Color(hex: "#90CEA1"), Color(hex: "#01B4E4")],
                                             startPoint: .leading, endPoint: .trailing))
-            .padding(.horizontal, 10).padding(.vertical, 8)
+            .padding(.horizontal, DS.Space.s).padding(.vertical, DS.Space.s)
             .background(Color(hex: "#0D253F"), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             .accessibilityLabel("TMDB logo")
     }

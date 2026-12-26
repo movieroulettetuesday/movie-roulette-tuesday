@@ -25,46 +25,16 @@ struct ContentView: View {
     /// Cold-launch opening; a deep link or widget tap finishes it at once.
     @Environment(SplashState.self) private var splash: SplashState?
     @Environment(CommunityService.self) private var community
+    @Environment(EpisodeAudioPlayer.self) private var audioPlayer: EpisodeAudioPlayer?
+
+    /// Holiday accents tint tab content. The tab bar stays monochrome so
+    /// colorful seasonal palettes never wash out the labels.
+    private var seasonalContentTint: Color? {
+        seasonalActive.map { $0.palette.accent(dark: colorScheme == .dark) }
+    }
 
     var body: some View {
-        TabView(selection: $selectedTab) {
-            RouletteView(model: roulette, episodesByGUID: episodes.episodesByGUID, showArtworkURL: episodes.showArtworkURL)
-                .safeAreaInset(edge: .bottom, spacing: 0) { EpisodeMiniPlayerBar() }
-                .tabItem { Label("Roulette", image: "roulette.wheel") }
-                .tag(Tab.roulette)
-
-            EpisodesView(
-                store: episodes,
-                catalog: roulette.catalog,
-                nlSearch: nlSearch,
-                pendingEpisodeGUID: $pendingEpisodeGUID,
-                switchTab: switchSearchTab
-            )
-                .safeAreaInset(edge: .bottom, spacing: 0) { EpisodeMiniPlayerBar() }
-                .tabItem { Label("Episodes", systemImage: "mic") }
-                .tag(Tab.episodes)
-                // 0 hides the badge.
-                .badge(selectedTab == .episodes ? 0 : episodes.newEpisodeCount)
-
-            MoviesView(
-                catalog: roulette.catalog,
-                history: roulette.history,
-                episodesByGUID: episodes.episodesByGUID,
-                episodeStore: episodes,
-                nlSearch: nlSearch,
-                pendingMovieID: $pendingMovieID,
-                switchTab: switchSearchTab
-            )
-            .safeAreaInset(edge: .bottom, spacing: 0) { EpisodeMiniPlayerBar() }
-            .tabItem { Label("Movies", systemImage: "film.stack") }
-            .tag(Tab.movies)
-
-            StatsView(history: roulette.history, catalog: roulette.catalog)
-                .safeAreaInset(edge: .bottom, spacing: 0) { EpisodeMiniPlayerBar() }
-                .tabItem { Label("Stats", systemImage: "chart.bar") }
-                .tag(Tab.stats)
-        }
-        .tint(seasonalActive.map { $0.palette.accent(dark: colorScheme == .dark) })
+        tabRoot
         .environment(\.seasonalTheme, seasonalActive)
         .onChange(of: scenePhase, initial: true) { _, phase in
             // Re-check the date on each foreground (each theme turns itself off the day after its window).
@@ -165,6 +135,62 @@ struct ContentView: View {
         _ = await (movies, dinners, enrichment, polls)
     }
 
+    @ViewBuilder
+    private var tabRoot: some View {
+        let tabs = TabView(selection: $selectedTab) {
+            RouletteView(model: roulette, episodesByGUID: episodes.episodesByGUID, showArtworkURL: episodes.showArtworkURL)
+                .modifier(LegacyMiniPlayerInset())
+                .tint(seasonalContentTint)
+                .tabItem { Label("Roulette", image: "roulette.wheel") }
+                .tag(Tab.roulette)
+
+            EpisodesView(
+                store: episodes,
+                catalog: roulette.catalog,
+                nlSearch: nlSearch,
+                pendingEpisodeGUID: $pendingEpisodeGUID,
+                switchTab: switchSearchTab
+            )
+                .modifier(LegacyMiniPlayerInset())
+                .tint(seasonalContentTint)
+                .tabItem { Label("Episodes", systemImage: "mic") }
+                .tag(Tab.episodes)
+                // 0 hides the badge.
+                .badge(selectedTab == .episodes ? 0 : episodes.newEpisodeCount)
+
+            MoviesView(
+                catalog: roulette.catalog,
+                history: roulette.history,
+                episodesByGUID: episodes.episodesByGUID,
+                episodeStore: episodes,
+                nlSearch: nlSearch,
+                pendingMovieID: $pendingMovieID,
+                switchTab: switchSearchTab
+            )
+            .modifier(LegacyMiniPlayerInset())
+            .tint(seasonalContentTint)
+            .tabItem { Label("Movies", systemImage: "film.stack") }
+            .tag(Tab.movies)
+
+            StatsView(history: roulette.history, catalog: roulette.catalog)
+                .modifier(LegacyMiniPlayerInset())
+                .tint(seasonalContentTint)
+                .tabItem { Label("Stats", systemImage: "chart.bar") }
+                .tag(Tab.stats)
+        }
+        if #available(iOS 26.1, *) {
+            tabs.tabViewBottomAccessory(isEnabled: audioPlayer?.isActive == true) {
+                EpisodeMiniPlayerBar(docked: true)
+            }
+        } else if #available(iOS 26.0, *) {
+            tabs.tabViewBottomAccessory {
+                EpisodeMiniPlayerBar(docked: true)
+            }
+        } else {
+            tabs
+        }
+    }
+
     /// A question that names the other list (NL search) moves there.
     private func switchSearchTab(_ list: NLSearch.List) {
         selectedTab = list == .movies ? .movies : .episodes
@@ -200,6 +226,17 @@ struct ContentView: View {
         case .watchlist:
             selectedTab = .movies
             AppRouter.shared.pendingWatchlist = true
+        }
+    }
+}
+
+/// iOS 17–25: keep the mini-player in each tab's bottom safe area.
+private struct LegacyMiniPlayerInset: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) {
+            content
+        } else {
+            content.safeAreaInset(edge: .bottom, spacing: 0) { EpisodeMiniPlayerBar() }
         }
     }
 }

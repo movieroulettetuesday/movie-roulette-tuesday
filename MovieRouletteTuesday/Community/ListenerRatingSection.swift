@@ -19,7 +19,7 @@ struct ListenerRatingSection: View {
             "Listener Rating",
             footer: "Shared anonymously on the show’s server; only the movie and star count are stored."
         ) {
-            HStack(spacing: 10) {
+            HStack(spacing: DS.Space.s) {
                 if let aggregate, let average = aggregate.average {
                     Text(HalfStars.label(stars: average))
                         .font(.title2.bold().monospacedDigit())

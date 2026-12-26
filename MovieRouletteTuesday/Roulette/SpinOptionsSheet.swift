@@ -49,8 +49,7 @@ struct SpinOptionsSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(SpinOptions.Copy.done) { dismiss() }
-                        .accessibilityIdentifier("spin-options-done")
+                    SheetDoneButton(identifier: "spin-options-done") { dismiss() }
                 }
             }
         }
@@ -58,7 +57,7 @@ struct SpinOptionsSheet: View {
 
     private func row(_ title: String, _ subtitle: String, isOn: Binding<Bool>, id: String) -> some View {
         Toggle(isOn: isOn) {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Text(title)
                 Text(subtitle).font(.footnote).foregroundStyle(.secondary)
             }

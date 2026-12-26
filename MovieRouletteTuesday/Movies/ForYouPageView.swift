@@ -114,7 +114,7 @@ struct ForYouPageView: View {
             VStack(alignment: .leading, spacing: DS.Space.xs) {
                 MoviePoster(movie: movie, colorHex: ForYouShelf.colorHex(movie, catalog: catalog), width: width)
                     .overlay(alignment: .bottomLeading) { badge(rewatch: rewatch, onShow: !movie.episodeIds.isEmpty) }
-                    .padding(.bottom, 2)
+                    .padding(.bottom, DS.Space.xs)
                 Text(movie.title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
@@ -153,7 +153,7 @@ struct ForYouPageView: View {
                 .font(.caption2.weight(.medium))
                 .labelStyle(.titleAndIcon)
                 .lineLimit(1)
-                .padding(.horizontal, DS.Space.s).padding(.vertical, 2)
+                .padding(.horizontal, DS.Space.s).padding(.vertical, DS.Space.xs)
                 .background(.black.opacity(0.55), in: Capsule())
                 .foregroundStyle(.white)
                 .padding(DS.Space.xs)

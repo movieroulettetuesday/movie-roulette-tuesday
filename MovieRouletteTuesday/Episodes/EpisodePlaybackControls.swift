@@ -58,7 +58,7 @@ struct EpisodePlayButton: View {
     }
 
     private var compactLabel: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: DS.Space.s) {
             if isLoading {
                 ProgressView()
                     .controlSize(.mini)
@@ -70,12 +70,13 @@ struct EpisodePlayButton: View {
                 .font(.caption.weight(.semibold))
         }
         .foregroundStyle(isCurrent ? Color.white : Color.primary)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 5)
+        .padding(.horizontal, DS.Space.m)
+        .padding(.vertical, DS.Space.xs)
         .background(
             isCurrent ? AnyShapeStyle(Brand.tealDark) : AnyShapeStyle(Color(uiColor: .tertiarySystemFill)),
             in: Capsule()
         )
+        .dsChipTapTarget()
     }
 
     private var prominentLabel: some View {
@@ -98,39 +99,44 @@ struct EpisodePlayButton: View {
         }
         .foregroundStyle(.white)
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 12)
-        .padding(.horizontal, 18)
-        .background(Brand.tealDark, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .padding(.vertical, DS.Space.m)
+        .padding(.horizontal, DS.Space.l)
+        .background(Brand.tealDark, in: RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous))
+        .dsCardContainer(radius: DS.Radius.medium)
     }
 }
 
 /// Compact floating Clean Pro mini-player bar docked above the tab bar whenever
 /// an episode is active (loading, playing, paused, or showing a load error).
 struct EpisodeMiniPlayerBar: View {
+    /// True when the bar is hosted in the iOS 26+ tab-bar bottom accessory,
+    /// which already supplies the Liquid Glass layer.
+    var docked: Bool = false
     @Environment(EpisodeAudioPlayer.self) private var player: EpisodeAudioPlayer?
     @State private var isScrubbing = false
     @State private var scrubValue: Double = 0
 
     var body: some View {
         if let player, player.isActive, let episode = player.currentEpisode {
-            VStack(spacing: 8) {
-                HStack(spacing: 10) {
+            VStack(spacing: DS.Space.s) {
+                HStack(spacing: DS.Space.s) {
                     ArtworkImage(
                         urls: player.currentArtworkURL.map { [$0] } ?? [],
                         pointSize: 38,
-                        cornerRadius: 8,
+                        cornerRadius: DS.Radius.small,
                         placeholderSymbol: "mic"
                     )
                     .frame(width: 38, height: 38)
+                    .dsClipNested(fallbackRadius: DS.Radius.small)
 
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: DS.Space.xs) {
                         Text(episode.title)
                             .font(.subheadline.weight(.semibold))
                             .lineLimit(1)
                         subtitle(for: player)
                     }
 
-                    Spacer(minLength: 4)
+                    Spacer(minLength: DS.Space.xs)
 
                     controls(for: player)
                 }
@@ -139,11 +145,11 @@ struct EpisodeMiniPlayerBar: View {
                     scrubber(for: player)
                 }
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .lgFloatingChrome(cornerRadius: 16)
-            .padding(.horizontal, 12)
-            .padding(.bottom, 8)
+            .padding(.horizontal, docked ? DS.Space.s : DS.Space.m)
+            .padding(.vertical, docked ? DS.Space.xs : DS.Space.s)
+            .modifier(MiniPlayerChrome(docked: docked))
+            .padding(.horizontal, docked ? 0 : DS.Space.m)
+            .padding(.bottom, docked ? 0 : DS.Space.s)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("episode-mini-player")
         }
@@ -174,13 +180,14 @@ struct EpisodeMiniPlayerBar: View {
     }
 
     private func controls(for player: EpisodeAudioPlayer) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: DS.Space.xs) {
             if player.errorMessage == nil {
                 Button {
                     player.skipBackward()
                 } label: {
                     Image(systemName: "gobackward.15")
                         .font(.subheadline.weight(.semibold))
+                        .dsMinimumTapTarget()
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Back 15 seconds")
@@ -195,11 +202,11 @@ struct EpisodeMiniPlayerBar: View {
                 if player.isLoading {
                     ProgressView()
                         .controlSize(.small)
-                        .frame(width: 24, height: 24)
+                        .dsMinimumTapTarget()
                 } else {
                     Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                         .font(.body.weight(.semibold))
-                        .frame(width: 24, height: 24)
+                        .dsMinimumTapTarget()
                 }
             }
             .buttonStyle(.plain)
@@ -212,6 +219,7 @@ struct EpisodeMiniPlayerBar: View {
                 } label: {
                     Image(systemName: "goforward.15")
                         .font(.subheadline.weight(.semibold))
+                        .dsMinimumTapTarget()
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Forward 15 seconds")
@@ -224,7 +232,7 @@ struct EpisodeMiniPlayerBar: View {
                 Image(systemName: "xmark")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.secondary)
-                    .frame(width: 24, height: 24)
+                    .dsMinimumTapTarget()
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Close player")
@@ -250,5 +258,21 @@ struct EpisodeMiniPlayerBar: View {
         .controlSize(.mini)
         .accessibilityLabel("Playback position")
         .accessibilityIdentifier("mini-player-scrubber")
+    }
+}
+
+/// Docked iOS 26+ bars sit in the tab accessory glass; floating bars keep
+/// their own chrome and nest inner artwork concentrically.
+private struct MiniPlayerChrome: ViewModifier {
+    let docked: Bool
+
+    func body(content: Content) -> some View {
+        if docked {
+            content.dsCardContainer(radius: DS.Radius.large)
+        } else {
+            content
+                .dsCardContainer(radius: DS.Radius.large)
+                .lgFloatingChrome(cornerRadius: DS.Radius.large)
+        }
     }
 }

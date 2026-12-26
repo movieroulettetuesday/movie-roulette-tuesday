@@ -13,4 +13,35 @@ extension View {
             self
         }
     }
+
+    /// Resizable sheets show the grabber so the drag affordance is obvious.
+    func dsResizableSheet() -> some View {
+        presentationDragIndicator(.visible)
+    }
+}
+
+/// Shared Done control for sheets: checkmark + "Done".
+struct SheetDoneButton: View {
+    var identifier: String? = nil
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label("Done", systemImage: "checkmark")
+        }
+        .modifier(OptionalAccessibilityIdentifier(identifier))
+    }
+}
+
+private struct OptionalAccessibilityIdentifier: ViewModifier {
+    let identifier: String?
+    init(_ identifier: String?) { self.identifier = identifier }
+
+    func body(content: Content) -> some View {
+        if let identifier {
+            content.accessibilityIdentifier(identifier)
+        } else {
+            content
+        }
+    }
 }

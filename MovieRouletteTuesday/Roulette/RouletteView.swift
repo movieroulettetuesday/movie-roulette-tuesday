@@ -123,9 +123,6 @@ struct RouletteView: View {
                         Label(SpinOptions.Copy.entryLabel, systemImage: "slider.horizontal.3")
                     }
                     .accessibilityIdentifier("spin-options")
-                    Button { showingRules = true } label: {
-                        Label("House Rules", systemImage: "list.bullet.clipboard")
-                    }
                     Button { showingSettings = true } label: {
                         Label("Settings", systemImage: "gearshape")
                     }
@@ -136,18 +133,21 @@ struct RouletteView: View {
                               movies: model.catalog?.movies ?? [])
                     .appAppearance()
                     .adaptiveSheetSizing()
+                    .dsResizableSheet()
             }
             .sheet(isPresented: $showingSpinOptions) {
                 SpinOptionsSheet(personalize: TasteStore.shared.local.personalize,
                                  hasServices: !MyServices(serialized: myServicesRaw).isEmpty)
                     .appAppearance()
                     .presentationDetents([.medium, .large])
+                    .dsResizableSheet()
             }
             .onAppear { installSpinContext() }
             .sheet(isPresented: $showingRules) {
                 RulesSheet(presenterIsRegularWidth: horizontalSizeClass == .regular)
                     .appAppearance()
                     .adaptiveSheetSizing()
+                    .dsResizableSheet()
             }
             .sheet(isPresented: $showingHistory) {
                 SpinHistoryView(
@@ -162,6 +162,7 @@ struct RouletteView: View {
                     .environment(model.history)
                     .appAppearance()
                     .adaptiveSheetSizing()
+                    .dsResizableSheet()
             }
             .sheet(item: $model.reveal, onDismiss: { model.revealDismissed() }) { reveal in
                 RevealSheet(
@@ -298,7 +299,7 @@ struct RouletteView: View {
             // hint (the wheel's soft shadow uses the gap above the hint).
             VStack(spacing: CGFloat(RouletteLayout.hintSpacing)) {
                 wheel(diameter: diameter)
-                VStack(spacing: 10) {
+                VStack(spacing: DS.Space.s) {
                     statusLine
                         #if DEBUG
                         .overlay(alignment: .bottom) { debugBallPocket }
@@ -373,8 +374,8 @@ struct RouletteView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Movie Roulette")
                 .font(.largeTitle.bold())
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
             Text(subtitle)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)

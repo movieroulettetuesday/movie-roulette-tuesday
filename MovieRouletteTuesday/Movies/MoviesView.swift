@@ -51,6 +51,7 @@ struct MoviesView: View {
     private var myServices: MyServices { MyServices(serialized: myServicesRaw) }
     private var hasStreamingData: Bool { catalog?.movies.contains { $0.streaming != nil } ?? false }
     @Environment(PersonalRatingsStore.self) private var personal
+    @Environment(EpisodeAudioPlayer.self) private var audioPlayer: EpisodeAudioPlayer?
     @State private var taste = TasteStore.shared
     /// "Not for Me" Undo toast (mockup not-for-me.png).
     @State private var notForMeUndo: String?
@@ -262,10 +263,12 @@ struct MoviesView: View {
         .sheet(isPresented: $showsSuggest) {
             SuggestMovieSheet(categories: catalog?.categories ?? [])
                 .presentationDetents([.fraction(0.62), .large])
+                .dsResizableSheet()
         }
         .sheet(isPresented: $showsMail) {
             ListenerMailSheet()
                 .presentationDetents([.large])
+                .dsResizableSheet()
         }
     }
 
@@ -392,11 +395,11 @@ struct MoviesView: View {
         if let tag = tagFilter {
             let label = EnrichmentCatalog.displayLabel(forTag: tag)
             Section {
-                HStack(spacing: 8) {
+                HStack(spacing: DS.Space.s) {
                     Button {
                         tagFilter = nil
                     } label: {
-                        HStack(spacing: 6) {
+                        HStack(spacing: DS.Space.s) {
                             Text(label)
                             Image(systemName: "xmark.circle.fill")
                                 .imageScale(.small)
@@ -404,8 +407,9 @@ struct MoviesView: View {
                         }
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(Color.white)
-                        .padding(.horizontal, 14).padding(.vertical, 7)
+                        .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.s)
                         .lgFilterChip(selected: true, selectedFill: Brand.tealDark)
+                        .dsChipTapTarget()
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Tag: \(label)")
@@ -462,8 +466,9 @@ struct MoviesView: View {
             Text(title)
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(on ? Color.white : Color.primary)
-                .padding(.horizontal, 14).padding(.vertical, 7)
+                .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.s)
                 .lgFilterChip(selected: on, selectedFill: Brand.tealDark)
+                .dsChipTapTarget()
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
@@ -533,6 +538,15 @@ struct MoviesView: View {
         }
     }
 
+    /// iOS 26+: the mini-player is docked in the tab accessory glass, so the
+    /// undo toast uses an opaque card and sits clear of that layer.
+    private var undoToastAvoidsStackedGlass: Bool {
+        if #available(iOS 26.0, *) {
+            return audioPlayer?.isActive == true
+        }
+        return false
+    }
+
     @ViewBuilder
     private var notForMeToast: some View {
         if let id = notForMeUndo {
@@ -545,11 +559,13 @@ struct MoviesView: View {
                     withAnimation(DS.spring) { notForMeUndo = nil }
                 }
                 .font(.subheadline.weight(.semibold))
+                .dsMinimumTapTarget()
                 .accessibilityIdentifier("notforme-undo")
             }
             .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.m)
-            .lgFloatingChrome(cornerRadius: DS.Radius.medium)
+            .modifier(NotForMeToastChrome(avoidStackedGlass: undoToastAvoidsStackedGlass))
             .padding(.horizontal, DS.Space.l)
+            .padding(.bottom, undoToastAvoidsStackedGlass ? DS.Space.s : 0)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .task(id: id) {
                 try? await Task.sleep(for: .seconds(4))
@@ -687,7 +703,7 @@ struct MoviesView: View {
             } label: {
                 Label(
                     categoryFilter.flatMap { catalog?.category(withId: $0)?.name } ?? "Category",
-                    systemImage: "line.3.horizontal.decrease.circle"
+                    systemImage: "line.3.horizontal.decrease"
                 )
             }
         }
@@ -736,13 +752,13 @@ private struct MovieRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            ArtworkImage(urls: artworkURLs, pointSize: 52, cornerRadius: 10)
+            ArtworkImage(urls: artworkURLs, pointSize: 52, cornerRadius: DS.Radius.medium)
                 .frame(width: 52, height: 52)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Text(movie.title)
                     .font(.body.weight(.semibold))
                     .lineLimit(2)
-                HStack(spacing: 6) {
+                HStack(spacing: DS.Space.s) {
                     categoryDots
                     Text(verbatim: catalog?.subtitle(for: movie) ?? "\(movie.year) · \(movie.genre)")
                         .font(.caption)
@@ -791,7 +807,7 @@ private struct MovieRow: View {
     }
 
     private var categoryDots: some View {
-        HStack(spacing: 3) {
+        HStack(spacing: DS.Space.xs) {
             ForEach(movie.categories.prefix(3), id: \.self) { id in
                 Circle()
                     .fill(CleanPro.category(catalog?.category(withId: id)))
@@ -845,6 +861,20 @@ struct LinkedEpisodeView: View {
                     }
                 }
             }
+        }
+    }
+}
+
+/// Opaque card when the docked mini-player already occupies the glass layer;
+/// Liquid Glass chrome otherwise.
+private struct NotForMeToastChrome: ViewModifier {
+    let avoidStackedGlass: Bool
+
+    func body(content: Content) -> some View {
+        if avoidStackedGlass {
+            content.dsOpaqueFloatingChrome(cornerRadius: DS.Radius.medium)
+        } else {
+            content.lgFloatingChrome(cornerRadius: DS.Radius.medium)
         }
     }
 }

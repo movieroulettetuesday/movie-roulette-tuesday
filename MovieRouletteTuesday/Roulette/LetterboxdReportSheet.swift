@@ -82,8 +82,7 @@ struct LetterboxdReportSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
-                        .accessibilityIdentifier("letterboxd-done")
+                    SheetDoneButton(identifier: "letterboxd-done") { dismiss() }
                 }
             }
         }

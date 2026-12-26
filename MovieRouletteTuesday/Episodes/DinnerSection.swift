@@ -83,7 +83,7 @@ struct DinnerSection: View {
                     if index > 0 {
                         Divider()
                             .padding(.leading, 50)
-                            .padding(.vertical, 11)
+                            .padding(.vertical, DS.Space.m)
                     }
                     DinnerRowView(row: row, colorScheme: colorScheme)
                 }
@@ -106,11 +106,11 @@ private struct DinnerRowView: View {
                 .frame(width: 38, height: 38)
                 .background(
                     Brand.teal.opacity(colorScheme == .dark ? 0.22 : 0.14),
-                    in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    in: RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous)
                 )
                 .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Text(row.label.uppercased())
                     .font(.caption2.weight(.semibold))
                     .tracking(0.4)

@@ -114,8 +114,9 @@ struct EnrichmentTagChipsView: View {
                         .font(.footnote.weight(.medium))
                         .foregroundStyle(seasonalTheme.map { Color(hex: $0.palette.chipText(dark: dark)) }
                             ?? Brand.accentTeal)
-                        .padding(.horizontal, 11)
-                        .padding(.vertical, 6)
+                        .padding(.horizontal, DS.Space.m)
+                        .padding(.vertical, DS.Space.s)
+                        .dsChipTapTarget()
                         .background(
                             seasonalTheme.map { Color(hex: $0.palette.chipFill(dark: dark)) }
                             ?? Brand.teal.opacity(dark ? 0.22 : 0.14),

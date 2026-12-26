@@ -31,6 +31,8 @@ enum DS {
     // MARK: Spacing and radii
     enum Space {
         static let xs: CGFloat = 4, s: CGFloat = 8, m: CGFloat = 12, l: CGFloat = 16, xl: CGFloat = 24, xxl: CGFloat = 32, xxxl: CGFloat = 48
+        /// Apple HIG minimum tap target.
+        static let minTap: CGFloat = 44
     }
     enum Radius {
         static let small = CGFloat(DesignSpec.radiusSmall), medium = CGFloat(DesignSpec.radiusMedium), large = CGFloat(DesignSpec.radiusLarge)
@@ -206,9 +208,50 @@ extension View {
     @ViewBuilder
     func lgFloatingChrome(cornerRadius: CGFloat) -> some View {
         if #available(iOS 26.0, *) {
-            glassEffect(.regular, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+            glassEffect(.regular, in: ConcentricRectangle())
+                .containerShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
         } else {
             background { CleanProCardBackground(cornerRadius: cornerRadius) }
+        }
+    }
+
+    /// Opaque card chrome used when a second glass layer would stack on the
+    /// tab bar / docked mini-player (Movies undo toast).
+    func dsOpaqueFloatingChrome(cornerRadius: CGFloat = DS.Radius.medium) -> some View {
+        background { CleanProCardBackground(cornerRadius: cornerRadius) }
+    }
+
+    /// Expand a control to the 44×44 pt HIG tap target without changing the
+    /// drawn label size.
+    func dsMinimumTapTarget(minWidth: CGFloat = DS.Space.minTap, minHeight: CGFloat = DS.Space.minTap) -> some View {
+        frame(minWidth: minWidth, minHeight: minHeight)
+            .contentShape(Rectangle())
+    }
+
+    /// Capsule chips: keep the drawn capsule, grow the hit area to 44 pt tall.
+    func dsChipTapTarget() -> some View {
+        frame(minHeight: DS.Space.minTap)
+            .contentShape(Capsule())
+    }
+
+    /// Nested artwork / tiles inside a card or sheet: concentric corners on
+    /// iOS 26+, the spec radius on iOS 17–25.
+    @ViewBuilder
+    func dsClipNested(fallbackRadius: CGFloat) -> some View {
+        if #available(iOS 26.0, *) {
+            clipShape(ConcentricRectangle())
+        } else {
+            clipShape(RoundedRectangle(cornerRadius: fallbackRadius, style: .continuous))
+        }
+    }
+
+    /// Marks a card or sheet as the container whose corners nested shapes follow.
+    @ViewBuilder
+    func dsCardContainer(radius: CGFloat = DS.Radius.large) -> some View {
+        if #available(iOS 26.0, *) {
+            containerShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+        } else {
+            self
         }
     }
 

@@ -62,8 +62,8 @@ struct ShareCardView: View {
                 .multilineTextAlignment(.center)
                 .lineLimit(3)
                 .minimumScaleFactor(0.7)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 9)
+                .padding(.horizontal, DS.Space.l)
+                .padding(.vertical, DS.Space.s)
                 .frame(maxWidth: .infinity)
                 .background(
                     LinearGradient(colors: [Color(hex: CleanProColors.peach), Color(hex: "#F9D3AE")],
@@ -77,7 +77,7 @@ struct ShareCardView: View {
         }
         .padding(.top, 24)
         .padding(.horizontal, 24)
-        .padding(.bottom, 18)
+        .padding(.bottom, DS.Space.l)
         .frame(width: Self.size.width, height: Self.size.height)
         .background {
             LinearGradient(
@@ -94,7 +94,7 @@ struct ShareCardView: View {
     }
 
     private var resultPanel: some View {
-        VStack(spacing: 5) {
+        VStack(spacing: DS.Space.xs) {
             Text(isJackpot ? "💀 INFAMOUS JACKPOT 💀" : "TONIGHT'S SPIN")
                 .font(.system(size: 13, weight: .bold))
                 .tracking(2)
@@ -113,13 +113,13 @@ struct ShareCardView: View {
                 .tracking(1)
                 .foregroundStyle(Color.labelColor(onHex: categoryHex))
                 .padding(.horizontal, 12)
-                .padding(.vertical, 6)
+                .padding(.vertical, DS.Space.s)
                 .background(Color(hex: categoryHex), in: Capsule())
-                .padding(.top, 2)
+                .padding(.top, DS.Space.xs)
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 12)
-        .padding(.bottom, 14)
+        .padding(.bottom, DS.Space.l)
         .padding(.horizontal, 16)
         .background {
             RoundedRectangle(cornerRadius: 20, style: .continuous)
@@ -130,12 +130,12 @@ struct ShareCardView: View {
     }
 
     private var header: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: DS.Space.s) {
             Image("BrandMark")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 44, height: 44)
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous))
                 .shadow(color: .black.opacity(0.12), radius: 6, y: 3)
             VStack(alignment: .leading, spacing: 0) {
                 Text("Movie Roulette")

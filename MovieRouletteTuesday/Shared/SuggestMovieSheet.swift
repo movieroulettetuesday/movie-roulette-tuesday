@@ -10,6 +10,8 @@ import MRTCore
 struct SuggestMovieSheet: View {
     var categories: [RouletteCategory] = []
     var onSent: () -> Void = {}
+    /// True when Settings pushes this form instead of presenting a sheet.
+    var embedsInParentNavigation = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @Environment(CommunityService.self) private var community
@@ -22,9 +24,10 @@ struct SuggestMovieSheet: View {
     @State private var copiedAddress = false
 
     /// `initialTitle` pre-fills the title field ("Midsommar (2019)" from If You Like This).
-    init(categories: [RouletteCategory] = [], initialTitle: String = "", onSent: @escaping () -> Void = {}) {
+    init(categories: [RouletteCategory] = [], initialTitle: String = "", embedsInParentNavigation: Bool = false, onSent: @escaping () -> Void = {}) {
         self.categories = categories
         self.onSent = onSent
+        self.embedsInParentNavigation = embedsInParentNavigation
         _draft = State(initialValue: InAppSuggestion(title: InAppSuggestion.capped(initialTitle, to: InAppSuggestion.titleLimit)))
     }
 
@@ -36,7 +39,17 @@ struct SuggestMovieSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
+        Group {
+            if embedsInParentNavigation {
+                form
+            } else {
+                NavigationStack { form }
+                    .dsResizableSheet()
+            }
+        }
+    }
+
+    private var form: some View {
             Form {
                 Section {
                     TextField("Movie title", text: $draft.title, prompt: Text("Tremors (1990)"))
@@ -107,9 +120,11 @@ struct SuggestMovieSheet: View {
             .navigationTitle("Suggest a Movie")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: {
-                        Label("Cancel", systemImage: "xmark")
+                if !embedsInParentNavigation {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button { dismiss() } label: {
+                            Label("Cancel", systemImage: "xmark")
+                        }
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
@@ -127,6 +142,7 @@ struct SuggestMovieSheet: View {
                     if sentByMail { dismiss(); onSent() }
                 }
                 .ignoresSafeArea()
+                .dsResizableSheet()
             }
             .alert("Thanks! Suggestion sent.", isPresented: $sent) {
                 Button("OK") { dismiss(); onSent() }
@@ -144,7 +160,6 @@ struct SuggestMovieSheet: View {
                     errorMessage = "Couldn’t reach the show’s server. Try again later, or use email instead."
                 }
             }
-        }
     }
 
     private func send() {
@@ -236,7 +251,7 @@ struct SuggestMovieRow: View {
         Button(action: action) {
             let icon = Image(systemName: "envelope.badge")
                 .font(.title2).foregroundStyle(Brand.teal)
-            let texts = VStack(alignment: .leading, spacing: 2) {
+            let texts = VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Text("Suggest a movie for the show").font(.body.weight(.semibold)).foregroundStyle(.primary)
                 Text("Send the hosts a pick for a future episode").font(.caption).foregroundStyle(.secondary)
             }
@@ -250,7 +265,7 @@ struct SuggestMovieRow: View {
                         chevron
                     }
                 } else {
-                    HStack(spacing: 14) {
+                    HStack(spacing: DS.Space.l) {
                         icon.frame(width: 40)
                         texts
                         Spacer()

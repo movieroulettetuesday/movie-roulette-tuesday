@@ -17,7 +17,7 @@ struct PersonalizationView: View {
         List {
             Section {
                 Toggle(isOn: Binding(get: { taste.local.personalize }, set: { v in taste.edit { $0.personalize = v } })) {
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: DS.Space.xs) {
                         Text("Personalize for Me")
                         Text("Off shows the show’s own order").font(.footnote).foregroundStyle(.secondary)
                     }
