@@ -20,6 +20,11 @@ struct SettingsSheet: View {
     var movies: [Movie] = []
     @State private var showsSuggest = false
     @State private var alertNote: String?
+    @Environment(CommunityService.self) private var community
+    @State private var confirmDeleteCommunity = false
+    @State private var deletingCommunity = false
+    @State private var communityDeleteNote: String?
+    @State private var communityDeleteFailed = false
 
     var body: some View {
         NavigationStack {
@@ -99,7 +104,7 @@ struct SettingsSheet: View {
                 } header: {
                     Text("Listener Ratings")
                 } footer: {
-                    Text("Shares your star ratings anonymously with other listeners (needs iCloud).")
+                    Text("Shares your star ratings anonymously with other listeners on the show’s server.")
                 }
 
                 Section {
@@ -150,6 +155,30 @@ struct SettingsSheet: View {
                     Text("About")
                 }
 
+                Section {
+                    Button(role: .destructive) {
+                        confirmDeleteCommunity = true
+                    } label: {
+                        HStack {
+                            SettingsRowLabel("Delete My Community Data", symbol: "trash.fill")
+                            Spacer()
+                            if deletingCommunity { ProgressView() }
+                        }
+                    }
+                    .disabled(deletingCommunity)
+                    .accessibilityIdentifier("settings-delete-community-data")
+                    if let communityDeleteNote {
+                        Text(communityDeleteNote)
+                            .font(.footnote)
+                            .foregroundStyle(communityDeleteFailed ? .orange : .secondary)
+                            .accessibilityIdentifier("settings-delete-community-note")
+                    }
+                } header: {
+                    Text("Community")
+                } footer: {
+                    Text("Removes your poll votes, listener ratings, and suggestions from the show’s server, and clears the random install secret stored on this device.")
+                }
+
                 Section("Privacy") {
                     Text(AppSettings.privacyNote)
                         .font(.callout)
@@ -161,6 +190,18 @@ struct SettingsSheet: View {
             .sheet(isPresented: $showsSuggest) {
                 SuggestMovieSheet(categories: categories)
                     .presentationDetents([.fraction(0.62), .large])
+            }
+            .confirmationDialog(
+                "Delete My Community Data?",
+                isPresented: $confirmDeleteCommunity,
+                titleVisibility: .visible
+            ) {
+                Button("Delete My Community Data", role: .destructive) {
+                    deleteCommunityData()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("This removes your poll votes, listener ratings, and suggestions from the show’s server. This can’t be undone.")
             }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -227,6 +268,24 @@ struct SettingsSheet: View {
                 }
             }
         )
+    }
+
+    private func deleteCommunityData() {
+        guard !deletingCommunity else { return }
+        deletingCommunity = true
+        communityDeleteNote = nil
+        communityDeleteFailed = false
+        Task {
+            let error = await community.deleteMyCommunityData()
+            deletingCommunity = false
+            if let error {
+                communityDeleteFailed = true
+                communityDeleteNote = error
+            } else {
+                communityDeleteFailed = false
+                communityDeleteNote = "Your community data was deleted from the show’s server."
+            }
+        }
     }
 }
 
@@ -358,6 +417,7 @@ private struct TMDBMark: View {
 
 #Preview {
     SettingsSheet()
+        .environment(CommunityService.preview())
 }
 
 /// Settings > Holidays: theme switch plus the opt-in app icon.

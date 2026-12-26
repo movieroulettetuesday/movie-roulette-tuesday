@@ -154,11 +154,11 @@ public struct MovieSuggestion: Equatable, Sendable {
     }
 }
 
-// MARK: - In-app suggestion (CloudKit backup to email)
+// MARK: - In-app suggestion (community server backup to email)
 
-/// A suggestion sent from the in-app form as a `Suggestion` record in the
-/// CloudKit public database (create-only for listeners). Email stays the
-/// default; this is the backup when email isn't available.
+/// A suggestion sent from the in-app form to the show's server
+/// (create-only for listeners). Email stays the fallback when the server
+/// isn't available.
 public struct InAppSuggestion: Equatable, Sendable {
     public static let recordType = "Suggestion"
     public static let titleLimit = 120

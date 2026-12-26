@@ -7,6 +7,8 @@ iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagg
 
 ## [Unreleased]
 
+- iPhone and iPad community polls, listener ratings, and suggestions now use the show’s server instead of iCloud. Settings can delete this install’s community data.
+
 ## [1.2] - 2026-12-05
 
 Apple TV, marketing version 1.2, build 18, live 2026-12-04 (from 3:23 PM ET), tip `3b829255` on `release/tvos-1.2-b18` (version bump on top of `96b797f5`), tag [`v1.2-tvos`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.2-tvos). iPhone and iPad, marketing version 1.2, build 22, approved 2026-12-05, tip `cae687db` on `release/1.2-b22` (version bump on top of `e69bbb59`), tag [`v1.2`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.2).

@@ -66,7 +66,7 @@ Current categories:
 
 | Key | Type | Notes |
 |---|---|---|
-| `id` | string | `title-slug-year`, e.g. `the-outsiders-1983`. **Stable forever:** spin history, personal ratings and the anonymous iCloud votes are keyed by it. Never rename or reuse one. |
+| `id` | string | `title-slug-year`, e.g. `the-outsiders-1983`. **Stable forever:** spin history, personal ratings and the anonymous community votes are keyed by it. Never rename or reuse one. |
 | `title` | string | |
 | `year` | int | Release year. |
 | `genre` | string | One display genre, e.g. `Horror`, `Drama`. |

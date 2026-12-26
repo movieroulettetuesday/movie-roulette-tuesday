@@ -2,7 +2,7 @@ import SwiftUI
 import MRTCore
 
 /// Anonymous listener poll for one episode (Episode detail). Results appear
-/// after you vote, or right away if you can't vote (not signed into iCloud).
+/// after you vote, or right away if you can't vote.
 struct EpisodePollSection: View {
     let poll: PollDefinition
     @Environment(CommunityService.self) private var community
@@ -16,7 +16,7 @@ struct EpisodePollSection: View {
             "Listener Poll",
             footer: myVote != nil && canVote
                 ? "Tap another answer to change your vote."
-                : "One anonymous vote per iCloud account."
+                : "One anonymous vote per install, stored on the show’s server."
         ) {
             HStack {
                 Text(poll.question)
@@ -56,7 +56,7 @@ struct EpisodePollSection: View {
             }
 
             if let message = community.accountMessage {
-                Label(message, systemImage: "icloud.slash")
+                Label(message, systemImage: "wifi.slash")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
