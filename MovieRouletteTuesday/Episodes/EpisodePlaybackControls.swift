@@ -106,50 +106,48 @@ struct EpisodePlayButton: View {
     }
 }
 
-/// Compact floating Clean Pro mini-player bar docked above the tab bar whenever
-/// an episode is active (loading, playing, paused, or showing a load error).
+/// Compact mini-player: artwork, title + time, Play/Pause, and Close.
+/// Docked in the iOS 26+ tab accessory glass; floating above the tab bar on
+/// iOS 17–25. Skip ±15 and the scrubber live in `EpisodeNowPlayingSheet`.
 struct EpisodeMiniPlayerBar: View {
     /// True when the bar is hosted in the iOS 26+ tab-bar bottom accessory,
     /// which already supplies the Liquid Glass layer.
     var docked: Bool = false
     @Environment(EpisodeAudioPlayer.self) private var player: EpisodeAudioPlayer?
-    @State private var isScrubbing = false
-    @State private var scrubValue: Double = 0
+    @Environment(\.openEpisodeNowPlaying) private var openNowPlaying
 
     var body: some View {
         if let player, player.isActive, let episode = player.currentEpisode {
-            VStack(spacing: DS.Space.s) {
-                HStack(spacing: DS.Space.s) {
-                    ArtworkImage(
-                        urls: player.currentArtworkURL.map { [$0] } ?? [],
-                        pointSize: 38,
-                        cornerRadius: DS.Radius.small,
-                        placeholderSymbol: "mic"
-                    )
-                    .frame(width: 38, height: 38)
-                    .dsClipNested(fallbackRadius: DS.Radius.small)
+            HStack(alignment: .center, spacing: DS.Space.s) {
+                Button(action: openNowPlaying) {
+                    HStack(alignment: .center, spacing: DS.Space.s) {
+                        ArtworkImage(
+                            urls: player.currentArtworkURL.map { [$0] } ?? [],
+                            pointSize: docked ? 32 : 38,
+                            cornerRadius: DS.Radius.small,
+                            placeholderSymbol: "mic"
+                        )
+                        .frame(width: docked ? 32 : 38, height: docked ? 32 : 38)
+                        .clipShape(RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous))
 
-                    VStack(alignment: .leading, spacing: DS.Space.xs) {
-                        Text(episode.title)
-                            .font(.subheadline.weight(.semibold))
-                            .lineLimit(1)
-                        subtitle(for: player)
+                        VStack(alignment: .leading, spacing: DS.Space.xs) {
+                            Text(episode.title)
+                                .font(.subheadline.weight(.semibold))
+                                .lineLimit(1)
+                            subtitle(for: player)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-
-                    Spacer(minLength: DS.Space.xs)
-
-                    controls(for: player)
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(episode.title), \(compactTimeLabel(for: player))")
+                .accessibilityHint("Opens the full player")
+                .accessibilityIdentifier("mini-player-open")
 
-                if player.duration > 0, player.errorMessage == nil {
-                    scrubber(for: player)
-                }
+                compactControls(for: player)
             }
-            .padding(.horizontal, docked ? DS.Space.s : DS.Space.m)
-            .padding(.vertical, docked ? DS.Space.xs : DS.Space.s)
             .modifier(MiniPlayerChrome(docked: docked))
-            .padding(.horizontal, docked ? 0 : DS.Space.m)
-            .padding(.bottom, docked ? 0 : DS.Space.s)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("episode-mini-player")
         }
@@ -162,15 +160,13 @@ struct EpisodeMiniPlayerBar: View {
                 .font(.caption)
                 .foregroundStyle(.red)
                 .lineLimit(1)
+        } else if player.duration > 0 {
+            Text("\(EpisodePlaybackCore.formatTime(player.currentTime)) · -\(EpisodePlaybackCore.formatTime(player.remainingTime))")
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.secondary)
         } else if player.isLoading {
             Text("Loading episode…")
                 .font(.caption)
-                .foregroundStyle(.secondary)
-        } else if player.duration > 0 {
-            let elapsed = isScrubbing ? scrubValue * player.duration : player.currentTime
-            let remaining = max(0, player.duration - elapsed)
-            Text("\(EpisodePlaybackCore.formatTime(elapsed)) · -\(EpisodePlaybackCore.formatTime(remaining))")
-                .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
         } else {
             Text(EpisodePlaybackCore.formatTime(player.currentTime))
@@ -179,52 +175,37 @@ struct EpisodeMiniPlayerBar: View {
         }
     }
 
-    private func controls(for player: EpisodeAudioPlayer) -> some View {
-        HStack(spacing: DS.Space.xs) {
-            if player.errorMessage == nil {
-                Button {
-                    player.skipBackward()
-                } label: {
-                    Image(systemName: "gobackward.15")
-                        .font(.subheadline.weight(.semibold))
-                        .dsMinimumTapTarget()
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Back 15 seconds")
-                .accessibilityIdentifier("mini-player-skip-back")
-            }
+    private func compactTimeLabel(for player: EpisodeAudioPlayer) -> String {
+        if let error = player.errorMessage { return error }
+        if player.duration > 0 {
+            return "\(EpisodePlaybackCore.formatTime(player.currentTime)) elapsed, \(EpisodePlaybackCore.formatTime(player.remainingTime)) remaining"
+        }
+        if player.isLoading { return "Loading episode" }
+        return EpisodePlaybackCore.formatTime(player.currentTime)
+    }
 
+    private func compactControls(for player: EpisodeAudioPlayer) -> some View {
+        HStack(spacing: 0) {
             Button {
                 if let ep = player.currentEpisode {
                     player.togglePlayPause(for: ep, artworkURL: player.currentArtworkURL)
                 }
             } label: {
-                if player.isLoading {
-                    ProgressView()
-                        .controlSize(.small)
-                        .dsMinimumTapTarget()
-                } else {
-                    Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.body.weight(.semibold))
-                        .dsMinimumTapTarget()
+                Group {
+                    if player.isLoading {
+                        ProgressView()
+                            .controlSize(.small)
+                    } else {
+                        Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                            .font(.body.weight(.semibold))
+                    }
                 }
+                .frame(width: DS.Space.minTap, height: DS.Space.minTap)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
             .accessibilityIdentifier("mini-player-play-pause")
-
-            if player.errorMessage == nil {
-                Button {
-                    player.skipForward()
-                } label: {
-                    Image(systemName: "goforward.15")
-                        .font(.subheadline.weight(.semibold))
-                        .dsMinimumTapTarget()
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Forward 15 seconds")
-                .accessibilityIdentifier("mini-player-skip-forward")
-            }
 
             Button {
                 player.stop()
@@ -232,47 +213,202 @@ struct EpisodeMiniPlayerBar: View {
                 Image(systemName: "xmark")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.secondary)
-                    .dsMinimumTapTarget()
+                    .frame(width: DS.Space.minTap, height: DS.Space.minTap)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Close player")
             .accessibilityIdentifier("mini-player-close")
         }
     }
+}
 
-    private func scrubber(for player: EpisodeAudioPlayer) -> some View {
-        Slider(
-            value: Binding(
-                get: { isScrubbing ? scrubValue : player.progress },
-                set: { scrubValue = $0 }
-            ),
-            in: 0...1,
-            onEditingChanged: { editing in
-                isScrubbing = editing
-                if !editing {
-                    player.seek(to: scrubValue * player.duration)
+/// Full player presented from the compact mini-player. Keeps skip ±15,
+/// the scrubber, Play/Pause, and Close.
+struct EpisodeNowPlayingSheet: View {
+    @Environment(EpisodeAudioPlayer.self) private var player: EpisodeAudioPlayer?
+    @Environment(\.dismiss) private var dismiss
+    @State private var isScrubbing = false
+    @State private var scrubValue: Double = 0
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if let player, player.isActive, let episode = player.currentEpisode {
+                    playerBody(player: player, episode: episode)
+                } else {
+                    ContentUnavailableView("Nothing Playing", systemImage: "mic.slash")
                 }
             }
-        )
-        .tint(Brand.tealDark)
-        .controlSize(.mini)
-        .accessibilityLabel("Playback position")
-        .accessibilityIdentifier("mini-player-scrubber")
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background { CleanProBackground() }
+            .navigationTitle("Now Playing")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark")
+                            .dsMinimumTapTarget()
+                    }
+                    .accessibilityLabel("Close")
+                    .accessibilityIdentifier("now-playing-close")
+                }
+            }
+        }
+        .onChange(of: player?.isActive) { _, active in
+            if active != true { dismiss() }
+        }
+    }
+
+    private func playerBody(player: EpisodeAudioPlayer, episode: PodcastEpisode) -> some View {
+        VStack(spacing: DS.Space.xl) {
+            Spacer(minLength: DS.Space.l)
+
+            ArtworkImage(
+                urls: player.currentArtworkURL.map { [$0] } ?? [],
+                pointSize: 220,
+                cornerRadius: DS.Radius.large,
+                placeholderSymbol: "mic"
+            )
+            .frame(width: 220, height: 220)
+            .clipShape(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous))
+            .shadow(color: .black.opacity(0.12), radius: 16, y: 8)
+
+            VStack(spacing: DS.Space.xs) {
+                Text(episode.title)
+                    .font(.title3.weight(.semibold))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(3)
+                if let error = player.errorMessage {
+                    Text(error)
+                        .font(.subheadline)
+                        .foregroundStyle(.red)
+                        .multilineTextAlignment(.center)
+                }
+            }
+            .padding(.horizontal, DS.Space.l)
+
+            if player.duration > 0, player.errorMessage == nil {
+                VStack(spacing: DS.Space.xs) {
+                    Slider(
+                        value: Binding(
+                            get: { isScrubbing ? scrubValue : player.progress },
+                            set: { scrubValue = $0 }
+                        ),
+                        in: 0...1,
+                        onEditingChanged: { editing in
+                            isScrubbing = editing
+                            if !editing {
+                                player.seek(to: scrubValue * player.duration)
+                            }
+                        }
+                    )
+                    .tint(Brand.tealDark)
+                    .accessibilityLabel("Playback position")
+                    .accessibilityIdentifier("now-playing-scrubber")
+
+                    HStack {
+                        Text(EpisodePlaybackCore.formatTime(isScrubbing ? scrubValue * player.duration : player.currentTime))
+                        Spacer()
+                        Text("-\(EpisodePlaybackCore.formatTime(isScrubbing ? max(0, player.duration - scrubValue * player.duration) : player.remainingTime))")
+                    }
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                }
+                .padding(.horizontal, DS.Space.xl)
+            }
+
+            HStack(spacing: DS.Space.xxl) {
+                if player.errorMessage == nil {
+                    Button {
+                        player.skipBackward()
+                    } label: {
+                        Image(systemName: "gobackward.15")
+                            .font(.title.weight(.semibold))
+                            .frame(width: DS.Space.minTap, height: DS.Space.minTap)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Back 15 seconds")
+                    .accessibilityIdentifier("now-playing-skip-back")
+                }
+
+                Button {
+                    player.togglePlayPause(for: episode, artworkURL: player.currentArtworkURL)
+                } label: {
+                    Group {
+                        if player.isLoading {
+                            ProgressView()
+                                .controlSize(.regular)
+                        } else {
+                            Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                                .font(.largeTitle.weight(.semibold))
+                        }
+                    }
+                    .frame(width: 64, height: 64)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
+                .accessibilityIdentifier("now-playing-play-pause")
+
+                if player.errorMessage == nil {
+                    Button {
+                        player.skipForward()
+                    } label: {
+                        Image(systemName: "goforward.15")
+                            .font(.title.weight(.semibold))
+                            .frame(width: DS.Space.minTap, height: DS.Space.minTap)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Forward 15 seconds")
+                    .accessibilityIdentifier("now-playing-skip-forward")
+                }
+            }
+
+            Spacer(minLength: DS.Space.l)
+        }
+        .padding(.bottom, DS.Space.l)
     }
 }
 
-/// Docked iOS 26+ bars sit in the tab accessory glass; floating bars keep
-/// their own chrome and nest inner artwork concentrically.
+/// Opens the full episode player sheet from the compact mini-player.
+private struct OpenEpisodeNowPlayingKey: EnvironmentKey {
+    static let defaultValue: () -> Void = {}
+}
+
+extension EnvironmentValues {
+    var openEpisodeNowPlaying: () -> Void {
+        get { self[OpenEpisodeNowPlayingKey.self] }
+        set { self[OpenEpisodeNowPlayingKey.self] = newValue }
+    }
+}
+
+/// Docked iOS 26+ bars sit centered in the tab accessory glass with no extra
+/// chrome, padding stack, or safe-area inset. Floating bars keep their own
+/// Liquid Glass / Clean Pro card above the tab bar.
 private struct MiniPlayerChrome: ViewModifier {
     let docked: Bool
 
     func body(content: Content) -> some View {
         if docked {
-            content.dsCardContainer(radius: DS.Radius.large)
+            content
+                .padding(.horizontal, DS.Space.m)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                // The accessory host can inherit a bottom safe-area inset that
+                // shoves the row upward and clips the capsule's top edge.
+                .ignoresSafeArea()
         } else {
             content
+                .padding(.horizontal, DS.Space.m)
+                .padding(.vertical, DS.Space.s)
                 .dsCardContainer(radius: DS.Radius.large)
                 .lgFloatingChrome(cornerRadius: DS.Radius.large)
+                .padding(.horizontal, DS.Space.m)
+                .padding(.bottom, DS.Space.s)
         }
     }
 }
