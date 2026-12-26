@@ -7,6 +7,14 @@ iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagg
 
 ## [Unreleased]
 
+### Apple TV
+
+#### Added
+
+- Episode playback speed (1×, 1.25×, 1.5×, 2×) with the choice kept across launches, applied on play and resume, and reported to Now Playing.
+- Per-episode resume: playback position is saved while listening and restored on the next play, then cleared when the episode finishes.
+- Movie pages show a Play Episode button (Playing / Paused / Loading while that episode is active) so the episode can start without opening the Episodes tab.
+
 ## [1.2] - 2026-12-05
 
 Apple TV, marketing version 1.2, build 18, live 2026-12-04 (from 3:23 PM ET), tip `3b829255` on `release/tvos-1.2-b18` (version bump on top of `96b797f5`), tag [`v1.2-tvos`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.2-tvos). iPhone and iPad, marketing version 1.2, build 22, approved 2026-12-05, tip `cae687db` on `release/1.2-b22` (version bump on top of `e69bbb59`), tag [`v1.2`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.2).

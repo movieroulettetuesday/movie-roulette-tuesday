@@ -67,6 +67,39 @@ final class EpisodePlaybackCoreTests: XCTestCase {
         XCTAssertEqual(EpisodePlaybackCore.clampedSeekTime(-5, duration: nil), 0)
     }
 
+    func testPlaybackRateHelpers() {
+        XCTAssertEqual(EpisodePlaybackCore.playbackRates, [1.0, 1.25, 1.5, 2.0])
+        XCTAssertEqual(EpisodePlaybackCore.sanitizedPlaybackRate(1.25), 1.25)
+        XCTAssertEqual(EpisodePlaybackCore.sanitizedPlaybackRate(3.0), 1.0)
+        XCTAssertEqual(EpisodePlaybackCore.nextPlaybackRate(after: 1.0), 1.25)
+        XCTAssertEqual(EpisodePlaybackCore.nextPlaybackRate(after: 1.25), 1.5)
+        XCTAssertEqual(EpisodePlaybackCore.nextPlaybackRate(after: 1.5), 2.0)
+        XCTAssertEqual(EpisodePlaybackCore.nextPlaybackRate(after: 2.0), 1.0)
+        XCTAssertEqual(EpisodePlaybackCore.playbackRateLabel(1.0), "1×")
+        XCTAssertEqual(EpisodePlaybackCore.playbackRateLabel(1.25), "1.25×")
+        XCTAssertEqual(EpisodePlaybackCore.playbackRateLabel(1.5), "1.5×")
+        XCTAssertEqual(EpisodePlaybackCore.playbackRateLabel(2.0), "2×")
+        XCTAssertEqual(EpisodePlaybackCore.nowPlayingPlaybackRate(isPlaying: true, rate: 1.5), 1.5)
+        XCTAssertEqual(EpisodePlaybackCore.nowPlayingPlaybackRate(isPlaying: false, rate: 1.5), 0)
+    }
+
+    func testResumeClampAndFinishClearingRules() {
+        XCTAssertEqual(EpisodePlaybackCore.clampedResumeTime(nil, duration: 1800), 0)
+        XCTAssertEqual(EpisodePlaybackCore.clampedResumeTime(-10, duration: 1800), 0)
+        XCTAssertEqual(EpisodePlaybackCore.clampedResumeTime(.nan, duration: 1800), 0)
+        XCTAssertEqual(EpisodePlaybackCore.clampedResumeTime(120, duration: 1800), 120)
+        XCTAssertEqual(EpisodePlaybackCore.clampedResumeTime(1800, duration: 1800), 0, "duration is outside [0, duration)")
+        XCTAssertEqual(EpisodePlaybackCore.clampedResumeTime(2000, duration: 1800), 0)
+        XCTAssertEqual(EpisodePlaybackCore.clampedResumeTime(90, duration: nil), 90)
+
+        XCTAssertFalse(EpisodePlaybackCore.shouldClearResumePosition(currentTime: 100, duration: 1800))
+        XCTAssertTrue(EpisodePlaybackCore.shouldClearResumePosition(currentTime: 1710, duration: 1800), "≥95%")
+        XCTAssertTrue(EpisodePlaybackCore.shouldClearResumePosition(currentTime: 1775, duration: 1800), "last 30 seconds")
+        XCTAssertFalse(EpisodePlaybackCore.shouldClearResumePosition(currentTime: 50, duration: nil))
+        XCTAssertEqual(EpisodePlaybackCore.clampedResumeTime(1710, duration: 1800), 0)
+        XCTAssertEqual(EpisodePlaybackCore.clampedResumeTime(1775, duration: 1800), 0)
+    }
+
     func testRSSParserExtractsAudioEnclosureAndDuration() throws {
         let xml = """
         <?xml version="1.0" encoding="UTF-8"?>
@@ -134,26 +167,50 @@ private final class MockTVEpisodeAudioEngine: TVEpisodeAudioEngine {
     }
 
     private(set) var loadedRequests: [LoadedRequest] = []
+    private(set) var loadedStartTimes: [TimeInterval] = []
+    private(set) var loadedRates: [Float] = []
     private(set) var pauseCount = 0
     private(set) var resumeCount = 0
+    private(set) var resumeRates: [Float] = []
+    private(set) var appliedRates: [Float] = []
     private(set) var stopCount = 0
     private(set) var seekTargets: [TimeInterval] = []
     private(set) var lastNowPlayingTitle: String?
     private(set) var lastNowPlayingIsPlaying: Bool?
+    private(set) var lastNowPlayingRate: Float?
 
-    func loadAndPlay(url: URL, title: String, duration: TimeInterval?) {
+    func loadAndPlay(url: URL, title: String, duration: TimeInterval?, startAt: TimeInterval, rate: Float) {
         loadedRequests.append(LoadedRequest(url: url, title: title, duration: duration))
+        loadedStartTimes.append(startAt)
+        loadedRates.append(rate)
     }
 
     func pause() { pauseCount += 1 }
-    func resume() { resumeCount += 1 }
+    func resume(atRate rate: Float) {
+        resumeCount += 1
+        resumeRates.append(rate)
+    }
     func stop() { stopCount += 1 }
     func seek(to seconds: TimeInterval) { seekTargets.append(seconds) }
+    func setPlaybackRate(_ rate: Float) { appliedRates.append(rate) }
 
-    func updateNowPlaying(title: String, currentTime: TimeInterval, duration: TimeInterval, isPlaying: Bool) {
+    func updateNowPlaying(title: String, currentTime: TimeInterval, duration: TimeInterval, playbackRate: Float) {
         lastNowPlayingTitle = title
-        lastNowPlayingIsPlaying = isPlaying
+        lastNowPlayingIsPlaying = playbackRate > 0
+        lastNowPlayingRate = playbackRate
     }
+}
+
+@MainActor
+private final class InMemoryTVEpisodePlaybackStore: TVEpisodePlaybackStoring {
+    var rate: Float = EpisodePlaybackCore.defaultPlaybackRate
+    var positions: [String: TimeInterval] = [:]
+
+    func playbackRate() -> Float { rate }
+    func setPlaybackRate(_ rate: Float) { self.rate = rate }
+    func resumePosition(forEpisodeID id: String) -> TimeInterval? { positions[id] }
+    func setResumePosition(_ time: TimeInterval, forEpisodeID id: String) { positions[id] = time }
+    func clearResumePosition(forEpisodeID id: String) { positions.removeValue(forKey: id) }
 }
 
 @MainActor
@@ -176,9 +233,17 @@ final class TVEpisodeAudioPlayerTests: XCTestCase {
         audioURL: nil
     )
 
+    private func makePlayer(
+        engine: MockTVEpisodeAudioEngine,
+        store: InMemoryTVEpisodePlaybackStore? = nil,
+        now: @escaping () -> TimeInterval = { 0 }
+    ) -> TVEpisodeAudioPlayer {
+        TVEpisodeAudioPlayer(engine: engine, store: store ?? InMemoryTVEpisodePlaybackStore(), now: now)
+    }
+
     func testInitialStateIsIdle() {
         let engine = MockTVEpisodeAudioEngine()
-        let player = TVEpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
         XCTAssertEqual(player.state, .idle)
         XCTAssertFalse(player.isActive)
         XCTAssertNil(player.currentEpisode)
@@ -187,7 +252,7 @@ final class TVEpisodeAudioPlayerTests: XCTestCase {
 
     func testPlayPauseResumeAndStopLifecycle() {
         let engine = MockTVEpisodeAudioEngine()
-        let player = TVEpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         XCTAssertEqual(player.state, .loading)
@@ -224,7 +289,7 @@ final class TVEpisodeAudioPlayerTests: XCTestCase {
 
     func testSwitchingEpisodesStopsPreviousAndLoadsNext() {
         let engine = MockTVEpisodeAudioEngine()
-        let player = TVEpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         engine.delegate?.audioEngineDidChangeState(.playing)
@@ -245,7 +310,7 @@ final class TVEpisodeAudioPlayerTests: XCTestCase {
 
     func testEpisodeWithoutAudioURLSetsFailedStateAndStopsPrevious() {
         let engine = MockTVEpisodeAudioEngine()
-        let player = TVEpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         let stopsBefore = engine.stopCount
@@ -264,7 +329,7 @@ final class TVEpisodeAudioPlayerTests: XCTestCase {
 
     func testSeekAndSkipClampWithinDuration() {
         let engine = MockTVEpisodeAudioEngine()
-        let player = TVEpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         engine.delegate?.audioEngineDidChangeState(.playing)
@@ -286,7 +351,7 @@ final class TVEpisodeAudioPlayerTests: XCTestCase {
 
     func testFinishPlayingResetsToStartAndPauses() {
         let engine = MockTVEpisodeAudioEngine()
-        let player = TVEpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         engine.delegate?.audioEngineDidChangeState(.playing)
@@ -300,7 +365,7 @@ final class TVEpisodeAudioPlayerTests: XCTestCase {
 
     func testEngineFailureCanBeRetriedWithTogglePlayPause() {
         let engine = MockTVEpisodeAudioEngine()
-        let player = TVEpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         engine.delegate?.audioEngineDidChangeState(.failed("Network offline"))
@@ -314,7 +379,7 @@ final class TVEpisodeAudioPlayerTests: XCTestCase {
 
     func testRemoteCommandsDrivePlayer() {
         let engine = MockTVEpisodeAudioEngine()
-        let player = TVEpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         engine.delegate?.audioEngineDidChangeState(.playing)
@@ -337,5 +402,213 @@ final class TVEpisodeAudioPlayerTests: XCTestCase {
 
         engine.delegate?.audioEngineDidReceiveRemoteCommand(.togglePlayPause)
         XCTAssertEqual(player.state, .paused)
+    }
+}
+
+// MARK: - Playback speed, Now Playing rate, and resume position
+
+@MainActor
+final class TVEpisodePlaybackSpeedAndResumeTests: XCTestCase {
+    private let ep1 = PodcastEpisode(
+        guid: "Buzzsprout-2001",
+        title: "Speed Episode",
+        audioURL: URL(string: "https://www.buzzsprout.com/2117292/2001.mp3"),
+        duration: 1800
+    )
+    private let ep2 = PodcastEpisode(
+        guid: "Buzzsprout-2002",
+        title: "Other Episode",
+        audioURL: URL(string: "https://www.buzzsprout.com/2117292/2002.mp3"),
+        duration: 2400
+    )
+
+    private final class Clock: @unchecked Sendable {
+        var t: TimeInterval = 0
+    }
+
+    func testCyclePlaybackRatePersistsAndAppliesWhilePlaying() {
+        let engine = MockTVEpisodeAudioEngine()
+        let store = InMemoryTVEpisodePlaybackStore()
+        let player = TVEpisodeAudioPlayer(engine: engine, store: store, now: { 0 })
+
+        XCTAssertEqual(player.playbackRate, 1.0)
+        player.cyclePlaybackRate()
+        XCTAssertEqual(player.playbackRate, 1.25)
+        XCTAssertEqual(store.rate, 1.25)
+        XCTAssertTrue(engine.appliedRates.isEmpty, "idle player stores the rate without touching the engine")
+
+        player.play(ep1)
+        XCTAssertEqual(engine.loadedRates.last, 1.25)
+        engine.delegate?.audioEngineDidChangeState(.playing)
+        XCTAssertEqual(engine.appliedRates.last, 1.25)
+        XCTAssertEqual(engine.lastNowPlayingRate, 1.25)
+
+        player.cyclePlaybackRate()
+        XCTAssertEqual(player.playbackRate, 1.5)
+        XCTAssertEqual(store.rate, 1.5)
+        XCTAssertEqual(engine.appliedRates.last, 1.5)
+        XCTAssertEqual(engine.lastNowPlayingRate, 1.5)
+
+        player.pause()
+        XCTAssertEqual(engine.lastNowPlayingRate, 0)
+        player.cyclePlaybackRate()
+        XCTAssertEqual(player.playbackRate, 2.0)
+        XCTAssertEqual(engine.lastNowPlayingRate, 0, "paused Now Playing rate stays 0")
+
+        player.resume()
+        XCTAssertEqual(engine.resumeRates.last, 2.0)
+        XCTAssertEqual(engine.lastNowPlayingRate, 2.0)
+
+        player.cyclePlaybackRate()
+        XCTAssertEqual(player.playbackRate, 1.0)
+    }
+
+    func testPlaybackRateReloadsFromStoreOnInit() {
+        let store = InMemoryTVEpisodePlaybackStore()
+        store.rate = 1.5
+        let player = TVEpisodeAudioPlayer(engine: MockTVEpisodeAudioEngine(), store: store, now: { 0 })
+        XCTAssertEqual(player.playbackRate, 1.5)
+    }
+
+    func testInvalidStoredRateFallsBackToDefault() {
+        let store = InMemoryTVEpisodePlaybackStore()
+        store.rate = 3.0
+        let player = TVEpisodeAudioPlayer(engine: MockTVEpisodeAudioEngine(), store: store, now: { 0 })
+        XCTAssertEqual(player.playbackRate, 1.0)
+    }
+
+    func testUserDefaultsStoreRoundTrip() throws {
+        let suite = "mrt.tv.playback.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let store = UserDefaultsTVEpisodePlaybackStore(defaults: defaults)
+        XCTAssertEqual(store.playbackRate(), 1.0)
+        store.setPlaybackRate(1.25)
+        store.setResumePosition(321, forEpisodeID: ep1.guid)
+        XCTAssertEqual(store.playbackRate(), 1.25)
+        XCTAssertEqual(store.resumePosition(forEpisodeID: ep1.guid), 321)
+
+        let reloaded = UserDefaultsTVEpisodePlaybackStore(defaults: defaults)
+        XCTAssertEqual(reloaded.playbackRate(), 1.25)
+        XCTAssertEqual(reloaded.resumePosition(forEpisodeID: ep1.guid), 321)
+
+        reloaded.clearResumePosition(forEpisodeID: ep1.guid)
+        XCTAssertNil(reloaded.resumePosition(forEpisodeID: ep1.guid))
+        reloaded.setPlaybackRate(9)
+        XCTAssertEqual(reloaded.playbackRate(), 1.0)
+    }
+
+    func testPlayResumesFromSavedPositionAndClamps() {
+        let engine = MockTVEpisodeAudioEngine()
+        let store = InMemoryTVEpisodePlaybackStore()
+        store.positions[ep1.guid] = 240
+        let player = TVEpisodeAudioPlayer(engine: engine, store: store, now: { 0 })
+
+        player.play(ep1)
+        XCTAssertEqual(player.currentTime, 240)
+        XCTAssertEqual(engine.loadedStartTimes.last, 240)
+
+        player.stop()
+        store.positions[ep1.guid] = 5000
+        player.play(ep1)
+        XCTAssertEqual(player.currentTime, 0, "saved positions at or past duration start over")
+        XCTAssertEqual(engine.loadedStartTimes.last, 0)
+    }
+
+    func testPauseStopSwitchAndBackgroundSaveImmediately() {
+        let engine = MockTVEpisodeAudioEngine()
+        let store = InMemoryTVEpisodePlaybackStore()
+        let clock = Clock()
+        let player = TVEpisodeAudioPlayer(engine: engine, store: store, now: { clock.t })
+
+        player.play(ep1)
+        engine.delegate?.audioEngineDidChangeState(.playing)
+        engine.delegate?.audioEngineDidUpdateTime(40, duration: 1800)
+        XCTAssertNil(store.positions[ep1.guid], "first ticks are throttled")
+
+        player.pause()
+        XCTAssertEqual(store.positions[ep1.guid], 40)
+
+        player.resume()
+        engine.delegate?.audioEngineDidUpdateTime(55, duration: 1800)
+        player.handleAppBackground()
+        XCTAssertEqual(store.positions[ep1.guid], 55)
+
+        engine.delegate?.audioEngineDidUpdateTime(70, duration: 1800)
+        player.play(ep2)
+        XCTAssertEqual(store.positions[ep1.guid], 70, "switching episodes flushes the previous position")
+        XCTAssertEqual(player.currentEpisode?.guid, ep2.guid)
+
+        engine.delegate?.audioEngineDidChangeState(.playing)
+        engine.delegate?.audioEngineDidUpdateTime(12, duration: 2400)
+        player.stop()
+        XCTAssertEqual(store.positions[ep2.guid], 12)
+    }
+
+    func testThrottledWritesDuringPlayback() {
+        let engine = MockTVEpisodeAudioEngine()
+        let store = InMemoryTVEpisodePlaybackStore()
+        let clock = Clock()
+        let player = TVEpisodeAudioPlayer(engine: engine, store: store, now: { clock.t })
+
+        player.play(ep1)
+        engine.delegate?.audioEngineDidChangeState(.playing)
+
+        clock.t = 1
+        engine.delegate?.audioEngineDidUpdateTime(10, duration: 1800)
+        XCTAssertNil(store.positions[ep1.guid])
+
+        clock.t = 5
+        engine.delegate?.audioEngineDidUpdateTime(20, duration: 1800)
+        XCTAssertEqual(store.positions[ep1.guid], 20)
+
+        clock.t = 7
+        engine.delegate?.audioEngineDidUpdateTime(30, duration: 1800)
+        XCTAssertEqual(store.positions[ep1.guid], 20, "writes stay throttled until the interval elapses")
+
+        clock.t = 10
+        engine.delegate?.audioEngineDidUpdateTime(40, duration: 1800)
+        XCTAssertEqual(store.positions[ep1.guid], 40)
+    }
+
+    func testFinishAndNearEndClearSavedPosition() {
+        let engine = MockTVEpisodeAudioEngine()
+        let store = InMemoryTVEpisodePlaybackStore()
+        store.positions[ep1.guid] = 100
+        let player = TVEpisodeAudioPlayer(engine: engine, store: store, now: { 10 })
+
+        player.play(ep1)
+        engine.delegate?.audioEngineDidChangeState(.playing)
+        engine.delegate?.audioEngineDidUpdateTime(1710, duration: 1800)
+        XCTAssertNil(store.positions[ep1.guid], "≥95% clears the resume point")
+
+        store.positions[ep1.guid] = 100
+        engine.delegate?.audioEngineDidUpdateTime(1775, duration: 1800)
+        XCTAssertNil(store.positions[ep1.guid], "last 30 seconds clears the resume point")
+
+        store.positions[ep1.guid] = 100
+        engine.delegate?.audioEngineDidFinishPlaying()
+        XCTAssertNil(store.positions[ep1.guid])
+        XCTAssertEqual(player.currentTime, 0)
+
+        player.stop()
+        player.play(ep1)
+        XCTAssertEqual(player.currentTime, 0)
+        XCTAssertEqual(engine.loadedStartTimes.last, 0)
+    }
+
+    func testMovieEpisodeLinkUsesCatalogEpisodeIds() {
+        let movie = Movie(
+            id: "the-matrix-1999",
+            title: "The Matrix",
+            year: 1999,
+            genre: "Sci-Fi",
+            episodeIds: [ep1.guid]
+        )
+        let episodesByGUID = [ep1.guid: ep1, ep2.guid: ep2]
+        let linked = movie.episodeIds.compactMap { episodesByGUID[$0] }
+        XCTAssertEqual(linked.map(\.guid), [ep1.guid])
+        XCTAssertNotNil(EpisodePlaybackCore.audioURL(for: linked[0]))
     }
 }

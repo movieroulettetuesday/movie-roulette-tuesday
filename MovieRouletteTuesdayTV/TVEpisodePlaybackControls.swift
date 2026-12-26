@@ -236,6 +236,10 @@ struct TVEpisodeNowPlayingBar: View {
                 .accessibilityIdentifier("tv.nowPlaying.skipForward")
             }
 
+            if player.errorMessage == nil {
+                TVEpisodePlaybackSpeedButton()
+            }
+
             Button {
                 player.stop()
             } label: {
@@ -244,6 +248,119 @@ struct TVEpisodeNowPlayingBar: View {
             .buttonStyle(TVNowPlayingControlStyle())
             .accessibilityLabel("Close player")
             .accessibilityIdentifier("tv.nowPlaying.close")
+        }
+    }
+}
+
+/// Focusable playback-speed toggle: 1× → 1.25× → 1.5× → 2× → 1×.
+struct TVEpisodePlaybackSpeedButton: View {
+    enum Style {
+        case nowPlaying
+        case detail
+    }
+
+    var style: Style = .nowPlaying
+    @Environment(TVEpisodeAudioPlayer.self) private var player: TVEpisodeAudioPlayer?
+
+    var body: some View {
+        if let player {
+            let label = EpisodePlaybackCore.playbackRateLabel(player.playbackRate)
+            Button {
+                player.cyclePlaybackRate()
+            } label: {
+                Text(label)
+                    .font(.system(size: style == .detail ? 32 : 28, weight: .bold).monospacedDigit())
+                    .lineLimit(1)
+            }
+            .buttonStyle(TVEpisodePlaybackSpeedButtonStyle(style: style))
+            .accessibilityLabel("Playback speed \(label)")
+            .accessibilityHint("Select to change playback speed")
+            .accessibilityIdentifier(style == .detail ? "tv.episode.speed" : "tv.nowPlaying.speed")
+        }
+    }
+}
+
+struct TVEpisodePlaybackSpeedButtonStyle: ButtonStyle {
+    var style: TVEpisodePlaybackSpeedButton.Style
+
+    func makeBody(configuration: Configuration) -> some View {
+        TVEpisodePlaybackSpeedPill(configuration: configuration, style: style)
+    }
+
+    private struct TVEpisodePlaybackSpeedPill: View {
+        let configuration: ButtonStyleConfiguration
+        let style: TVEpisodePlaybackSpeedButton.Style
+        @Environment(\.isFocused) private var isFocused
+        @Environment(\.colorScheme) private var scheme
+
+        var body: some View {
+            let theme = TVTheme(scheme: scheme)
+            let detail = style == .detail
+            configuration.label
+                .foregroundStyle(isFocused ? theme.ink : theme.text)
+                .frame(width: detail ? 160 : 120, height: detail ? 112 : 88)
+                .background(Capsule().fill(isFocused ? TVPalette.white : theme.pill))
+                .overlay(Capsule().strokeBorder(TVPalette.teal.opacity(isFocused ? 0.9 : 0), lineWidth: detail ? 4 : 3))
+                .shadow(color: TVPalette.teal.opacity(isFocused ? 0.7 : 0), radius: isFocused ? 20 : 0)
+                .scaleEffect(isFocused ? (configuration.isPressed ? 1.04 : 1.08) : 1)
+                .animation(.easeOut(duration: 0.15), value: isFocused)
+        }
+    }
+}
+
+/// Clear movie-page control: "Play Episode", or live Playing / Paused / Loading
+/// while that episode is active in `TVEpisodeAudioPlayer`.
+struct TVMoviePlayEpisodeButton: View {
+    let episode: PodcastEpisode
+    var showArtworkURL: URL? = nil
+
+    @Environment(TVEpisodeAudioPlayer.self) private var player: TVEpisodeAudioPlayer?
+
+    private var hasAudio: Bool {
+        EpisodePlaybackCore.audioURL(for: episode) != nil
+    }
+
+    private var isPlaying: Bool { player?.isPlaying(episode) ?? false }
+    private var isLoading: Bool { player?.isLoading(episode) ?? false }
+    private var isPaused: Bool {
+        guard let player else { return false }
+        return player.isCurrent(episode) && player.state == .paused
+    }
+
+    private var artworkURL: URL? {
+        ArtworkResolver.candidates(for: episode, showArtwork: showArtworkURL).first
+    }
+
+    private var titleText: String {
+        if isLoading { return "Loading" }
+        if isPlaying { return "Playing" }
+        if isPaused { return "Paused" }
+        return "Play Episode"
+    }
+
+    private var symbolName: String {
+        if isPlaying { return "pause.fill" }
+        return "play.fill"
+    }
+
+    var body: some View {
+        if hasAudio, let player {
+            Button {
+                player.togglePlayPause(for: episode, artworkURL: artworkURL)
+            } label: {
+                HStack(spacing: 18) {
+                    if isLoading {
+                        ProgressView()
+                    } else {
+                        Image(systemName: symbolName)
+                    }
+                    Text(titleText)
+                        .lineLimit(1)
+                }
+            }
+            .buttonStyle(TVEpisodePlayButtonStyle(style: .prominent, active: isPlaying || isLoading || isPaused))
+            .accessibilityLabel("\(titleText) \(episode.title)")
+            .accessibilityIdentifier("tv.movie.playEpisode")
         }
     }
 }
