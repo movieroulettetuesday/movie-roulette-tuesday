@@ -417,7 +417,7 @@ private struct TVStarRater: View {
             } else if community.accountStatus.canWrite {
                 onNote("Saved on this Apple TV and shared with listeners")
             } else {
-                onNote("Saved on this Apple TV. \(community.accountMessage ?? "Sign in to iCloud to share it.")")
+                onNote("Saved on this Apple TV. \(community.accountMessage ?? "Couldn’t share it with the show’s server.")")
             }
         }
     }

@@ -13,8 +13,12 @@ struct TVSettingsView: View {
     @AppStorage(HolidaySettings.theme) private var holidayThemeOn = true
     @Environment(\.colorScheme) private var scheme
     @Environment(\.openURL) private var openURL
+    @Environment(CommunityService.self) private var community
     @FocusState private var soundFocused: Bool
     @State private var openNote: String?
+    @State private var confirmsDeleteCommunity = false
+    @State private var communityNote: String?
+    @State private var deletingCommunity = false
 
     private var theme: TVTheme { TVTheme(scheme: scheme) }
     private var show: ShowInfo { .mrt }
@@ -140,6 +144,29 @@ struct TVSettingsView: View {
                     .font(.system(size: 26))
                     .foregroundStyle(.orange)
             }
+            sectionLabel("COMMUNITY")
+            Text("Votes, listener ratings, and suggestions are stored anonymously on the show’s server. This Apple TV keeps a private install identity that never syncs to iCloud.")
+                .font(.system(size: 26))
+                .foregroundStyle(theme.secondary)
+                .accessibilityIdentifier("tv.settings.communityPrivacy")
+            Button {
+                confirmsDeleteCommunity = true
+            } label: {
+                HStack {
+                    Text(deletingCommunity ? "Deleting…" : "Delete My Community Data")
+                        .font(.system(size: 34, weight: .semibold))
+                    Spacer()
+                }
+            }
+            .buttonStyle(TVRowButtonStyle())
+            .disabled(deletingCommunity)
+            .accessibilityIdentifier("tv.settings.deleteCommunityData")
+            if let communityNote {
+                Text(communityNote)
+                    .font(.system(size: 26))
+                    .foregroundStyle(theme.secondary)
+                    .accessibilityIdentifier("tv.settings.communityNote")
+            }
             sectionLabel("CREDITS")
             // TMDB attribution (TMDB API terms): posters and streaming availability.
             VStack(alignment: .leading, spacing: 10) {
@@ -180,6 +207,28 @@ struct TVSettingsView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .onAppear { TVFocus.soon { soundFocused = true } }
+        .confirmationDialog(
+            "Delete My Community Data?",
+            isPresented: $confirmsDeleteCommunity,
+            titleVisibility: .visible
+        ) {
+            Button("Delete My Community Data", role: .destructive) {
+                Task { await deleteCommunityData() }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This removes your votes, listener ratings, and suggestions from the show’s server and clears this Apple TV’s community identity.")
+        }
+    }
+
+    private func deleteCommunityData() async {
+        deletingCommunity = true
+        defer { deletingCommunity = false }
+        if let error = await community.deleteMyCommunityData() {
+            communityNote = error
+        } else {
+            communityNote = "Your community data was deleted from the show’s server."
+        }
     }
 
     private func sectionLabel(_ title: String) -> some View {
