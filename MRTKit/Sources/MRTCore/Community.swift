@@ -350,9 +350,11 @@ public protocol CommunityStore: Sendable {
     func myRating(movieId: String) async throws -> Int?
     /// Creates one suggestion (create-only; listeners can't read them).
     func submitSuggestion(_ suggestion: InAppSuggestion, appVersion: String) async throws
+    /// Creates one listener-mail item (create-only; listeners can't read them).
+    func submitMail(_ mail: ListenerMail, appVersion: String) async throws
     /// Removes this install's vote on `pollId`. Missing votes still succeed.
     func deleteVote(pollId: String) async throws
-    /// Deletes this install's votes, ratings, and suggestions on the server.
+    /// Deletes this install's votes, ratings, suggestions, and mail on the server.
     func deleteMyData() async throws
 }
 
@@ -368,6 +370,10 @@ extension CommunityStore {
     }
 
     public func deleteMyData() async throws {
+        throw CommunityError.notSetUp
+    }
+
+    public func submitMail(_ mail: ListenerMail, appVersion: String) async throws {
         throw CommunityError.notSetUp
     }
 }
@@ -412,6 +418,7 @@ public actor InMemoryCommunityStore: CommunityStore {
     private var ratings: [String: RatingRecord] = [:]
     private var currentUser: String?
     public private(set) var suggestions: [InAppSuggestion] = []
+    public private(set) var mail: [ListenerMail] = []
 
     /// `currentUser == nil` behaves like writes being unavailable.
     public init(currentUser: String? = "preview-user") {
@@ -492,6 +499,12 @@ public actor InMemoryCommunityStore: CommunityStore {
         suggestions.append(suggestion)
     }
 
+    public func submitMail(_ mail: ListenerMail, appVersion: String) async throws {
+        guard currentUser != nil else { throw CommunityError.notSignedIn }
+        guard mail.isValid else { throw CommunityError.service(mail.validationMessage) }
+        self.mail.append(mail)
+    }
+
     public func myRating(movieId: String) async throws -> Int? {
         guard let user = currentUser else { return nil }
         return ratings[CommunityRecordNames.rating(movieId: movieId, userRecordName: user)]?.resolvedHalfStars
@@ -519,6 +532,7 @@ public actor InMemoryCommunityStore: CommunityStore {
             name != CommunityRecordNames.rating(movieId: record.movieId, userRecordName: user)
         }
         suggestions.removeAll()
+        mail.removeAll()
     }
 }
 

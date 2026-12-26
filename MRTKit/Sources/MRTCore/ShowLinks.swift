@@ -218,6 +218,84 @@ public struct InAppSuggestion: Equatable, Sendable {
     }
 }
 
+// MARK: - Listener mail (Write to the Show)
+
+/// Text listener mail sent from the in-app form to the show's server
+/// (`POST /v1/mail`). Create-only for listeners; the hosts read it in moderation.
+public struct ListenerMail: Equatable, Sendable {
+    public static let messageLimit = 2_000
+    public static let subjectLimit = 120
+    public static let nameLimit = 60
+    public static let appVersionLimit = 40
+    /// Counter turns warm once this many characters remain.
+    public static let approachingRemaining = 200
+
+    public enum Problem: Equatable, Sendable {
+        case missingMessage, messageTooLong, subjectTooLong, nameTooLong
+    }
+
+    public var message: String
+    public var subject: String
+    /// Optional "credit me as" if the hosts read it on the show.
+    public var creditName: String
+
+    public init(message: String = "", subject: String = "", creditName: String = "") {
+        self.message = message
+        self.subject = subject
+        self.creditName = creditName
+    }
+
+    private static func clean(_ s: String) -> String { s.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    public var trimmedMessage: String { Self.clean(message) }
+    public var trimmedSubject: String { Self.clean(subject) }
+    public var trimmedCreditName: String { Self.clean(creditName) }
+
+    public var problems: [Problem] {
+        var out: [Problem] = []
+        if trimmedMessage.isEmpty { out.append(.missingMessage) }
+        if trimmedMessage.count > Self.messageLimit { out.append(.messageTooLong) }
+        if trimmedSubject.count > Self.subjectLimit { out.append(.subjectTooLong) }
+        if trimmedCreditName.count > Self.nameLimit { out.append(.nameTooLong) }
+        return out
+    }
+
+    public var isValid: Bool { problems.isEmpty }
+
+    /// Live count uses the typed text so the counter can pass the limit.
+    public var messageCount: Int { message.count }
+    public var subjectCount: Int { subject.count }
+    public var creditNameCount: Int { creditName.count }
+
+    public var messageCharactersLeft: Int { Self.messageLimit - messageCount }
+
+    public var isApproachingMessageLimit: Bool {
+        messageCharactersLeft >= 0 && messageCharactersLeft <= Self.approachingRemaining
+    }
+
+    public var isOverMessageLimit: Bool { messageCount > Self.messageLimit || trimmedMessage.count > Self.messageLimit }
+
+    public var validationMessage: String {
+        if problems.contains(.missingMessage) { return "Write a message." }
+        if problems.contains(.messageTooLong) { return "Messages can be up to \(Self.messageLimit) characters." }
+        if problems.contains(.subjectTooLong) { return "Subjects can be up to \(Self.subjectLimit) characters." }
+        if problems.contains(.nameTooLong) { return "Credit names can be up to \(Self.nameLimit) characters." }
+        return "Check the form and try again."
+    }
+
+    /// Human-readable wait after HTTP 429 `retryAfter` seconds.
+    public static func rateLimitMessage(retryAfter seconds: Int?) -> String {
+        guard let seconds, seconds > 0 else {
+            return "You just sent mail. Try again in a moment."
+        }
+        if seconds >= 60 {
+            let minutes = max(1, Int((Double(seconds) / 60).rounded(.up)))
+            return "You just sent mail. Try again in \(minutes) min."
+        }
+        return "You just sent mail. Try again in \(seconds) second\(seconds == 1 ? "" : "s")."
+    }
+}
+
 /// Local spam guard: one in-app suggestion per `interval` on this device.
 public struct SuggestionRateLimit: Equatable, Sendable {
     public static let interval: TimeInterval = 600

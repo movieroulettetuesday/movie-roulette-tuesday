@@ -19,6 +19,7 @@ struct SettingsSheet: View {
     /// For My Services (providers found in the catalog).
     var movies: [Movie] = []
     @State private var showsSuggest = false
+    @State private var showsMail = false
     @State private var alertNote: String?
     @Environment(CommunityService.self) private var community
     @State private var confirmDeleteCommunity = false
@@ -140,8 +141,20 @@ struct SettingsSheet: View {
                     }
                     .tint(.primary)
                     .accessibilityIdentifier("settings-suggest")
+                    Button {
+                        showsMail = true
+                    } label: {
+                        HStack {
+                            SettingsRowLabel("Write to the Show", symbol: "envelope.open.fill")
+                            Spacer()
+                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                        }
+                        .foregroundStyle(.primary)
+                    }
+                    .tint(.primary)
+                    .accessibilityIdentifier("settings-mail")
                 } footer: {
-                    Text("Send the hosts a pick for a future episode.")
+                    Text("Suggest a movie for a future episode, or send listener mail the hosts can read on air.")
                 }
 
                 Section {
@@ -176,7 +189,7 @@ struct SettingsSheet: View {
                 } header: {
                     Text("Community")
                 } footer: {
-                    Text("Removes your poll votes, listener ratings, and suggestions from the show’s server, and clears the random install secret stored on this device.")
+                    Text("Removes your poll votes, listener ratings, suggestions, and mail from the show’s server, and clears the random install secret stored on this device.")
                 }
 
                 Section("Privacy") {
@@ -190,6 +203,10 @@ struct SettingsSheet: View {
             .sheet(isPresented: $showsSuggest) {
                 SuggestMovieSheet(categories: categories)
                     .presentationDetents([.fraction(0.62), .large])
+            }
+            .sheet(isPresented: $showsMail) {
+                ListenerMailSheet()
+                    .presentationDetents([.large])
             }
             .confirmationDialog(
                 "Delete My Community Data?",

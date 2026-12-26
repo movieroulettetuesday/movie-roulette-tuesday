@@ -158,6 +158,19 @@ actor CloudflareCommunityStore: CommunityStore {
         _ = try await authorizedJSON(method: "POST", path: "/v1/suggestions", body: body, expected: [201])
     }
 
+    // MARK: Mail
+
+    func submitMail(_ mail: ListenerMail, appVersion: String) async throws {
+        guard mail.isValid else { throw CommunityError.service(mail.validationMessage) }
+        var payload: [String: String] = ["message": mail.trimmedMessage]
+        if !mail.trimmedSubject.isEmpty { payload["subject"] = mail.trimmedSubject }
+        if !mail.trimmedCreditName.isEmpty { payload["creditName"] = mail.trimmedCreditName }
+        let version = appVersion.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !version.isEmpty { payload["appVersion"] = version }
+        let body = try JSONSerialization.data(withJSONObject: payload)
+        _ = try await authorizedJSON(method: "POST", path: "/v1/mail", body: body, expected: [201])
+    }
+
     // MARK: Delete me
 
     func deleteMyData() async throws {

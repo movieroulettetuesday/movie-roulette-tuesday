@@ -413,6 +413,177 @@ final class CloudflareCommunityStoreTests: XCTestCase {
             "https://mrt-community.themrtpodcast.workers.dev"
         )
     }
+
+    func testMailPostsContractFieldsOmittingBlanks() async throws {
+        let harness = try Harness.make()
+        defer { harness.tearDown() }
+        harness.enqueue(201, ["registered": true])
+        harness.enqueue(201, ["id": "m1", "kind": "mail", "created": 1])
+        try await harness.store.submitMail(
+            ListenerMail(message: "  Love the Tremors episode.  ", subject: "  ", creditName: ""),
+            appVersion: "1.4 (1)"
+        )
+        let post = try XCTUnwrap(harness.requests.last)
+        XCTAssertEqual(post.method, "POST")
+        XCTAssertEqual(post.path, "/v1/mail")
+        XCTAssertEqual(post.headers["Authorization"], "Bearer \(try XCTUnwrap(try harness.secrets.loadSecret()))")
+        let body = try XCTUnwrap(JSONSerialization.jsonObject(with: post.body) as? [String: String])
+        XCTAssertEqual(Set(body.keys), ["message", "appVersion"])
+        XCTAssertEqual(body["message"], "Love the Tremors episode.")
+        XCTAssertEqual(body["appVersion"], "1.4 (1)")
+        XCTAssertNil(body["subject"])
+        XCTAssertNil(body["creditName"])
+    }
+
+    func testMailPostsOptionalSubjectAndCreditName() async throws {
+        let harness = try Harness.make()
+        defer { harness.tearDown() }
+        harness.enqueue(201, ["registered": true])
+        harness.enqueue(201, ["id": "m2", "kind": "mail", "created": 2])
+        try await harness.store.submitMail(
+            ListenerMail(message: "Hello hosts", subject: "Mailbag", creditName: "Laura from Ohio"),
+            appVersion: "  1.4 (1)  "
+        )
+        let body = try XCTUnwrap(JSONSerialization.jsonObject(with: try XCTUnwrap(harness.requests.last).body) as? [String: String])
+        XCTAssertEqual(Set(body.keys), ["message", "subject", "creditName", "appVersion"])
+        XCTAssertEqual(body["message"], "Hello hosts")
+        XCTAssertEqual(body["subject"], "Mailbag")
+        XCTAssertEqual(body["creditName"], "Laura from Ohio")
+        XCTAssertEqual(body["appVersion"], "1.4 (1)")
+    }
+
+    func testMailOmitsBlankAppVersion() async throws {
+        let harness = try Harness.make()
+        defer { harness.tearDown() }
+        harness.enqueue(201, ["registered": true])
+        harness.enqueue(201, ["id": "m3", "kind": "mail", "created": 3])
+        try await harness.store.submitMail(ListenerMail(message: "Hi"), appVersion: "   ")
+        let body = try XCTUnwrap(JSONSerialization.jsonObject(with: try XCTUnwrap(harness.requests.last).body) as? [String: String])
+        XCTAssertEqual(Set(body.keys), ["message"])
+    }
+
+    func testMailRegistersOnFirstWriteThenSendsBearer() async throws {
+        let harness = try Harness.make(secret: nil)
+        defer { harness.tearDown() }
+        harness.enqueue(201, ["registered": true])
+        harness.enqueue(201, ["id": "m4", "kind": "mail", "created": 4])
+        try await harness.store.submitMail(ListenerMail(message: "First write"), appVersion: "1.4 (1)")
+        let requests = harness.requests
+        XCTAssertEqual(requests.map { "\($0.method) \($0.path)" }, [
+            "POST /v1/register",
+            "POST /v1/mail",
+        ])
+        let secret = try XCTUnwrap(try harness.secrets.loadSecret())
+        XCTAssertEqual(requests[1].headers["Authorization"], "Bearer \(secret)")
+        let register = try XCTUnwrap(JSONSerialization.jsonObject(with: requests[0].body) as? [String: String])
+        XCTAssertEqual(register["installHash"], SHA256Digest.hex(secret))
+    }
+
+    func testMailUnauthorizedWriteReregistersOnceThenRetries() async throws {
+        let harness = try Harness.make()
+        defer { harness.tearDown() }
+        harness.enqueue(201, ["registered": true])
+        harness.enqueue(401, ["error": "unauthorized", "message": "Install is not registered."])
+        harness.enqueue(201, ["registered": true])
+        harness.enqueue(201, ["id": "m5", "kind": "mail", "created": 5])
+        try await harness.store.submitMail(ListenerMail(message: "Retry me"), appVersion: "1.4 (1)")
+        XCTAssertEqual(harness.requests.map { "\($0.method) \($0.path)" }, [
+            "POST /v1/register",
+            "POST /v1/mail",
+            "POST /v1/register",
+            "POST /v1/mail",
+        ])
+    }
+
+    func testMailUnauthorizedRetryDoesNotLoopForever() async throws {
+        let harness = try Harness.make()
+        defer { harness.tearDown() }
+        harness.enqueue(201, ["registered": true])
+        harness.enqueue(401, ["error": "unauthorized", "message": "no"])
+        harness.enqueue(201, ["registered": true])
+        harness.enqueue(401, ["error": "unauthorized", "message": "still no"])
+        do {
+            try await harness.store.submitMail(ListenerMail(message: "Nope"), appVersion: "1.4 (1)")
+            XCTFail("expected unauthorized")
+        } catch {
+            XCTAssertEqual(error as? CommunityError, .notSignedIn)
+        }
+        XCTAssertEqual(harness.requests.count, 4)
+    }
+
+    func testMailMaps400ValidationError() async throws {
+        let harness = try Harness.make()
+        defer { harness.tearDown() }
+        harness.enqueue(201, ["registered": true])
+        harness.enqueue(400, ["error": "bad_request", "message": "message must be 1..2000 characters."])
+        do {
+            try await harness.store.submitMail(ListenerMail(message: "Hello"), appVersion: "1.4 (1)")
+            XCTFail("expected validation error")
+        } catch {
+            XCTAssertEqual(error as? CommunityError, .service("message must be 1..2000 characters."))
+        }
+    }
+
+    func testMailMaps429RetryAfter() async throws {
+        let harness = try Harness.make()
+        defer { harness.tearDown() }
+        harness.enqueue(201, ["registered": true])
+        harness.enqueue(429, ["error": "rate_limited", "message": "You just sent mail. Try again in 10 min.", "retryAfter": 600])
+        do {
+            try await harness.store.submitMail(ListenerMail(message: "Hello"), appVersion: "1.4 (1)")
+            XCTFail("expected rate limit")
+        } catch {
+            XCTAssertEqual(error as? CommunityError, .busy(retryAfter: 600))
+        }
+        XCTAssertEqual(ListenerMail.rateLimitMessage(retryAfter: 600), "You just sent mail. Try again in 10 min.")
+    }
+
+    func testMailClientSideLengthValidationNeverHitsTheNetwork() async throws {
+        let harness = try Harness.make()
+        defer { harness.tearDown() }
+
+        let cases: [(ListenerMail, String)] = [
+            (ListenerMail(message: "   "), "Write a message."),
+            (ListenerMail(message: String(repeating: "m", count: 2_001)), "Messages can be up to 2000 characters."),
+            (ListenerMail(message: "Hi", subject: String(repeating: "s", count: 121)), "Subjects can be up to 120 characters."),
+            (ListenerMail(message: "Hi", creditName: String(repeating: "c", count: 61)), "Credit names can be up to 60 characters."),
+        ]
+        for (mail, message) in cases {
+            do {
+                try await harness.store.submitMail(mail, appVersion: "1.4 (1)")
+                XCTFail("expected client-side rejection for \(message)")
+            } catch {
+                XCTAssertEqual(error as? CommunityError, .service(message))
+            }
+        }
+        XCTAssertTrue(harness.requests.isEmpty)
+    }
+
+    func testMailNetworkFailureIsOfflineWithoutICloudWording() async throws {
+        let host = "mock-\(UUID().uuidString.lowercased()).community.test"
+        MockCommunityServer.shared.reset(host: host)
+        defer { MockCommunityServer.shared.reset(host: host) }
+        MockCommunityServer.shared.setFallback(host: host) { _ in
+            MockCommunityServer.Scripted(status: 503, body: Data(), headers: [:])
+        }
+        let suite = "mrt-cf-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = CloudflareCommunityStore(
+            baseURL: URL(string: "https://\(host)")!,
+            session: CloudflareCommunityStore.makeSession(protocolClasses: [MockCommunityURLProtocol.self]),
+            secrets: MemoryInstallSecretStore(secret: String(repeating: "ab", count: 32)),
+            defaults: defaults
+        )
+        do {
+            try await store.submitMail(ListenerMail(message: "Hello"), appVersion: "1.4 (1)")
+            XCTFail()
+        } catch {
+            let message = (error as? LocalizedError)?.errorDescription ?? ""
+            XCTAssertFalse(message.localizedCaseInsensitiveContains("icloud"))
+            XCTAssertEqual(message, "Couldn’t reach the show’s server. Try again later.")
+        }
+    }
 }
 
 final class CommunityContractVectorTests: XCTestCase {
@@ -421,6 +592,7 @@ final class CommunityContractVectorTests: XCTestCase {
         var pollOptions: [PollOptionVector]
         var ratings: [RatingVector]
         var suggestions: [SuggestionVector]
+        var mail: [MailVector]
         var deleteMe: DeleteMeVector
     }
 
@@ -446,6 +618,13 @@ final class CommunityContractVectorTests: XCTestCase {
     }
 
     private struct SuggestionVector: Decodable {
+        var name: String
+        var body: [String: String]
+        var expectedStatus: Int
+        var expectedError: String?
+    }
+
+    private struct MailVector: Decodable {
         var name: String
         var body: [String: String]
         var expectedStatus: Int
@@ -555,6 +734,29 @@ final class CommunityContractVectorTests: XCTestCase {
                 && credit.count <= InAppSuggestion.nameLimit
                 && category.count <= 120
                 && version.count <= 40
+            if vector.expectedStatus == 201 {
+                XCTAssertTrue(ok, vector.name)
+            } else {
+                XCTAssertFalse(ok, vector.name)
+                XCTAssertEqual(vector.expectedError, "bad_request")
+            }
+        }
+    }
+
+    func testMailVectorsMatchClientFieldLimits() throws {
+        let vectors = try loadVectors()
+        XCTAssertEqual(ListenerMail.messageLimit, 2_000)
+        XCTAssertEqual(ListenerMail.subjectLimit, 120)
+        XCTAssertEqual(ListenerMail.nameLimit, 60)
+        XCTAssertFalse(vectors.mail.isEmpty)
+        for vector in vectors.mail {
+            let mail = ListenerMail(
+                message: vector.body["message"] ?? "",
+                subject: vector.body["subject"] ?? "",
+                creditName: vector.body["creditName"] ?? ""
+            )
+            let version = (vector.body["appVersion"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            let ok = mail.isValid && version.count <= ListenerMail.appVersionLimit
             if vector.expectedStatus == 201 {
                 XCTAssertTrue(ok, vector.name)
             } else {

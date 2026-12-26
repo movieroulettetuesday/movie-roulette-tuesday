@@ -455,6 +455,30 @@ final class CommunityService {
         }
     }
 
+    // MARK: Listener mail
+
+    /// Saves listener mail to the show's server. Returns nil on success, else a friendly message.
+    func submitMail(_ mail: ListenerMail) async -> String? {
+        guard mail.isValid else { return mail.validationMessage }
+        await refreshAccountStatus(force: true)
+        guard accountStatus.canWrite else {
+            return "Couldn’t reach the show’s server. Try again later."
+        }
+        let version = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?")
+            + " (" + (Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?") + ")"
+        do {
+            try await store.submitMail(mail, appVersion: version)
+            return nil
+        } catch {
+            if error is CancellationError { return "Cancelled." }
+            if (error as? CommunityError) == .notSignedIn { accountStatus = .noAccount }
+            if let communityError = error as? CommunityError, case .busy(let retryAfter) = communityError {
+                return ListenerMail.rateLimitMessage(retryAfter: retryAfter)
+            }
+            return (error as? LocalizedError)?.errorDescription ?? "Couldn’t send. Try again later."
+        }
+    }
+
     /// Friendly message for an error, or nil when it should be ignored
     /// (cancelled because the screen went away). Also updates sign-in state
     /// and the back-off window.
@@ -466,7 +490,7 @@ final class CommunityService {
         return (error as? LocalizedError)?.errorDescription ?? "Couldn’t reach the show’s server. Try again later."
     }
 
-    /// Deletes this install's votes, ratings, and suggestions on the show's
+    /// Deletes this install's votes, ratings, suggestions, and mail on the show's
     /// server, then wipes the local Keychain secret and cached community state.
     /// Returns nil on success, else a friendly error.
     func deleteMyCommunityData() async -> String? {
