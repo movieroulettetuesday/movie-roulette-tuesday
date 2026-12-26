@@ -39,7 +39,7 @@ struct TVDinnerSection: View {
     private var theme: TVTheme { TVTheme(scheme: scheme) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: DS.Space.l) {
             Text("What We Had for Dinner")
                 .font(.system(size: 40, weight: .bold))
                 .foregroundStyle(theme.text)
@@ -52,17 +52,17 @@ struct TVDinnerSection: View {
                             .fill(theme.cardStroke)
                             .frame(height: 2)
                             .padding(.leading, 96)
-                            .padding(.vertical, 18)
+                            .padding(.vertical, DS.Space.l)
                     }
                     TVDinnerRowView(row: row)
                 }
             }
-            .padding(.horizontal, 28)
-            .padding(.vertical, 26)
+            .padding(.horizontal, DS.Space.xxl)
+            .padding(.vertical, DS.Space.xl)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(theme.card))
+            .background(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous).fill(theme.card))
             .overlay(
-                RoundedRectangle(cornerRadius: 28, style: .continuous)
+                RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous)
                     .strokeBorder(theme.cardStroke, lineWidth: 2)
             )
             .accessibilityElement(children: .contain)
@@ -80,18 +80,18 @@ private struct TVDinnerRowView: View {
     private var theme: TVTheme { TVTheme(scheme: scheme) }
 
     var body: some View {
-        HStack(alignment: .center, spacing: 24) {
+        HStack(alignment: .center, spacing: DS.Space.xl) {
             Image(systemName: row.kind.symbolName)
                 .font(.system(size: 34, weight: .regular))
                 .foregroundStyle(Brand.accentTeal)
                 .frame(width: 72, height: 72)
                 .background(
                     Brand.teal.opacity(scheme == .dark ? 0.22 : 0.14),
-                    in: RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    in: RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous)
                 )
                 .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Text(row.label.uppercased())
                     .font(.system(size: 24, weight: .semibold))
                     .tracking(1.2)

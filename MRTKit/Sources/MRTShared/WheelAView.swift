@@ -133,7 +133,13 @@ public struct WheelAView: View {
     private func labels(side: CGFloat, wheel: Double) -> some View {
         let r = side / 2
         let labelRadius = r * WheelATheme.labelRadius
+        #if os(tvOS)
+        let fontSize = max(23, r * WheelATheme.labelFontSize)
+        let scaleFloor = 23 / fontSize
+        #else
         let fontSize = r * WheelATheme.labelFontSize
+        let scaleFloor: CGFloat = 0.5
+        #endif
         return ForEach(geometry.segments) { segment in
             if categories.indices.contains(segment.index) {
                 let text = WheelATheme.labelText(categories[segment.index].name)
@@ -145,7 +151,7 @@ public struct WheelAView: View {
                     .foregroundStyle(Color(hex: WheelATheme.label))
                     .multilineTextAlignment(.center)
                     .lineLimit(text.contains("\n") ? 2 : 1)
-                    .minimumScaleFactor(0.5)
+                    .minimumScaleFactor(scaleFloor)
                     .frame(width: max(width, 1))
                     // Upright on the lower half of the screen; tangential, top toward the rim, elsewhere.
                     .rotationEffect(.degrees(flipped ? 180 : 0))

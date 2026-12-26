@@ -307,14 +307,14 @@ struct SeasonalBadge: View {
     var body: some View {
         let dark = scheme == .dark
         if let palette = SeasonalTheme.palette(for: holiday) {
-            HStack(spacing: 12) {
+            HStack(spacing: DS.Space.m) {
                 badgeIcon(palette)
                 Text(holiday.badgeTitle)
             }
             .font(.system(size: 30, weight: .semibold))
             .foregroundStyle(Color(hex: palette.badgeTextHex(dark: dark)))
-            .padding(.horizontal, 28)
-            .padding(.vertical, 12)
+            .padding(.horizontal, DS.Space.xxl)
+            .padding(.vertical, DS.Space.m)
             .background(Capsule().fill(Color(hex: palette.badgeFillHex(dark: dark))))
             .overlay(Capsule().strokeBorder(Color(hex: palette.badgeOutline), lineWidth: 2))
             .accessibilityHidden(true)

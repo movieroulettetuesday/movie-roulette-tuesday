@@ -71,7 +71,13 @@ public struct WheelView: View {
         let labelRadius = faceRadius * 0.64
         // Fixed size from the diameter (not Dynamic Type): it must fit the
         // slice and never changes while spinning.
+        #if os(tvOS)
+        let fontSize = max(23, diameter * 0.04)
+        let scaleFloor = 23 / fontSize
+        #else
         let fontSize = max(10, diameter * 0.04)
+        let scaleFloor: CGFloat = 0.6
+        #endif
 
         return ForEach(geometry.segments) { segment in
             if categories.indices.contains(segment.index) {
@@ -82,7 +88,7 @@ public struct WheelView: View {
                     .multilineTextAlignment(.center)
                     // One word never breaks mid-word: it shrinks to fit instead.
                     .lineLimit(category.name.contains(" ") ? 2 : 1)
-                    .minimumScaleFactor(0.6)
+                    .minimumScaleFactor(scaleFloor)
                     .frame(width: labelWidth(for: segment, at: labelRadius, faceRadius: faceRadius))
                     // Offset first, then rotate about the wheel center.
                     .offset(y: -labelRadius)

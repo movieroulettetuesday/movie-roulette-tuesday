@@ -229,20 +229,20 @@ struct SpinSnippetView: View {
     let spin: IntentSpin
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
+            HStack(spacing: DS.Space.m) {
                 FilmBadge(size: 26)
                 Text("MOVIE ROULETTE").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                 Spacer()
             }
-            HStack(alignment: .center, spacing: 14) {
+            HStack(alignment: .center, spacing: DS.Space.l) {
                 Image("roulette.wheel").resizable().scaledToFit().frame(width: 54, height: 54)
                     .foregroundStyle(Brand.teal)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text(spin.isJackpot ? "INFAMOUS JACKPOT · \(spin.category.name.uppercased())" : spin.category.name.uppercased())
                         .font(.caption2.weight(.heavy))
-                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .padding(.horizontal, DS.Space.s).padding(.vertical, DS.Space.xs)
                         .background(Color(hex: spin.category.displayHex), in: Capsule())
                         .foregroundStyle(Color.labelColor(onHex: spin.category.displayHex))
                     Text(spin.movie.title).font(.title3.bold()).lineLimit(2)
@@ -250,20 +250,20 @@ struct SpinSnippetView: View {
                         .font(.caption).foregroundStyle(.secondary).lineLimit(2)
                 }
             }
-            HStack(spacing: 10) {
+            HStack(spacing: DS.Space.m) {
                 Button(intent: SpinMovieRouletteIntent()) {
-                    Text("Spin Again").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 9)
+                    Text("Spin Again").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, DS.Space.s)
                         .background(Brand.teal.opacity(0.18), in: Capsule()).foregroundStyle(Brand.teal)
                 }
                 .buttonStyle(.plain)
                 Button(intent: OpenSpunMovieIntent(movieID: spin.movie.id)) {
-                    Text("Open in App").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 9)
+                    Text("Open in App").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, DS.Space.s)
                         .background(Color.primary.opacity(0.08), in: Capsule()).foregroundStyle(.primary)
                 }
                 .buttonStyle(.plain)
             }
             Text("Saved to your spin history.").font(.caption2).foregroundStyle(.tertiary)
         }
-        .padding(18)
+        .padding(DS.Space.l)
     }
 }

@@ -34,13 +34,13 @@ struct TVEpisodeDetailView: View {
 
     var body: some View {
         ScrollView(.vertical) {
-            VStack(alignment: .leading, spacing: 28) {
+            VStack(alignment: .leading, spacing: DS.Space.xxl) {
                 TVBackHeader(title: "Episodes", action: onBack)
                 HStack(alignment: .center, spacing: 72) {
                     ArtworkImage(
                         urls: ArtworkResolver.candidates(for: episode, showArtwork: showArtworkURL),
                         pointSize: 560,
-                        cornerRadius: 36,
+                        cornerRadius: DS.Radius.medium,
                         placeholderSymbol: "mic"
                     )
                     .frame(width: 520, height: 520)
@@ -65,8 +65,8 @@ struct TVEpisodeDetailView: View {
                     .frame(maxWidth: .infinity)
             }
             .padding(.horizontal, 80)
-            .padding(.top, 36)
-            .padding(.bottom, 28)
+            .padding(.top, DS.Space.xxl)
+            .padding(.bottom, DS.Space.xxl)
         }
         .scrollClipDisabled()
         .accessibilityElement(children: .contain)
@@ -78,14 +78,14 @@ struct TVEpisodeDetailView: View {
     }
 
     private var details: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            HStack(spacing: 16) {
+        VStack(alignment: .leading, spacing: DS.Space.xl) {
+            HStack(spacing: DS.Space.l) {
                 if showsNew {
                     Text("NEW")
-                        .font(.system(size: 22, weight: .heavy))
+                        .font(.system(size: 23, weight: .heavy))
                         .foregroundStyle(.white)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 4)
+                        .padding(.horizontal, DS.Space.m)
+                        .padding(.vertical, DS.Space.xs)
                         .background(Capsule().fill(Brand.tealDark))
                 }
                 Text(TVFormat.episodeMeta(episode))
@@ -99,7 +99,7 @@ struct TVEpisodeDetailView: View {
                 .minimumScaleFactor(0.5)
                 .accessibilityIdentifier("tv.episode.title")
             if let movie {
-                HStack(spacing: 14) {
+                HStack(spacing: DS.Space.l) {
                     ForEach(movie.categories, id: \.self) { id in
                         if let category = catalog?.category(withId: id) {
                             TVCategoryChip(category: category, text: category.displayName, size: 28)
@@ -111,7 +111,7 @@ struct TVEpisodeDetailView: View {
                 .font(.system(size: 32))
                 .foregroundStyle(theme.secondary)
                 .lineLimit(6)
-            HStack(spacing: 28) {
+            HStack(spacing: DS.Space.xxl) {
                 TVEpisodePlayButton(episode: episode, showArtworkURL: showArtworkURL, style: .prominent)
                     .focused($focus, equals: .play)
                 Button(action: listen) {
@@ -127,7 +127,7 @@ struct TVEpisodeDetailView: View {
                         .accessibilityIdentifier("tv.episode.movie")
                 }
             }
-            .padding(.top, 8)
+            .padding(.top, DS.Space.s)
             .focusSection()
             if let audioPlayer, audioPlayer.isCurrent(episode), let error = audioPlayer.errorMessage {
                 Text(error)
@@ -148,21 +148,21 @@ struct TVEpisodeDetailView: View {
     /// Low-confidence or missing entries leave the card as the plain movie row.
     private func movieDiscussed(_ movie: Movie) -> some View {
         let entry = TVEnrichment.shared.visibleEntry(forMovieID: movie.id)
-        return VStack(alignment: .leading, spacing: 18) {
+        return VStack(alignment: .leading, spacing: DS.Space.l) {
             Text("Movie Discussed")
                 .font(.system(size: 40, weight: .bold))
                 .foregroundStyle(theme.text)
                 .accessibilityIdentifier("tv.episode.movieDiscussed.heading")
-            VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: DS.Space.xl) {
                 Button { onOpenMovie(movie) } label: {
-                    HStack(spacing: 20) {
-                        VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: DS.Space.xl) {
+                        VStack(alignment: .leading, spacing: DS.Space.s) {
                             Text(movie.title)
                                 .font(.system(size: 34, weight: .semibold))
                             Text(verbatim: catalog?.subtitle(for: movie) ?? "\(movie.year) · \(movie.genre)")
                                 .font(.system(size: 26, weight: .medium))
                         }
-                        Spacer(minLength: 8)
+                        Spacer(minLength: DS.Space.s)
                         Image(systemName: "chevron.right")
                             .font(.system(size: 26, weight: .bold))
                     }
@@ -182,9 +182,9 @@ struct TVEpisodeDetailView: View {
                     )
                 }
             }
-            .padding(28)
+            .padding(DS.Space.xxl)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(theme.card))
+            .background(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous).fill(theme.card))
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.episode.movieDiscussed")

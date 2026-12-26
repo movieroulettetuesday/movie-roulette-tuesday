@@ -48,7 +48,7 @@ struct TVEnrichmentContentView: View {
     private var theme: TVTheme { TVTheme(scheme: scheme) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: DS.Space.l) {
             Text(entry.synopsis)
                 .font(.system(size: 30))
                 .foregroundStyle(theme.text)
@@ -69,7 +69,7 @@ struct TVEnrichmentTagChipsView: View {
     let onSelectTag: (String) -> Void
 
     var body: some View {
-        TVTagWrapLayout(horizontalSpacing: 16, verticalSpacing: 16) {
+        TVTagWrapLayout(horizontalSpacing: DS.Space.l, verticalSpacing: DS.Space.l) {
             ForEach(tags, id: \.self) { tag in
                 TVTagChipButton(tag: tag) { onSelectTag(tag) }
             }
@@ -115,8 +115,8 @@ struct TVTagChipButtonStyle: ButtonStyle {
             configuration.label
                 .font(.system(size: 28, weight: .medium))
                 .foregroundStyle(isFocused ? theme.ink : (palette.map { Color(hex: $0.chipTextHex(dark: dark)) } ?? Brand.accentTeal))
-                .padding(.horizontal, 24)
-                .padding(.vertical, 12)
+                .padding(.horizontal, DS.Space.xl)
+                .padding(.vertical, DS.Space.m)
                 .background(
                     Capsule().fill(isFocused ? Color.white : (palette.map { Color(hex: $0.chipFillHex(dark: dark)) }
                         ?? Brand.teal.opacity(scheme == .dark ? 0.22 : 0.14)))
@@ -140,7 +140,7 @@ struct TVSynopsisCard: View {
 
     var body: some View {
         if let entry = TVEnrichment.shared.visibleEntry(forMovieID: movieID) {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: DS.Space.l) {
                 Text("Synopsis")
                     .font(.system(size: 34, weight: .bold))
                     .foregroundStyle(theme.text)
@@ -152,9 +152,9 @@ struct TVSynopsisCard: View {
                     onSelectTag: onSelectTag
                 )
             }
-            .padding(28)
+            .padding(DS.Space.xxl)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(theme.card))
+            .background(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous).fill(theme.card))
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("tv.movie.synopsis")
         }
@@ -184,15 +184,15 @@ private struct TVActiveTagFilterPillLabel: View {
     @Environment(\.isFocused) private var isFocused
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: DS.Space.m) {
             Text(label)
             Image(systemName: "xmark.circle.fill")
                 .accessibilityHidden(true)
         }
         .font(.system(size: 28, weight: .semibold))
         .foregroundStyle(isFocused ? TVPalette.ink : Color.white)
-        .padding(.horizontal, 26)
-        .padding(.vertical, 12)
+        .padding(.horizontal, DS.Space.xl)
+        .padding(.vertical, DS.Space.m)
         .background(Capsule().fill(isFocused ? Color.white : Brand.tealDark))
         .overlay(Capsule().strokeBorder(Brand.teal.opacity(isFocused ? 0.9 : 0), lineWidth: 4))
         .shadow(color: Brand.teal.opacity(isFocused ? 0.7 : 0), radius: isFocused ? 20 : 0)

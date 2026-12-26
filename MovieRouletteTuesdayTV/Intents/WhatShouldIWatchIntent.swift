@@ -39,8 +39,8 @@ struct SuggestionFallbackSnippet: View {
     var message: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
+            HStack(spacing: DS.Space.m) {
                 FilmBadge(size: 26)
                 Text("MOVIE ROULETTE").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                 Spacer()
@@ -50,12 +50,12 @@ struct SuggestionFallbackSnippet: View {
                 Text("Spin the Wheel")
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 9)
+                    .padding(.vertical, DS.Space.s)
                     .background(Brand.teal.opacity(0.18), in: Capsule())
                     .foregroundStyle(Brand.teal)
             }
             .buttonStyle(.plain)
         }
-        .padding(18)
+        .padding(DS.Space.l)
     }
 }

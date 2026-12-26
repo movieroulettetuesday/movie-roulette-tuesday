@@ -30,6 +30,14 @@ struct ArtworkImage: View {
         Key(urls: urls, maxPixel: ArtworkSizing.maxPixelSize(points: Double(pointSize), scale: Double(displayScale)))
     }
 
+    private var placeholderSymbolSize: CGFloat {
+        #if os(tvOS)
+        max(23, pointSize * 0.3)
+        #else
+        max(12, pointSize * 0.3)
+        #endif
+    }
+
     var body: some View {
         let key = self.key
         let image = (loaded?.key == key ? loaded?.image : nil)
@@ -42,7 +50,7 @@ struct ArtworkImage: View {
             } else if showsPlaceholder {
                 Rectangle().fill(.quaternary)
                 Image(systemName: placeholderSymbol)
-                    .font(.system(size: max(12, pointSize * 0.3)))
+                    .font(.system(size: placeholderSymbolSize))
                     .foregroundStyle(.secondary)
             }
         }

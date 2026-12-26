@@ -64,7 +64,7 @@ struct TVMoviePageView: View {
         // 1.2 parity: the page scrolls so If You Like This can sit below the ratings; focus moving
         // Down from the rating cards scrolls it into view.
         ScrollView(.vertical) {
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: DS.Space.l) {
                 TVBackHeader(title: breadcrumb, action: onBack)
                 HStack(alignment: .top, spacing: 56) {
                     // 1.2 posters: TMDB art when the catalog has posterPath, else the fallback tile.
@@ -78,13 +78,13 @@ struct TVMoviePageView: View {
                 // 1.3 Synopsis (high + medium enrichment only) sits under the header columns,
                 // before If You Like This. Hidden entries render nothing.
                 TVSynopsisCard(movieID: movie.id, onSelectTag: onSelectTag)
-                    .padding(.top, 10)
+                    .padding(.top, DS.Space.m)
                 TVIfYouLikeThisRow(movieId: movie.id, catalog: catalog, onOpen: onOpenRelated)
-                    .padding(.top, 24)
+                    .padding(.top, DS.Space.xl)
             }
             .padding(.horizontal, 80)
-            .padding(.top, 28)
-            .padding(.bottom, 48)
+            .padding(.top, DS.Space.xxl)
+            .padding(.bottom, DS.Space.xxxl)
         }
         .scrollClipDisabled()
         .accessibilityElement(children: .contain)
@@ -102,14 +102,14 @@ struct TVMoviePageView: View {
     }
 
     private var leftColumn: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: DS.Space.l) {
             Text(movie.title)
                 .font(.system(size: 72, weight: .bold))
                 .foregroundStyle(theme.text)
                 .lineLimit(2)
                 .minimumScaleFactor(0.45)
                 .accessibilityIdentifier("tv.movie.title")
-            HStack(spacing: 16) {
+            HStack(spacing: DS.Space.l) {
                 // verbatim: avoid locale grouping ("2,014"). Same as the iOS movie page.
                 Text(verbatim: "\(String(movie.year)) · \(movie.genre)")
                     .font(.system(size: 32, weight: .medium))
@@ -129,9 +129,9 @@ struct TVMoviePageView: View {
             }
             // In-app playback for the episode(s) that discussed this movie.
             if !discussedEpisodes.isEmpty {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: DS.Space.l) {
                     ForEach(discussedEpisodes) { ep in
-                        HStack(spacing: 20) {
+                        HStack(spacing: DS.Space.xl) {
                             TVEpisodePlayButton(episode: ep)
                             if discussedEpisodes.count > 1 {
                                 Text(ep.seasonEpisodeLabel ?? ep.title)
@@ -152,7 +152,7 @@ struct TVMoviePageView: View {
             // no button beneath it. The listener card that used to occupy
             // x=160 is not focusable. Swapping the cards puts star 1 in that
             // column. Up from the star returns to that same tile.
-            HStack(alignment: .top, spacing: 20) {
+            HStack(alignment: .top, spacing: DS.Space.xl) {
                 ratingCard
                 listenerCard
             }
@@ -165,7 +165,7 @@ struct TVMoviePageView: View {
         let rows = built.rows
         let firstKind = Dictionary(rows.filter { opens($0.kind) }.flatMap { r in rowTiles(r).map { ($0.id, r.kind) } },
                                    uniquingKeysWith: { a, _ in a })
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: DS.Space.m) {
             Text("Where to watch · \(display.region)")
                 .font(.system(size: 30, weight: .semibold))
                 .foregroundStyle(theme.secondary)
@@ -176,31 +176,39 @@ struct TVMoviePageView: View {
                     .accessibilityIdentifier("tv.movie.streamingEmpty")
             } else {
                 ForEach(rows, id: \.kind) { r in
-                    HStack(alignment: .center, spacing: 18) {
-                        ForEach(rowTiles(r), id: \.id) { provider in
-                            if opens(r.kind) && firstKind[provider.id] == r.kind {
-                                TVProviderButton(provider: provider, movie: movie, side: 92) { launch in
-                                    providerNote = launch.hint
-                                    TVOpen.first(of: launch.urls, with: openURL, failure: "Couldn’t open \(launch.appName).") {
-                                        providerNote = $0
+                    let tiles = rowTiles(r)
+                    HStack(alignment: .center, spacing: DS.Space.s) {
+                        VStack(alignment: .leading, spacing: DS.Space.s) {
+                            ForEach(Array(stride(from: 0, to: tiles.count, by: 3)), id: \.self) { start in
+                                HStack(spacing: DS.Space.s) {
+                                    ForEach(Array(tiles[start..<min(start + 3, tiles.count)]), id: \.id) { provider in
+                                        if opens(r.kind) && firstKind[provider.id] == r.kind {
+                                            TVProviderButton(provider: provider, movie: movie, side: 150) { launch in
+                                                providerNote = launch.hint
+                                                TVOpen.first(of: launch.urls, with: openURL, failure: "Couldn’t open \(launch.appName).") {
+                                                    providerNote = $0
+                                                }
+                                            }
+                                            .focused($providerFocus, equals: provider.id)
+                                        } else {
+                                            TVProviderStaticTile(provider: provider, movie: movie, side: 150)
+                                        }
                                     }
                                 }
-                                .focused($providerFocus, equals: provider.id)
-                            } else {
-                                TVProviderStaticTile(provider: provider, movie: movie, side: 92)
                             }
                         }
                         // Label trails the tiles so the first tile stays at the left edge, above
                         // star 1 (Down from the initial focus reaches the rating card).
-                        VStack(alignment: .leading, spacing: 6) {
+                        VStack(alignment: .leading, spacing: DS.Space.s) {
                             Text(r.kind.title)
                                 .font(.system(size: 24, weight: .semibold))
                                 .foregroundStyle(theme.text)
                             if let badge = r.badge {
                                 Text(badge)
-                                    .font(.system(size: 18, weight: .bold))
+                                    .font(.system(size: 23, weight: .bold))
                                     .foregroundStyle(r.kind == .yours ? DS.onPrimary : theme.text)
-                                    .padding(.horizontal, 10).padding(.vertical, 3)
+                                    .padding(.horizontal, DS.Space.m).padding(.vertical, DS.Space.xs)
+                                    .lineLimit(2)
                                     .background(Capsule().fill(r.kind == .yours ? DS.primaryStrong : theme.cardAlt))
                                     .accessibilityIdentifier("tv.movie.badge.\(r.kind.rawValue)")
                             }
@@ -214,13 +222,14 @@ struct TVMoviePageView: View {
                 .focusSection()
                 Text([providerCaption, display.footer, built.staleAsOf.map { "Badges as of \($0)" }]
                         .compactMap { $0 }.joined(separator: " · "))
-                    .font(.system(size: 22, weight: .medium))
+                    .font(.system(size: 23, weight: .medium))
                     .foregroundStyle(theme.secondary)
-                    .lineLimit(2)
+                    .lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("tv.movie.providerHint")
             }
         }
-        .padding(.top, 4)
+        .padding(.top, DS.Space.xs)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.movie.whereToWatch")
         .onChange(of: providerFocus) { _, id in
@@ -235,12 +244,12 @@ struct TVMoviePageView: View {
 
     private var listenerCard: some View {
         let aggregate = community.ratingAggregates[movie.id]
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: DS.Space.s) {
             Text("LISTENER AVERAGE")
-                .font(.system(size: 22, weight: .bold))
+                .font(.system(size: 23, weight: .bold))
                 .foregroundStyle(theme.secondary)
             if let aggregate, let average = aggregate.average {
-                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                HStack(alignment: .firstTextBaseline, spacing: DS.Space.m) {
                     Text(average, format: .number.precision(.fractionLength(1)))
                         .font(.system(size: 64, weight: .bold))
                         .foregroundStyle(theme.text)
@@ -265,42 +274,42 @@ struct TVMoviePageView: View {
                     .foregroundStyle(theme.secondary)
             }
         }
-        .padding(24)
+        .padding(DS.Space.xl)
         .frame(maxWidth: .infinity, minHeight: 180, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(theme.card))
+        .background(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous).fill(theme.card))
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("tv.movie.listenerAverage")
     }
 
     private var ratingCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
             Text("YOUR RATING")
-                .font(.system(size: 22, weight: .bold))
+                .font(.system(size: 23, weight: .bold))
                 .foregroundStyle(theme.secondary)
             TVStarRater(movieId: movie.id) { note in savedNote = note }
             Text(savedNote ?? "Swipe to change · Click to submit")
-                .font(.system(size: 22))
+                .font(.system(size: 23))
                 .foregroundStyle(theme.secondary)
                 .lineLimit(2)
         }
-        .padding(24)
+        .padding(DS.Space.xl)
         .frame(maxWidth: .infinity, minHeight: 180, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(theme.card))
+        .background(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous).fill(theme.card))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.movie.yourRating")
     }
 
     private var rightColumn: some View {
-        VStack(alignment: .leading, spacing: 22) {
+        VStack(alignment: .leading, spacing: DS.Space.xl) {
             if let poll {
                 TVPollCard(poll: poll)
             }
             watchlistButton
             Button(action: onSuggest) {
-                HStack(spacing: 18) {
+                HStack(spacing: DS.Space.l) {
                     Image(systemName: "qrcode")
                         .font(.system(size: 36, weight: .semibold))
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: DS.Space.xs) {
                         Text("Suggest a movie")
                             .font(.system(size: 32, weight: .bold))
                         Text("Scan on your phone")
@@ -364,7 +373,7 @@ private struct TVStarRater: View {
                 .accessibilityLabel("Your rating")
                 .accessibilityValue(savedHalf.map { "\(HalfStars.label($0)) of 5 stars" } ?? "Not rated")
                 .accessibilityIdentifier("tv.movie.stars")
-            HStack(spacing: 8) {
+            HStack(spacing: DS.Space.s) {
                 ForEach(1...5, id: \.self) { star in
                     Button { submit(star) } label: {
                         Image(systemName: star <= shown ? "star.fill" : "star")
@@ -388,7 +397,7 @@ private struct TVStarRater: View {
                         .frame(maxWidth: .infinity, minHeight: 66, alignment: .leading)
                 }
                 .buttonStyle(TVRowButtonStyle())
-                .padding(.top, 12)
+                .padding(.top, DS.Space.m)
                 .accessibilityLabel(RatingClearAction.accessibilityLabel)
                 .accessibilityHint(RatingClearAction.accessibilityHint)
                 .accessibilityIdentifier(RatingClearAction.tvAccessibilityIdentifier)
@@ -432,9 +441,9 @@ private struct TVPollCard: View {
     private var myVote: String? { community.myVote(for: poll) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: DS.Space.l) {
             Text("EPISODE POLL")
-                .font(.system(size: 22, weight: .bold))
+                .font(.system(size: 23, weight: .bold))
                 .foregroundStyle(theme.teal)
             Text(poll.question)
                 .font(.system(size: 36, weight: .bold))
@@ -470,8 +479,8 @@ private struct TVPollCard: View {
                     .foregroundStyle(.orange)
             }
         }
-        .padding(24)
-        .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(theme.card))
+        .padding(DS.Space.xl)
+        .background(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous).fill(theme.card))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.movie.poll")
     }
@@ -482,7 +491,7 @@ private struct TVPollCard: View {
             guard !mine else { return }
             Task { await community.vote(poll, option: row.option) }
         } label: {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: DS.Space.s) {
                 HStack {
                     Text(row.option.label)
                         .font(.system(size: 28, weight: mine ? .bold : .regular))

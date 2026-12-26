@@ -21,13 +21,13 @@ struct TVEpisodesView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 28) {
+        VStack(alignment: .leading, spacing: DS.Space.xxl) {
             header
             content
         }
         .padding(.horizontal, 80)
-        .padding(.top, 12)
-        .padding(.bottom, 24)
+        .padding(.top, DS.Space.m)
+        .padding(.bottom, DS.Space.xl)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.screen.episodes")
         .onChange(of: focusedGUID) { _, guid in
@@ -92,9 +92,9 @@ struct TVEpisodesView: View {
     }
 
     private var listAndPreview: some View {
-        HStack(alignment: .top, spacing: 48) {
+        HStack(alignment: .top, spacing: DS.Space.xxxl) {
             ScrollView {
-                LazyVStack(spacing: 16) {
+                LazyVStack(spacing: DS.Space.l) {
                     if let err = store.lastError {
                         Text(err)
                             .font(.system(size: 26))
@@ -103,7 +103,7 @@ struct TVEpisodesView: View {
                     }
                     ForEach(episodes) { episode in
                         // Select on the row opens the episode; Right moves to its "Play episode" button.
-                        HStack(spacing: 20) {
+                        HStack(spacing: DS.Space.xl) {
                             Button { onOpen(episode) } label: { row(episode) }
                                 .buttonStyle(TVRowButtonStyle())
                                 .focused($focusedGUID, equals: episode.guid)
@@ -113,7 +113,7 @@ struct TVEpisodesView: View {
                         .accessibilityElement(children: .contain)
                     }
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, DS.Space.s)
             }
             .focusSection()
             .defaultFocus($focusedGUID, episodes.first?.guid)
@@ -123,28 +123,28 @@ struct TVEpisodesView: View {
     }
 
     private func row(_ episode: PodcastEpisode) -> some View {
-        HStack(alignment: .center, spacing: 22) {
+        HStack(alignment: .center, spacing: DS.Space.xl) {
             ArtworkImage(
                 urls: ArtworkResolver.candidates(for: episode, showArtwork: store.showArtworkURL),
                 pointSize: 92,
-                cornerRadius: 16,
+                cornerRadius: DS.Radius.medium,
                 placeholderSymbol: "mic"
             )
             .frame(width: 92, height: 92)
-            VStack(alignment: .leading, spacing: 6) {
-                HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: DS.Space.s) {
+                HStack(spacing: DS.Space.m) {
                     if TVFormat.showsNewBadge(episode, in: episodes) {
                         Text("NEW")
-                            .font(.system(size: 22, weight: .heavy))
+                            .font(.system(size: 23, weight: .heavy))
                             .foregroundStyle(.white)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 4)
+                            .padding(.horizontal, DS.Space.m)
+                            .padding(.vertical, DS.Space.xs)
                             .background(Capsule().fill(Brand.tealDark))
                     }
                     Text(TVFormat.episodeMeta(episode))
                         .font(.system(size: 26, weight: .medium))
                         .lineLimit(1)
-                    Spacer(minLength: 8)
+                    Spacer(minLength: DS.Space.s)
                     if let runtime = TVFormat.runtime(episode.duration) {
                         Text(runtime)
                             .font(.system(size: 26))
@@ -160,11 +160,11 @@ struct TVEpisodesView: View {
     @ViewBuilder
     private var previewPane: some View {
         if let episode = preview {
-            VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: DS.Space.xl) {
                 ArtworkImage(
                     urls: ArtworkResolver.candidates(for: episode, showArtwork: store.showArtworkURL),
                     pointSize: 480,
-                    cornerRadius: 28,
+                    cornerRadius: DS.Radius.medium,
                     placeholderSymbol: "mic"
                 )
                 .frame(width: 480, height: 480)

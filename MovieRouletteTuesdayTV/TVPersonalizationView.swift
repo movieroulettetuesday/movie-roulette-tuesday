@@ -19,20 +19,20 @@ struct TVPersonalizationView: View {
     private var movies: [Movie] { catalog?.movies ?? [] }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
             TVBackHeader(title: "Settings", action: onBack)
             Text("Personalization")
                 .font(.system(size: 76, weight: .bold))
                 .foregroundStyle(theme.text)
             HStack(alignment: .top, spacing: 72) {
-                ScrollView { left.padding(.vertical, 12) }
+                ScrollView { left.padding(.vertical, DS.Space.m) }
                     .frame(width: 820)
-                ScrollView { notForMe.padding(.vertical, 12) }
+                ScrollView { notForMe.padding(.vertical, DS.Space.m) }
             }
         }
         .padding(.horizontal, 80)
-        .padding(.top, 28)
-        .padding(.bottom, 20)
+        .padding(.top, DS.Space.xxl)
+        .padding(.bottom, DS.Space.xl)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.screen.personalization")
         .defaultFocus($switchFocused, true)
@@ -46,10 +46,10 @@ struct TVPersonalizationView: View {
     }
 
     private var left: some View {
-        VStack(alignment: .leading, spacing: 20) {
+        VStack(alignment: .leading, spacing: DS.Space.xl) {
             Button { taste.edit { $0.personalize.toggle() } } label: {
                 HStack {
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: DS.Space.xs) {
                         Text("Personalize for Me")
                             .font(.system(size: 36, weight: .semibold))
                         Text("Off shows the show’s own order")
@@ -92,7 +92,7 @@ struct TVPersonalizationView: View {
             }
             .buttonStyle(TVRowButtonStyle())
             .accessibilityIdentifier("tv.personalize.reset")
-            .padding(.top, 12)
+            .padding(.top, DS.Space.m)
             Text("Recommendations are worked out on your Apple TV from your ratings, watchlist and spins. Nothing is sent. Resetting clears loved picks and Not for Me; your ratings stay.")
                 .font(.system(size: 24))
                 .foregroundStyle(theme.secondary)
@@ -102,7 +102,7 @@ struct TVPersonalizationView: View {
 
     private var notForMe: some View {
         let hidden = taste.local.notForMe.compactMap { id in movies.first { $0.id == id } }
-        return VStack(alignment: .leading, spacing: 18) {
+        return VStack(alignment: .leading, spacing: DS.Space.l) {
             label(hidden.isEmpty ? "NOT FOR ME" : "NOT FOR ME · \(hidden.count) \(hidden.count == 1 ? "MOVIE" : "MOVIES")")
             if hidden.isEmpty {
                 Text("Movies you mark Not for Me appear here. Long-press a For You poster to hide one.")
@@ -112,11 +112,11 @@ struct TVPersonalizationView: View {
             }
             ForEach(hidden) { movie in
                 Button { taste.toggleNotForMe(movie.id) } label: {
-                    HStack(spacing: 20) {
+                    HStack(spacing: DS.Space.xl) {
                         MoviePoster(movie: movie, colorHex: colorHex(movie), width: 56)
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: DS.Space.xs) {
                             Text(movie.title).font(.system(size: 30, weight: .semibold)).lineLimit(1)
-                            Text(String(movie.year)).font(.system(size: 22)).opacity(0.75)
+                            Text(String(movie.year)).font(.system(size: 23)).opacity(0.75)
                         }
                         Spacer()
                         Text("Show Again").font(.system(size: 26, weight: .semibold))
@@ -131,7 +131,7 @@ struct TVPersonalizationView: View {
     }
 
     private func label(_ t: String) -> some View {
-        Text(t).font(.system(size: 22, weight: .bold)).foregroundStyle(theme.secondary).padding(.top, 8)
+        Text(t).font(.system(size: 23, weight: .bold)).foregroundStyle(theme.secondary).padding(.top, DS.Space.s)
     }
 
     private func colorHex(_ movie: Movie) -> String {

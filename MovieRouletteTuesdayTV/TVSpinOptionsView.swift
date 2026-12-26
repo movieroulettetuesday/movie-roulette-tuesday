@@ -84,12 +84,12 @@ struct TVSpinOptionsView: View {
             TVBackground()
             // 1.4: dark Liquid Glass panel behind the options (tvOS 26+); rows stay opaque.
             tvGlassPanel
-            VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: DS.Space.xl) {
                 Text(SpinOptions.Copy.title)
                     .font(.system(size: 76, weight: .bold))
                     .foregroundStyle(theme.text)
                     .accessibilityAddTraits(.isHeader)
-                    .padding(.bottom, 18)
+                    .padding(.bottom, DS.Space.l)
                 if personalize {
                     row(SpinOptions.Copy.spinForMe, SpinOptions.Copy.spinForMeSubtitle,
                         on: options.spinForMe, enabled: true, id: "tv.spinOptions.spinForMe", row: .spinForMe) {
@@ -104,7 +104,7 @@ struct TVSpinOptionsView: View {
                     Text(SpinOptions.Copy.personalizeOff)
                         .font(.system(size: 32))
                         .foregroundStyle(theme.secondary)
-                        .padding(.vertical, 18)
+                        .padding(.vertical, DS.Space.l)
                         .accessibilityIdentifier("tv.spinOptions.personalizeOff")
                 }
                 if hasServices {
@@ -119,13 +119,13 @@ struct TVSpinOptionsView: View {
                 Text(SpinOptions.Copy.footer)
                     .font(.system(size: 28))
                     .foregroundStyle(theme.secondary)
-                    .padding(.top, 14)
+                    .padding(.top, DS.Space.l)
                     .accessibilityIdentifier("tv.spinOptions.footer")
                 Button(action: onDone) { Text(SpinOptions.Copy.done) }
                     .buttonStyle(TVPillButtonStyle(width: 360, height: 104, fontSize: 36))
                     .focused($focus, equals: .done)
                     .accessibilityIdentifier("tv.spinOptions.done")
-                    .padding(.top, 30)
+                    .padding(.top, DS.Space.xxl)
             }
             .frame(width: 1240, alignment: .leading)
         }
@@ -146,7 +146,7 @@ struct TVSpinOptionsView: View {
         if #available(tvOS 26.0, *) {
             Color.clear
                 .glassEffect(.regular.tint(Color.black.opacity(0.3)),
-                             in: RoundedRectangle(cornerRadius: 48, style: .continuous))
+                             in: RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous))
                 .frame(width: 1400)
                 .padding(.vertical, 60)
                 .accessibilityHidden(true)
@@ -157,7 +157,7 @@ struct TVSpinOptionsView: View {
                      id: String, row: Row, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack {
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text(title).font(.system(size: 40, weight: .semibold))
                     Text(subtitle).font(.system(size: 28)).opacity(0.75)
                 }

@@ -196,16 +196,16 @@ struct TVProviderButton: View {
         let launch = TVProviderLaunching.launch(for: provider, movie: movie)
         Button { onOpen(launch) } label: {
             Text(launch.shortName)
-                .font(.system(size: launch.shortName.count > 8 ? 22 : 28, weight: .heavy))
+                .font(.system(size: launch.shortName.count > 8 ? 23 : 28, weight: .heavy))
                 .foregroundStyle(launch.foreground)
                 .multilineTextAlignment(.center)
-                .minimumScaleFactor(0.6)
+                .minimumScaleFactor(launch.shortName.count > 8 ? 1 : 23 / 28)
                 .lineLimit(2)
-                .padding(8)
-                .frame(width: side, height: side)
-                .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(launch.background))
+                .padding(DS.Space.s)
+                .frame(width: side, height: max(side, 120))
+                .background(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous).fill(launch.background))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous)
                         .strokeBorder(Color.white.opacity(isFocused ? 0.9 : 0.18), lineWidth: isFocused ? 4 : 2)
                 )
                 .shadow(color: Brand.teal.opacity(isFocused ? 0.75 : 0), radius: isFocused ? 22 : 0)
@@ -223,19 +223,19 @@ struct TVProviderButton: View {
 struct TVProviderStaticTile: View {
     let provider: StreamingInfo.Provider
     let movie: Movie
-    var side: CGFloat = 92
+    var side: CGFloat = 150
 
     var body: some View {
         let launch = TVProviderLaunching.launch(for: provider, movie: movie)
         Text(launch.shortName)
-            .font(.system(size: launch.shortName.count > 8 ? 18 : 22, weight: .heavy))
+            .font(.system(size: 23, weight: .heavy))
             .foregroundStyle(launch.foreground)
             .multilineTextAlignment(.center)
-            .minimumScaleFactor(0.6)
+            .minimumScaleFactor(1)
             .lineLimit(2)
-            .padding(6)
-            .frame(width: side, height: side)
-            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(launch.background))
+            .padding(DS.Space.s)
+            .frame(width: side, height: max(side, 120))
+            .background(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous).fill(launch.background))
             .opacity(0.85)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(launch.appName)
