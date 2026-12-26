@@ -124,35 +124,45 @@ final class EpisodePlaybackCoreTests: XCTestCase {
 // MARK: - EpisodeAudioPlayer State Machine Tests
 
 @MainActor
-private final class MockEpisodeAudioEngine: EpisodeAudioEngine {
+final class MockEpisodeAudioEngine: EpisodeAudioEngine {
     weak var delegate: (any EpisodeAudioEngineDelegate)?
 
     struct LoadedRequest: Equatable {
         let url: URL
         let title: String
         let duration: TimeInterval?
+        let startAt: TimeInterval
+        let rate: Float
     }
 
     private(set) var loadedRequests: [LoadedRequest] = []
     private(set) var pauseCount = 0
     private(set) var resumeCount = 0
+    private(set) var lastResumeRate: Float?
+    private(set) var lastSetRate: Float?
     private(set) var stopCount = 0
     private(set) var seekTargets: [TimeInterval] = []
     private(set) var lastNowPlayingTitle: String?
     private(set) var lastNowPlayingIsPlaying: Bool?
+    private(set) var lastNowPlayingRate: Float?
 
-    func loadAndPlay(url: URL, title: String, duration: TimeInterval?) {
-        loadedRequests.append(LoadedRequest(url: url, title: title, duration: duration))
+    func loadAndPlay(url: URL, title: String, duration: TimeInterval?, startAt: TimeInterval, rate: Float) {
+        loadedRequests.append(LoadedRequest(url: url, title: title, duration: duration, startAt: startAt, rate: rate))
     }
 
     func pause() { pauseCount += 1 }
-    func resume() { resumeCount += 1 }
+    func resume(atRate rate: Float) {
+        resumeCount += 1
+        lastResumeRate = rate
+    }
     func stop() { stopCount += 1 }
     func seek(to seconds: TimeInterval) { seekTargets.append(seconds) }
+    func setPlaybackRate(_ rate: Float) { lastSetRate = rate }
 
-    func updateNowPlaying(title: String, currentTime: TimeInterval, duration: TimeInterval, isPlaying: Bool) {
+    func updateNowPlaying(title: String, currentTime: TimeInterval, duration: TimeInterval, playbackRate: Float) {
         lastNowPlayingTitle = title
-        lastNowPlayingIsPlaying = isPlaying
+        lastNowPlayingRate = playbackRate
+        lastNowPlayingIsPlaying = playbackRate > 0
     }
 }
 
@@ -176,9 +186,20 @@ final class EpisodeAudioPlayerTests: XCTestCase {
         audioURL: nil
     )
 
+    private func makeDefaults() -> UserDefaults {
+        let suite = "mrt.episode.playback.tests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        return defaults
+    }
+
+    private func makePlayer(engine: MockEpisodeAudioEngine, defaults: UserDefaults? = nil) -> EpisodeAudioPlayer {
+        EpisodeAudioPlayer(engine: engine, defaults: defaults ?? makeDefaults())
+    }
+
     func testInitialStateIsIdle() {
         let engine = MockEpisodeAudioEngine()
-        let player = EpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
         XCTAssertEqual(player.state, .idle)
         XCTAssertFalse(player.isActive)
         XCTAssertNil(player.currentEpisode)
@@ -187,7 +208,7 @@ final class EpisodeAudioPlayerTests: XCTestCase {
 
     func testPlayPauseResumeAndStopLifecycle() {
         let engine = MockEpisodeAudioEngine()
-        let player = EpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         XCTAssertEqual(player.state, .loading)
@@ -224,7 +245,7 @@ final class EpisodeAudioPlayerTests: XCTestCase {
 
     func testSwitchingEpisodesStopsPreviousAndLoadsNext() {
         let engine = MockEpisodeAudioEngine()
-        let player = EpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         engine.delegate?.audioEngineDidChangeState(.playing)
@@ -245,7 +266,7 @@ final class EpisodeAudioPlayerTests: XCTestCase {
 
     func testEpisodeWithoutAudioURLSetsFailedStateAndStopsPrevious() {
         let engine = MockEpisodeAudioEngine()
-        let player = EpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         let stopsBefore = engine.stopCount
@@ -264,7 +285,7 @@ final class EpisodeAudioPlayerTests: XCTestCase {
 
     func testSeekAndSkipClampWithinDuration() {
         let engine = MockEpisodeAudioEngine()
-        let player = EpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         engine.delegate?.audioEngineDidChangeState(.playing)
@@ -286,7 +307,7 @@ final class EpisodeAudioPlayerTests: XCTestCase {
 
     func testFinishPlayingResetsToStartAndPauses() {
         let engine = MockEpisodeAudioEngine()
-        let player = EpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         engine.delegate?.audioEngineDidChangeState(.playing)
@@ -300,7 +321,7 @@ final class EpisodeAudioPlayerTests: XCTestCase {
 
     func testEngineFailureCanBeRetriedWithTogglePlayPause() {
         let engine = MockEpisodeAudioEngine()
-        let player = EpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         engine.delegate?.audioEngineDidChangeState(.failed("Network offline"))
@@ -314,7 +335,7 @@ final class EpisodeAudioPlayerTests: XCTestCase {
 
     func testRemoteCommandsDrivePlayer() {
         let engine = MockEpisodeAudioEngine()
-        let player = EpisodeAudioPlayer(engine: engine)
+        let player = makePlayer(engine: engine)
 
         player.play(ep1)
         engine.delegate?.audioEngineDidChangeState(.playing)

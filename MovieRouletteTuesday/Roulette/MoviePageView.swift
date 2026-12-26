@@ -50,6 +50,8 @@ struct MoviePageView: View {
             VStack(alignment: .leading, spacing: CleanPro.spacing) {
                 header
 
+                playEpisodeSection
+
                 synopsisSection
 
                 episodesSection
@@ -238,6 +240,13 @@ struct MoviePageView: View {
     }
 
     static let artworkSide: CGFloat = 320
+
+    @ViewBuilder
+    private var playEpisodeSection: some View {
+        if let episode = MovieEpisodePlayback.primaryPlayableEpisode(for: movie, episodesByGUID: episodesByGUID) {
+            EpisodePlayButton(episode: episode, showArtworkURL: showArtworkURL, style: .movieProminent)
+        }
+    }
 
     @ViewBuilder
     private var synopsisSection: some View {
