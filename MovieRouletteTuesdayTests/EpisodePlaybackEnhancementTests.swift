@@ -91,8 +91,8 @@ final class EpisodeResumeStoreTests: XCTestCase {
         let (store, defaults, suite) = try makeStore()
         defer { defaults.removePersistentDomain(forName: suite) }
 
-        store.save(episodeID: "ep-1", position: 50, duration: 100, force: true)
-        XCTAssertEqual(store.resumePosition(for: "ep-1", duration: 80), 50)
+        store.save(episodeID: "ep-1", position: 50, duration: 200, force: true)
+        XCTAssertEqual(store.resumePosition(for: "ep-1", duration: 120), 50)
         XCTAssertEqual(EpisodeResumeStore.clampedResumePosition(-8, duration: 100), 0)
         XCTAssertEqual(EpisodeResumeStore.clampedResumePosition(150, duration: 100), 99.999, accuracy: 0.0001)
     }
@@ -232,7 +232,7 @@ final class EpisodeAudioPlayerEnhancementTests: XCTestCase {
         store.save(episodeID: ep1.guid, position: 321, duration: 1800, force: true)
 
         let engine = MockEpisodeAudioEngine()
-        var clock = Date(timeIntervalSince1970: 10_000)
+        let clock = Date(timeIntervalSince1970: 10_000)
         let player = EpisodeAudioPlayer(engine: engine, defaults: defaults, resumeStore: store, now: { clock })
 
         player.play(ep1)
