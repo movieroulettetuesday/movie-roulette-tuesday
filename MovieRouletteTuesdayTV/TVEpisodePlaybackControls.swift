@@ -87,7 +87,7 @@ struct TVEpisodePlayButtonStyle: ButtonStyle {
             configuration.label
                 .font(.system(size: prominent ? 40 : 28, weight: .bold))
                 .foregroundStyle(isFocused ? theme.ink : theme.text)
-                .padding(.horizontal, prominent ? 0 : 28)
+                .padding(.horizontal, prominent ? 0 : DS.Space.xxl)
                 .frame(width: prominent ? 420 : nil, height: prominent ? 112 : 84)
                 .frame(minWidth: prominent ? nil : 250)
                 .background { fill(theme: theme) }
@@ -122,18 +122,18 @@ struct TVEpisodeNowPlayingBar: View {
     var body: some View {
         if let player, player.isActive, let episode = player.currentEpisode {
             let theme = TVTheme(scheme: scheme)
-            HStack(spacing: 28) {
+            HStack(spacing: DS.Space.xxl) {
                 ArtworkImage(
                     urls: player.currentArtworkURL.map { [$0] } ?? [],
                     pointSize: 96,
-                    cornerRadius: 16,
+                    cornerRadius: DS.Radius.medium,
                     placeholderSymbol: "mic"
                 )
                 .frame(width: 96, height: 96)
 
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: DS.Space.m) {
                     Text("Now Playing")
-                        .font(.system(size: 22, weight: .heavy))
+                        .font(.system(size: 23, weight: .heavy))
                         .foregroundStyle(theme.secondary)
                     Text(episode.title)
                         .font(.system(size: 32, weight: .bold))
@@ -151,11 +151,11 @@ struct TVEpisodeNowPlayingBar: View {
 
                 controls(for: player)
             }
-            .padding(.horizontal, 36)
-            .padding(.vertical, 22)
+            .padding(.horizontal, DS.Space.xxl)
+            .padding(.vertical, DS.Space.xl)
             .background { bannerBackground(theme: theme) }
             .padding(.horizontal, 80)
-            .padding(.bottom, 36)
+            .padding(.bottom, DS.Space.xxl)
             .focusSection()
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("tv.episode.nowPlaying")
@@ -165,7 +165,7 @@ struct TVEpisodeNowPlayingBar: View {
 
     @ViewBuilder
     private func bannerBackground(theme: TVTheme) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 32, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous)
         if #available(tvOS 26.0, *) {
             Color.clear
                 .glassEffect(.regular.tint(Color.black.opacity(theme.isDark ? 0.4 : 0.06)), in: shape)
@@ -198,7 +198,7 @@ struct TVEpisodeNowPlayingBar: View {
     }
 
     private func controls(for player: TVEpisodeAudioPlayer) -> some View {
-        HStack(spacing: 20) {
+        HStack(spacing: DS.Space.xl) {
             if player.errorMessage == nil {
                 Button {
                     player.skipBackward()

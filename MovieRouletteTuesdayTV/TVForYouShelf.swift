@@ -25,7 +25,7 @@ struct TVForYouShelf: View {
     static let tileWidth: CGFloat = 200
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 28) {
+        VStack(alignment: .leading, spacing: DS.Space.xxl) {
             if !shelf.forYou.isEmpty {
                 section(title: "For You", subtitle: "Picked from your ratings and the show’s latest episodes",
                         items: shelf.forYou.prefix(10).map { ($0.movieId, Optional($0)) }, id: "tv.foryou", seeAll: seeAll)
@@ -46,8 +46,8 @@ struct TVForYouShelf: View {
 
     private func section(title: String, subtitle: String?, items: [(String, TasteRanked?)], id: String,
                          seeAll: (() -> Void)? = nil) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .bottom, spacing: 24) {
+        VStack(alignment: .leading, spacing: DS.Space.l) {
+            HStack(alignment: .bottom, spacing: DS.Space.xl) {
                 header(title: title, subtitle: subtitle)
                 Spacer(minLength: 0)
                 if let seeAll {
@@ -58,13 +58,13 @@ struct TVForYouShelf: View {
             }
             .focusSection()
             ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(alignment: .top, spacing: 36) {
+                LazyHStack(alignment: .top, spacing: DS.Space.xxl) {
                     ForEach(items, id: \.0) { movieId, ranked in
                         if let movie = catalog.movie(withId: movieId) { tile(movie, ranked) }
                     }
                 }
-                .padding(.vertical, 24)
-                .padding(.horizontal, 8)
+                .padding(.vertical, DS.Space.xl)
+                .padding(.horizontal, DS.Space.s)
             }
             .focusSection()
         }
@@ -73,7 +73,7 @@ struct TVForYouShelf: View {
     }
 
     private func header(title: String, subtitle: String?) -> some View {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Text(title)
                     .font(.system(size: 38, weight: .bold))
                     .foregroundStyle(theme.text)
@@ -85,7 +85,7 @@ struct TVForYouShelf: View {
                 Capsule()
                     .fill(LinearGradient(colors: [DS.brass, DS.brassLight], startPoint: .leading, endPoint: .trailing))
                     .frame(width: 48, height: 3)
-                    .padding(.top, 4)
+                    .padding(.top, DS.Space.xs)
                     .accessibilityHidden(true)
             }
             .accessibilityElement(children: .combine)
@@ -169,13 +169,13 @@ struct TVForYouPageView: View {
         let items = current == .newToMe ? page.newToMe : page.rewatch
         let names = TasteInputs.serviceNames(services, catalog: catalog)
         ScrollView(.vertical) {
-            VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: DS.Space.xl) {
                 TVBackHeader(title: "Movies", action: onBack)
                 Text("For You")
                     .font(.system(size: 64, weight: .bold))
                     .foregroundStyle(theme.text)
                     .accessibilityAddTraits(.isHeader)
-                HStack(spacing: 20) {
+                HStack(spacing: DS.Space.xl) {
                     ForEach(ForYouTab.allCases) { t in
                         Button { tab = t } label: { Text(t.title) }
                             .buttonStyle(TVPillButtonStyle(primary: current == t, width: t == .newToMe ? 300 : 400, height: 80))
@@ -190,7 +190,7 @@ struct TVForYouPageView: View {
                     .foregroundStyle(theme.secondary)
                     .accessibilityIdentifier("tv.foryouPage.subtitle")
                 if items.isEmpty {
-                    VStack(spacing: 20) {
+                    VStack(spacing: DS.Space.xl) {
                         Image(systemName: current == .newToMe ? "sparkles" : "star.fill")
                             .font(.system(size: 44))
                             .foregroundStyle(Brand.jackpotGold)
@@ -206,20 +206,20 @@ struct TVForYouPageView: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("tv.foryouPage.empty")
                 } else {
-                    LazyVGrid(columns: columns, alignment: .leading, spacing: 44) {
+                    LazyVGrid(columns: columns, alignment: .leading, spacing: DS.Space.xxxl) {
                         ForEach(items) { ranked in
                             if let movie = catalog.movie(withId: ranked.movieId) {
                                 tile(movie, ranked, services: names)
                             }
                         }
                     }
-                    .padding(.vertical, 20)
+                    .padding(.vertical, DS.Space.xl)
                     .focusSection()
                     .accessibilityIdentifier("tv.foryouPage.grid")
                 }
             }
             .padding(.horizontal, 80)
-            .padding(.top, 28)
+            .padding(.top, DS.Space.xxl)
             .padding(.bottom, 60)
         }
         .scrollClipDisabled()
@@ -290,8 +290,8 @@ struct TVIfYouLikeThisRow: View {
         } ?? [], catalog: catalog)
         let fallbackHex = Self.offCatalogFallbackHex(anchorId: movieId, catalog: catalog)
         if !items.isEmpty {
-            VStack(alignment: .leading, spacing: 10) {
-                VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: DS.Space.m) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text(IfYouLikeThis.title)
                         .font(.system(size: 38, weight: .bold))
                         .foregroundStyle(theme.text)
@@ -302,7 +302,7 @@ struct TVIfYouLikeThisRow: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
                 ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(alignment: .top, spacing: 36) {
+                    LazyHStack(alignment: .top, spacing: DS.Space.xxl) {
                         ForEach(items, id: \.self) { item in
                             switch item {
                             case .catalog(let id):
@@ -328,8 +328,8 @@ struct TVIfYouLikeThisRow: View {
                             }
                         }
                     }
-                    .padding(.vertical, 24)
-                    .padding(.horizontal, 8)
+                    .padding(.vertical, DS.Space.xl)
+                    .padding(.horizontal, DS.Space.s)
                 }
                 .scrollClipDisabled()
                 .focusSection()
@@ -353,7 +353,7 @@ struct TVOffCatalogTile: View {
 
     var body: some View {
         let theme = TVTheme(scheme: scheme)
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
             TVOffCatalogPoster(film: film, colorHex: colorHex, width: width)
                 .overlay(
                     RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous)
@@ -365,7 +365,7 @@ struct TVOffCatalogTile: View {
                 .foregroundStyle(theme.text)
                 .lineLimit(1)
             Text(verbatim: String(film.year))
-                .font(.system(size: 20))
+                .font(.system(size: 23))
                 .foregroundStyle(theme.secondary)
                 .lineLimit(2)
         }
@@ -403,12 +403,13 @@ struct TVOffCatalogPoster: View {
         .frame(width: width, height: height)
         .overlay(alignment: .bottom) {
             Text(OffCatalogMovie.notOnShowYet)
-                .font(.system(size: 18, weight: .semibold))
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .font(.system(size: 23, weight: .semibold))
+                .lineLimit(2)
+                .multilineTextAlignment(.center)
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
+                .padding(.horizontal, DS.Space.s)
+                .padding(.vertical, DS.Space.s)
                 .background(.black.opacity(0.72))
                 .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: DS.Radius.medium, bottomTrailingRadius: DS.Radius.medium, style: .continuous))
                 .accessibilityHidden(true)
@@ -431,17 +432,17 @@ struct TVPosterTile: View {
 
     var body: some View {
         let theme = TVTheme(scheme: scheme)
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
             MoviePoster(movie: movie, colorHex: colorHex, width: width)
                 .overlay(alignment: .bottomLeading) {
                     if rewatchHalfStars != nil || !movie.episodeIds.isEmpty {
                         Label(rewatchHalfStars != nil ? "Rewatch" : "On the show",
                               systemImage: rewatchHalfStars != nil ? "arrow.counterclockwise" : "mic.fill")
-                            .font(.system(size: 18, weight: .semibold))
-                            .padding(.horizontal, 10).padding(.vertical, 4)
+                            .font(.system(size: 23, weight: .semibold))
+                            .padding(.horizontal, DS.Space.m).padding(.vertical, DS.Space.xs)
                             .background(.black.opacity(0.6), in: Capsule())
                             .foregroundStyle(.white)
-                            .padding(8)
+                            .padding(DS.Space.s)
                             .accessibilityHidden(true)
                     }
                 }
@@ -455,22 +456,22 @@ struct TVPosterTile: View {
                 .foregroundStyle(theme.text)
                 .lineLimit(1)
             if let half = rewatchHalfStars, half > 0 {
-                HStack(spacing: 8) {
-                    Text("You rated").font(.system(size: 20)).foregroundStyle(theme.secondary)
-                    HStack(spacing: 2) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
+                    Text("You rated").font(.system(size: 23)).foregroundStyle(theme.secondary)
+                    HStack(spacing: DS.Space.xs) {
                         ForEach(1...5, id: \.self) { star in
                             let fill = HalfStars.fill(star: star, halfStars: half)
                             Image(systemName: fill >= 1 ? "star.fill" : (fill > 0 ? "star.leadinghalf.filled" : "star"))
                                 .foregroundStyle(fill > 0 ? Brand.jackpotGold : theme.secondary.opacity(0.5))
                         }
                     }
-                    .font(.system(size: 16))
+                    .font(.system(size: 23))
                 }
                 .accessibilityHidden(true)
             }
             if let caption {
                 Text(caption)
-                    .font(.system(size: 20))
+                    .font(.system(size: 23))
                     .foregroundStyle(theme.secondary)
                     .lineLimit(2)
             }
@@ -500,7 +501,7 @@ private struct TVWhyThisView: View {
             if let movie {
                 MoviePoster(movie: movie, colorHex: "#26343A", width: 300)
             }
-            VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: DS.Space.xl) {
                 Text("Why This?")
                     .font(.system(size: 56, weight: .bold))
                     .foregroundStyle(theme.text)
@@ -514,7 +515,7 @@ private struct TVWhyThisView: View {
                         .font(.system(size: 30))
                         .foregroundStyle(theme.text)
                 }
-                HStack(spacing: 24) {
+                HStack(spacing: DS.Space.xl) {
                     Button(onWatchlist ? "Remove from Watchlist" : "Add to Watchlist") {
                         toggleWatchlist(); onWatchlist.toggle()
                     }
@@ -522,7 +523,7 @@ private struct TVWhyThisView: View {
                     Button("Not for Me", role: .destructive, action: notForMe)
                         .accessibilityIdentifier("tv.why.notforme")
                 }
-                .padding(.top, 12)
+                .padding(.top, DS.Space.m)
                 Text("Worked out on your Apple TV from your ratings. Nothing is sent.")
                     .font(.system(size: 24))
                     .foregroundStyle(theme.secondary)
@@ -551,7 +552,7 @@ struct TVRateAfterWatchingView: View {
 
     var body: some View {
         let theme = TVTheme(scheme: scheme)
-        VStack(spacing: 30) {
+        VStack(spacing: DS.Space.xxl) {
             Text("How Was \(movie.title)?")
                 .font(.system(size: 56, weight: .bold))
                 .foregroundStyle(theme.text)
@@ -559,7 +560,7 @@ struct TVRateAfterWatchingView: View {
             Text("Your rating tunes For You. It stays on this Apple TV.")
                 .font(.system(size: 28))
                 .foregroundStyle(theme.secondary)
-            HStack(spacing: 18) {
+            HStack(spacing: DS.Space.l) {
                 ForEach(1...5, id: \.self) { star in
                     Button { save(star * 2); close() } label: {
                         Image(systemName: star <= (focused ?? 0) ? "star.fill" : "star")

@@ -78,7 +78,7 @@ struct TVRouletteView: View {
                 Text(banner)
                     .font(.system(size: 72, weight: .heavy))
                     .foregroundStyle(Brand.ink)
-                    .padding(.horizontal, 48).padding(.vertical, 18)
+                    .padding(.horizontal, DS.Space.xxxl).padding(.vertical, DS.Space.l)
                     .background(Capsule().fill(Color(hex: CleanProColors.peach)))
                     .shadow(color: .black.opacity(0.25), radius: 16, y: 8)
                     .accessibilityIdentifier("tv.rareBanner")
@@ -187,15 +187,15 @@ struct TVRouletteView: View {
             Text(tagline)
                 .font(.system(size: 40))
                 .foregroundStyle(theme.secondary)
-                .padding(.top, 8)
+                .padding(.top, DS.Space.s)
             if let holiday = wheelAHoliday {
                 SeasonalBadge(holiday: holiday)
-                    .padding(.top, 24)
+                    .padding(.top, DS.Space.xl)
             }
             Button(action: spinButtonAction) {
                 if spinLocked {
-                    HStack(spacing: 16) {
-                        RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    HStack(spacing: DS.Space.l) {
+                        RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
                             .fill(TVPalette.ink)
                             .frame(width: 28, height: 28)
                             .accessibilityHidden(true)
@@ -212,9 +212,9 @@ struct TVRouletteView: View {
             .accessibilityHint(spinLocked ? "Stops the wheel" : "Spins the wheel")
             .padding(.top, 70)
             spinOptionsEntry
-                .padding(.top, 28)
+                .padding(.top, DS.Space.xxl)
             if spinLocked {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: DS.Space.s) {
                     Text("Spinning...")
                         .font(.system(size: 44, weight: .bold))
                         .foregroundStyle(theme.text)
@@ -223,10 +223,10 @@ struct TVRouletteView: View {
                         .font(.system(size: 30))
                         .foregroundStyle(theme.secondary)
                 }
-                .padding(.top, 36)
+                .padding(.top, DS.Space.xxl)
             } else {
                 lastLanded
-                    .padding(.top, 44)
+                    .padding(.top, DS.Space.xxxl)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -241,9 +241,9 @@ struct TVRouletteView: View {
     /// 1.3 Spin options: a secondary pill under Spin, plus the options that are on.
     private var spinOptionsEntry: some View {
         let active = TVSpinOptions.activeLabels(effectiveSpinOptions)
-        return VStack(alignment: .leading, spacing: 18) {
+        return VStack(alignment: .leading, spacing: DS.Space.l) {
             Button { showingSpinOptions = true } label: {
-                HStack(spacing: 16) {
+                HStack(spacing: DS.Space.l) {
                     Image(systemName: "slider.horizontal.3")
                         .accessibilityHidden(true)
                     Text(SpinOptions.Copy.entryLabel)
@@ -255,13 +255,13 @@ struct TVRouletteView: View {
             .accessibilityIdentifier("tv.spinOptionsButton")
             .accessibilityLabel(SpinOptions.Copy.entryLabel)
             if !active.isEmpty {
-                HStack(spacing: 14) {
+                HStack(spacing: DS.Space.l) {
                     ForEach(active, id: \.self) { label in
                         Text(label)
                             .font(.system(size: 26, weight: .semibold))
                             .foregroundStyle(.white)
-                            .padding(.horizontal, 20)
-                            .padding(.vertical, 8)
+                            .padding(.horizontal, DS.Space.xl)
+                            .padding(.vertical, DS.Space.s)
                             .background(Capsule().fill(Brand.tealDark))
                     }
                 }
@@ -295,7 +295,7 @@ struct TVRouletteView: View {
         if let last = model.history.results.last,
            let catalog = model.catalog,
            let movie = catalog.movie(withId: last.movieId) {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: DS.Space.m) {
                 Text("Last landed on")
                     .font(.system(size: 32, weight: .medium))
                     .foregroundStyle(theme.secondary)
@@ -303,7 +303,7 @@ struct TVRouletteView: View {
                     .font(.system(size: 52, weight: .bold))
                     .foregroundStyle(theme.text)
                     .lineLimit(2)
-                HStack(spacing: 24) {
+                HStack(spacing: DS.Space.xl) {
                     Text(String(movie.year))
                         .font(.system(size: 36))
                         .foregroundStyle(theme.secondary)
@@ -328,8 +328,8 @@ struct TVRouletteView: View {
                 Text("INFAMOUS JACKPOT")
                     .font(.system(size: 32, weight: .heavy))
                     .foregroundStyle(Brand.ink)
-                    .padding(.horizontal, 22)
-                    .padding(.vertical, 8)
+                    .padding(.horizontal, DS.Space.xl)
+                    .padding(.vertical, DS.Space.s)
                     .background(Capsule().fill(Brand.jackpotGold))
                     .accessibilityIdentifier("tv.jackpotBanner")
             } else {
@@ -337,24 +337,24 @@ struct TVRouletteView: View {
                     .font(.system(size: 32, weight: .semibold))
                     .foregroundStyle(theme.teal)
             }
-            if reveal.pickedForYou { spinForMePills(reveal).padding(.top, 14) }
+            if reveal.pickedForYou { spinForMePills(reveal).padding(.top, DS.Space.l) }
             Text(reveal.movie.title)
                 .font(.system(size: 128, weight: .heavy))
                 .foregroundStyle(theme.text)
                 .lineLimit(2)
                 .minimumScaleFactor(0.5)
-                .padding(.top, 12)
+                .padding(.top, DS.Space.m)
                 .accessibilityIdentifier("tv.result.title")
-            HStack(spacing: 28) {
+            HStack(spacing: DS.Space.xxl) {
                 Text(String(reveal.movie.year))
                     .font(.system(size: 52, weight: .medium))
                     .foregroundStyle(theme.secondary)
                 TVCategoryChip(category: reveal.category, text: reveal.category.displayName, size: 34)
             }
-            .padding(.top, 20)
+            .padding(.top, DS.Space.xl)
             whereToWatch(reveal.movie)
-                .padding(.top, 40)
-            HStack(spacing: 40) {
+                .padding(.top, DS.Space.xxxl)
+            HStack(spacing: DS.Space.xxxl) {
                 Button(action: spinAgain) { Text("Spin Again") }
                     .buttonStyle(TVPillButtonStyle(width: 460, height: 132))
                     .focused($focus, equals: .spinAgain)
@@ -364,7 +364,7 @@ struct TVRouletteView: View {
                     .focused($focus, equals: .moviePage)
                     .accessibilityIdentifier("tv.moviePage")
             }
-            .padding(.top, 48)
+            .padding(.top, DS.Space.xxxl)
             .focusSection()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -372,7 +372,7 @@ struct TVRouletteView: View {
 
     /// 1.3 Spin for me: "Picked for you", "Rewatch pick" and the user's own rating (as on iPhone).
     private func spinForMePills(_ reveal: RouletteViewModel.Reveal) -> some View {
-        HStack(spacing: 16) {
+        HStack(spacing: DS.Space.l) {
             pill(SpinOptions.Copy.pickedForYou, fg: .white, bg: Brand.tealDark, id: "tv.reveal.pickedForYou")
             if reveal.isRewatch {
                 pill(SpinOptions.Copy.rewatchPick, fg: Brand.ink, bg: Brand.peach, id: "tv.reveal.rewatchPick")
@@ -387,8 +387,8 @@ struct TVRouletteView: View {
         Text(text)
             .font(.system(size: 28, weight: .semibold))
             .foregroundStyle(fg)
-            .padding(.horizontal, 22)
-            .padding(.vertical, 8)
+            .padding(.horizontal, DS.Space.xl)
+            .padding(.vertical, DS.Space.s)
             .background(bg, in: Capsule())
             .accessibilityIdentifier(id)
     }
@@ -397,11 +397,11 @@ struct TVRouletteView: View {
     private func whereToWatch(_ movie: Movie) -> some View {
         let providers = Self.providers(for: movie)
         if !providers.isEmpty {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: DS.Space.l) {
                 Text("Where to watch")
                     .font(.system(size: 34, weight: .semibold))
                     .foregroundStyle(theme.secondary)
-                HStack(spacing: 18) {
+                HStack(spacing: DS.Space.l) {
                     ForEach(providers, id: \.id) { provider in
                         TVProviderButton(provider: provider, movie: movie, side: 112) { launch in
                             providerNote = launch.hint
@@ -417,7 +417,7 @@ struct TVRouletteView: View {
                     .foregroundStyle(theme.secondary)
                 if let footer = WhereToWatchDisplay(movie: movie).footer {
                     Text(footer)
-                        .font(.system(size: 22))
+                        .font(.system(size: 23))
                         .foregroundStyle(theme.secondary)
                 }
             }

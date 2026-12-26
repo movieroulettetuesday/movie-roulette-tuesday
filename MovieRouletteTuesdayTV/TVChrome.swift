@@ -93,7 +93,7 @@ struct TVStatusView: View {
 
     var body: some View {
         let theme = TVTheme(scheme: scheme)
-        VStack(spacing: 28) {
+        VStack(spacing: DS.Space.xxl) {
             Image(systemName: systemImage)
                 .font(.system(size: 72, weight: .semibold))
                 .foregroundStyle(theme.teal)
@@ -111,7 +111,7 @@ struct TVStatusView: View {
             if let retryTitle, let retry {
                 Button(retryTitle, action: retry)
                     .buttonStyle(TVPillButtonStyle(width: 420, height: 108, fontSize: 36))
-                    .padding(.top, 12)
+                    .padding(.top, DS.Space.m)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -127,7 +127,7 @@ struct TVBackHeader: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 14) {
+            HStack(spacing: DS.Space.l) {
                 Image(systemName: "chevron.left")
                     .font(.system(size: 28, weight: .bold))
                 Text(title)

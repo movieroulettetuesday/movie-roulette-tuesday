@@ -33,7 +33,7 @@ struct TVSuggestView: View {
                 copy
             }
             .padding(56)
-            .background(RoundedRectangle(cornerRadius: 40, style: .continuous).fill(theme.card))
+            .background(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous).fill(theme.card))
             .padding(.horizontal, 80)
         }
         .accessibilityElement(children: .contain)
@@ -53,7 +53,7 @@ struct TVSuggestView: View {
                     .interpolation(.none)
                     .resizable()
                     .scaledToFit()
-                    .padding(18)
+                    .padding(DS.Space.l)
             }
             Circle()
                 .fill(Brand.teal)
@@ -61,13 +61,13 @@ struct TVSuggestView: View {
                 .overlay(Image(systemName: "film").font(.system(size: 28, weight: .bold)).foregroundStyle(.white))
         }
         .frame(width: 360, height: 360)
-        .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Color.white))
+        .background(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous).fill(Color.white))
         .accessibilityLabel("QR code")
         .accessibilityIdentifier("tv.suggest.qr")
     }
 
     private var copy: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: DS.Space.l) {
             Text("Suggest a movie")
                 .font(.system(size: 52, weight: .bold))
                 .foregroundStyle(theme.text)
@@ -113,7 +113,7 @@ struct TVSuggestView: View {
                     .focused($focused, equals: .done)
                     .accessibilityIdentifier("tv.suggest.done")
             }
-            .padding(.top, 8)
+            .padding(.top, DS.Space.s)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

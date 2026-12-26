@@ -127,7 +127,7 @@ private struct LatestEpisodeSnippet: View {
     let pick: LatestEpisodePick
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
             Text("LATEST EPISODE").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
             Text(pick.episode.title).font(.headline)
             if let label = pick.episode.seasonEpisodeLabel {
@@ -143,21 +143,21 @@ private struct LatestEpisodeSnippet: View {
                     Text("Listen in Apple Podcasts")
                         .font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 9)
+                        .padding(.vertical, DS.Space.s)
                         .background(Brand.teal.opacity(0.18), in: Capsule())
                         .foregroundStyle(Brand.teal)
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(16)
+        .padding(DS.Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
 private struct LatestEpisodeOfferView: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
             Text("No saved episodes yet.").font(.headline)
             Text("Open the app to refresh the show.")
                 .font(.subheadline)
@@ -166,13 +166,13 @@ private struct LatestEpisodeOfferView: View {
                 Text("Open Movie Roulette")
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 9)
+                    .padding(.vertical, DS.Space.s)
                     .background(Brand.teal.opacity(0.18), in: Capsule())
                     .foregroundStyle(Brand.teal)
             }
             .buttonStyle(.plain)
         }
-        .padding(16)
+        .padding(DS.Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
@@ -262,7 +262,7 @@ private struct WatchlistSnippetView: View {
     let movies: [Movie]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: DS.Space.s) {
             Text("WANT TO WATCH").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
             if movies.isEmpty {
                 Text("Nothing saved yet.")
@@ -276,7 +276,7 @@ private struct WatchlistSnippetView: View {
                 }
             }
         }
-        .padding(16)
+        .padding(DS.Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
@@ -358,7 +358,7 @@ private struct WhereToWatchSnippetView: View {
     let names: [String]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: DS.Space.s) {
             Text(title).font(.headline)
             if names.isEmpty {
                 Text(WhereToWatchDisplay.emptyMessage).foregroundStyle(.secondary)
@@ -368,7 +368,7 @@ private struct WhereToWatchSnippetView: View {
                 }
             }
         }
-        .padding(16)
+        .padding(DS.Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
@@ -496,19 +496,19 @@ private struct FoundSnippetView: View {
     let found: FindResult
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
             Text("FOUND IN MOVIE ROULETTE").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
             Text(found.title).font(.headline)
             if !found.subtitle.isEmpty {
                 Text(found.subtitle).font(.subheadline).foregroundStyle(.secondary)
             }
-            HStack(spacing: 10) {
+            HStack(spacing: DS.Space.m) {
                 if let id = found.movieID {
                     Button(intent: OpenSpunMovieIntent(movieID: id)) {
                         Text("Open Movie")
                             .font(.subheadline.weight(.semibold))
                             .frame(maxWidth: .infinity)
-                            .padding(.vertical, 9)
+                            .padding(.vertical, DS.Space.s)
                             .background(Brand.teal.opacity(0.18), in: Capsule())
                             .foregroundStyle(Brand.teal)
                     }
@@ -519,7 +519,7 @@ private struct FoundSnippetView: View {
                         Text("Open Episode")
                             .font(.subheadline.weight(.semibold))
                             .frame(maxWidth: .infinity)
-                            .padding(.vertical, 9)
+                            .padding(.vertical, DS.Space.s)
                             .background(Color.primary.opacity(0.08), in: Capsule())
                             .foregroundStyle(.primary)
                     }
@@ -527,7 +527,7 @@ private struct FoundSnippetView: View {
                 }
             }
         }
-        .padding(16)
+        .padding(DS.Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

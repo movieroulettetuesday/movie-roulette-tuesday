@@ -37,7 +37,7 @@ struct TVOnboardingView: View {
     // MARK: Welcome
 
     private var welcome: some View {
-        VStack(spacing: 28) {
+        VStack(spacing: DS.Space.xxl) {
             Spacer()
             Image(systemName: "film.stack")
                 .font(.system(size: 140, weight: .light))
@@ -53,7 +53,7 @@ struct TVOnboardingView: View {
                 .font(.system(size: 28))
                 .foregroundStyle(theme.secondary)
             Spacer()
-            HStack(spacing: 40) {
+            HStack(spacing: DS.Space.xxxl) {
                 Button { done(personalized: false) } label: { Text("Spin the Wheel") }
                     .buttonStyle(TVPillButtonStyle(primary: true, width: 560, height: 110, fontSize: 36))
                     .accessibilityIdentifier("tv.onboarding.spin")
@@ -68,7 +68,7 @@ struct TVOnboardingView: View {
     // MARK: Step 1
 
     private var picks: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: DS.Space.l) {
             header("Step 1 of 2")
             Text("Pick 3 Movies You Love")
                 .font(.system(size: 60, weight: .bold))
@@ -86,14 +86,14 @@ struct TVOnboardingView: View {
                 .accessibilityIdentifier("tv.onboarding.next")
             }
             ScrollView {
-                LazyVGrid(columns: Array(repeating: GridItem(.fixed(200), spacing: 44), count: 7), spacing: 40) {
+                LazyVGrid(columns: Array(repeating: GridItem(.fixed(200), spacing: DS.Space.xxxl), count: 7), spacing: DS.Space.xxxl) {
                     ForEach(TasteInputs.onboardingOrder(catalog?.movies ?? [])) { movie in pickTile(movie) }
                 }
-                .padding(.vertical, 30)
+                .padding(.vertical, DS.Space.xxl)
             }
         }
         .padding(.horizontal, 80)
-        .padding(.top, 40)
+        .padding(.top, DS.Space.xxxl)
     }
 
     private func pickTile(_ movie: Movie) -> some View {
@@ -108,7 +108,7 @@ struct TVOnboardingView: View {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.system(size: 44))
                             .foregroundStyle(.white, DS.primaryStrong)
-                            .padding(10)
+                            .padding(DS.Space.m)
                     }
                 }
                 .overlay(alignment: .top) {
@@ -128,7 +128,7 @@ struct TVOnboardingView: View {
     // MARK: Step 2
 
     private var services: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: DS.Space.l) {
             header("Step 2 of 2")
             Text("Where Do You Watch?")
                 .font(.system(size: 60, weight: .bold))
@@ -138,13 +138,13 @@ struct TVOnboardingView: View {
                 .foregroundStyle(theme.secondary)
             let mine = MyServices(serialized: myServicesRaw)
             ScrollView {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 28), count: 4), spacing: 28) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: DS.Space.xxl), count: 4), spacing: DS.Space.xxl) {
                     ForEach(StreamingCatalog.services(in: catalog?.movies ?? []), id: \.id) { p in
                         let on = mine.contains(p.id)
                         Button {
                             var s = MyServices(serialized: myServicesRaw); s.toggle(p.id); myServicesRaw = s.serialized
                         } label: {
-                            HStack(spacing: 14) {
+                            HStack(spacing: DS.Space.l) {
                                 Image(systemName: on ? "checkmark.circle.fill" : "circle")
                                     .font(.system(size: 30))
                                 Text(p.name).font(.system(size: 30, weight: .semibold)).lineLimit(1)
@@ -156,7 +156,7 @@ struct TVOnboardingView: View {
                         .accessibilityIdentifier("tv.onboarding.service.\(p.id)")
                     }
                 }
-                .padding(.vertical, 20)
+                .padding(.vertical, DS.Space.xl)
             }
             HStack {
                 Label("Your picks stay on this Apple TV. Free services like Kanopy and Tubi count too.", systemImage: "info.circle")
@@ -167,10 +167,10 @@ struct TVOnboardingView: View {
                     .buttonStyle(TVPillButtonStyle(primary: true, width: 420, height: 100, fontSize: 34))
                     .accessibilityIdentifier("tv.onboarding.done")
             }
-            .padding(.bottom, 40)
+            .padding(.bottom, DS.Space.xxxl)
         }
         .padding(.horizontal, 80)
-        .padding(.top, 40)
+        .padding(.top, DS.Space.xxxl)
     }
 
     private func header(_ text: String) -> some View {
@@ -204,10 +204,10 @@ struct TVPersonalizeCard: View {
 
     var body: some View {
         let theme = TVTheme(scheme: scheme)
-        HStack(spacing: 32) {
+        HStack(spacing: DS.Space.xxl) {
             Image(systemName: "sparkles").font(.system(size: 48)).foregroundStyle(DS.brass)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: DS.Space.s) {
                 Text("Personalize for Me").font(.system(size: 34, weight: .bold)).foregroundStyle(theme.text)
                 Text("Pick 3 movies you love and where you watch, and For You tunes to you. It stays on this Apple TV.")
                     .font(.system(size: 24)).foregroundStyle(theme.secondary)
@@ -218,7 +218,7 @@ struct TVPersonalizeCard: View {
             Button("Not Now", action: dismiss)
                 .accessibilityIdentifier("tv.personalizeCard.dismiss")
         }
-        .padding(28)
+        .padding(DS.Space.xxl)
         .background(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous).fill(theme.card))
         .focusSection()
         .accessibilityElement(children: .contain)

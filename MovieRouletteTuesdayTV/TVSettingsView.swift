@@ -25,12 +25,12 @@ struct TVSettingsView: View {
     private var show: ShowInfo { .mrt }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
             TVBackHeader(title: "Stats", action: onBack)
             HStack(alignment: .top, spacing: 72) {
                 brand
                     .frame(width: 420)
-                ScrollView { form.padding(.vertical, 12) }
+                ScrollView { form.padding(.vertical, DS.Space.m) }
             }
             Spacer(minLength: 0)
             Text("MENU Back to Stats")
@@ -39,8 +39,8 @@ struct TVSettingsView: View {
                 .frame(maxWidth: .infinity)
         }
         .padding(.horizontal, 80)
-        .padding(.top, 28)
-        .padding(.bottom, 20)
+        .padding(.top, DS.Space.xxl)
+        .padding(.bottom, DS.Space.xl)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.screen.settings")
         .defaultFocus($soundFocused, true)
@@ -48,12 +48,12 @@ struct TVSettingsView: View {
     }
 
     private var brand: some View {
-        VStack(spacing: 22) {
+        VStack(spacing: DS.Space.xl) {
             Image("BrandMark")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 360, height: 360)
-                .clipShape(RoundedRectangle(cornerRadius: 36, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous))
                 .accessibilityHidden(true)
             Text("Movie Roulette Tuesday")
                 .font(.system(size: 32, weight: .bold))
@@ -64,7 +64,7 @@ struct TVSettingsView: View {
                 .foregroundStyle(theme.secondary)
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, 24)
+        .padding(.top, DS.Space.xl)
     }
 
     private var marketingVersion: String {
@@ -72,7 +72,7 @@ struct TVSettingsView: View {
     }
 
     private var form: some View {
-        VStack(alignment: .leading, spacing: 22) {
+        VStack(alignment: .leading, spacing: DS.Space.xl) {
             Text("Settings")
                 .font(.system(size: 76, weight: .bold))
                 .foregroundStyle(theme.text)
@@ -116,7 +116,7 @@ struct TVSettingsView: View {
                         .font(.system(size: 36, weight: .semibold))
                     Spacer()
                     Image(systemName: "chevron.right")
-                        .font(.system(size: 22, weight: .bold))
+                        .font(.system(size: 23, weight: .bold))
                 }
             }
             .buttonStyle(TVRowButtonStyle())
@@ -135,7 +135,7 @@ struct TVSettingsView: View {
                     Text("QR code")
                         .font(.system(size: 28, weight: .medium))
                     Image(systemName: "chevron.right")
-                        .font(.system(size: 22, weight: .bold))
+                        .font(.system(size: 23, weight: .bold))
                 }
             }
             .buttonStyle(TVRowButtonStyle())
@@ -148,7 +148,7 @@ struct TVSettingsView: View {
                         .font(.system(size: 34, weight: .semibold))
                     Spacer()
                     Image(systemName: "chevron.right")
-                        .font(.system(size: 22, weight: .bold))
+                        .font(.system(size: 23, weight: .bold))
                 }
             }
             .buttonStyle(TVRowButtonStyle())
@@ -183,14 +183,14 @@ struct TVSettingsView: View {
             }
             sectionLabel("CREDITS")
             // TMDB attribution (TMDB API terms): posters and streaming availability.
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 16) {
+            VStack(alignment: .leading, spacing: DS.Space.m) {
+                HStack(spacing: DS.Space.l) {
                     Text("TMDB")
                         .font(.system(size: 26, weight: .heavy, design: .rounded))
                         .foregroundStyle(LinearGradient(colors: [Color(hex: "#90CEA1"), Color(hex: "#01B4E4")],
                                                         startPoint: .leading, endPoint: .trailing))
-                        .padding(.horizontal, 14).padding(.vertical, 8)
-                        .background(Color(hex: "#0D253F"), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.s)
+                        .background(Color(hex: "#0D253F"), in: RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous))
                         .accessibilityLabel("TMDB logo")
                     Text("The Movie Database (TMDB)")
                         .font(.system(size: 30, weight: .semibold))
@@ -203,7 +203,7 @@ struct TVSettingsView: View {
             }
             .accessibilityElement(children: .combine)
             // CC BY 4.0 attribution for the roulette ball-drop sound effect.
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: DS.Space.s) {
                 Text("Sound Effects")
                     .font(.system(size: 30, weight: .semibold))
                     .foregroundStyle(theme.text)
@@ -213,11 +213,11 @@ struct TVSettingsView: View {
                     .accessibilityIdentifier("tv.settings.soundAttribution")
             }
             .accessibilityElement(children: .combine)
-            .padding(.top, 8)
+            .padding(.top, DS.Space.s)
             Text("Appearance follows your Apple TV’s Light/Dark setting.")
                 .font(.system(size: 26))
                 .foregroundStyle(theme.secondary)
-                .padding(.top, 8)
+                .padding(.top, DS.Space.s)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .onAppear { TVFocus.soon { soundFocused = true } }
@@ -247,9 +247,9 @@ struct TVSettingsView: View {
 
     private func sectionLabel(_ title: String) -> some View {
         Text(title)
-            .font(.system(size: 22, weight: .bold))
+            .font(.system(size: 23, weight: .bold))
             .foregroundStyle(theme.secondary)
-            .padding(.top, 8)
+            .padding(.top, DS.Space.s)
     }
 
     @ViewBuilder
@@ -259,19 +259,19 @@ struct TVSettingsView: View {
             openNote = nil
             TVOpen.first(of: [url], with: openURL, failure: "Couldn’t open \(title).") { openNote = $0 }
         } label: {
-            HStack(spacing: 16) {
+            HStack(spacing: DS.Space.l) {
                 Image(systemName: symbol)
-                    .font(.system(size: 22, weight: .bold))
+                    .font(.system(size: 23, weight: .bold))
                     .foregroundStyle(.white)
                     .frame(width: 44, height: 44)
-                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(tint))
+                    .background(RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous).fill(tint))
                 Text(title)
                     .font(.system(size: 34, weight: .semibold))
                 Spacer()
                 Text("Open")
                     .font(.system(size: 28, weight: .medium))
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 22, weight: .bold))
+                    .font(.system(size: 23, weight: .bold))
             }
         }
         .buttonStyle(TVRowButtonStyle())

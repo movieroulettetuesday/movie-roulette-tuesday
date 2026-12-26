@@ -15,7 +15,7 @@ struct TVSearchView: View {
 
     @Environment(\.colorScheme) private var scheme
     private var theme: TVTheme { TVTheme(scheme: scheme) }
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 24), count: 4)
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: DS.Space.xl), count: 4)
 
     private var trimmed: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
 
@@ -62,11 +62,11 @@ struct TVSearchView: View {
             .accessibilityIdentifier("tv.search.empty")
         } else {
             ScrollView {
-                VStack(alignment: .leading, spacing: 28) {
+                VStack(alignment: .leading, spacing: DS.Space.xxl) {
                     if !movies.isEmpty {
                         sectionTitle("Movies", count: movies.count)
                             .accessibilityIdentifier("tv.search.movies")
-                        LazyVGrid(columns: columns, spacing: 24) {
+                        LazyVGrid(columns: columns, spacing: DS.Space.xl) {
                             ForEach(movies) { movie in
                                 Button { onOpenMovie(movie) } label: {
                                     TVMovieCard(movie: movie, catalog: catalog)
@@ -79,9 +79,9 @@ struct TVSearchView: View {
                     if !shows.isEmpty {
                         sectionTitle("Episodes", count: shows.count)
                             .accessibilityIdentifier("tv.search.episodes")
-                        LazyVStack(spacing: 16) {
+                        LazyVStack(spacing: DS.Space.l) {
                             ForEach(shows) { episode in
-                                HStack(spacing: 20) {
+                                HStack(spacing: DS.Space.xl) {
                                     Button { onOpenEpisode(episode) } label: { row(episode) }
                                         .buttonStyle(TVRowButtonStyle())
                                         .accessibilityIdentifier("tv.search.episode.\(episode.guid)")
@@ -93,13 +93,13 @@ struct TVSearchView: View {
                     }
                 }
                 .padding(.horizontal, 80)
-                .padding(.vertical, 24)
+                .padding(.vertical, DS.Space.xl)
             }
         }
     }
 
     private func sectionTitle(_ title: String, count: Int) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 16) {
+        HStack(alignment: .firstTextBaseline, spacing: DS.Space.l) {
             Text(title)
                 .font(.system(size: 44, weight: .bold))
                 .foregroundStyle(theme.text)
@@ -112,7 +112,7 @@ struct TVSearchView: View {
     }
 
     private func row(_ episode: PodcastEpisode) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: DS.Space.s) {
             Text(TVFormat.episodeMeta(episode))
                 .font(.system(size: 26, weight: .medium))
                 .lineLimit(1)

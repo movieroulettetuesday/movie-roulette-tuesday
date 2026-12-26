@@ -24,7 +24,7 @@ struct TVListenerMailView: View {
             Color.black.opacity(scheme == .dark ? 0.45 : 0.25).ignoresSafeArea()
             copy
                 .padding(56)
-                .background(RoundedRectangle(cornerRadius: 40, style: .continuous).fill(theme.card))
+                .background(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous).fill(theme.card))
                 .padding(.horizontal, 160)
         }
         .accessibilityElement(children: .contain)
@@ -35,7 +35,7 @@ struct TVListenerMailView: View {
     }
 
     private var copy: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: DS.Space.l) {
             Text("Write to the Show")
                 .font(.system(size: 52, weight: .bold))
                 .foregroundStyle(theme.text)
@@ -99,7 +99,7 @@ struct TVListenerMailView: View {
                     .focused($focused, equals: .done)
                     .accessibilityIdentifier("tv.mail.done")
             }
-            .padding(.top, 8)
+            .padding(.top, DS.Space.s)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

@@ -47,10 +47,10 @@ struct TVMoviesView: View {
     @AppStorage(MyServices.storageKey) private var myServicesRaw = ""
 
     private var theme: TVTheme { TVTheme(scheme: scheme) }
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 24), count: 4)
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: DS.Space.xl), count: 4)
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
+        VStack(alignment: .leading, spacing: DS.Space.xl) {
             TVScreenTitle(text: "Movies")
             if catalog == nil {
                 unavailable
@@ -66,8 +66,8 @@ struct TVMoviesView: View {
             }
         }
         .padding(.horizontal, 80)
-        .padding(.top, 12)
-        .padding(.bottom, 8)
+        .padding(.top, DS.Space.m)
+        .padding(.bottom, DS.Space.s)
         .overlay(alignment: .bottom) { notForMeToast }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.screen.movies")
@@ -92,7 +92,7 @@ struct TVMoviesView: View {
     @ViewBuilder
     private var tagFilterRow: some View {
         if let tag = tagFilter {
-            HStack(spacing: 16) {
+            HStack(spacing: DS.Space.l) {
                 TVActiveTagFilterPill(tag: tag) {
                     tagFilter = nil
                 }
@@ -112,7 +112,7 @@ struct TVMoviesView: View {
             if TasteStore.onboardingAllowed && TasteInputs.showsOnboardingCard(taste.local) {
                 TVPersonalizeCard(open: { showsPersonalize = true },
                                   dismiss: { taste.edit { $0.onboardingDismissed = true } })
-                    .padding(.bottom, 8)
+                    .padding(.bottom, DS.Space.s)
                     .fullScreenCover(isPresented: $showsPersonalize) {
                         TVOnboardingView(catalog: catalog, startAtPicks: true) { _ in showsPersonalize = false }
                     }
@@ -139,7 +139,7 @@ struct TVMoviesView: View {
                     withAnimation(DS.spring) { notForMeUndo = id }
                 }
             )
-            .padding(.bottom, 12)
+            .padding(.bottom, DS.Space.m)
             .sheet(item: Binding(get: { rateAfter.flatMap { catalog.movie(withId: $0) } },
                                  set: { if $0 == nil { rateAfter = nil } })) { movie in
                 TVRateAfterWatchingView(movie: movie,
@@ -153,7 +153,7 @@ struct TVMoviesView: View {
     @ViewBuilder
     private var notForMeToast: some View {
         if let id = notForMeUndo {
-            HStack(spacing: 28) {
+            HStack(spacing: DS.Space.xxl) {
                 Text("Hidden. You won’t see \(Text(catalog?.movie(withId: id)?.title ?? "it").bold()) in For You again.")
                     .font(.system(size: 28))
                 Button("Undo") {
@@ -162,9 +162,9 @@ struct TVMoviesView: View {
                 }
                 .accessibilityIdentifier("tv.notforme.undo")
             }
-            .padding(.horizontal, 36).padding(.vertical, 18)
+            .padding(.horizontal, DS.Space.xxl).padding(.vertical, DS.Space.l)
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous))
-            .padding(.bottom, 24)
+            .padding(.bottom, DS.Space.xl)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("tv.notforme.toast")
@@ -194,24 +194,24 @@ struct TVMoviesView: View {
     }
 
     private var sortRow: some View {
-        HStack(spacing: 24) {
+        HStack(spacing: DS.Space.xl) {
             Spacer(minLength: 0)
             Menu {
                 ForEach(Sort.allCases) { option in
                     Button(option.label) { sort = option }
                 }
             } label: {
-                HStack(spacing: 12) {
+                HStack(spacing: DS.Space.m) {
                     Text("Sort")
                         .foregroundStyle(theme.secondary)
                     Text(sort.label)
                         .foregroundStyle(theme.text)
                     Image(systemName: "chevron.down")
-                        .font(.system(size: 22, weight: .bold))
+                        .font(.system(size: 23, weight: .bold))
                         .foregroundStyle(theme.secondary)
                 }
                 .font(.system(size: 32, weight: .semibold))
-                .padding(.horizontal, 28)
+                .padding(.horizontal, DS.Space.xxl)
                 .frame(height: 84)
                 .background(Capsule().fill(theme.card))
             }
@@ -221,7 +221,7 @@ struct TVMoviesView: View {
 
     private var chips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 14) {
+            HStack(spacing: DS.Space.l) {
                 chip("All", tag: .all, tint: theme.teal)
                     .accessibilityIdentifier("tv.movies.filter.all")
                 chip("Watchlist", tag: .watchlist, tint: theme.teal)
@@ -235,7 +235,7 @@ struct TVMoviesView: View {
                     }
                 }
             }
-            .padding(.trailing, 48)
+            .padding(.trailing, DS.Space.xxxl)
         }
         .mask {
             LinearGradient(
@@ -252,14 +252,14 @@ struct TVMoviesView: View {
     private func chip(_ title: String, tag: Filter, tint: Color) -> some View {
         let on = filter == tag
         return Button { filter = tag } label: {
-            HStack(spacing: 10) {
+            HStack(spacing: DS.Space.m) {
                 if on { Circle().fill(Color.white).frame(width: 12, height: 12) }
                 Text(title)
             }
             .font(.system(size: 28, weight: .semibold))
             .foregroundStyle(on ? Color.white : theme.text)
-            .padding(.horizontal, 22)
-            .padding(.vertical, 12)
+            .padding(.horizontal, DS.Space.xl)
+            .padding(.vertical, DS.Space.m)
             .background(Capsule().fill(on ? tint : theme.cardAlt))
         }
         .buttonStyle(.plain)
@@ -285,10 +285,10 @@ struct TVMoviesView: View {
             )
             .accessibilityIdentifier("tv.movies.empty")
         } else {
-            VStack(spacing: 8) {
+            VStack(spacing: DS.Space.s) {
                 ScrollView {
                     forYouSection
-                    LazyVGrid(columns: columns, spacing: 24) {
+                    LazyVGrid(columns: columns, spacing: DS.Space.xl) {
                         ForEach(filtered) { movie in
                             Button { onOpen(movie) } label: {
                                 TVMovieCard(movie: movie, catalog: catalog)
@@ -297,8 +297,8 @@ struct TVMoviesView: View {
                             .accessibilityIdentifier("tv.movie.\(movie.id)")
                         }
                     }
-                    .padding(.top, 8)
-                    .padding(.bottom, 36)
+                    .padding(.top, DS.Space.s)
+                    .padding(.bottom, DS.Space.xxl)
                 }
                 Text("Search movies and episodes in the Search tab")
                     .font(.system(size: 24))
@@ -397,18 +397,18 @@ struct TVMovieCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            RoundedRectangle(cornerRadius: 3, style: .continuous)
+        VStack(alignment: .leading, spacing: DS.Space.l) {
+            RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
                 .fill(bar)
                 .frame(height: 8)
-                .padding(.top, 8)
+                .padding(.top, DS.Space.s)
             Text(movie.title)
                 .font(.system(size: 32, weight: .bold))
                 .foregroundStyle(isFocused ? theme.ink : theme.text)
                 .lineLimit(2)
-                .minimumScaleFactor(0.7)
+                .minimumScaleFactor(23 / 32)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            HStack(spacing: 10) {
+            HStack(spacing: DS.Space.m) {
                 Circle().fill(bar).frame(width: 12, height: 12)
                 Text(cardMeta)
                     .font(.system(size: 24, weight: .medium))
@@ -417,15 +417,15 @@ struct TVMovieCard: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 20)
-        .padding(.bottom, 18)
+        .padding(.horizontal, DS.Space.xl)
+        .padding(.bottom, DS.Space.l)
         .frame(maxWidth: .infinity, minHeight: 176, alignment: .topLeading)
         .background(
-            RoundedRectangle(cornerRadius: 26, style: .continuous)
+            RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous)
                 .fill(isFocused ? Color.white : theme.card)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 26, style: .continuous)
+            RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous)
                 .strokeBorder(isFocused ? Color.clear : theme.cardStroke, lineWidth: 2)
         )
         .shadow(color: theme.teal.opacity(isFocused ? 0.7 : 0), radius: isFocused ? 22 : 0)

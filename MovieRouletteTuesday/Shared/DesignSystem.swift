@@ -99,13 +99,22 @@ struct PosterFallbackTile: View {
     let colorHex: String
     var width: CGFloat
 
+    private var fallbackInitialSize: CGFloat {
+        let raw = width * CGFloat(DesignSpec.fallbackInitialFraction)
+        #if os(tvOS)
+        return max(23, raw)
+        #else
+        return raw
+        #endif
+    }
+
     var body: some View {
         RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous)
             .fill(Color(hex: colorHex))
             .frame(width: width, height: width / CGFloat(DesignSpec.posterAspect))
             .overlay {
                 Text(DesignSpec.fallbackInitial(for: title))
-                    .font(.system(size: width * CGFloat(DesignSpec.fallbackInitialFraction), weight: .semibold))
+                    .font(.system(size: fallbackInitialSize, weight: .semibold))
                     .foregroundStyle(.white)
                     .accessibilityHidden(true)
             }

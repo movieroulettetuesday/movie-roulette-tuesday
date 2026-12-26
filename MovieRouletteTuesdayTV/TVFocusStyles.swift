@@ -98,15 +98,15 @@ struct TVRowButtonStyle: ButtonStyle {
             let theme = TVTheme(scheme: scheme)
             configuration.label
                 .foregroundStyle(isFocused ? theme.ink : theme.text)
-                .padding(.horizontal, 28)
-                .padding(.vertical, 18)
+                .padding(.horizontal, DS.Space.xxl)
+                .padding(.vertical, DS.Space.l)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(
-                    RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous)
                         .fill(isFocused ? Color.white : theme.card)
                 )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous)
                         .strokeBorder(isFocused ? Color.clear : theme.cardStroke, lineWidth: 2)
                 )
                 .shadow(color: theme.teal.opacity(isFocused ? 0.65 : 0), radius: isFocused ? 22 : 0)
