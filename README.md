@@ -19,10 +19,10 @@ The project uses automatic signing. To build under your own Apple Developer team
 This app collects no personal data. No accounts, no analytics, no third-party SDKs, zero hosting cost.
 
 - **On device only:** spin history, your ratings, watchlist, settings, “last viewed Episodes” timestamp, and your For You taste (including Not for Me). Letterboxd import, on iPhone and iPad, reads your export on the device and never sends it.
-- **Anonymous iCloud (optional):** poll votes, listener star ratings and in-app movie suggestions go to the CloudKit **public** database. Records store only a poll/movie id and an option or star count (a suggestion stores the title, optional category and note, and an optional credit name you type). Your iCloud user record ID is hashed into the record name so re-voting overwrites instead of duplicating — it is never written to a field. Reading results does not require iCloud sign-in; writing does (you'll see “Sign in to iCloud in Settings to vote”).
+- **Anonymous community (optional):** poll votes, listener star ratings and in-app movie suggestions go to the show’s server (`https://mrt-community.themrtpodcast.workers.dev`). Records store only a poll/movie id and an option or star count (a suggestion stores the title, optional category and note, and an optional credit name you type). A random 32-byte install secret is generated on first write, kept in the Keychain on this device only (never synced or restored to another device), and registered as a SHA-256 hash. Reading results does not require an account. Settings › Delete My Community Data removes this install’s votes, ratings, and suggestions from the server.
 - **Public reads only (no user data sent):** the RSS feed (Episodes tab and the optional new-episode check), Apple's iTunes Lookup API (`itunes.apple.com/lookup?id=1666123849&entity=podcastEpisode`, to link the exact Apple Podcasts episode; only the show's public ID is sent; cached in Caches), the Listen / Follow the Show links, which open in the other app or the browser, and TMDB (`image.tmdb.org`) for movie posters and streaming-service logos (only your IP is visible, as with any web request). Credits & About includes the required notice: this product uses the TMDB API but is not endorsed or certified by TMDB.
 - **New-episode alert (off by default):** a `BGAppRefreshTask` re-reads the public RSS feed and posts a *local* notification. No push server, no device token. Notification permission is requested only when you turn it on; the "last seen" marker stays in UserDefaults.
-- **Suggest a movie:** one sheet. **Send** saves an anonymous `Suggestion` record to the CloudKit public database (create-only; needs iCloud). **Send by email instead** builds an email in Mail (or your mail app via `mailto:`) to theMrtPodcast@gmail.com; the app never sends it, you do. No mail app? It copies the address.
+- **Suggest a movie:** one sheet. **Send** posts an anonymous suggestion to the show’s server. **Send by email instead** builds an email in Mail (or your mail app via `mailto:`) to theMrtPodcast@gmail.com; the app never sends it, you do. No mail app? It copies the address.
 - **Pick for Me and question search:** run on your device with Apple Intelligence. Nothing you type is sent anywhere. If Apple Intelligence isn't available or is turned off, the Pick for Me button is hidden and search stays keyword-only.
 - **Siri / Shortcuts / Spotlight:** Siri phrases and Shortcuts actions run in the app process. A Siri spin writes only to the on-device spin history. Spotlight indexes the public catalog and public episode list only (no ratings or watchlist).
 
@@ -49,7 +49,7 @@ This app collects no personal data. No accounts, no analytics, no third-party SD
 - `CloudKit/` — `.ckdb` schema + `SCHEMA.md`.
 - Project files: add new source files through Xcode (File → New / Add Files) so they join the right targets (app, widget, tests).
 
-## Simulate without iCloud
+## Simulate without the community server
 
 Scheme → Run → Arguments → add `-MRTMockCommunity`. Uses an in-memory community store (also what SwiftUI previews use).
 

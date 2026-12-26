@@ -17,7 +17,7 @@ struct ListenerRatingSection: View {
     var body: some View {
         CleanProSection(
             "Listener Rating",
-            footer: "Shared anonymously through iCloud; only the movie and star count are stored."
+            footer: "Shared anonymously on the show’s server; only the movie and star count are stored."
         ) {
             HStack(spacing: 10) {
                 if let aggregate, let average = aggregate.average {
@@ -68,7 +68,7 @@ struct ListenerRatingSection: View {
                         .foregroundStyle(.secondary)
                 }
             } else if let message = community.accountMessage {
-                Label(message, systemImage: "icloud.slash")
+                Label(message, systemImage: "wifi.slash")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

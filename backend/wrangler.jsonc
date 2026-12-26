@@ -20,8 +20,7 @@
     {
       "binding": "DB",
       "database_name": "mrt-community",
-      // Replace with the real D1 database_id after running: npx wrangler d1 create mrt-community
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "9f380337-5ab9-4016-a6ed-58f4aa1588e2",
       "migrations_dir": "migrations"
     }
   ],

@@ -286,6 +286,6 @@ final class StabilityTests: XCTestCase {
         for error in [CommunityError.offline, .busy(retryAfter: nil), .busy(retryAfter: 1), .quotaExceeded, .notSetUp] {
             XCTAssertFalse((error.errorDescription ?? "").isEmpty)
         }
-        XCTAssertEqual(CommunityError.busy(retryAfter: 1).errorDescription, "iCloud is busy right now. Try again in 1 second.")
+        XCTAssertEqual(CommunityError.busy(retryAfter: 1).errorDescription, "The show’s server is busy right now. Try again in 1 second.")
     }
 }

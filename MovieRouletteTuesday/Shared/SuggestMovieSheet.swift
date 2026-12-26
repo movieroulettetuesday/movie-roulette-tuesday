@@ -3,11 +3,10 @@ import SwiftUI
 import UIKit
 import MRTCore
 
-/// "Suggest a Movie": one sheet. The primary action, Send, saves a `Suggestion`
-/// record to the CloudKit public database (anonymous, create-only for
-/// listeners). "Send by email instead" opens Mail's compose sheet, else a
-/// `mailto:` link (other mail apps), else copies the address and says so.
-/// When iCloud isn't available the email option still works.
+/// "Suggest a Movie": one sheet. The primary action, Send, posts an anonymous
+/// suggestion to the show's server. "Send by email instead" opens Mail's
+/// compose sheet, else a `mailto:` link (other mail apps), else copies the
+/// address and says so. When the server isn't available the email option still works.
 struct SuggestMovieSheet: View {
     var categories: [RouletteCategory] = []
     var onSent: () -> Void = {}
@@ -29,7 +28,7 @@ struct SuggestMovieSheet: View {
         _draft = State(initialValue: InAppSuggestion(title: InAppSuggestion.capped(initialTitle, to: InAppSuggestion.titleLimit)))
     }
 
-    private var iCloudUnavailable: Bool {
+    private var communityUnavailable: Bool {
         switch community.accountStatus {
         case .noAccount, .unavailable: return true
         case .unknown, .available: return false
@@ -83,7 +82,7 @@ struct SuggestMovieSheet: View {
 
                 if let errorMessage {
                     Section {
-                        Label(errorMessage, systemImage: iCloudUnavailable ? "icloud.slash" : "exclamationmark.triangle")
+                        Label(errorMessage, systemImage: communityUnavailable ? "wifi.slash" : "exclamationmark.triangle")
                             .font(.footnote)
                             .foregroundStyle(.orange)
                             .accessibilityIdentifier("suggest-error")
@@ -141,8 +140,8 @@ struct SuggestMovieSheet: View {
             }
             .task {
                 await community.refreshAccountStatus()
-                if iCloudUnavailable, errorMessage == nil {
-                    errorMessage = "iCloud isn’t available, so Send won’t work. Use email instead."
+                if communityUnavailable, errorMessage == nil {
+                    errorMessage = "Couldn’t reach the show’s server. Try again later, or use email instead."
                 }
             }
         }

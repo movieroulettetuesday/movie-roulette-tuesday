@@ -241,9 +241,9 @@ public struct TimedCache<Key: Hashable, Value> {
 
 public enum CommunityAccountStatus: Equatable, Sendable {
     case unknown
-    /// Signed into iCloud: can vote and rate.
+    /// Ready to vote and rate.
     case available
-    /// Not signed in (or restricted): can still read results.
+    /// Writes are unavailable: can still read results.
     case noAccount
     case unavailable(String)
 
@@ -254,25 +254,25 @@ public enum CommunityError: Error, Equatable, LocalizedError, Sendable {
     case notSignedIn
     case invalidOption
     case invalidStars
-    /// No network (CloudKit networkUnavailable / networkFailure).
+    /// No network, or the show's server could not be reached.
     case offline
-    /// Rate limited / zone busy / service unavailable. `retryAfter` in seconds when CloudKit gives one.
+    /// Rate limited / service unavailable. `retryAfter` in seconds when the server gives one.
     case busy(retryAfter: Int?)
-    /// The public database is over quota.
+    /// The community service is over quota.
     case quotaExceeded
-    /// Schema or container not set up (e.g. schema not deployed to Production).
+    /// Community backend not set up.
     case notSetUp
     case service(String)
 
     public var errorDescription: String? {
         switch self {
-        case .notSignedIn: return "Sign in to iCloud in Settings to vote or rate."
+        case .notSignedIn: return "Couldn’t save that. Try again later."
         case .invalidOption: return "Something went wrong with that vote. Try again."
         case .invalidStars: return "Ratings are ½ to 5 stars."
-        case .offline: return "You’re offline. Listener results will load when you’re back online."
+        case .offline: return "Couldn’t reach the show’s server. Try again later."
         case .busy(let seconds?) where seconds > 0:
-            return "iCloud is busy right now. Try again in \(seconds) second\(seconds == 1 ? "" : "s")."
-        case .busy: return "iCloud is busy right now. Try again in a moment."
+            return "The show’s server is busy right now. Try again in \(seconds) second\(seconds == 1 ? "" : "s")."
+        case .busy: return "The show’s server is busy right now. Try again in a moment."
         case .quotaExceeded: return "Listener features are temporarily unavailable. Please try again later."
         case .notSetUp: return "Listener polls and ratings aren’t available yet. Check back later."
         case .service(let message): return message
@@ -290,7 +290,7 @@ public enum CommunityError: Error, Equatable, LocalizedError, Sendable {
 }
 
 /// Client-side back-off after rate limiting: while blocked, the app shows
-/// cached results instead of calling CloudKit. Nothing ever retries in a loop;
+/// cached results instead of calling the community service. Nothing ever retries in a loop;
 /// requests only happen when the user opens a screen or taps.
 public struct CommunityBackoff: Sendable, Equatable {
     public private(set) var blockedUntil: Date?
@@ -318,18 +318,17 @@ public struct CommunityBackoff: Sendable, Equatable {
     public mutating func reset() { blockedUntil = nil }
 }
 
-/// Anonymous community data (poll votes + listener ratings). The app uses a
-/// CloudKit public-database implementation; previews, the simulator without
-/// iCloud, and tests use `InMemoryCommunityStore`.
+/// Anonymous community data (poll votes + listener ratings). The app uses the
+/// Cloudflare community backend; previews and tests use `InMemoryCommunityStore`.
 public protocol CommunityStore: Sendable {
     func accountStatus() async -> CommunityAccountStatus
     /// Creates or overwrites this user's single vote for `pollId`. Returns the record name.
     @discardableResult
     func submitVote(pollId: String, option: String) async throws -> String
     /// recordName -> option for every vote on the poll (one per voter).
-    /// Readable without iCloud sign-in.
+    /// Readable without an account.
     func fetchVotes(pollId: String) async throws -> [String: String]
-    /// This user's vote, if signed in and they've voted.
+    /// This install's vote, if it has voted.
     func myVote(pollId: String) async throws -> String?
     /// Creates or overwrites this user's single rating for `movieId` (half-stars
     /// 1...10; the legacy `stars` field gets the rounded value). Returns the record name.
@@ -345,18 +344,30 @@ public protocol CommunityStore: Sendable {
     func fetchRatings(movieId: String) async throws -> [String: Int]
     /// recordName -> (movie, half-stars) for every listener rating of the given
     /// movies, in one bulk read (1.0.1, infamous weighting). Read-only, anonymous,
-    /// readable without iCloud sign-in. Same half-star resolution as `fetchRatings`.
+    /// readable without an account. Same half-star resolution as `fetchRatings`.
     func fetchAllRatings(movieIds: [String]) async throws -> [String: ListenerRatingEntry]
-    /// This user's rating in half-stars.
+    /// This install's rating in half-stars.
     func myRating(movieId: String) async throws -> Int?
-    /// Creates one `Suggestion` record (create-only; listeners can't read them).
+    /// Creates one suggestion (create-only; listeners can't read them).
     func submitSuggestion(_ suggestion: InAppSuggestion, appVersion: String) async throws
+    /// Removes this install's vote on `pollId`. Missing votes still succeed.
+    func deleteVote(pollId: String) async throws
+    /// Deletes this install's votes, ratings, and suggestions on the server.
+    func deleteMyData() async throws
 }
 
 extension CommunityStore {
     /// Stores that don't support withdrawing a rating fail closed (the clear
     /// stays local and is retried). In-memory and CloudKit stores override this.
     public func deleteRating(movieId: String) async throws -> String {
+        throw CommunityError.notSetUp
+    }
+
+    public func deleteVote(pollId: String) async throws {
+        throw CommunityError.notSetUp
+    }
+
+    public func deleteMyData() async throws {
         throw CommunityError.notSetUp
     }
 }
@@ -402,7 +413,7 @@ public actor InMemoryCommunityStore: CommunityStore {
     private var currentUser: String?
     public private(set) var suggestions: [InAppSuggestion] = []
 
-    /// `currentUser == nil` behaves like "not signed into iCloud".
+    /// `currentUser == nil` behaves like writes being unavailable.
     public init(currentUser: String? = "preview-user") {
         self.currentUser = currentUser
     }
@@ -493,6 +504,22 @@ public actor InMemoryCommunityStore: CommunityStore {
         ratings[name] = nil
         return name
     }
+
+    public func deleteVote(pollId: String) async throws {
+        guard let user = currentUser else { throw CommunityError.notSignedIn }
+        votes[CommunityRecordNames.vote(pollId: pollId, userRecordName: user)] = nil
+    }
+
+    public func deleteMyData() async throws {
+        guard let user = currentUser else { throw CommunityError.notSignedIn }
+        votes = votes.filter { name, record in
+            name != CommunityRecordNames.vote(pollId: record.pollId, userRecordName: user)
+        }
+        ratings = ratings.filter { name, record in
+            name != CommunityRecordNames.rating(movieId: record.movieId, userRecordName: user)
+        }
+        suggestions.removeAll()
+    }
 }
 
 // MARK: - Bulk listener ratings (1.0.1: infamous jackpot weighting)
@@ -535,7 +562,7 @@ public enum ListenerRatingsSync {
     }
 
     /// Bulk read + aggregation. Runs wherever the caller's store runs (the
-    /// CloudKit store is an actor, so never on the main actor). Throws the
+    /// community store is an actor, so never on the main actor). Throws the
     /// store's error unchanged; callers keep their cached values on failure.
     public static func fetchAggregates(
         store: any CommunityStore,
