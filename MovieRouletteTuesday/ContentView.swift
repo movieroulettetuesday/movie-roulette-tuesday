@@ -26,6 +26,7 @@ struct ContentView: View {
     @Environment(SplashState.self) private var splash: SplashState?
     @Environment(CommunityService.self) private var community
     @Environment(EpisodeAudioPlayer.self) private var audioPlayer: EpisodeAudioPlayer?
+    @State private var showsNowPlaying = false
 
     /// Holiday accents tint tab content. The tab bar stays monochrome so
     /// colorful seasonal palettes never wash out the labels.
@@ -36,6 +37,16 @@ struct ContentView: View {
     var body: some View {
         tabRoot
         .environment(\.seasonalTheme, seasonalActive)
+        .environment(\.openEpisodeNowPlaying) { showsNowPlaying = true }
+        .sheet(isPresented: $showsNowPlaying) {
+            EpisodeNowPlayingSheet()
+                .presentationDetents([.medium, .large])
+                .dsResizableSheet()
+                .adaptiveSheetSizing()
+        }
+        .onChange(of: audioPlayer?.isActive) { _, active in
+            if active != true { showsNowPlaying = false }
+        }
         .onChange(of: scenePhase, initial: true) { _, phase in
             // Re-check the date on each foreground (each theme turns itself off the day after its window).
             if phase == .active { seasonalThemeNow = SeasonalTheme.activeNow }
