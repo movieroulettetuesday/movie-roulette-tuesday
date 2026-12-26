@@ -19,6 +19,11 @@ struct SettingsSheet: View {
     /// For My Services (providers found in the catalog).
     var movies: [Movie] = []
     @State private var alertNote: String?
+    @Environment(CommunityService.self) private var community
+    @State private var confirmDeleteCommunity = false
+    @State private var deletingCommunity = false
+    @State private var communityDeleteNote: String?
+    @State private var communityDeleteFailed = false
 
     var body: some View {
         NavigationStack {
@@ -98,7 +103,7 @@ struct SettingsSheet: View {
                 } header: {
                     Text("Listener Ratings")
                 } footer: {
-                    Text("Shares your star ratings anonymously with other listeners (needs iCloud).")
+                    Text("Shares your star ratings anonymously with other listeners on the show’s server.")
                 }
 
                 Section {
@@ -128,8 +133,14 @@ struct SettingsSheet: View {
                         SettingsRowLabel("Suggest a movie for the show", symbol: "envelope.fill")
                     }
                     .accessibilityIdentifier("settings-suggest")
+                    NavigationLink {
+                        ListenerMailSheet(embedsInParentNavigation: true)
+                    } label: {
+                        SettingsRowLabel("Write to the Show", symbol: "envelope.open.fill")
+                    }
+                    .accessibilityIdentifier("settings-mail")
                 } footer: {
-                    Text("Send the hosts a pick for a future episode.")
+                    Text("Suggest a movie for a future episode, or send listener mail the hosts can read on air.")
                 }
 
                 Section {
@@ -149,6 +160,30 @@ struct SettingsSheet: View {
                     Text("About")
                 }
 
+                Section {
+                    Button(role: .destructive) {
+                        confirmDeleteCommunity = true
+                    } label: {
+                        HStack {
+                            SettingsRowLabel("Delete My Community Data", symbol: "trash.fill")
+                            Spacer()
+                            if deletingCommunity { ProgressView() }
+                        }
+                    }
+                    .disabled(deletingCommunity)
+                    .accessibilityIdentifier("settings-delete-community-data")
+                    if let communityDeleteNote {
+                        Text(communityDeleteNote)
+                            .font(.footnote)
+                            .foregroundStyle(communityDeleteFailed ? .orange : .secondary)
+                            .accessibilityIdentifier("settings-delete-community-note")
+                    }
+                } header: {
+                    Text("Community")
+                } footer: {
+                    Text("Removes your poll votes, listener ratings, suggestions, and mail from the show’s server, and clears the random install secret stored on this device.")
+                }
+
                 Section("Privacy") {
                     Text(AppSettings.privacyNote)
                         .font(.callout)
@@ -157,6 +192,18 @@ struct SettingsSheet: View {
             .cleanProSheetScreen()
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.large)
+            .confirmationDialog(
+                "Delete My Community Data?",
+                isPresented: $confirmDeleteCommunity,
+                titleVisibility: .visible
+            ) {
+                Button("Delete My Community Data", role: .destructive) {
+                    deleteCommunityData()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("This removes your poll votes, listener ratings, and suggestions from the show’s server. This can’t be undone.")
+            }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     SheetDoneButton { dismiss() }
@@ -220,6 +267,24 @@ struct SettingsSheet: View {
                 }
             }
         )
+    }
+
+    private func deleteCommunityData() {
+        guard !deletingCommunity else { return }
+        deletingCommunity = true
+        communityDeleteNote = nil
+        communityDeleteFailed = false
+        Task {
+            let error = await community.deleteMyCommunityData()
+            deletingCommunity = false
+            if let error {
+                communityDeleteFailed = true
+                communityDeleteNote = error
+            } else {
+                communityDeleteFailed = false
+                communityDeleteNote = "Your community data was deleted from the show’s server."
+            }
+        }
     }
 }
 
@@ -351,6 +416,7 @@ private struct TMDBMark: View {
 
 #Preview {
     SettingsSheet()
+        .environment(CommunityService.preview())
 }
 
 /// Settings > Holidays: theme switch plus the opt-in app icon.

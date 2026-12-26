@@ -197,7 +197,7 @@ final class HalfStarCommunityTests: XCTestCase {
         XCTAssertEqual(RatingAggregate.from(stars: [5, 4]).average!, 4.5, accuracy: 1e-12)
     }
 
-    func testSuggestionNeedsICloud() async throws {
+    func testSuggestionNeedsAccount() async throws {
         let signedOut = InMemoryCommunityStore(currentUser: nil)
         do { try await signedOut.submitSuggestion(InAppSuggestion(title: "Tremors"), appVersion: "1"); XCTFail() }
         catch { XCTAssertEqual(error as? CommunityError, .notSignedIn) }
@@ -205,6 +205,38 @@ final class HalfStarCommunityTests: XCTestCase {
         try await store.submitSuggestion(InAppSuggestion(title: "Tremors"), appVersion: "1")
         let saved = await store.suggestions
         XCTAssertEqual(saved.map(\.title), ["Tremors"])
+    }
+
+    func testMailNeedsAccountAndValidBody() async throws {
+        let signedOut = InMemoryCommunityStore(currentUser: nil)
+        do { try await signedOut.submitMail(ListenerMail(message: "Hello"), appVersion: "1"); XCTFail() }
+        catch { XCTAssertEqual(error as? CommunityError, .notSignedIn) }
+        let store = InMemoryCommunityStore(currentUser: "u")
+        try await store.submitMail(ListenerMail(message: "Hello hosts", subject: "Hi"), appVersion: "1")
+        let saved = await store.mail
+        XCTAssertEqual(saved.map(\.trimmedMessage), ["Hello hosts"])
+        do {
+            try await store.submitMail(ListenerMail(message: ""), appVersion: "1")
+            XCTFail()
+        } catch {
+            XCTAssertEqual(error as? CommunityError, .service("Write a message."))
+        }
+    }
+
+    func testInMemoryDeleteMyDataClearsThisUser() async throws {
+        let store = InMemoryCommunityStore(currentUser: "u")
+        try await store.submitVote(pollId: "p.good-bad", option: "good")
+        try await store.submitRating(movieId: "m", halfStars: 8)
+        try await store.submitSuggestion(InAppSuggestion(title: "Tremors"), appVersion: "1")
+        try await store.deleteMyData()
+        let vote = try await store.myVote(pollId: "p.good-bad")
+        let rating = try await store.myRating(movieId: "m")
+        let votes = try await store.fetchVotes(pollId: "p.good-bad")
+        let suggestions = await store.suggestions
+        XCTAssertNil(vote)
+        XCTAssertNil(rating)
+        XCTAssertTrue(votes.isEmpty)
+        XCTAssertTrue(suggestions.isEmpty)
     }
 }
 
@@ -240,6 +272,7 @@ private actor ScriptedRatingsStore: CommunityStore {
     }
     func myRating(movieId: String) async throws -> Int? { nil }
     func submitSuggestion(_ suggestion: InAppSuggestion, appVersion: String) async throws { throw CommunityError.notSignedIn }
+    func submitMail(_ mail: ListenerMail, appVersion: String) async throws { throw CommunityError.notSignedIn }
 }
 
 final class ListenerRatingsSyncTests: XCTestCase {
@@ -481,6 +514,7 @@ private actor StaleQueryRatingStore: CommunityStore {
 
     func myRating(movieId: String) async throws -> Int? { saved }
     func submitSuggestion(_ suggestion: InAppSuggestion, appVersion: String) async throws { throw CommunityError.notSetUp }
+    func submitMail(_ mail: ListenerMail, appVersion: String) async throws { throw CommunityError.notSetUp }
 }
 
 @MainActor
@@ -519,7 +553,7 @@ final class ClearListenerRatingSyncTests: XCTestCase {
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         let relaunched = CommunityService(store: store, defaults: defaults)
         await relaunched.loadRating(movieId: "m", force: true)
-        XCTAssertNil(relaunched.myListenerRating(movieId: "m"), "iCloud must not restore a cleared rating")
+        XCTAssertNil(relaunched.myListenerRating(movieId: "m"), "the server must not restore a cleared rating")
         let stillThere = try await store.myRating(movieId: "m")
         XCTAssertEqual(stillThere, 8)
         XCTAssertEqual(relaunched.ratingAggregates["m"]?.count, 1)

@@ -41,6 +41,7 @@ struct MoviesView: View {
     /// Active NL parse for the current text; nil means keyword search.
     private var nlFilter: NLSearchFilter? { isSearching ? nlSearch.movies.filter : nil }
     @State private var showsSuggest = false
+    @State private var showsMail = false
     @State private var categoryFilter: String? = nil  // category id
     @State private var tagFilter: String? = nil       // enrichment tag slug
     @State private var sort: MovieSort = .title
@@ -262,6 +263,11 @@ struct MoviesView: View {
         .sheet(isPresented: $showsSuggest) {
             SuggestMovieSheet(categories: catalog?.categories ?? [])
                 .presentationDetents([.fraction(0.62), .large])
+                .dsResizableSheet()
+        }
+        .sheet(isPresented: $showsMail) {
+            ListenerMailSheet()
+                .presentationDetents([.large])
                 .dsResizableSheet()
         }
     }
@@ -575,6 +581,7 @@ struct MoviesView: View {
         if !isSearching && categoryFilter == nil && tagFilter == nil && listFilter == .all && !onMyServices {
             Section {
                 SuggestMovieRow { showsSuggest = true }
+                ListenerMailRow { showsMail = true }
             }
         }
     }

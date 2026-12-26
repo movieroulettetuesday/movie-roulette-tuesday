@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mrt-community",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mrt-community",
+      "database_id": "9f380337-5ab9-4016-a6ed-58f4aa1588e2",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    // Runs CloudKit S2S import (when CK_KEY_ID & CK_PRIVATE_KEY are set) and prunes old install_writes days.
+    "crons": ["*/15 * * * *"]
+  },
+  "vars": {
+    "CK_CONTAINER": "iCloud.com.movieroulettetuesday.app",
+    "CK_ENVIRONMENT": "production",
+    "DAILY_WRITE_LIMIT": "200"
+  }
+  // Worker secrets (set via `npx wrangler secret put <NAME>`, NEVER committed):
+  //   PEPPER          - Random 32+ byte secret pepper for hashing install hashes
+  //   CK_KEY_ID       - Apple CloudKit Console Server-to-Server Key ID (import phase)
+  //   CK_PRIVATE_KEY  - ECDSA P-256 PEM private key matching CK_KEY_ID (import phase)
+  // Optional Cloudflare Access verification vars/secrets:
+  //   CF_ACCESS_TEAM_DOMAIN    - e.g. "themrtpodcast.cloudflareaccess.com"
+  //   CF_ACCESS_AUD            - Application Audience (AUD) tag from Cloudflare Access
+  //   CF_ACCESS_ALLOWED_EMAILS - Comma-separated allowlist (e.g. "themrtpodcast@gmail.com")
+}

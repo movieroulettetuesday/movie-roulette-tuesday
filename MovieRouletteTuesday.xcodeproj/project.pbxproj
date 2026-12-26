@@ -164,6 +164,11 @@
 		E19EF79B249DCCE565A741E5 /* ShowLinksTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADBC1240CDD0B2935F7AF538 /* ShowLinksTests.swift */; };
 		E856973DA9F14A7D68262752 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = A150C7D509637343B85ECD76 /* Color+Hex.swift */; };
 		E9ADE1118D85F5A6E88D8372 /* CloudKitCommunityStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63BB50427E823403D273D553 /* CloudKitCommunityStore.swift */; };
+		CF14C0DE0000000000000A2 /* CloudflareCommunityStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF14C0DE0000000000000A1 /* CloudflareCommunityStore.swift */; };
+		CF14C0DE0000000000000A4 /* CommunityInstallIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF14C0DE0000000000000A3 /* CommunityInstallIdentity.swift */; };
+		CF14C0DE0000000000000B2 /* CloudflareCommunityStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF14C0DE0000000000000B1 /* CloudflareCommunityStoreTests.swift */; };
+		CF14C0DE0000000000000C2 /* ListenerMailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF14C0DE0000000000000C1 /* ListenerMailSheet.swift */; };
+		CF14C0DE0000000000000D2 /* ListenerMailTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF14C0DE0000000000000D1 /* ListenerMailTests.swift */; };
 		EEC084A6488074D0C6FAF648 /* WheelMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF892772A8012B1CB98E65B8 /* WheelMathTests.swift */; };
 		F62B8E5A9200EF2B5D0D9F2A /* SheetSizing.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFAB6C715F92094EB219D7D3 /* SheetSizing.swift */; };
 		F70B7798DDA1A90129934316 /* LaunchSplashTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 344715B1FACA833038072F89 /* LaunchSplashTests.swift */; };
@@ -376,6 +381,11 @@
 		606D45B78ACF499D53FDEAD9 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
 		63342DA7EFB3459E60213B8E /* CommunityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityService.swift; sourceTree = "<group>"; };
 		63BB50427E823403D273D553 /* CloudKitCommunityStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudKitCommunityStore.swift; sourceTree = "<group>"; };
+		CF14C0DE0000000000000A1 /* CloudflareCommunityStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudflareCommunityStore.swift; sourceTree = "<group>"; };
+		CF14C0DE0000000000000A3 /* CommunityInstallIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityInstallIdentity.swift; sourceTree = "<group>"; };
+		CF14C0DE0000000000000B1 /* CloudflareCommunityStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudflareCommunityStoreTests.swift; sourceTree = "<group>"; };
+		CF14C0DE0000000000000C1 /* ListenerMailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenerMailSheet.swift; sourceTree = "<group>"; };
+		CF14C0DE0000000000000D1 /* ListenerMailTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenerMailTests.swift; sourceTree = "<group>"; };
 		6BDC1551DA6E449949A163DD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6C688245CAD9652F3B85E2EB /* RulesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesSheet.swift; sourceTree = "<group>"; };
 		C65CA07204435A358B162E2C /* SpinOptionsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinOptionsSheet.swift; sourceTree = "<group>"; };
@@ -537,6 +547,8 @@
 			isa = PBXGroup;
 			children = (
 				63BB50427E823403D273D553 /* CloudKitCommunityStore.swift */,
+				CF14C0DE0000000000000A1 /* CloudflareCommunityStore.swift */,
+				CF14C0DE0000000000000A3 /* CommunityInstallIdentity.swift */,
 				63342DA7EFB3459E60213B8E /* CommunityService.swift */,
 				F4A496A90EE14BC14A4F906A /* EpisodePollSection.swift */,
 				A85FBE8A0B5EB54069D0E8D0 /* ListenerRatingSection.swift */,
@@ -702,6 +714,7 @@
 				401B3C8A76DF49FF80A52500 /* SpinHistoryStore.swift */,
 				582F0301105672642F32122D /* StarRatingView.swift */,
 				09B0C5460E510564FB287D8C /* SuggestMovieSheet.swift */,
+				CF14C0DE0000000000000C1 /* ListenerMailSheet.swift */,
 				CC1D00000000000000000F01 /* SpinControlIntent.swift */,
 				7D0A07A06B2C39EB1AEBB959 /* WidgetBridge.swift */,
 				A1B200000000000000000101 /* WatchSyncManager.swift */,
@@ -738,6 +751,8 @@
 				89981D55DC937AB6C2C9A029 /* CatalogTests.swift */,
 				A1B200000000000000000102 /* WatchSyncTests.swift */,
 				0573A1DA6C9FAF0B433CD15E /* CommunityTests.swift */,
+				CF14C0DE0000000000000B1 /* CloudflareCommunityStoreTests.swift */,
+				CF14C0DE0000000000000D1 /* ListenerMailTests.swift */,
 				344715B1FACA833038072F89 /* LaunchSplashTests.swift */,
 				E0FA2879C4335C305F845BF8 /* MovieSelectorTests.swift */,
 				789D7D206E7AA3D8A6C8A971 /* PaletteTests.swift */,
@@ -1294,6 +1309,8 @@
 				76654956F2CC47267149D4F5 /* CatalogTests.swift in Sources */,
 				A1B200000000000000000002 /* WatchSyncTests.swift in Sources */,
 				A576FAC81EC23FE220AF9A47 /* CommunityTests.swift in Sources */,
+				CF14C0DE0000000000000B2 /* CloudflareCommunityStoreTests.swift in Sources */,
+				CF14C0DE0000000000000D2 /* ListenerMailTests.swift in Sources */,
 				F70B7798DDA1A90129934316 /* LaunchSplashTests.swift in Sources */,
 				B493AE402F0DDF09C787E9D6 /* MovieSelectorTests.swift in Sources */,
 				BFB61D70F369A64583F80417 /* PaletteTests.swift in Sources */,
@@ -1344,6 +1361,8 @@
 				88164BE60BF86F34E711E084 /* ContentView.swift in Sources */,
 				672473312590654CC24BE71F /* MovieRouletteTuesdayApp.swift in Sources */,
 				E9ADE1118D85F5A6E88D8372 /* CloudKitCommunityStore.swift in Sources */,
+				CF14C0DE0000000000000A2 /* CloudflareCommunityStore.swift in Sources */,
+				CF14C0DE0000000000000A4 /* CommunityInstallIdentity.swift in Sources */,
 				0EC23BA49F1D19A18180B832 /* CommunityService.swift in Sources */,
 				9F26575565BE89FA32FA0DD6 /* EpisodePollSection.swift in Sources */,
 				6E1BE3260AEC7973F2965318 /* ListenerRatingSection.swift in Sources */,
@@ -1403,6 +1422,7 @@
 				18B810447E2CFF13C16CECC3 /* SpinHistoryStore.swift in Sources */,
 				D48AFAE50BF5C5C2542A93BD /* StarRatingView.swift in Sources */,
 				0A639418B6C9BB403C64A0F2 /* SuggestMovieSheet.swift in Sources */,
+				CF14C0DE0000000000000C2 /* ListenerMailSheet.swift in Sources */,
 				A90CF49AA2F52CA0E39F7528 /* WidgetBridge.swift in Sources */,
 				A1B200000000000000000001 /* WatchSyncManager.swift in Sources */,
 				CC1D00000000000000000B01 /* SpinControlIntent.swift in Sources */,

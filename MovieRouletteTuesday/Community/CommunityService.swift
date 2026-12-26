@@ -3,9 +3,9 @@ import Observation
 import MRTCore
 
 /// App-side state for anonymous polls + listener ratings. Talks to any
-/// `CommunityStore` (CloudKit in the app, in-memory in previews), keeps a
+/// `CommunityStore` (the show's server in the app, in-memory in previews), keeps a
 /// small local cache of what *this device* submitted, and caches fetched
-/// results briefly so tab switches don't hit iCloud every time.
+/// results briefly so tab switches don't hit the server every time.
 @MainActor
 @Observable
 final class CommunityService {
@@ -26,7 +26,7 @@ final class CommunityService {
     private var votedPolls: [String: LocalSubmission<String>] = [:]
     /// movieId -> half-stars (1...10) this device submitted to the listener average.
     private var listenerRatings: [String: LocalSubmission<Int>] = [:]
-    /// A cleared listener rating. Kept until iCloud has dropped the record so a
+    /// A cleared listener rating. Kept until the server has dropped the record so a
     /// stale query or a relaunch cannot put the old stars back.
     private struct Withdrawal: Codable, Equatable {
         var recordName: String
@@ -67,7 +67,7 @@ final class CommunityService {
     /// Half-stars are 1...10. Clear removes the movie id. It does not store 0.
     private static let listenerHalfStarsKey = "community.listenerHalfStars"
     /// JSON object, movie id -> `{ "recordName": String, "deleteSucceeded": Bool }`
-    /// (that key order). Local only, until the CloudKit record is gone. Not a server field.
+    /// (that key order). Local only, until the server record is gone. Not a server field.
     private static let withdrawalsKey = "community.withdrawnListenerRatings"
 
     init(
@@ -130,7 +130,7 @@ final class CommunityService {
     var accountMessage: String? {
         switch accountStatus {
         case .unknown, .available: return nil
-        case .noAccount: return "Sign in to iCloud in Settings to vote or rate."
+        case .noAccount: return "Couldn’t reach the show’s server. Try again later."
         case .unavailable(let message): return message
         }
     }
@@ -155,7 +155,7 @@ final class CommunityService {
 
     func loadPoll(_ poll: PollDefinition, force: Bool = false) async {
         await refreshAccountStatus()
-        // Reinstalled / new device: recover this user's vote from iCloud.
+        // Recover this install's vote from the community store when we can.
         if accountStatus.canWrite, votedPolls[poll.id] == nil,
            let option = try? await store.myVote(pollId: poll.id) {
             votedPolls[poll.id] = LocalSubmission(
@@ -298,7 +298,7 @@ final class CommunityService {
     }
 
     /// Removes the shared listener rating for `movieId` and keeps it from
-    /// coming back on the next launch or the next iCloud fetch. Personal
+    /// coming back on the next launch or the next server fetch. Personal
     /// watched / watchlist state is not touched here.
     func withdrawListenerRating(movieId: String) async {
         let generation = bumpRatingGeneration(movieId)
@@ -344,7 +344,7 @@ final class CommunityService {
         await loadRating(movieId: movieId, force: true)
     }
 
-    /// Finish a clear that couldn't reach iCloud last time. A successful delete
+    /// Finish a clear that couldn't reach the server last time. A successful delete
     /// plus a fetch that no longer contains the record drops the tombstone.
     private func retryWithdrawal(movieId: String) async {
         guard accountStatus.canWrite, listenerRatings[movieId] == nil, var withdrawal = withdrawals[movieId] else { return }
@@ -435,13 +435,13 @@ final class CommunityService {
 
     // MARK: Suggestions (in-app backup to email)
 
-    /// Saves the suggestion to iCloud. Returns nil on success, else a friendly
+    /// Saves the suggestion to the show's server. Returns nil on success, else a friendly
     /// message (the form then offers the email fallbacks).
     func submitSuggestion(_ suggestion: InAppSuggestion) async -> String? {
         guard suggestion.isValid else { return "Add a movie title (note up to \(InAppSuggestion.noteLimit) characters)." }
         await refreshAccountStatus(force: true)
         guard accountStatus.canWrite else {
-            return "iCloud isn’t available. Sign in to iCloud in Settings, or use email instead."
+            return "Couldn’t reach the show’s server. Try again later, or use email instead."
         }
         let version = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?")
             + " (" + (Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?") + ")"
@@ -455,6 +455,30 @@ final class CommunityService {
         }
     }
 
+    // MARK: Listener mail
+
+    /// Saves listener mail to the show's server. Returns nil on success, else a friendly message.
+    func submitMail(_ mail: ListenerMail) async -> String? {
+        guard mail.isValid else { return mail.validationMessage }
+        await refreshAccountStatus(force: true)
+        guard accountStatus.canWrite else {
+            return "Couldn’t reach the show’s server. Try again later."
+        }
+        let version = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?")
+            + " (" + (Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?") + ")"
+        do {
+            try await store.submitMail(mail, appVersion: version)
+            return nil
+        } catch {
+            if error is CancellationError { return "Cancelled." }
+            if (error as? CommunityError) == .notSignedIn { accountStatus = .noAccount }
+            if let communityError = error as? CommunityError, case .busy(let retryAfter) = communityError {
+                return ListenerMail.rateLimitMessage(retryAfter: retryAfter)
+            }
+            return (error as? LocalizedError)?.errorDescription ?? "Couldn’t send. Try again later."
+        }
+    }
+
     /// Friendly message for an error, or nil when it should be ignored
     /// (cancelled because the screen went away). Also updates sign-in state
     /// and the back-off window.
@@ -463,7 +487,46 @@ final class CommunityService {
         if let url = error as? URLError, url.code == .cancelled { return nil }
         if (error as? CommunityError) == .notSignedIn { accountStatus = .noAccount }
         backoff.note(error)
-        return (error as? LocalizedError)?.errorDescription ?? "Something went wrong. Try again later."
+        return (error as? LocalizedError)?.errorDescription ?? "Couldn’t reach the show’s server. Try again later."
+    }
+
+    /// Deletes this install's votes, ratings, suggestions, and mail on the show's
+    /// server, then wipes the local Keychain secret and cached community state.
+    /// Returns nil on success, else a friendly error.
+    func deleteMyCommunityData() async -> String? {
+        do {
+            try await store.deleteMyData()
+        } catch {
+            if error is CancellationError { return "Cancelled." }
+            return (error as? LocalizedError)?.errorDescription ?? "Couldn’t reach the show’s server. Try again later."
+        }
+        wipeLocalCommunityState()
+        accountStatus = .available
+        return nil
+    }
+
+    /// Clears votes, ratings, withdrawals, poll/rating caches, and the snapshot.
+    func wipeLocalCommunityState() {
+        votedPolls = [:]
+        listenerRatings = [:]
+        withdrawals = [:]
+        ratingGeneration = [:]
+        pollResults = [:]
+        ratingAggregates = [:]
+        errors = [:]
+        busy = []
+        pollCache = TimedCache<String, [String: String]>(ttl: 60)
+        ratingCache = TimedCache<String, [String: Int]>(ttl: 60)
+        defaults.removeObject(forKey: Self.votedPollsKey)
+        defaults.removeObject(forKey: Self.listenerRatingsKey)
+        defaults.removeObject(forKey: Self.listenerHalfStarsKey)
+        defaults.removeObject(forKey: Self.withdrawalsKey)
+        defaults.removeObject(forKey: ListenerRatingsSnapshot.defaultsKey)
+        defaults.removeObject(forKey: "community.cf.ownVotes")
+        defaults.removeObject(forKey: "community.cf.ownRatings")
+        backoff.reset()
+        lastBulkRatingsRefresh = nil
+        ratingPublishedAt = [:]
     }
 
     private func backoffMessage() -> String? {
@@ -489,23 +552,18 @@ final class CommunityService {
 }
 
 extension CommunityService {
-    /// CloudKit in the app. In-memory when running SwiftUI previews or when
-    /// launched with `-MRTMockCommunity` (Scheme > Run > Arguments), so the app
-    /// runs without iCloud.
+    /// Cloudflare community backend in the app. In-memory when running SwiftUI
+    /// previews or when launched with `-MRTMockCommunity` (Scheme > Run > Arguments).
     static func makeDefault() -> CommunityService {
         let info = ProcessInfo.processInfo
         if info.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" || info.arguments.contains("-MRTMockCommunity") {
             return preview()
         }
-        #if canImport(CloudKit)
         return CommunityService(
-            store: CloudKitCommunityStore(),
+            store: CloudflareCommunityStore(),
             pollsCache: AppCatalog.pollsCache(),
             pollsRefresher: AppCatalog.pollsRefresher()
         )
-        #else
-        return preview()
-        #endif
     }
 
     /// In-memory store seeded with a few fake listeners (previews/simulator).

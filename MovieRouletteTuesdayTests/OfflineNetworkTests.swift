@@ -303,6 +303,7 @@ final class OfflineNetworkTests: XCTestCase {
         func fetchRatings(movieId: String) async throws -> [String: Int] { [:] }
         func myRating(movieId: String) async throws -> Int? { nil }
         func submitSuggestion(_ suggestion: InAppSuggestion, appVersion: String) async throws {}
+        func submitMail(_ mail: ListenerMail, appVersion: String) async throws {}
         func callCount() -> Int { calls }
     }
 
