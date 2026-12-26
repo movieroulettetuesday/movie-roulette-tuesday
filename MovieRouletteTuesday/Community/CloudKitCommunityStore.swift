@@ -194,6 +194,11 @@ actor CloudKitCommunityStore: CommunityStore {
         }
     }
 
+    /// Listener mail is a Cloudflare inbox feature; CloudKit has no mail records.
+    func submitMail(_ mail: ListenerMail, appVersion: String) async throws {
+        throw CommunityError.notSetUp
+    }
+
     // MARK: Helpers
 
     /// Sendable field values pulled out of CKRecords inside CloudKit closures.

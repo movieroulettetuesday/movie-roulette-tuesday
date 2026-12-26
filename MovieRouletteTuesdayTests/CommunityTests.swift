@@ -207,6 +207,22 @@ final class HalfStarCommunityTests: XCTestCase {
         XCTAssertEqual(saved.map(\.title), ["Tremors"])
     }
 
+    func testMailNeedsAccountAndValidBody() async throws {
+        let signedOut = InMemoryCommunityStore(currentUser: nil)
+        do { try await signedOut.submitMail(ListenerMail(message: "Hello"), appVersion: "1"); XCTFail() }
+        catch { XCTAssertEqual(error as? CommunityError, .notSignedIn) }
+        let store = InMemoryCommunityStore(currentUser: "u")
+        try await store.submitMail(ListenerMail(message: "Hello hosts", subject: "Hi"), appVersion: "1")
+        let saved = await store.mail
+        XCTAssertEqual(saved.map(\.trimmedMessage), ["Hello hosts"])
+        do {
+            try await store.submitMail(ListenerMail(message: ""), appVersion: "1")
+            XCTFail()
+        } catch {
+            XCTAssertEqual(error as? CommunityError, .service("Write a message."))
+        }
+    }
+
     func testInMemoryDeleteMyDataClearsThisUser() async throws {
         let store = InMemoryCommunityStore(currentUser: "u")
         try await store.submitVote(pollId: "p.good-bad", option: "good")
@@ -256,6 +272,7 @@ private actor ScriptedRatingsStore: CommunityStore {
     }
     func myRating(movieId: String) async throws -> Int? { nil }
     func submitSuggestion(_ suggestion: InAppSuggestion, appVersion: String) async throws { throw CommunityError.notSignedIn }
+    func submitMail(_ mail: ListenerMail, appVersion: String) async throws { throw CommunityError.notSignedIn }
 }
 
 final class ListenerRatingsSyncTests: XCTestCase {
@@ -497,6 +514,7 @@ private actor StaleQueryRatingStore: CommunityStore {
 
     func myRating(movieId: String) async throws -> Int? { saved }
     func submitSuggestion(_ suggestion: InAppSuggestion, appVersion: String) async throws { throw CommunityError.notSetUp }
+    func submitMail(_ mail: ListenerMail, appVersion: String) async throws { throw CommunityError.notSetUp }
 }
 
 @MainActor

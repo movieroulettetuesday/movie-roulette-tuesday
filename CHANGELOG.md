@@ -8,6 +8,7 @@ iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagg
 ## [Unreleased]
 
 - iPhone and iPad community polls, listener ratings, and suggestions now use the show’s server instead of iCloud. Settings can delete this install’s community data.
+- In-app Listener Mail (“Write to the Show”) on iPhone and iPad: optional subject, a message up to 2,000 characters, and an optional credit name, posted to the show’s server.
 
 ## [1.2] - 2026-12-05
 
