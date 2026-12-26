@@ -1,0 +1,771 @@
+openapi: 3.1.0
+info:
+  title: Movie Roulette Tuesday Community API
+  version: 1.4.0-phase-a
+  description: >
+    Shared Cloudflare Workers + D1 community backend for Movie Roulette Tuesday
+    (iOS, iPadOS, tvOS, and Android 1.4+). Strictly $0 free tier on *.workers.dev
+    with private /admin/queue behind Cloudflare Access. No custom domain, no R2,
+    no send_email, and no in-app voice notes.
+servers:
+  - url: https://mrt-community.<subdomain>.workers.dev
+    description: Cloudflare Workers free-tier deployment (*.workers.dev)
+
+components:
+  securitySchemes:
+    bearerInstall:
+      type: http
+      scheme: bearer
+      description: >
+        Random 32-byte per-install secret (64-char hex or 32..128 ASCII chars)
+        generated on first launch, kept out of device backups, and registered via
+        POST /v1/register using sha256(secret).
+    cloudflareAccess:
+      type: apiKey
+      in: header
+      name: Cf-Access-Authenticated-User-Email
+      description: >
+        Cloudflare Access Zero Trust identity headers (Cf-Access-Authenticated-User-Email
+        and Cf-Access-Jwt-Assertion).
+
+  schemas:
+    ErrorEnvelope:
+      type: object
+      required: [error, message]
+      additionalProperties: false
+      properties:
+        error:
+          type: string
+          enum:
+            - bad_request
+            - unauthorized
+            - forbidden
+            - not_found
+            - method_not_allowed
+            - invalid_option
+            - invalid_stars
+            - rate_limited
+            - internal_error
+        message:
+          type: string
+        retryAfter:
+          type: integer
+          minimum: 1
+          description: Seconds until the client may retry (present on 429 rate_limited).
+
+    RegisterRequest:
+      type: object
+      required: [installHash]
+      additionalProperties: false
+      properties:
+        installHash:
+          type: string
+          pattern: "^[0-9a-f]{64}$"
+          description: Lowercase hex SHA-256 of the client's 32-byte install secret.
+
+    RegisterResponse:
+      type: object
+      required: [registered]
+      properties:
+        registered:
+          type: boolean
+
+    VoteRequest:
+      type: object
+      required: [option]
+      additionalProperties: false
+      properties:
+        option:
+          type: string
+          description: >
+            PollFactory option id. For *.good-bad: good|bad. For *.recommend: yes|no.
+            For *.argument: tie|host-1..host-99. For custom polls.json overrides: opt-1..opt-99.
+
+    PollTally:
+      type: object
+      required: [pollId, counts, total]
+      properties:
+        pollId:
+          type: string
+        counts:
+          type: object
+          additionalProperties:
+            type: integer
+            minimum: 0
+        total:
+          type: integer
+          minimum: 0
+
+    VoteResponse:
+      allOf:
+        - $ref: "#/components/schemas/PollTally"
+        - type: object
+          required: [option]
+          properties:
+            option:
+              type: string
+
+    DeleteVoteResponse:
+      allOf:
+        - $ref: "#/components/schemas/PollTally"
+        - type: object
+          required: [deleted]
+          properties:
+            deleted:
+              type: boolean
+
+    RatingRequest:
+      type: object
+      required: [halfStars]
+      additionalProperties: false
+      properties:
+        halfStars:
+          type: integer
+          minimum: 1
+          maximum: 10
+          description: Half-star rating from 1 (0.5 stars) through 10 (5.0 stars).
+
+    MovieRatingsSummary:
+      type: object
+      required: [count, averageHalfStars, histogram]
+      properties:
+        count:
+          type: integer
+          minimum: 0
+        averageHalfStars:
+          type: ["number", "null"]
+          minimum: 1
+          maximum: 10
+        histogram:
+          type: array
+          minItems: 10
+          maxItems: 10
+          items:
+            type: integer
+            minimum: 0
+          description: 10 buckets for halfStars 1..10 (index 0 = 1 half-star, index 9 = 10 half-stars).
+
+    MovieRatingsResponse:
+      allOf:
+        - $ref: "#/components/schemas/MovieRatingsSummary"
+        - type: object
+          required: [movieId]
+          properties:
+            movieId:
+              type: string
+
+    PutRatingResponse:
+      allOf:
+        - $ref: "#/components/schemas/MovieRatingsResponse"
+        - type: object
+          required: [halfStars]
+          properties:
+            halfStars:
+              type: integer
+              minimum: 1
+              maximum: 10
+
+    DeleteRatingResponse:
+      allOf:
+        - $ref: "#/components/schemas/MovieRatingsResponse"
+        - type: object
+          required: [deleted]
+          properties:
+            deleted:
+              type: boolean
+
+    RatingsSummaryAllResponse:
+      type: object
+      required: [movies]
+      properties:
+        movies:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/MovieRatingsSummary"
+
+    SuggestionRequest:
+      type: object
+      required: [title]
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        category:
+          type: string
+          maxLength: 120
+        note:
+          type: string
+          maxLength: 280
+        creditName:
+          type: string
+          maxLength: 60
+        appVersion:
+          type: string
+          maxLength: 40
+
+    MailRequest:
+      type: object
+      required: [message]
+      additionalProperties: false
+      properties:
+        message:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        subject:
+          type: string
+          maxLength: 120
+        creditName:
+          type: string
+          maxLength: 60
+        appVersion:
+          type: string
+          maxLength: 40
+
+    InboxCreatedResponse:
+      type: object
+      required: [id, kind, created]
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+          enum: [suggestion, mail]
+        created:
+          type: integer
+          description: Unix timestamp in milliseconds.
+
+    DeleteMeResponse:
+      type: object
+      required: [deleted, removed]
+      properties:
+        deleted:
+          type: boolean
+        removed:
+          type: object
+          required: [votes, ratings, inbox]
+          properties:
+            votes:
+              type: integer
+              minimum: 0
+            ratings:
+              type: integer
+              minimum: 0
+            inbox:
+              type: integer
+              minimum: 0
+
+    AdminQueueItem:
+      type: object
+      required: [id, kind, body, status, created]
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+          enum: [suggestion, mail]
+        body:
+          type: object
+        status:
+          type: string
+          enum: [new, approved, archived, spam]
+        created:
+          type: integer
+
+    AdminQueueResponse:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdminQueueItem"
+        total:
+          type: integer
+          minimum: 0
+
+    AdminQueueUpdateRequest:
+      type: object
+      required: [status]
+      additionalProperties: false
+      properties:
+        status:
+          type: string
+          enum: [new, approved, archived, spam]
+
+    AdminQueueUpdateResponse:
+      type: object
+      required: [id, status]
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          enum: [new, approved, archived, spam]
+
+paths:
+  /v1/register:
+    post:
+      summary: Register an anonymous install hash
+      operationId: registerInstall
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: Install registered (idempotent)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegisterResponse"
+        "400":
+          description: Invalid installHash
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "429":
+          description: IP rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /v1/polls/{pollId}/vote:
+    parameters:
+      - name: pollId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: "^[A-Za-z0-9._-]{1,200}$"
+    put:
+      summary: Cast or change a poll vote
+      operationId: putPollVote
+      security:
+        - bearerInstall: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VoteRequest"
+      responses:
+        "200":
+          description: Vote recorded and updated poll tally returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VoteResponse"
+        "400":
+          description: Invalid pollId or option
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "401":
+          description: Missing or unregistered bearer install secret
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "429":
+          description: Daily 200-write per-install limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+    delete:
+      summary: Remove the caller's vote on a poll
+      operationId: deletePollVote
+      security:
+        - bearerInstall: []
+      responses:
+        "200":
+          description: Vote removed (idempotent) and updated poll tally returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteVoteResponse"
+        "400":
+          description: Invalid pollId
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "429":
+          description: Daily write limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /v1/polls/{pollId}:
+    parameters:
+      - name: pollId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: "^[A-Za-z0-9._-]{1,200}$"
+    get:
+      summary: Read poll vote counts
+      operationId: getPoll
+      responses:
+        "200":
+          description: Current poll tally (Cache-Control 60s + ETag)
+          headers:
+            ETag:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PollTally"
+        "304":
+          description: Not Modified (If-None-Match matched ETag)
+        "400":
+          description: Invalid pollId
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /v1/movies/{movieId}/rating:
+    parameters:
+      - name: movieId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+    put:
+      summary: Submit or update a listener half-star rating (1..10)
+      operationId: putMovieRating
+      security:
+        - bearerInstall: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RatingRequest"
+      responses:
+        "200":
+          description: Rating recorded and updated aggregate returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PutRatingResponse"
+        "400":
+          description: Invalid movieId or halfStars
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "429":
+          description: Daily write limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+    delete:
+      summary: Remove the caller's rating for a movie
+      operationId: deleteMovieRating
+      security:
+        - bearerInstall: []
+      responses:
+        "200":
+          description: Rating removed (idempotent) and updated aggregate returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteRatingResponse"
+        "400":
+          description: Invalid movieId
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "429":
+          description: Daily write limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /v1/movies/{movieId}/ratings:
+    parameters:
+      - name: movieId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+    get:
+      summary: Read listener ratings aggregate for one movie
+      operationId: getMovieRatings
+      responses:
+        "200":
+          description: Rating aggregate (Cache-Control 60s + ETag)
+          headers:
+            ETag:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MovieRatingsResponse"
+        "304":
+          description: Not Modified
+        "400":
+          description: Invalid movieId
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /v1/ratings/summary:
+    get:
+      summary: Read listener ratings summary for all rated movies
+      operationId: getRatingsSummary
+      responses:
+        "200":
+          description: All rated movies summary (Cache-Control 600s + ETag)
+          headers:
+            ETag:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RatingsSummaryAllResponse"
+        "304":
+          description: Not Modified
+
+  /v1/suggestions:
+    post:
+      summary: Submit an in-app movie suggestion (1 per 10 min per install)
+      operationId: postSuggestion
+      security:
+        - bearerInstall: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SuggestionRequest"
+      responses:
+        "201":
+          description: Suggestion queued in moderation inbox
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InboxCreatedResponse"
+        "400":
+          description: Validation error (title/note/creditName/category/appVersion limits)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "429":
+          description: 1 per 10 min suggestion rate limit or daily 200-write cap exceeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /v1/mail:
+    post:
+      summary: Submit text listener mail (<= 2,000 chars) to moderation queue
+      operationId: postMail
+      security:
+        - bearerInstall: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MailRequest"
+      responses:
+        "201":
+          description: Listener mail queued in moderation inbox
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InboxCreatedResponse"
+        "400":
+          description: Validation error (message empty or > 2,000 chars)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "429":
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /v1/me:
+    delete:
+      summary: Delete all server data for this install and decrement all counters atomically
+      operationId: deleteMe
+      security:
+        - bearerInstall: []
+      responses:
+        "200":
+          description: Install and all associated votes, ratings, and inbox items removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteMeResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /admin/queue:
+    get:
+      summary: List moderation inbox items (JSON or HTML UI, Cloudflare Access protected)
+      operationId: getAdminQueue
+      security:
+        - cloudflareAccess: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [new, approved, archived, spam, all]
+            default: new
+        - name: kind
+          in: query
+          schema:
+            type: string
+            enum: [suggestion, mail, all]
+            default: all
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+        - name: format
+          in: query
+          schema:
+            type: string
+            enum: [json, html]
+      responses:
+        "200":
+          description: Moderation queue (JSON or HTML)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminQueueResponse"
+            text/html:
+              schema:
+                type: string
+        "403":
+          description: Cloudflare Access authentication missing or invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /admin/queue/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      summary: Update moderation status of an inbox item (Cloudflare Access protected)
+      operationId: updateAdminQueueItem
+      security:
+        - cloudflareAccess: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminQueueUpdateRequest"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/AdminQueueUpdateRequest"
+      responses:
+        "200":
+          description: Status updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminQueueUpdateResponse"
+        "303":
+          description: Redirect to /admin/queue after HTML form submission
+        "400":
+          description: Invalid status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "403":
+          description: Cloudflare Access authentication missing or invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "404":
+          description: Inbox item not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
