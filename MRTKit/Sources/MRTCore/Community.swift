@@ -365,6 +365,8 @@ public protocol CommunityStore: Sendable {
     func myRating(movieId: String) async throws -> Int?
     /// Creates one `Suggestion` record (create-only; listeners can't read them).
     func submitSuggestion(_ suggestion: InAppSuggestion, appVersion: String) async throws
+    /// Queues listener mail (`POST /v1/mail` on the HTTP store). Create-only.
+    func submitMail(_ mail: InAppListenerMail, appVersion: String) async throws
     /// Deletes every server row for this install (`DELETE /v1/me` on the HTTP store).
     func deleteMyCommunityData() async throws
 }
@@ -378,6 +380,11 @@ extension CommunityStore {
 
     /// CloudKit stores have no install-wide delete; HTTP and in-memory stores override this.
     public func deleteMyCommunityData() async throws {
+        throw CommunityError.notSetUp
+    }
+
+    /// CloudKit has no listener-mail inbox; HTTP and in-memory stores override this.
+    public func submitMail(_ mail: InAppListenerMail, appVersion: String) async throws {
         throw CommunityError.notSetUp
     }
 }
@@ -422,6 +429,7 @@ public actor InMemoryCommunityStore: CommunityStore {
     private var ratings: [String: RatingRecord] = [:]
     private var currentUser: String?
     public private(set) var suggestions: [InAppSuggestion] = []
+    public private(set) var mail: [InAppListenerMail] = []
 
     /// `currentUser == nil` behaves like "not signed into iCloud".
     public init(currentUser: String? = "preview-user") {
@@ -502,6 +510,11 @@ public actor InMemoryCommunityStore: CommunityStore {
         suggestions.append(suggestion)
     }
 
+    public func submitMail(_ mail: InAppListenerMail, appVersion: String) async throws {
+        guard currentUser != nil else { throw CommunityError.notSignedIn }
+        self.mail.append(mail)
+    }
+
     public func myRating(movieId: String) async throws -> Int? {
         guard let user = currentUser else { return nil }
         return ratings[CommunityRecordNames.rating(movieId: movieId, userRecordName: user)]?.resolvedHalfStars
@@ -519,6 +532,7 @@ public actor InMemoryCommunityStore: CommunityStore {
         votes = [:]
         ratings = [:]
         suggestions = []
+        mail = []
         currentUser = nil
     }
 }

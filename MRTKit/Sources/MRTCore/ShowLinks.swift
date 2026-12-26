@@ -218,6 +218,53 @@ public struct InAppSuggestion: Equatable, Sendable {
     }
 }
 
+/// Listener mail sent from the in-app "Write to the Show" form (`POST /v1/mail`).
+public struct InAppListenerMail: Equatable, Sendable {
+    public static let messageLimit = 2_000
+    public static let subjectLimit = 120
+    public static let nameLimit = 60
+
+    public enum Problem: Equatable, Sendable {
+        case missingMessage, messageTooLong, subjectTooLong, nameTooLong
+    }
+
+    public var subject: String
+    public var message: String
+    /// Optional "credit me as".
+    public var creditName: String
+
+    public init(subject: String = "", message: String = "", creditName: String = "") {
+        self.subject = subject
+        self.message = message
+        self.creditName = creditName
+    }
+
+    private static func clean(_ s: String) -> String { s.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    public var trimmedSubject: String { Self.clean(subject) }
+    public var trimmedMessage: String { Self.clean(message) }
+    public var trimmedCreditName: String { Self.clean(creditName) }
+
+    public var problems: [Problem] {
+        var out: [Problem] = []
+        if trimmedMessage.isEmpty { out.append(.missingMessage) }
+        if trimmedMessage.count > Self.messageLimit { out.append(.messageTooLong) }
+        if trimmedSubject.count > Self.subjectLimit { out.append(.subjectTooLong) }
+        if trimmedCreditName.count > Self.nameLimit { out.append(.nameTooLong) }
+        return out
+    }
+
+    public var isValid: Bool { problems.isEmpty }
+
+    /// Characters in the message field (not trimmed), for the live counter.
+    public var messageCharacterCount: Int { message.count }
+
+    /// Typing guard for the text fields: never longer than `limit` characters.
+    public static func capped(_ text: String, to limit: Int) -> String {
+        text.count > limit ? String(text.prefix(limit)) : text
+    }
+}
+
 /// Local spam guard: one in-app suggestion per `interval` on this device.
 public struct SuggestionRateLimit: Equatable, Sendable {
     public static let interval: TimeInterval = 600

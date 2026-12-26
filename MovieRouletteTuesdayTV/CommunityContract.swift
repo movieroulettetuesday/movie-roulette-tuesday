@@ -13,6 +13,8 @@ enum CommunityContract {
     static let noteLimit = 280
     static let creditNameLimit = 60
     static let appVersionLimit = 40
+    static let mailMessageLimit = 2_000
+    static let mailSubjectLimit = 120
     static let bearerMin = 32
     static let bearerMax = 128
 
@@ -70,6 +72,28 @@ enum CommunityContract {
         }
         if let category, category.trimmingCharacters(in: .whitespacesAndNewlines).count > categoryLimit {
             return "category must be at most 120 characters."
+        }
+        if appVersion.trimmingCharacters(in: .whitespacesAndNewlines).count > appVersionLimit {
+            return "appVersion must be at most 40 characters."
+        }
+        return nil
+    }
+
+    static func validateMail(
+        message: String,
+        subject: String,
+        creditName: String,
+        appVersion: String
+    ) -> String? {
+        let trimmedMessage = message.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmedMessage.isEmpty || trimmedMessage.count > mailMessageLimit {
+            return "message must be 1..2000 characters."
+        }
+        if subject.trimmingCharacters(in: .whitespacesAndNewlines).count > mailSubjectLimit {
+            return "subject must be at most 120 characters."
+        }
+        if creditName.trimmingCharacters(in: .whitespacesAndNewlines).count > creditNameLimit {
+            return "creditName must be at most 60 characters."
         }
         if appVersion.trimmingCharacters(in: .whitespacesAndNewlines).count > appVersionLimit {
             return "appVersion must be at most 40 characters."
