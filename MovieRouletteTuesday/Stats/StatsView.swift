@@ -89,7 +89,7 @@ struct StatsView: View {
                 LabeledContent {
                     Text("×\(top.count)")
                 } label: {
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: DS.Space.xs) {
                         Text("Movie").font(.caption).foregroundStyle(.secondary)
                         Text(catalog?.movie(withId: top.id)?.title ?? top.id)
                     }
@@ -99,7 +99,7 @@ struct StatsView: View {
                 LabeledContent {
                     Text("×\(top.count)")
                 } label: {
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: DS.Space.xs) {
                         Text("Category").font(.caption).foregroundStyle(.secondary)
                         HStack(spacing: 8) {
                             Circle()
@@ -187,7 +187,7 @@ struct StatsView: View {
                     Circle()
                         .fill(CleanPro.category(catalog?.category(withId: spin.categoryId)))
                         .frame(width: 8, height: 8)
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: DS.Space.xs) {
                         Text(catalog?.movie(withId: spin.movieId)?.title ?? spin.movieId)
                             .font(.body.weight(.semibold))
                         Text(catalog?.category(withId: spin.categoryId)?.displayName ?? spin.categoryId)

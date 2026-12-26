@@ -16,7 +16,7 @@ struct PickForMeButton: View {
     @Environment(\.seasonalTheme) private var seasonalTheme
 
     var body: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: DS.Space.s) {
             Button(action: action) {
                 Text(PickForMeCopy.buttonTitle)
                     .font(.headline.weight(.semibold))
@@ -77,16 +77,21 @@ struct SuggestionSheet: View {
                 }
             }
             .lgSheetChrome()
+            .dsCardContainer()
             .navigationTitle(PickForMeCopy.sheetTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { controller.dismiss() }
+                    Button { controller.dismiss() } label: {
+                        Label("Close", systemImage: "xmark")
+                    }
+                    .accessibilityLabel("Close")
                 }
             }
         }
         .appAppearance()
         .adaptiveSheetSizing()
+        .dsResizableSheet()
     }
 
     @ViewBuilder
@@ -128,7 +133,7 @@ struct SuggestionSheet: View {
             }
             .font(.subheadline.weight(.semibold))
         }
-        .padding(20)
+        .padding(DS.Space.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("suggestion-loading")
@@ -146,7 +151,7 @@ struct SuggestionCard: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                HStack(alignment: .center, spacing: 14) {
+                HStack(alignment: .center, spacing: DS.Space.l) {
                     Image("roulette.wheel")
                         .resizable()
                         .scaledToFit()
@@ -158,7 +163,7 @@ struct SuggestionCard: View {
                             Text(movie.genre.uppercased())
                                 .font(.caption2.weight(.heavy))
                                 .padding(.horizontal, 8)
-                                .padding(.vertical, 3)
+                                .padding(.vertical, DS.Space.xs)
                                 .background(Brand.teal.opacity(0.18), in: Capsule())
                                 .foregroundStyle(Brand.teal)
                             Text(movie.title)
@@ -177,7 +182,7 @@ struct SuggestionCard: View {
                     }
                 }
 
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: DS.Space.s) {
                     Text("WHY")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
@@ -194,17 +199,18 @@ struct SuggestionCard: View {
                             .accessibilityIdentifier("suggestion-facts")
                     }
                 }
-                .padding(14)
+                .padding(DS.Space.l)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Brand.teal.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .background(Brand.teal.opacity(0.08), in: RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous))
+                .dsClipNested(fallbackRadius: DS.Radius.medium)
 
-                HStack(spacing: 10) {
+                HStack(spacing: DS.Space.s) {
                     cardButton("Open Movie", fill: Brand.teal.opacity(0.18), ink: Brand.teal, id: "suggestion-open-movie", action: onOpenMovie)
                     cardButton("Where to Watch", fill: Color.primary.opacity(0.08), ink: .primary, id: "suggestion-where-to-watch", action: onWhereToWatch)
                     cardButton("Spin instead", fill: Color.primary.opacity(0.08), ink: .primary, id: "suggestion-spin-instead", action: onSpinInstead)
                 }
             }
-            .padding(20)
+            .padding(DS.Space.xl)
         }
         .accessibilityIdentifier("suggestion-card")
     }
@@ -219,7 +225,7 @@ struct SuggestionCard: View {
                 .font(.subheadline.weight(.semibold))
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 10)
+                .padding(.vertical, DS.Space.s)
                 .background(fill, in: Capsule())
                 .foregroundStyle(ink)
         }
@@ -252,7 +258,7 @@ struct SuggestionFallbackCard: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("suggestion-spin-the-wheel")
             }
-            .padding(20)
+            .padding(DS.Space.xl)
             .frame(maxWidth: .infinity, alignment: .topLeading)
         }
         .accessibilityIdentifier("suggestion-fallback")
@@ -267,20 +273,20 @@ struct SuggestionSnippetView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
+            HStack(spacing: DS.Space.s) {
                 FilmBadge(size: 26)
                 Text("MOVIE ROULETTE").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                 Spacer()
             }
             if let movie {
-                HStack(alignment: .center, spacing: 14) {
+                HStack(alignment: .center, spacing: DS.Space.l) {
                     Image("roulette.wheel").resizable().scaledToFit().frame(width: 54, height: 54)
                         .foregroundStyle(Brand.teal)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(movie.genre.uppercased())
                             .font(.caption2.weight(.heavy))
-                            .padding(.horizontal, 8).padding(.vertical, 3)
+                            .padding(.horizontal, DS.Space.s).padding(.vertical, DS.Space.xs)
                             .background(Brand.teal.opacity(0.18), in: Capsule())
                             .foregroundStyle(Brand.teal)
                         Text(movie.title).font(.title3.bold()).lineLimit(2)
@@ -296,7 +302,7 @@ struct SuggestionSnippetView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            HStack(spacing: 10) {
+            HStack(spacing: DS.Space.s) {
                 if let movie, let catalog {
                     let entity = MovieEntity(movie: movie, catalog: catalog)
                     snippetButton("Open Movie", intent: {
@@ -313,7 +319,7 @@ struct SuggestionSnippetView: View {
                 snippetButton("Spin instead", intent: SpinMovieRouletteIntent(), fill: Color.primary.opacity(0.08), ink: .primary)
             }
         }
-        .padding(18)
+        .padding(DS.Space.l)
     }
 
     private func snippetButton<I: AppIntent>(_ title: String, intent: I, fill: Color, ink: Color) -> some View {
@@ -322,7 +328,7 @@ struct SuggestionSnippetView: View {
                 .font(.subheadline.weight(.semibold))
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 9)
+                .padding(.vertical, DS.Space.s)
                 .background(fill, in: Capsule())
                 .foregroundStyle(ink)
         }
@@ -335,7 +341,7 @@ struct SuggestionFallbackSnippet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
+            HStack(spacing: DS.Space.s) {
                 FilmBadge(size: 26)
                 Text("MOVIE ROULETTE").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                 Spacer()
@@ -345,12 +351,12 @@ struct SuggestionFallbackSnippet: View {
                 Text("Spin the Wheel")
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 9)
+                    .padding(.vertical, DS.Space.s)
                     .background(Brand.teal.opacity(0.18), in: Capsule())
                     .foregroundStyle(Brand.teal)
             }
             .buttonStyle(.plain)
         }
-        .padding(18)
+        .padding(DS.Space.l)
     }
 }

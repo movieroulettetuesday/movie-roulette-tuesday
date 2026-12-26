@@ -5,42 +5,53 @@ struct RulesSheet: View {
     @Environment(\.dismiss) private var dismiss
     /// iPad (regular-width presenter): full form sheet, no partial detent.
     var presenterIsRegularWidth = false
+    /// True when Settings pushes this page instead of presenting a sheet.
+    var embedsInParentNavigation = false
 
     var body: some View {
-        NavigationStack {
-            List {
-                ForEach(HouseRules.sections) { section in
-                    Section {
-                        ForEach(section.rows) { row in
-                            label(for: row)
-                                .accessibilityIdentifier("house-rules-row-\(row.id)")
-                        }
-                    } header: {
-                        if let title = section.title {
-                            Text(title)
-                                .accessibilityIdentifier("house-rules-section-\(section.id)")
-                        }
-                    } footer: {
-                        if let footer = section.footer {
-                            Text(footer)
-                        }
-                    }
-                    .labelStyle(RuleLabelStyle())
-                }
+        Group {
+            if embedsInParentNavigation {
+                rulesList
+            } else {
+                NavigationStack { rulesList }
+                    .presentationDetents(presenterIsRegularWidth ? [.large] : [.medium, .large])
+                    .dsResizableSheet()
             }
-            .cleanProSheetScreen()
-            .accessibilityIdentifier("house-rules-list")
-            .navigationTitle("House Rules")
-            .navigationBarTitleDisplayMode(.large)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button { dismiss() } label: {
-                        Label("Done", systemImage: "checkmark")
+        }
+    }
+
+    private var rulesList: some View {
+        List {
+            ForEach(HouseRules.sections) { section in
+                Section {
+                    ForEach(section.rows) { row in
+                        label(for: row)
+                            .accessibilityIdentifier("house-rules-row-\(row.id)")
                     }
+                } header: {
+                    if let title = section.title {
+                        Text(title)
+                            .accessibilityIdentifier("house-rules-section-\(section.id)")
+                    }
+                } footer: {
+                    if let footer = section.footer {
+                        Text(footer)
+                    }
+                }
+                .labelStyle(RuleLabelStyle())
+            }
+        }
+        .cleanProSheetScreen()
+        .accessibilityIdentifier("house-rules-list")
+        .navigationTitle("House Rules")
+        .navigationBarTitleDisplayMode(.large)
+        .toolbar {
+            if !embedsInParentNavigation {
+                ToolbarItem(placement: .confirmationAction) {
+                    SheetDoneButton { dismiss() }
                 }
             }
         }
-        .presentationDetents(presenterIsRegularWidth ? [.large] : [.medium, .large])
     }
 
     @ViewBuilder
@@ -55,13 +66,13 @@ struct RulesSheet: View {
 /// Teal icon column + generous row padding (Clean Pro list rows).
 private struct RuleLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 14) {
+        HStack(alignment: .firstTextBaseline, spacing: DS.Space.l) {
             configuration.icon
                 .foregroundStyle(Brand.accentTeal)
                 .frame(minWidth: 24)
             configuration.title
         }
-        .padding(.vertical, 6)
+        .padding(.vertical, DS.Space.s)
     }
 }
 

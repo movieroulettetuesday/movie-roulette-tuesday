@@ -40,7 +40,7 @@ struct IfYouLikeThisSection: View {
         }
         if !items.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text(IfYouLikeThis.title)
                         .font(.title3.weight(.semibold))
                         .accessibilityAddTraits(.isHeader)
@@ -48,7 +48,7 @@ struct IfYouLikeThisSection: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
-                .padding(.horizontal, 4)
+                .padding(.horizontal, DS.Space.xs)
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(alignment: .top, spacing: DS.Space.m) {
@@ -62,7 +62,7 @@ struct IfYouLikeThisSection: View {
                         }
                     }
                     .padding(.horizontal, bleed)
-                    .padding(.vertical, 2)
+                    .padding(.vertical, DS.Space.xs)
                 }
                 .padding(.horizontal, -bleed)
             }
@@ -73,6 +73,8 @@ struct IfYouLikeThisSection: View {
             }
             .sheet(item: $suggesting) { film in
                 SuggestMovieSheet(categories: catalog?.categories ?? [], initialTitle: film.suggestionTitle)
+                    .presentationDetents([.fraction(0.62), .large])
+                    .dsResizableSheet()
             }
         }
     }
@@ -88,7 +90,7 @@ struct IfYouLikeThisSection: View {
                 VStack(alignment: .leading, spacing: DS.Space.xs) {
                     OffCatalogPosterView(film: film, colorHex: fallbackHex, width: tileWidth, showsStrip: true)
                         .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
-                        .padding(.bottom, 2)
+                        .padding(.bottom, DS.Space.xs)
                     Text(film.title)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
@@ -111,8 +113,9 @@ struct IfYouLikeThisSection: View {
             Button { suggesting = film } label: {
                 Label(OffCatalogMovie.suggestIt, systemImage: "envelope")
                     .font(.caption.weight(.semibold))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
+                    .padding(.horizontal, DS.Space.s)
+                    .padding(.vertical, DS.Space.xs)
+                    .dsChipTapTarget()
                     .foregroundStyle(DS.onPrimaryContainer)
                     .background(DS.primaryContainer, in: Capsule())
             }
@@ -128,7 +131,7 @@ struct IfYouLikeThisSection: View {
             VStack(alignment: .leading, spacing: DS.Space.xs) {
                 MoviePoster(movie: movie, colorHex: ForYouShelf.colorHex(movie, catalog: catalog), width: tileWidth)
                     .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
-                    .padding(.bottom, 2)
+                    .padding(.bottom, DS.Space.xs)
                 Text(movie.title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
@@ -202,7 +205,7 @@ struct OffCatalogPosterView: View {
                     .minimumScaleFactor(0.7)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 5)
+                    .padding(.vertical, DS.Space.xs)
                     .background(.black.opacity(0.72))
                     .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: DS.Radius.medium, bottomTrailingRadius: DS.Radius.medium, style: .continuous))
                     .accessibilityHidden(true)
@@ -222,6 +225,20 @@ struct OffCatalogCard: View {
     @State private var suggesting = false
 
     var body: some View {
+        Group {
+            if suggesting {
+                SuggestMovieSheet(categories: categories, initialTitle: film.suggestionTitle, onSent: { dismiss() })
+                    .presentationDetents([.fraction(0.62), .large])
+                    .dsResizableSheet()
+            } else {
+                cardBody
+            }
+        }
+        .presentationDetents(suggesting ? [.fraction(0.62), .large] : [.medium])
+        .presentationDragIndicator(.visible)
+    }
+
+    private var cardBody: some View {
         VStack(spacing: DS.Space.m) {
             OffCatalogPosterView(film: film, colorHex: colorHex, width: 120)
                 .shadow(color: .black.opacity(0.15), radius: 6, y: 3)
@@ -236,8 +253,8 @@ struct OffCatalogCard: View {
             Text(OffCatalogMovie.notOnShowYet)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(DS.primary)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 4)
+                .padding(.horizontal, DS.Space.s)
+                .padding(.vertical, DS.Space.xs)
                 .overlay(Capsule().stroke(DS.primary, lineWidth: 1))
                 .accessibilityIdentifier("offcat-card-chip")
             Text(OffCatalogMovie.cardLine)
@@ -264,7 +281,8 @@ struct OffCatalogCard: View {
             Button { dismiss() } label: {
                 Image(systemName: "xmark")
                     .font(.footnote.weight(.bold))
-                    .padding(8)
+                    .padding(DS.Space.s)
+                    .dsMinimumTapTarget()
                     .lgCircleChrome()
             }
             .buttonStyle(.plain)
@@ -274,10 +292,5 @@ struct OffCatalogCard: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("offcat-card")
-        .presentationDetents([.medium])
-        .presentationDragIndicator(.visible)
-        .sheet(isPresented: $suggesting) {
-            SuggestMovieSheet(categories: categories, initialTitle: film.suggestionTitle, onSent: { dismiss() })
-        }
     }
 }

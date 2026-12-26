@@ -31,6 +31,7 @@ struct ForYouShelf: View {
                              toggleWatchlist: toggleWatchlist, notForMe: { whyFor = nil; notForMe($0) },
                              onWatchlist: ratings.status(for: item.movieId) == .wantToWatch)
                     .presentationDetents([.medium, .large])
+                    .dsResizableSheet()
             }
         }
         if let anchor = shelf.anchorId, let title = catalog.movie(withId: anchor)?.title, !shelf.related.isEmpty {
@@ -88,7 +89,7 @@ struct ForYouShelf: View {
                                 .labelStyle(.titleAndIcon)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.8)
-                                .padding(.horizontal, DS.Space.s).padding(.vertical, 2)
+                                .padding(.horizontal, DS.Space.s).padding(.vertical, DS.Space.xs)
                                 .background(.black.opacity(0.55), in: Capsule())
                                 .foregroundStyle(.white)
                                 .padding(DS.Space.xs)
@@ -152,6 +153,7 @@ private struct WhyThisSheet: View {
     var toggleWatchlist: (String) -> Void
     var notForMe: (String) -> Void
     @State var onWatchlist: Bool
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         let movie = catalog.movie(withId: item.movieId)
@@ -187,6 +189,12 @@ private struct WhyThisSheet: View {
             }
             .navigationTitle("Why This?")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    SheetDoneButton { dismiss() }
+                }
+            }
         }
+        .dsResizableSheet()
     }
 }

@@ -6,7 +6,7 @@ import MRTCore
 /// hub as the spin button (teal->peach glow ring). Colors come from `CleanProColors` / `CategoryPalette`
 /// (RouletteCore) so the share card and widget match.
 enum CleanPro {
-    static let cardRadius: CGFloat = 18
+    static let cardRadius: CGFloat = DS.Radius.large
     static let spacing: CGFloat = 20
 
     static func backgroundColors(_ scheme: ColorScheme) -> [Color] {
@@ -70,7 +70,7 @@ struct CleanProSection<Content: View>: View {
             if let title {
                 Text(title)
                     .font(.title3.weight(.semibold))
-                    .padding(.horizontal, 4)
+                    .padding(.horizontal, DS.Space.xs)
                     .accessibilityAddTraits(.isHeader)
             }
             VStack(alignment: .leading, spacing: 12) {
@@ -81,7 +81,7 @@ struct CleanProSection<Content: View>: View {
                 Text(footer)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                    .padding(.horizontal, 4)
+                    .padding(.horizontal, DS.Space.xs)
             }
         }
     }
@@ -93,6 +93,7 @@ extension View {
         self.padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background { CleanProCardBackground() }
+            .dsCardContainer(radius: CleanPro.cardRadius)
     }
 
     /// Lists and Forms: hide the default grouped background and show the

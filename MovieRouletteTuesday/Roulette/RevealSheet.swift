@@ -163,8 +163,8 @@ struct RevealSheet: View {
                 .multilineTextAlignment(.center)
                 // iPhone (0.65 detent): long titles shrink onto two lines so Share and
                 // Movie page stay on screen; the iPad's large sheet has room for three.
-                .lineLimit(presenterIsRegularWidth ? 3 : 2)
-                .minimumScaleFactor(0.5)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
 
             // verbatim: avoid locale grouping ("1,988").
             Text(verbatim: catalog?.subtitle(for: movie) ?? "\(movie.year) · \(movie.genre)")
@@ -256,8 +256,8 @@ struct RevealSheet: View {
         Text(text)
             .font(.caption.weight(.semibold))
             .foregroundStyle(fg)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 4)
+            .padding(.horizontal, DS.Space.s)
+            .padding(.vertical, DS.Space.xs)
             .background(bg, in: Capsule())
             .accessibilityIdentifier(id)
     }
@@ -268,7 +268,7 @@ struct RevealSheet: View {
             .tracking(1)
             .foregroundStyle(Color.labelColor(onHex: reveal.category.displayHex))
             .padding(.horizontal, 12)
-            .padding(.vertical, 6)
+            .padding(.vertical, DS.Space.s)
             .background(Color(hex: reveal.category.displayHex), in: Capsule())
     }
 }

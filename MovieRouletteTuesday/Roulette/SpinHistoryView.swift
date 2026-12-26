@@ -59,9 +59,7 @@ struct SpinHistoryView: View {
                     .disabled(history.results.isEmpty)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button { dismiss() } label: {
-                        Label("Done", systemImage: "checkmark")
-                    }
+                    SheetDoneButton { dismiss() }
                 }
             }
             .confirmationDialog(
@@ -122,7 +120,7 @@ struct SpinHistoryView: View {
             Circle()
                 .fill(CleanPro.category(category))
                 .frame(width: 12, height: 12)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Text(movie?.title ?? result.movieId)
                     .font(.body.weight(.semibold))
                 Text(category?.displayName ?? result.categoryId)
@@ -130,13 +128,13 @@ struct SpinHistoryView: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .trailing, spacing: DS.Space.xs) {
                 Text(result.timestamp, format: .relative(presentation: .named))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Text("×\(stats.spinCount(forMovie: result.movieId))")
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
         .accessibilityElement(children: .combine)

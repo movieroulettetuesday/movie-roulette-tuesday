@@ -16,7 +16,7 @@ struct NLSearchChipsSection: View {
                     Button {
                         remove(chip.field)
                     } label: {
-                        HStack(spacing: 6) {
+                        HStack(spacing: DS.Space.s) {
                             Text(chip.label)
                             Image(systemName: "xmark.circle.fill")
                                 .imageScale(.small)
@@ -24,8 +24,9 @@ struct NLSearchChipsSection: View {
                         }
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(Color.white)
-                        .padding(.horizontal, 14).padding(.vertical, 7)
+                        .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.s)
                         .lgFilterChip(selected: true, selectedFill: Brand.tealDark)
+                        .dsChipTapTarget()
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(chip.label)

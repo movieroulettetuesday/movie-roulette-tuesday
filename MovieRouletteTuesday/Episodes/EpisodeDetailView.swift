@@ -24,7 +24,7 @@ struct EpisodeDetailView: View {
                 header
 
                 if EpisodePlaybackCore.audioURL(for: episode) != nil {
-                    VStack(spacing: 6) {
+                    VStack(spacing: DS.Space.s) {
                         EpisodePlayButton(episode: episode, showArtworkURL: showArtworkURL, style: .prominent)
                         if let audioPlayer, audioPlayer.isCurrent(episode), let error = audioPlayer.errorMessage {
                             Text(error)
@@ -72,7 +72,7 @@ struct EpisodeDetailView: View {
                             )
                         } label: {
                             HStack {
-                                VStack(alignment: .leading, spacing: 2) {
+                                VStack(alignment: .leading, spacing: DS.Space.xs) {
                                     Text(movie.title).font(.body.weight(.semibold))
                                     Text(verbatim: catalog?.subtitle(for: movie) ?? "\(movie.year) · \(movie.genre)")
                                         .font(.caption)
@@ -124,7 +124,7 @@ struct EpisodeDetailView: View {
             ArtworkImage(
                 urls: ArtworkResolver.candidates(for: episode, showArtwork: showArtworkURL),
                 pointSize: 220,
-                cornerRadius: 22,
+                cornerRadius: DS.Radius.large,
                 placeholderSymbol: "mic"
             )
             .frame(width: 220, height: 220)
@@ -132,7 +132,7 @@ struct EpisodeDetailView: View {
             .shadow(color: .black.opacity(0.20), radius: 18, y: 10)
             .accessibilityIdentifier("episode-artwork")
 
-            VStack(spacing: 6) {
+            VStack(spacing: DS.Space.s) {
                 Text(episode.title)
                     .font(.title.bold())
                     .multilineTextAlignment(.center)
