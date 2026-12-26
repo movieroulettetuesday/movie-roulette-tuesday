@@ -203,20 +203,64 @@ export async function mapCloudKitRecord(
   return { action: "skip" };
 }
 
+export interface ImportTypeResult {
+  imported: number;
+  skipped: number;
+  pages: number;
+  status: "ok" | "forbidden" | "incomplete";
+  warning?: string;
+}
+
 export interface ImportSummary {
   skipped: boolean;
   imported: { PollVote: number; ListenerRating: number; Suggestion: number };
+  skippedRecords: { PollVote: number; ListenerRating: number; Suggestion: number };
+  warnings: string[];
+  types: Partial<Record<(typeof IMPORT_TYPES)[number], ImportTypeResult>>;
 }
 
 const IMPORT_TYPES = ["PollVote", "ListenerRating", "Suggestion"] as const;
 const MAX_PAGES_PER_TYPE = 20;
+const RESULTS_LIMIT = 200;
+
+async function saveImportCursor(
+  db: D1Database,
+  recordType: string,
+  lastCreateTime: number,
+  updated: number,
+  importedCount: number,
+  skippedCount: number,
+  lastStatus: string
+): Promise<void> {
+  await db
+    .prepare(
+      `INSERT INTO import_cursors (
+         record_type, last_create_time, updated, imported_count, skipped_count, last_status
+       ) VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(record_type) DO UPDATE SET
+         last_create_time = excluded.last_create_time,
+         updated = CASE WHEN excluded.last_status = 'ok' THEN excluded.updated ELSE import_cursors.updated END,
+         imported_count = excluded.imported_count,
+         skipped_count = excluded.skipped_count,
+         last_status = excluded.last_status`
+    )
+    .bind(recordType, lastCreateTime, updated, importedCount, skippedCount, lastStatus)
+    .run();
+}
 
 export async function runCloudKitImport(
   env: AppEnv,
   deps: RuntimeDeps = {}
 ): Promise<ImportSummary> {
+  const empty = { PollVote: 0, ListenerRating: 0, Suggestion: 0 };
   if (!env.CK_KEY_ID || !env.CK_PRIVATE_KEY) {
-    return { skipped: true, imported: { PollVote: 0, ListenerRating: 0, Suggestion: 0 } };
+    return {
+      skipped: true,
+      imported: { ...empty },
+      skippedRecords: { ...empty },
+      warnings: [],
+      types: {},
+    };
   }
 
   const nowMs = deps.now ? deps.now() : Date.now();
@@ -225,32 +269,32 @@ export async function runCloudKitImport(
   const subpath = querySubpath(env.CK_CONTAINER, env.CK_ENVIRONMENT);
   const key = await importPrivateKey(env.CK_PRIVATE_KEY);
 
-  const imported = { PollVote: 0, ListenerRating: 0, Suggestion: 0 };
+  const imported = { ...empty };
+  const skippedRecords = { ...empty };
+  const warnings: string[] = [];
+  const types: ImportSummary["types"] = {};
 
   for (const recordType of IMPORT_TYPES) {
     const cursorRow = await env.DB.prepare(
-      "SELECT last_create_time FROM import_cursors WHERE record_type = ?"
+      "SELECT last_create_time, updated FROM import_cursors WHERE record_type = ?"
     )
       .bind(recordType)
-      .first<{ last_create_time: number }>();
+      .first<{ last_create_time: number; updated: number }>();
 
     let maxCreateTime = cursorRow?.last_create_time ?? 0;
     let continuationMarker: string | undefined;
+    let pages = 0;
+    let typeImported = 0;
+    let typeSkipped = 0;
+    let forbidden = false;
+    let incomplete = false;
 
     for (let page = 0; page < MAX_PAGES_PER_TYPE; page++) {
+      // Production does not mark ___createTime QUERYABLE on PollVote/ListenerRating.
+      // Query the record type with no filter/sort and page with continuationMarker.
       const payload: Record<string, unknown> = {
-        query: {
-          recordType,
-          filterBy: [
-            {
-              fieldName: "___createTime",
-              comparator: "GREATER_THAN_OR_EQUALS",
-              fieldValue: { value: cursorRow?.last_create_time ?? 0, type: "TIMESTAMP" },
-            },
-          ],
-          sortBy: [{ fieldName: "___createTime", ascending: true }],
-        },
-        resultsLimit: 200,
+        query: { recordType },
+        resultsLimit: RESULTS_LIMIT,
       };
       if (continuationMarker) payload.continuationMarker = continuationMarker;
 
@@ -269,10 +313,19 @@ export async function runCloudKitImport(
         body,
       });
 
+      if (res.status === 403) {
+        forbidden = true;
+        const warning = `CloudKit query forbidden for ${recordType}: HTTP 403`;
+        warnings.push(warning);
+        console.warn(JSON.stringify({ message: "cloudkit_import_forbidden", recordType, status: 403 }));
+        break;
+      }
+
       if (!res.ok) {
         throw new Error(`CloudKit query failed for ${recordType}: HTTP ${res.status}`);
       }
 
+      pages++;
       const data = (await res.json()) as {
         records?: CloudKitQueryRecord[];
         continuationMarker?: string;
@@ -286,10 +339,10 @@ export async function runCloudKitImport(
         const mapped = await mapCloudKitRecord(rec, nowMs);
         if (mapped.action === "upsert_vote") {
           await upsertVoteAtomic(env.DB, mapped.pollId, mapped.install, mapped.option, mapped.created, false);
-          imported.PollVote++;
+          typeImported++;
         } else if (mapped.action === "upsert_rating") {
           await upsertRatingAtomic(env.DB, mapped.movieId, mapped.install, mapped.halfStars, mapped.created, false);
-          imported.ListenerRating++;
+          typeImported++;
         } else if (mapped.action === "insert_inbox") {
           await insertInboxAtomic(
             env.DB,
@@ -300,20 +353,49 @@ export async function runCloudKitImport(
             mapped.created,
             false
           );
-          imported.Suggestion++;
+          typeImported++;
+        } else {
+          typeSkipped++;
         }
       }
 
       continuationMarker = data.continuationMarker;
-      if (!continuationMarker || records.length === 0) break;
+      if (!continuationMarker || records.length === 0) {
+        continuationMarker = undefined;
+        break;
+      }
+      if (page === MAX_PAGES_PER_TYPE - 1 && continuationMarker) {
+        incomplete = true;
+        const warning = `CloudKit import for ${recordType} stopped at the ${MAX_PAGES_PER_TYPE}-page cap with more records remaining`;
+        warnings.push(warning);
+      }
     }
 
-    await env.DB.prepare(
-      "INSERT INTO import_cursors (record_type, last_create_time, updated) VALUES (?, ?, ?) ON CONFLICT(record_type) DO UPDATE SET last_create_time = excluded.last_create_time, updated = excluded.updated"
-    )
-      .bind(recordType, maxCreateTime, nowMs)
-      .run();
+    imported[recordType] = typeImported;
+    skippedRecords[recordType] = typeSkipped;
+
+    const status: ImportTypeResult["status"] = forbidden ? "forbidden" : incomplete ? "incomplete" : "ok";
+    const result: ImportTypeResult = {
+      imported: typeImported,
+      skipped: typeSkipped,
+      pages,
+      status,
+    };
+    if (forbidden) result.warning = `CloudKit query forbidden for ${recordType}: HTTP 403`;
+    if (incomplete) result.warning = `CloudKit import for ${recordType} hit the page cap`;
+    types[recordType] = result;
+
+    const previousUpdated = cursorRow?.updated ?? 0;
+    await saveImportCursor(
+      env.DB,
+      recordType,
+      maxCreateTime,
+      status === "ok" ? nowMs : previousUpdated,
+      typeImported,
+      typeSkipped,
+      status
+    );
   }
 
-  return { skipped: false, imported };
+  return { skipped: false, imported, skippedRecords, warnings, types };
 }

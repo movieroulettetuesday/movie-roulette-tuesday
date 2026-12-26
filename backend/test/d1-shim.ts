@@ -1,7 +1,10 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 
-const INIT_SQL = readFileSync(new URL("../migrations/0001_init.sql", import.meta.url), "utf8");
+const INIT_SQL = [
+  readFileSync(new URL("../migrations/0001_init.sql", import.meta.url), "utf8"),
+  readFileSync(new URL("../migrations/0002_import_cursors.sql", import.meta.url), "utf8"),
+].join("\n");
 
 class SqlitePreparedStatement {
   private params: SQLInputValue[] = [];
