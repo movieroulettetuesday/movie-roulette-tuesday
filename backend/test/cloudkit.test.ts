@@ -31,6 +31,32 @@ async function generateTestEcKeyPair(): Promise<{ privatePem: string; publicPem:
   };
 }
 
+function voteRecord(suffix: string, option: string, pollId = "Buzzsprout-42.good-bad") {
+  return {
+    recordName: `vote-${pollId}-${suffix.repeat(64)}`,
+    recordType: "PollVote",
+    created: { timestamp: 1_759_000_001_000 },
+    fields: {
+      pollId: { value: pollId, type: "STRING" },
+      option: { value: option, type: "STRING" },
+    },
+  };
+}
+
+function ratingRecord(suffix: string, halfStars: number | null, stars: number, movieId = "jaws-1975") {
+  const fields: Record<string, { value: string | number; type: string }> = {
+    movieId: { value: movieId, type: "STRING" },
+    stars: { value: stars, type: "INT64" },
+  };
+  if (halfStars !== null) fields.halfStars = { value: halfStars, type: "INT64" };
+  return {
+    recordName: `rating-${movieId}-${suffix.repeat(64)}`,
+    recordType: "ListenerRating",
+    created: { timestamp: 1_759_000_002_000 },
+    fields,
+  };
+}
+
 describe("CloudKit S2S signing, import cron, and install_writes pruning", () => {
   it("produces a valid ASN.1 DER ECDSA P-256 signature verifiable by the public key", async () => {
     const { privatePem, publicPem } = await generateTestEcKeyPair();
@@ -62,24 +88,22 @@ describe("CloudKit S2S signing, import cron, and install_writes pruning", () => 
     expect(summary.skipped).toBe(true);
   });
 
-  it("imports PollVote, ListenerRating, and Suggestion idempotently with cursoring and prunes old install_writes", async () => {
+  it("queries without ___createTime filter/sort, pages continuationMarker, and re-imports idempotently", async () => {
     const { db, sqlite } = createTestD1();
     const { privatePem, publicPem } = await generateTestEcKeyPair();
     const nowMs = 1_760_000_000_000;
 
-    // Seed an old install_writes row (5 days ago) to verify cron pruning
     const oldDay = Math.floor(nowMs / 86_400_000) - 5;
     sqlite.prepare("INSERT INTO install_writes (install, day, n) VALUES (?, ?, ?)").run("old-inst", oldDay, 12);
 
-    const verifiedHeaders: string[] = [];
+    const payloads: Array<Record<string, unknown>> = [];
     const mockFetch: typeof fetch = async (input, init) => {
       const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
       const body = String(init?.body ?? "");
       const headers = new Headers(init?.headers);
       const date = headers.get("X-Apple-CloudKit-Request-ISO8601Date")!;
       const sig = headers.get("X-Apple-CloudKit-Request-SignatureV1")!;
-      const keyId = headers.get("X-Apple-CloudKit-Request-KeyID")!;
-      expect(keyId).toBe("test-ck-key-id");
+      expect(headers.get("X-Apple-CloudKit-Request-KeyID")).toBe("test-ck-key-id");
 
       const subpath = new URL(url).pathname;
       const msg = await signatureMessage(date, body, subpath);
@@ -90,38 +114,35 @@ describe("CloudKit S2S signing, import cron, and install_writes pruning", () => 
         Buffer.from(sig, "base64")
       );
       expect(ok).toBe(true);
-      verifiedHeaders.push(subpath);
 
-      const reqJson = JSON.parse(body) as { query: { recordType: string }; continuationMarker?: string };
+      const reqJson = JSON.parse(body) as {
+        query: { recordType: string; filterBy?: unknown; sortBy?: unknown };
+        continuationMarker?: string;
+      };
+      payloads.push(reqJson as unknown as Record<string, unknown>);
+      expect(reqJson.query.filterBy).toBeUndefined();
+      expect(reqJson.query.sortBy).toBeUndefined();
+      expect(body).not.toContain("___createTime");
+
       if (reqJson.query.recordType === "PollVote") {
-        return Response.json({
-          records: [
-            {
-              recordName: "vote-Buzzsprout-42.good-bad-" + "a".repeat(64),
-              recordType: "PollVote",
-              created: { timestamp: 1_759_000_001_000 },
-              fields: {
-                pollId: { value: "Buzzsprout-42.good-bad", type: "STRING" },
-                option: { value: "good", type: "STRING" },
-              },
-            },
-          ],
-        });
+        if (!reqJson.continuationMarker) {
+          return Response.json({
+            records: [voteRecord("a", "good")],
+            continuationMarker: "poll-page-2",
+          });
+        }
+        expect(reqJson.continuationMarker).toBe("poll-page-2");
+        return Response.json({ records: [voteRecord("c", "bad")] });
       }
       if (reqJson.query.recordType === "ListenerRating") {
-        return Response.json({
-          records: [
-            {
-              recordName: "rating-jaws-1975-" + "b".repeat(64),
-              recordType: "ListenerRating",
-              created: { timestamp: 1_759_000_002_000 },
-              fields: {
-                movieId: { value: "jaws-1975", type: "STRING" },
-                stars: { value: 4, type: "INT64" },
-              },
-            },
-          ],
-        });
+        if (!reqJson.continuationMarker) {
+          return Response.json({
+            records: [ratingRecord("b", null, 4)],
+            continuationMarker: "rating-page-2",
+          });
+        }
+        expect(reqJson.continuationMarker).toBe("rating-page-2");
+        return Response.json({ records: [ratingRecord("d", 9, 5)] });
       }
       return Response.json({
         records: [
@@ -152,10 +173,76 @@ describe("CloudKit S2S signing, import cron, and install_writes pruning", () => 
     const handler = createWorkerHandler({ now: () => nowMs, fetchImpl: mockFetch });
     const ctx = { waitUntil: (_p: Promise<unknown>) => {} } as unknown as ExecutionContext;
     await handler.scheduled({} as ScheduledController, env, ctx);
-    // Run a second time with the same records -> must remain idempotent (no double counts!)
     await handler.scheduled({} as ScheduledController, env, ctx);
 
-    expect(verifiedHeaders.length).toBe(6);
+    expect(payloads.length).toBe(10);
+    expect(payloads.some((p) => p.continuationMarker === "poll-page-2")).toBe(true);
+    expect(payloads.some((p) => p.continuationMarker === "rating-page-2")).toBe(true);
+
+    expect(await getPollTally(db, "Buzzsprout-42.good-bad")).toEqual({
+      pollId: "Buzzsprout-42.good-bad",
+      counts: { bad: 1, good: 1 },
+      total: 2,
+    });
+    expect(await getMovieRatings(db, "jaws-1975")).toEqual({
+      movieId: "jaws-1975",
+      count: 2,
+      averageHalfStars: 8.5,
+      histogram: [0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
+    });
+
+    const inboxRows = sqlite.prepare("SELECT id, kind, status FROM inbox").all();
+    expect(inboxRows).toEqual([{ id: "ck:suggestion-UUID-1", kind: "suggestion", status: "new" }]);
+
+    const cursors = sqlite
+      .prepare(
+        "SELECT record_type, updated, imported_count, skipped_count, last_status FROM import_cursors ORDER BY record_type"
+      )
+      .all();
+    expect(cursors).toEqual([
+      { record_type: "ListenerRating", updated: nowMs, imported_count: 2, skipped_count: 0, last_status: "ok" },
+      { record_type: "PollVote", updated: nowMs, imported_count: 2, skipped_count: 0, last_status: "ok" },
+      { record_type: "Suggestion", updated: nowMs, imported_count: 1, skipped_count: 0, last_status: "ok" },
+    ]);
+
+    const oldWrites = sqlite.prepare("SELECT * FROM install_writes WHERE install = 'old-inst'").all();
+    expect(oldWrites.length).toBe(0);
+  });
+
+  it("continues PollVote and ListenerRating import when Suggestion returns HTTP 403", async () => {
+    const { db, sqlite } = createTestD1();
+    const { privatePem } = await generateTestEcKeyPair();
+    const nowMs = 1_760_000_100_000;
+
+    const mockFetch: typeof fetch = async (_input, init) => {
+      const reqJson = JSON.parse(String(init?.body ?? "")) as { query: { recordType: string } };
+      if (reqJson.query.recordType === "Suggestion") {
+        return Response.json(
+          { reason: "User does not have READ access", serverErrorCode: "ACCESS_DENIED" },
+          { status: 403 }
+        );
+      }
+      if (reqJson.query.recordType === "PollVote") {
+        return Response.json({ records: [voteRecord("a", "good")] });
+      }
+      return Response.json({ records: [ratingRecord("b", 7, 4)] });
+    };
+
+    const env = {
+      DB: db,
+      CK_CONTAINER: "iCloud.com.movieroulettetuesday.app",
+      CK_ENVIRONMENT: "production",
+      DAILY_WRITE_LIMIT: "200",
+      CK_KEY_ID: "test-ck-key-id",
+      CK_PRIVATE_KEY: privatePem,
+    } as AppEnv;
+
+    const summary = await runCloudKitImport(env, { now: () => nowMs, fetchImpl: mockFetch });
+    expect(summary.skipped).toBe(false);
+    expect(summary.imported).toEqual({ PollVote: 1, ListenerRating: 1, Suggestion: 0 });
+    expect(summary.types.Suggestion?.status).toBe("forbidden");
+    expect(summary.warnings.some((w) => w.includes("Suggestion") && w.includes("403"))).toBe(true);
+
     expect(await getPollTally(db, "Buzzsprout-42.good-bad")).toEqual({
       pollId: "Buzzsprout-42.good-bad",
       counts: { good: 1 },
@@ -164,19 +251,58 @@ describe("CloudKit S2S signing, import cron, and install_writes pruning", () => 
     expect(await getMovieRatings(db, "jaws-1975")).toEqual({
       movieId: "jaws-1975",
       count: 1,
-      averageHalfStars: 8,
-      histogram: [0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+      averageHalfStars: 7,
+      histogram: [0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
     });
+    expect(sqlite.prepare("SELECT COUNT(*) AS n FROM inbox").get()).toEqual({ n: 0 });
 
-    const inboxRows = sqlite.prepare("SELECT id, kind, status FROM inbox").all() as Array<{
-      id: string;
-      kind: string;
-      status: string;
-    }>;
-    expect(inboxRows).toEqual([{ id: "ck:suggestion-UUID-1", kind: "suggestion", status: "new" }]);
+    const suggestionCursor = sqlite
+      .prepare("SELECT last_status, imported_count, updated FROM import_cursors WHERE record_type = 'Suggestion'")
+      .get();
+    expect(suggestionCursor).toEqual({ last_status: "forbidden", imported_count: 0, updated: 0 });
+  });
 
-    // Old install_writes row must have been pruned
-    const oldWrites = sqlite.prepare("SELECT * FROM install_writes WHERE install = 'old-inst'").all();
-    expect(oldWrites.length).toBe(0);
+  it("adjusts counters when a re-imported vote or rating changes, without double counting", async () => {
+    const { db } = createTestD1();
+    const { privatePem } = await generateTestEcKeyPair();
+    let option = "good";
+    let halfStars = 6;
+
+    const mockFetch: typeof fetch = async (_input, init) => {
+      const reqJson = JSON.parse(String(init?.body ?? "")) as { query: { recordType: string } };
+      if (reqJson.query.recordType === "PollVote") {
+        return Response.json({ records: [voteRecord("a", option)] });
+      }
+      if (reqJson.query.recordType === "ListenerRating") {
+        return Response.json({ records: [ratingRecord("b", halfStars, 3)] });
+      }
+      return Response.json({ records: [] });
+    };
+
+    const env = {
+      DB: db,
+      CK_CONTAINER: "iCloud.com.movieroulettetuesday.app",
+      CK_ENVIRONMENT: "production",
+      DAILY_WRITE_LIMIT: "200",
+      CK_KEY_ID: "test-ck-key-id",
+      CK_PRIVATE_KEY: privatePem,
+    } as AppEnv;
+
+    await runCloudKitImport(env, { now: () => 1_760_000_000_000, fetchImpl: mockFetch });
+    option = "bad";
+    halfStars = 10;
+    await runCloudKitImport(env, { now: () => 1_760_000_100_000, fetchImpl: mockFetch });
+
+    expect(await getPollTally(db, "Buzzsprout-42.good-bad")).toEqual({
+      pollId: "Buzzsprout-42.good-bad",
+      counts: { bad: 1 },
+      total: 1,
+    });
+    expect(await getMovieRatings(db, "jaws-1975")).toEqual({
+      movieId: "jaws-1975",
+      count: 1,
+      averageHalfStars: 10,
+      histogram: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    });
   });
 });
