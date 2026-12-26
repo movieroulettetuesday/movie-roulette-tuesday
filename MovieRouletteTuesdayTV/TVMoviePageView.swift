@@ -128,11 +128,17 @@ struct TVMoviePageView: View {
                     .lineLimit(2)
             }
             // In-app playback for the episode(s) that discussed this movie.
+            // Primary action is a clear "Play Episode" control so listeners
+            // don't have to jump to the Episodes tab.
             if !discussedEpisodes.isEmpty {
                 VStack(alignment: .leading, spacing: DS.Space.l) {
-                    ForEach(discussedEpisodes) { ep in
+                    ForEach(Array(discussedEpisodes.enumerated()), id: \.element.guid) { index, ep in
                         HStack(spacing: DS.Space.xl) {
-                            TVEpisodePlayButton(episode: ep)
+                            if index == 0 {
+                                TVMoviePlayEpisodeButton(episode: ep)
+                            } else {
+                                TVEpisodePlayButton(episode: ep)
+                            }
                             if discussedEpisodes.count > 1 {
                                 Text(ep.seasonEpisodeLabel ?? ep.title)
                                     .font(.system(size: 26, weight: .medium))

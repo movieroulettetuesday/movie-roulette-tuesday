@@ -22,6 +22,7 @@ struct TVRootView: View {
     let episodes: EpisodeStore
 
     @Environment(CommunityService.self) private var community
+    @Environment(TVEpisodeAudioPlayer.self) private var audioPlayer: TVEpisodeAudioPlayer?
     @State private var tab: Tab
     @State private var pages: [Page]
     @State private var showsSuggest: Bool
@@ -73,6 +74,9 @@ struct TVRootView: View {
         .onChange(of: scenePhase, initial: true) { _, phase in
             // Re-check the date on each foreground (each theme turns itself off the day after its window).
             if phase == .active { seasonalHoliday = SeasonalHolidayClock.wheelAHolidayNow }
+            if phase == .background || phase == .inactive {
+                audioPlayer?.handleAppBackground()
+            }
         }
         // 1.2 onboarding: new installs only, once, after the catalog loads (UI tests opt in with -MRTOnboarding).
         .fullScreenCover(isPresented: Binding(

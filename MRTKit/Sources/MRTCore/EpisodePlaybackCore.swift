@@ -78,6 +78,71 @@ public enum EpisodePlaybackCore {
         return floor
     }
 
+    /// Allowed in-app playback rates for tvOS episode audio.
+    public static let playbackRates: [Float] = [1.0, 1.25, 1.5, 2.0]
+
+    /// Default rate when nothing is stored or a stored value is invalid.
+    public static let defaultPlaybackRate: Float = 1.0
+
+    /// How often active playback writes the resume position.
+    public static let resumeSaveInterval: TimeInterval = 5
+
+    /// Treat an episode as finished when this fraction of a known duration has played.
+    public static let finishedProgressThreshold: Double = 0.95
+
+    /// Treat an episode as finished when this many seconds (or fewer) remain.
+    public static let finishedRemainingThreshold: TimeInterval = 30
+
+    /// Returns `rate` when it is one of `playbackRates`; otherwise `defaultPlaybackRate`.
+    public static func sanitizedPlaybackRate(_ rate: Float) -> Float {
+        playbackRates.contains(rate) ? rate : defaultPlaybackRate
+    }
+
+    /// Next rate in the 1× → 1.25× → 1.5× → 2× → 1× cycle.
+    public static func nextPlaybackRate(after rate: Float) -> Float {
+        let current = sanitizedPlaybackRate(rate)
+        guard let index = playbackRates.firstIndex(of: current) else { return defaultPlaybackRate }
+        return playbackRates[(index + 1) % playbackRates.count]
+    }
+
+    /// Compact label for a playback rate, e.g. "1×", "1.25×", "1.5×", "2×".
+    public static func playbackRateLabel(_ rate: Float) -> String {
+        switch sanitizedPlaybackRate(rate) {
+        case 1.25: return "1.25×"
+        case 1.5: return "1.5×"
+        case 2.0: return "2×"
+        default: return "1×"
+        }
+    }
+
+    /// Now Playing rate: `0` while paused, otherwise the chosen speed.
+    public static func nowPlayingPlaybackRate(isPlaying: Bool, rate: Float) -> Float {
+        isPlaying ? sanitizedPlaybackRate(rate) : 0
+    }
+
+    /// True when a known duration is ≥95% complete or within the last 30 seconds.
+    public static func shouldClearResumePosition(currentTime: TimeInterval, duration: TimeInterval?) -> Bool {
+        guard currentTime.isFinite, currentTime >= 0,
+              let duration, duration.isFinite, duration > 0 else {
+            return false
+        }
+        if currentTime / duration >= finishedProgressThreshold { return true }
+        if duration - currentTime <= finishedRemainingThreshold { return true }
+        return false
+    }
+
+    /// Resume start time clamped to `[0, duration)`. Finished or invalid saved
+    /// positions start at `0` so a replay begins at the top of the episode.
+    public static func clampedResumeTime(_ saved: TimeInterval?, duration: TimeInterval?) -> TimeInterval {
+        guard let saved, saved.isFinite, saved > 0 else { return 0 }
+        if shouldClearResumePosition(currentTime: saved, duration: duration) { return 0 }
+        if let duration, duration.isFinite, duration > 0 {
+            if saved >= duration { return 0 }
+            return saved
+        }
+        return saved
+    }
+
     /// Formats a time interval as "M:SS" or "H:MM:SS" (e.g. "0:00", "12:34", "1:05:09").
     public static func formatTime(_ seconds: TimeInterval) -> String {
         guard seconds.isFinite, seconds > 0 else { return "0:00" }

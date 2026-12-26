@@ -22,7 +22,7 @@ struct TVEpisodeDetailView: View {
     @FocusState private var focus: Control?
 
     @Environment(TVEpisodeAudioPlayer.self) private var audioPlayer: TVEpisodeAudioPlayer?
-    private enum Control: Hashable { case play, listen, movie }
+    private enum Control: Hashable { case play, speed, listen, movie }
     private var theme: TVTheme { TVTheme(scheme: scheme) }
     private var show: ShowInfo { catalog?.showInfo ?? .mrt }
     private var movie: Movie? { catalog?.movie(forEpisodeGuid: episode.guid) }
@@ -114,6 +114,10 @@ struct TVEpisodeDetailView: View {
             HStack(spacing: DS.Space.xxl) {
                 TVEpisodePlayButton(episode: episode, showArtworkURL: showArtworkURL, style: .prominent)
                     .focused($focus, equals: .play)
+                if EpisodePlaybackCore.audioURL(for: episode) != nil {
+                    TVEpisodePlaybackSpeedButton(style: .detail)
+                        .focused($focus, equals: .speed)
+                }
                 Button(action: listen) {
                     Label("Listen", systemImage: "play.fill")
                 }

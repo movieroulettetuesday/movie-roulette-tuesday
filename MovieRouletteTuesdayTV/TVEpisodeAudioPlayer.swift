@@ -36,12 +36,72 @@ enum TVEpisodeRemoteCommand: Equatable, Sendable {
 @MainActor
 protocol TVEpisodeAudioEngine: AnyObject {
     var delegate: (any TVEpisodeAudioEngineDelegate)? { get set }
-    func loadAndPlay(url: URL, title: String, duration: TimeInterval?)
+    func loadAndPlay(url: URL, title: String, duration: TimeInterval?, startAt: TimeInterval, rate: Float)
     func pause()
-    func resume()
+    func resume(atRate rate: Float)
     func stop()
     func seek(to seconds: TimeInterval)
-    func updateNowPlaying(title: String, currentTime: TimeInterval, duration: TimeInterval, isPlaying: Bool)
+    func setPlaybackRate(_ rate: Float)
+    func updateNowPlaying(title: String, currentTime: TimeInterval, duration: TimeInterval, playbackRate: Float)
+}
+
+/// Injectable persistence for playback speed and per-episode resume positions.
+protocol TVEpisodePlaybackStoring: AnyObject {
+    func playbackRate() -> Float
+    func setPlaybackRate(_ rate: Float)
+    func resumePosition(forEpisodeID id: String) -> TimeInterval?
+    func setResumePosition(_ time: TimeInterval, forEpisodeID id: String)
+    func clearResumePosition(forEpisodeID id: String)
+}
+
+/// `UserDefaults` store for tvOS episode playback speed and resume positions.
+final class UserDefaultsTVEpisodePlaybackStore: TVEpisodePlaybackStoring {
+    static let rateKey = "tv.episode.playbackRate"
+    static let positionsKey = "tv.episode.resumePositions"
+
+    private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+    }
+
+    func playbackRate() -> Float {
+        let stored = defaults.object(forKey: Self.rateKey) as? Double
+        return EpisodePlaybackCore.sanitizedPlaybackRate(Float(stored ?? Double(EpisodePlaybackCore.defaultPlaybackRate)))
+    }
+
+    func setPlaybackRate(_ rate: Float) {
+        defaults.set(Double(EpisodePlaybackCore.sanitizedPlaybackRate(rate)), forKey: Self.rateKey)
+    }
+
+    func resumePosition(forEpisodeID id: String) -> TimeInterval? {
+        guard !id.isEmpty else { return nil }
+        let positions = defaults.dictionary(forKey: Self.positionsKey) as? [String: Double] ?? [:]
+        guard let value = positions[id], value.isFinite, value > 0 else { return nil }
+        return value
+    }
+
+    func setResumePosition(_ time: TimeInterval, forEpisodeID id: String) {
+        guard !id.isEmpty, time.isFinite, time > 0 else {
+            clearResumePosition(forEpisodeID: id)
+            return
+        }
+        var positions = defaults.dictionary(forKey: Self.positionsKey) as? [String: Double] ?? [:]
+        positions[id] = time
+        defaults.set(positions, forKey: Self.positionsKey)
+    }
+
+    func clearResumePosition(forEpisodeID id: String) {
+        guard !id.isEmpty else { return }
+        var positions = defaults.dictionary(forKey: Self.positionsKey) as? [String: Double] ?? [:]
+        guard positions.removeValue(forKey: id) != nil else { return }
+        defaults.set(positions, forKey: Self.positionsKey)
+    }
+
+    static func resetForUITests(defaults: UserDefaults = .standard) {
+        defaults.removeObject(forKey: rateKey)
+        defaults.removeObject(forKey: positionsKey)
+    }
 }
 
 /// Single shared in-app episode audio player (tvOS).
@@ -60,11 +120,25 @@ final class TVEpisodeAudioPlayer {
     private(set) var state: TVEpisodePlaybackState = .idle
     private(set) var currentTime: TimeInterval = 0
     private(set) var duration: TimeInterval = 0
+    private(set) var playbackRate: Float
 
     private let engine: any TVEpisodeAudioEngine
+    private let store: any TVEpisodePlaybackStoring
+    private let now: () -> TimeInterval
+    private let resumeSaveInterval: TimeInterval
+    private var lastResumeSaveAt: TimeInterval = 0
 
-    init(engine: (any TVEpisodeAudioEngine)? = nil) {
+    init(
+        engine: (any TVEpisodeAudioEngine)? = nil,
+        store: (any TVEpisodePlaybackStoring)? = nil,
+        now: @escaping () -> TimeInterval = { Date().timeIntervalSinceReferenceDate },
+        resumeSaveInterval: TimeInterval = EpisodePlaybackCore.resumeSaveInterval
+    ) {
         self.engine = engine ?? AVTVEpisodeAudioEngine()
+        self.store = store ?? UserDefaultsTVEpisodePlaybackStore()
+        self.now = now
+        self.resumeSaveInterval = resumeSaveInterval
+        self.playbackRate = EpisodePlaybackCore.sanitizedPlaybackRate(self.store.playbackRate())
         self.engine.delegate = self
     }
 
@@ -117,11 +191,17 @@ final class TVEpisodeAudioPlayer {
 
     /// Starts streaming `episode`, cleanly stopping any previously active episode.
     func play(_ episode: PodcastEpisode, artworkURL: URL? = nil) {
+        persistResumePosition(immediately: true)
         engine.stop()
         currentEpisode = episode
         currentArtworkURL = artworkURL
-        currentTime = 0
         duration = episode.duration ?? 0
+        let startAt = EpisodePlaybackCore.clampedResumeTime(
+            store.resumePosition(forEpisodeID: episode.guid),
+            duration: duration > 0 ? duration : episode.duration
+        )
+        currentTime = startAt
+        lastResumeSaveAt = now()
 
         guard let url = EpisodePlaybackCore.audioURL(for: episode) else {
             state = .failed("Audio isn’t available for this episode.")
@@ -129,7 +209,13 @@ final class TVEpisodeAudioPlayer {
         }
 
         state = .loading
-        engine.loadAndPlay(url: url, title: episode.title, duration: episode.duration)
+        engine.loadAndPlay(
+            url: url,
+            title: episode.title,
+            duration: episode.duration,
+            startAt: startAt,
+            rate: playbackRate
+        )
         syncNowPlaying()
     }
 
@@ -137,6 +223,7 @@ final class TVEpisodeAudioPlayer {
         guard currentEpisode != nil else { return }
         switch state {
         case .playing, .loading:
+            persistResumePosition(immediately: true)
             engine.pause()
             state = .paused
             syncNowPlaying()
@@ -149,7 +236,7 @@ final class TVEpisodeAudioPlayer {
         guard let episode = currentEpisode else { return }
         switch state {
         case .paused:
-            engine.resume()
+            engine.resume(atRate: playbackRate)
             state = .playing
             syncNowPlaying()
         case .failed:
@@ -161,6 +248,7 @@ final class TVEpisodeAudioPlayer {
 
     /// Stops playback and dismisses the active player bar.
     func stop() {
+        persistResumePosition(immediately: true)
         engine.stop()
         currentEpisode = nil
         currentArtworkURL = nil
@@ -174,7 +262,51 @@ final class TVEpisodeAudioPlayer {
         let clamped = EpisodePlaybackCore.clampedSeekTime(seconds, duration: duration > 0 ? duration : nil)
         currentTime = clamped
         engine.seek(to: clamped)
+        persistResumePosition(immediately: true)
         syncNowPlaying()
+    }
+
+    /// Cycles 1× → 1.25× → 1.5× → 2× → 1× and persists the choice.
+    func cyclePlaybackRate() {
+        setPlaybackRate(EpisodePlaybackCore.nextPlaybackRate(after: playbackRate))
+    }
+
+    /// Applies `rate` immediately when audio is active and stores it for later launches.
+    func setPlaybackRate(_ rate: Float) {
+        let sanitized = EpisodePlaybackCore.sanitizedPlaybackRate(rate)
+        playbackRate = sanitized
+        store.setPlaybackRate(sanitized)
+        if state == .playing || state == .loading {
+            engine.setPlaybackRate(sanitized)
+        }
+        syncNowPlaying()
+    }
+
+    /// Writes the current episode position. Call on pause, stop, episode switch,
+    /// and when the app backgrounds.
+    func persistResumePosition(immediately: Bool) {
+        guard let episode = currentEpisode else { return }
+        if EpisodePlaybackCore.shouldClearResumePosition(
+            currentTime: currentTime,
+            duration: duration > 0 ? duration : nil
+        ) {
+            store.clearResumePosition(forEpisodeID: episode.guid)
+            lastResumeSaveAt = now()
+            return
+        }
+        let timestamp = now()
+        if !immediately, timestamp - lastResumeSaveAt < resumeSaveInterval {
+            return
+        }
+        if currentTime > 0 {
+            store.setResumePosition(currentTime, forEpisodeID: episode.guid)
+        }
+        lastResumeSaveAt = timestamp
+    }
+
+    /// App moved to the background: flush the current resume position.
+    func handleAppBackground() {
+        persistResumePosition(immediately: true)
     }
 
     func skipBackward(_ seconds: TimeInterval = skipInterval) {
@@ -191,7 +323,10 @@ final class TVEpisodeAudioPlayer {
             title: episode.title,
             currentTime: currentTime,
             duration: duration,
-            isPlaying: state == .playing
+            playbackRate: EpisodePlaybackCore.nowPlayingPlaybackRate(
+                isPlaying: state == .playing,
+                rate: playbackRate
+            )
         )
     }
 }
@@ -200,6 +335,12 @@ extension TVEpisodeAudioPlayer: TVEpisodeAudioEngineDelegate {
     func audioEngineDidChangeState(_ newState: TVEpisodePlaybackState) {
         guard currentEpisode != nil else { return }
         state = newState
+        if newState == .playing {
+            engine.setPlaybackRate(playbackRate)
+        }
+        if newState == .paused {
+            persistResumePosition(immediately: true)
+        }
         syncNowPlaying()
     }
 
@@ -211,11 +352,13 @@ extension TVEpisodeAudioPlayer: TVEpisodeAudioEngineDelegate {
         if let reportedDuration, reportedDuration.isFinite, reportedDuration > 0 {
             duration = reportedDuration
         }
+        persistResumePosition(immediately: false)
         syncNowPlaying()
     }
 
     func audioEngineDidFinishPlaying() {
-        guard currentEpisode != nil else { return }
+        guard let episode = currentEpisode else { return }
+        store.clearResumePosition(forEpisodeID: episode.guid)
         currentTime = 0
         engine.seek(to: 0)
         engine.pause()
@@ -260,33 +403,47 @@ final class AVTVEpisodeAudioEngine: TVEpisodeAudioEngine {
     private var routeChangeObserver: NSObjectProtocol?
     private var remoteCommandsRegistered = false
     private var wasPlayingBeforeInterruption = false
+    private var playbackRate: Float = EpisodePlaybackCore.defaultPlaybackRate
 
     init() {
         installSessionObservers()
     }
 
-    func loadAndPlay(url: URL, title: String, duration: TimeInterval?) {
+    func loadAndPlay(url: URL, title: String, duration: TimeInterval?, startAt: TimeInterval, rate: Float) {
         tearDownPlayer()
         configureAudioSession()
         installRemoteCommandsIfNeeded()
 
+        playbackRate = EpisodePlaybackCore.sanitizedPlaybackRate(rate)
         let item = AVPlayerItem(url: url)
         let player = AVPlayer(playerItem: item)
         player.automaticallyWaitsToMinimizeStalling = true
         self.player = player
 
         observe(player: player, item: item)
-        player.play()
-        updateNowPlaying(title: title, currentTime: 0, duration: duration ?? 0, isPlaying: false)
+        let start = max(0, startAt)
+        if start > 0 {
+            let target = CMTime(seconds: start, preferredTimescale: 600)
+            player.seek(to: target, toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    guard let self, self.player === player else { return }
+                    player.playImmediately(atRate: self.playbackRate)
+                }
+            }
+        } else {
+            player.playImmediately(atRate: playbackRate)
+        }
+        updateNowPlaying(title: title, currentTime: start, duration: duration ?? 0, playbackRate: 0)
     }
 
     func pause() {
         player?.pause()
     }
 
-    func resume() {
+    func resume(atRate rate: Float) {
         configureAudioSession()
-        player?.play()
+        playbackRate = EpisodePlaybackCore.sanitizedPlaybackRate(rate)
+        player?.playImmediately(atRate: playbackRate)
     }
 
     func stop() {
@@ -296,16 +453,31 @@ final class AVTVEpisodeAudioEngine: TVEpisodeAudioEngine {
     }
 
     func seek(to seconds: TimeInterval) {
+        guard let player else { return }
+        let wasPlaying = player.timeControlStatus == .playing || player.rate > 0
         let target = CMTime(seconds: max(0, seconds), preferredTimescale: 600)
-        player?.seek(to: target, toleranceBefore: .zero, toleranceAfter: .zero)
+        player.seek(to: target, toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] finished in
+            Task { @MainActor [weak self] in
+                guard let self, finished, wasPlaying, self.player === player else { return }
+                player.playImmediately(atRate: self.playbackRate)
+            }
+        }
     }
 
-    func updateNowPlaying(title: String, currentTime: TimeInterval, duration: TimeInterval, isPlaying: Bool) {
+    func setPlaybackRate(_ rate: Float) {
+        playbackRate = EpisodePlaybackCore.sanitizedPlaybackRate(rate)
+        guard let player else { return }
+        if player.timeControlStatus == .playing || player.rate > 0 {
+            player.playImmediately(atRate: playbackRate)
+        }
+    }
+
+    func updateNowPlaying(title: String, currentTime: TimeInterval, duration: TimeInterval, playbackRate: Float) {
         var info: [String: Any] = [
             MPMediaItemPropertyTitle: title,
             MPMediaItemPropertyArtist: ShowInfo.mrt.name,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: currentTime,
-            MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? 1.0 : 0.0,
+            MPNowPlayingInfoPropertyPlaybackRate: playbackRate,
         ]
         if duration > 0 {
             info[MPMediaItemPropertyPlaybackDuration] = duration
@@ -428,7 +600,7 @@ final class AVTVEpisodeAudioEngine: TVEpisodeAudioEngine {
                     let shouldResume = optionsRaw.map { AVAudioSession.InterruptionOptions(rawValue: $0).contains(.shouldResume) } ?? false
                     if shouldResume, self.wasPlayingBeforeInterruption {
                         self.wasPlayingBeforeInterruption = false
-                        self.resume()
+                        self.resume(atRate: self.playbackRate)
                     }
                 @unknown default:
                     break

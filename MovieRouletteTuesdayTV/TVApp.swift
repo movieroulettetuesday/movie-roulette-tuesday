@@ -34,6 +34,7 @@ struct MovieRouletteTuesdayTVApp: App {
         if ProcessInfo.processInfo.arguments.contains("-MRTUITest") {
             UserDefaults.standard.removeObject(forKey: SpinHistoryStore.tvDefaultsKey)
             UserDefaults.standard.removeObject(forKey: PersonalRatingsStore.tvDefaultsKey)
+            UserDefaultsTVEpisodePlaybackStore.resetForUITests()
             Self.seedUITestRatingIfRequested()
             TVSpinOptions.resetForUITests()
         }
