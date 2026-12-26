@@ -1,0 +1,495 @@
+{
+  "version": 1,
+  "description": "Shared contract test vectors for MRT Cloudflare Community Backend (Phase A, 1.4+)",
+  "register": [
+    {
+      "name": "valid 64-char lowercase hex installHash",
+      "body": {
+        "installHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expectedStatus": 201,
+      "expectedBody": {
+        "registered": true
+      }
+    },
+    {
+      "name": "uppercase hex installHash rejected",
+      "body": {
+        "installHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    },
+    {
+      "name": "short installHash rejected",
+      "body": {
+        "installHash": "deadbeef"
+      },
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    },
+    {
+      "name": "missing installHash rejected",
+      "body": {},
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    }
+  ],
+  "auth": [
+    {
+      "name": "missing Authorization header returns 401",
+      "method": "PUT",
+      "path": "/v1/polls/Buzzsprout-19913482.good-bad/vote",
+      "headers": {},
+      "body": {
+        "option": "good"
+      },
+      "expectedStatus": 401,
+      "expectedError": "unauthorized"
+    },
+    {
+      "name": "unregistered bearer secret returns 401",
+      "method": "PUT",
+      "path": "/v1/polls/Buzzsprout-19913482.good-bad/vote",
+      "bearerSecret": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "body": {
+        "option": "good"
+      },
+      "expectedStatus": 401,
+      "expectedError": "unauthorized"
+    },
+    {
+      "name": "non-Bearer Authorization scheme returns 401",
+      "method": "DELETE",
+      "path": "/v1/me",
+      "headers": {
+        "Authorization": "Basic dXNlcjpwYXNz"
+      },
+      "expectedStatus": 401,
+      "expectedError": "unauthorized"
+    }
+  ],
+  "pollOptions": [
+    {
+      "pollId": "Buzzsprout-19913482.good-bad",
+      "option": "good",
+      "expectedStatus": 200
+    },
+    {
+      "pollId": "Buzzsprout-19913482.good-bad",
+      "option": "bad",
+      "expectedStatus": 200
+    },
+    {
+      "pollId": "Buzzsprout-19913482.good-bad",
+      "option": "yes",
+      "expectedStatus": 400,
+      "expectedError": "invalid_option"
+    },
+    {
+      "pollId": "Buzzsprout-19913482.recommend",
+      "option": "yes",
+      "expectedStatus": 200
+    },
+    {
+      "pollId": "Buzzsprout-19913482.recommend",
+      "option": "no",
+      "expectedStatus": 200
+    },
+    {
+      "pollId": "Buzzsprout-19913482.recommend",
+      "option": "good",
+      "expectedStatus": 400,
+      "expectedError": "invalid_option"
+    },
+    {
+      "pollId": "Buzzsprout-19913482.argument",
+      "option": "host-1",
+      "expectedStatus": 200
+    },
+    {
+      "pollId": "Buzzsprout-19913482.argument",
+      "option": "host-3",
+      "expectedStatus": 200
+    },
+    {
+      "pollId": "Buzzsprout-19913482.argument",
+      "option": "tie",
+      "expectedStatus": 200
+    },
+    {
+      "pollId": "Buzzsprout-19913482.argument",
+      "option": "host-0",
+      "expectedStatus": 400,
+      "expectedError": "invalid_option"
+    },
+    {
+      "pollId": "Buzzsprout-19913482.argument",
+      "option": "host-100",
+      "expectedStatus": 400,
+      "expectedError": "invalid_option"
+    },
+    {
+      "pollId": "Buzzsprout-19913482.custom-1a2b3c4d",
+      "option": "opt-1",
+      "expectedStatus": 200
+    },
+    {
+      "pollId": "Buzzsprout-19913482.custom-1a2b3c4d",
+      "option": "opt-12",
+      "expectedStatus": 200
+    },
+    {
+      "pollId": "Buzzsprout-19913482.custom-1a2b3c4d",
+      "option": "opt-0",
+      "expectedStatus": 400,
+      "expectedError": "invalid_option"
+    },
+    {
+      "pollId": "Buzzsprout-19913482.custom-1a2b3c4d",
+      "option": "good",
+      "expectedStatus": 400,
+      "expectedError": "invalid_option"
+    },
+    {
+      "pollId": "bad poll id!",
+      "option": "opt-1",
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    }
+  ],
+  "ratings": [
+    {
+      "movieId": "the-thing-1982",
+      "halfStars": 1,
+      "expectedStatus": 200
+    },
+    {
+      "movieId": "the-thing-1982",
+      "halfStars": 7,
+      "expectedStatus": 200
+    },
+    {
+      "movieId": "the-thing-1982",
+      "halfStars": 10,
+      "expectedStatus": 200
+    },
+    {
+      "movieId": "the-thing-1982",
+      "halfStars": 0,
+      "expectedStatus": 400,
+      "expectedError": "invalid_stars"
+    },
+    {
+      "movieId": "the-thing-1982",
+      "halfStars": 11,
+      "expectedStatus": 400,
+      "expectedError": "invalid_stars"
+    },
+    {
+      "movieId": "the-thing-1982",
+      "halfStars": 5.5,
+      "expectedStatus": 400,
+      "expectedError": "invalid_stars"
+    },
+    {
+      "movieId": "the-thing-1982",
+      "halfStars": -1,
+      "expectedStatus": 400,
+      "expectedError": "invalid_stars"
+    },
+    {
+      "movieId": "the-thing-1982",
+      "halfStars": "5",
+      "expectedStatus": 400,
+      "expectedError": "invalid_stars"
+    }
+  ],
+  "suggestions": [
+    {
+      "name": "valid suggestion at exact limits",
+      "body": {
+        "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "category": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+        "note": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "creditName": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "appVersion": "1.4 (1)"
+      },
+      "expectedStatus": 201
+    },
+    {
+      "name": "blank whitespace title rejected",
+      "body": {
+        "title": "   \n\t  "
+      },
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    },
+    {
+      "name": "title 121 chars rejected",
+      "body": {
+        "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+      },
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    },
+    {
+      "name": "note 281 chars rejected",
+      "body": {
+        "title": "Jaws",
+        "note": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+      },
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    },
+    {
+      "name": "creditName 61 chars rejected",
+      "body": {
+        "title": "Jaws",
+        "creditName": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    },
+    {
+      "name": "category 121 chars rejected",
+      "body": {
+        "title": "Jaws",
+        "category": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+      },
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    },
+    {
+      "name": "appVersion 41 chars rejected",
+      "body": {
+        "title": "Jaws",
+        "appVersion": "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+      },
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    }
+  ],
+  "mail": [
+    {
+      "name": "valid mail at exact 2000-char limit",
+      "body": {
+        "message": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+        "subject": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+        "creditName": "Listener",
+        "appVersion": "1.4 (1)"
+      },
+      "expectedStatus": 201
+    },
+    {
+      "name": "empty message rejected",
+      "body": {
+        "message": "   "
+      },
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    },
+    {
+      "name": "message 2001 chars rejected",
+      "body": {
+        "message": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      },
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    },
+    {
+      "name": "subject 121 chars rejected",
+      "body": {
+        "message": "Hello show!",
+        "subject": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+      },
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    },
+    {
+      "name": "creditName 61 chars rejected",
+      "body": {
+        "message": "Hello show!",
+        "creditName": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+      },
+      "expectedStatus": 400,
+      "expectedError": "bad_request"
+    }
+  ],
+  "deleteMe": {
+    "description": "DELETE /v1/me deletes install, votes, ratings, inbox items, and decrements poll_counts and rating_counts atomically",
+    "setup": {
+      "votes": [
+        {
+          "pollId": "Buzzsprout-19913482.good-bad",
+          "option": "good"
+        },
+        {
+          "pollId": "Buzzsprout-19913482.recommend",
+          "option": "yes"
+        }
+      ],
+      "ratings": [
+        {
+          "movieId": "the-thing-1982",
+          "halfStars": 9
+        }
+      ],
+      "suggestion": {
+        "title": "Repo Man",
+        "note": "Cult classic"
+      }
+    },
+    "expectedRemoved": {
+      "votes": 2,
+      "ratings": 1,
+      "inbox": 1
+    },
+    "postDeleteAuthStatus": 401
+  },
+  "cloudkitImport": [
+    {
+      "name": "PollVote with standard deterministic recordName",
+      "record": {
+        "recordName": "vote-Buzzsprout-19913482.good-bad-1111111111111111111111111111111111111111111111111111111111111111",
+        "recordType": "PollVote",
+        "created": {
+          "timestamp": 1760000000000
+        },
+        "fields": {
+          "pollId": {
+            "value": "Buzzsprout-19913482.good-bad",
+            "type": "STRING"
+          },
+          "option": {
+            "value": "good",
+            "type": "STRING"
+          }
+        }
+      },
+      "expected": {
+        "action": "upsert_vote",
+        "pollId": "Buzzsprout-19913482.good-bad",
+        "install": "ck:1111111111111111111111111111111111111111111111111111111111111111",
+        "option": "good"
+      }
+    },
+    {
+      "name": "ListenerRating with halfStars present",
+      "record": {
+        "recordName": "rating-the-thing-1982-2222222222222222222222222222222222222222222222222222222222222222",
+        "recordType": "ListenerRating",
+        "created": {
+          "timestamp": 1760000001000
+        },
+        "fields": {
+          "movieId": {
+            "value": "the-thing-1982",
+            "type": "STRING"
+          },
+          "halfStars": {
+            "value": 7,
+            "type": "INT64"
+          },
+          "stars": {
+            "value": 4,
+            "type": "INT64"
+          }
+        }
+      },
+      "expected": {
+        "action": "upsert_rating",
+        "movieId": "the-thing-1982",
+        "install": "ck:2222222222222222222222222222222222222222222222222222222222222222",
+        "halfStars": 7
+      }
+    },
+    {
+      "name": "Legacy ListenerRating with only stars (iOS 1.0) maps to stars * 2",
+      "record": {
+        "recordName": "rating-jaws-1975-3333333333333333333333333333333333333333333333333333333333333333",
+        "recordType": "ListenerRating",
+        "created": {
+          "timestamp": 1760000002000
+        },
+        "fields": {
+          "movieId": {
+            "value": "jaws-1975",
+            "type": "STRING"
+          },
+          "stars": {
+            "value": 4,
+            "type": "INT64"
+          }
+        }
+      },
+      "expected": {
+        "action": "upsert_rating",
+        "movieId": "jaws-1975",
+        "install": "ck:3333333333333333333333333333333333333333333333333333333333333333",
+        "halfStars": 8
+      }
+    },
+    {
+      "name": "ListenerRating with out-of-range stars skipped",
+      "record": {
+        "recordName": "rating-jaws-1975-4444444444444444444444444444444444444444444444444444444444444444",
+        "recordType": "ListenerRating",
+        "created": {
+          "timestamp": 1760000003000
+        },
+        "fields": {
+          "movieId": {
+            "value": "jaws-1975",
+            "type": "STRING"
+          },
+          "stars": {
+            "value": 0,
+            "type": "INT64"
+          }
+        }
+      },
+      "expected": {
+        "action": "skip"
+      }
+    },
+    {
+      "name": "Suggestion maps to inbox kind=suggestion with ck: recordName id",
+      "record": {
+        "recordName": "suggestion-550E8400-E29B-41D4-A716-446655440000",
+        "recordType": "Suggestion",
+        "created": {
+          "timestamp": 1760000004000
+        },
+        "fields": {
+          "title": {
+            "value": "Tremors",
+            "type": "STRING"
+          },
+          "category": {
+            "value": "Creature Feature",
+            "type": "STRING"
+          },
+          "note": {
+            "value": "Perfect 90s pacing",
+            "type": "STRING"
+          },
+          "creditName": {
+            "value": "Burt",
+            "type": "STRING"
+          },
+          "appVersion": {
+            "value": "1.1 (8)",
+            "type": "STRING"
+          }
+        }
+      },
+      "expected": {
+        "action": "insert_inbox",
+        "id": "ck:suggestion-550E8400-E29B-41D4-A716-446655440000",
+        "kind": "suggestion",
+        "title": "Tremors"
+      }
+    }
+  ]
+}
