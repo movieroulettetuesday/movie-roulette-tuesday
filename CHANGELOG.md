@@ -10,6 +10,8 @@ iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagg
 - iPhone and iPad community polls, listener ratings, and suggestions now use the show’s server instead of iCloud. Settings can delete this install’s community data.
 - In-app Listener Mail (“Write to the Show”) on iPhone and iPad: optional subject, a message up to 2,000 characters, and an optional credit name, posted to the show’s server.
 - The iOS 26/27 docked episode mini-player sits centered in the tab accessory glass with artwork, title and time, Play/Pause, and Close. Skip ±15 and the scrubber are in the full player sheet.
+- Episode playback speed (1×, 1.25×, 1.5×, 2×) in the full Now Playing sheet, remembered across launches. Per-episode resume position is saved and restored; finished episodes start again from 0:00.
+- Movie pages include a Play Episode button that starts or toggles the in-app player for that film’s episode.
 
 ## [1.2] - 2026-12-05
 

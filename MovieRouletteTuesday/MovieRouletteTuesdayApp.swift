@@ -79,7 +79,10 @@ struct MovieRouletteTuesdayApp: App {
                     await episodes.load()
                     await roulette.refreshRemoteCatalog()
                 }
+            case .inactive:
+                audioPlayer.persistPlaybackPosition()
             case .background:
+                audioPlayer.persistPlaybackPosition()
                 NewEpisodeAlerts.scheduleIfEnabled()
                 WhereToWatchAlerts.scheduleIfEnabled()
             default:

@@ -9,6 +9,8 @@ struct EpisodePlayButton: View {
         case compact
         /// Full-width Clean Pro primary button for the episode detail header.
         case prominent
+        /// Full-width movie-page control labeled Play Episode, with live Playing / Paused / Loading.
+        case movieProminent
     }
 
     let episode: PodcastEpisode
@@ -23,6 +25,7 @@ struct EpisodePlayButton: View {
 
     private var isPlaying: Bool { player?.isPlaying(episode) ?? false }
     private var isLoading: Bool { player?.isLoading(episode) ?? false }
+    private var isPaused: Bool { player?.isPaused(episode) ?? false }
     private var isCurrent: Bool { player?.isCurrent(episode) ?? false }
 
     private var artworkURL: URL? {
@@ -31,6 +34,11 @@ struct EpisodePlayButton: View {
 
     private var titleText: String {
         if isLoading { return "Loading…" }
+        if style == .movieProminent {
+            if isPlaying { return "Playing" }
+            if isPaused { return "Paused" }
+            return "Play Episode"
+        }
         if isPlaying { return "Pause" }
         return "Play episode"
     }
@@ -47,13 +55,14 @@ struct EpisodePlayButton: View {
                 switch style {
                 case .compact:
                     compactLabel
-                case .prominent:
+                case .prominent, .movieProminent:
                     prominentLabel
                 }
             }
             .buttonStyle(.borderless)
-            .accessibilityLabel(isPlaying ? "Pause \(episode.title)" : "Play episode \(episode.title)")
-            .accessibilityIdentifier("episode-play-\(episode.guid)")
+            .accessibilityLabel(accessibilityLabelText)
+            .accessibilityHint(accessibilityHintText)
+            .accessibilityIdentifier(style == .movieProminent ? "movie-play-episode" : "episode-play-\(episode.guid)")
         }
     }
 
@@ -103,6 +112,20 @@ struct EpisodePlayButton: View {
         .padding(.horizontal, DS.Space.l)
         .background(Brand.tealDark, in: RoundedRectangle(cornerRadius: DS.Radius.medium, style: .continuous))
         .dsCardContainer(radius: DS.Radius.medium)
+    }
+
+    private var accessibilityLabelText: String {
+        if isLoading { return "Loading \(episode.title)" }
+        if isPlaying { return "Pause \(episode.title)" }
+        if isPaused { return "Resume \(episode.title)" }
+        if style == .movieProminent { return "Play Episode \(episode.title)" }
+        return "Play episode \(episode.title)"
+    }
+
+    private var accessibilityHintText: String {
+        if isPlaying { return "Pauses this episode in the app" }
+        if isPaused { return "Resumes this episode in the app" }
+        return "Plays this episode in the app"
     }
 }
 
@@ -368,6 +391,20 @@ struct EpisodeNowPlayingSheet: View {
                     .accessibilityIdentifier("now-playing-skip-forward")
                 }
             }
+
+            Button {
+                player.cyclePlaybackRate()
+            } label: {
+                Text(EpisodePlaybackRate.label(for: player.playbackRate))
+                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .frame(minWidth: DS.Space.minTap, minHeight: DS.Space.minTap)
+                    .padding(.horizontal, DS.Space.m)
+                    .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Playback speed, \(EpisodePlaybackRate.accessibilityLabel(for: player.playbackRate))")
+            .accessibilityHint("Cycles playback speed")
+            .accessibilityIdentifier("now-playing-speed")
 
             Spacer(minLength: DS.Space.l)
         }
