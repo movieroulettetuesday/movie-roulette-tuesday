@@ -23,4 +23,17 @@ public struct SpinStats: Equatable, Sendable {
     public func hasBeenSpun(movie id: String) -> Bool { spinCount(forMovie: id) > 0 }
     public func spinCount(forCategory id: String) -> Int { categoryCounts[id, default: 0] }
     public var distinctMoviesSpun: Int { movieCounts.count }
+
+    /// Movie ids that appear in history or the compacted archive.
+    public var spunMovieIDs: Set<String> { Set(movieCounts.keys) }
+
+    /// Most-spun movies first. Count descending, then id ascending.
+    public func rankedMovies(limit: Int = .max) -> [CountedID] {
+        Array(StatsCalculator.ranked(movieCounts).prefix(max(0, limit)).map { CountedID(id: $0.key, count: $0.count) })
+    }
+
+    /// Most-spun categories first. Count descending, then id ascending.
+    public func rankedCategories() -> [CountedID] {
+        StatsCalculator.ranked(categoryCounts).map { CountedID(id: $0.key, count: $0.count) }
+    }
 }
