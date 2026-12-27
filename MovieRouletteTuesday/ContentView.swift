@@ -183,7 +183,13 @@ struct ContentView: View {
             .tabItem { Label("Movies", systemImage: "film.stack") }
             .tag(Tab.movies)
 
-            StatsView(history: roulette.history, catalog: roulette.catalog)
+            StatsView(
+                history: roulette.history,
+                catalog: roulette.catalog,
+                episodesByGUID: episodes.episodesByGUID,
+                showArtworkURL: episodes.showArtworkURL,
+                liveEpisodeCount: episodes.episodes.count
+            )
                 .modifier(LegacyMiniPlayerInset())
                 .tint(seasonalContentTint)
                 .tabItem { Label("Stats", systemImage: "chart.bar") }

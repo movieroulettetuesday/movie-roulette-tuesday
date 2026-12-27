@@ -12,6 +12,7 @@ iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagg
 - The iOS 26/27 docked episode mini-player sits centered in the tab accessory glass with artwork, title and time, Play/Pause, and Close. Skip ±15 and the scrubber are in the full player sheet.
 - Episode playback speed (1×, 1.25×, 1.5×, 2×) in the full Now Playing sheet, remembered across launches. Per-episode resume position is saved and restored; finished episodes start again from 0:00.
 - Movie pages include a Play Episode button that starts or toggles the in-app player for that film’s episode.
+- The iPhone and iPad Stats tab now opens with KPI tiles (total spins, show movies watched with a progress ring, your average rating, and watchlist), Swift Charts for category mix, rating spread, and decades, poster rows that open the movie page, The Show by the Numbers (including dinner facts and listener favorites), You vs. Listeners, and a shareable MRT Stats card. The tab stays available with zero spins or ratings.
 
 ## [1.2] - 2026-12-05
 

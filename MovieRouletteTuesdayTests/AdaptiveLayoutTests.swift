@@ -308,9 +308,10 @@ final class AdaptiveLayoutTests: XCTestCase {
         XCTAssertTrue(MoviePageContext.wheelReveal.linksEpisodes, "wheel reveal -> Movie Page")
         XCTAssertTrue(MoviePageContext.moviesTab.linksEpisodes, "Movies tab")
         XCTAssertTrue(MoviePageContext.spinHistory.linksEpisodes, "Spin History")
+        XCTAssertTrue(MoviePageContext.stats.linksEpisodes, "Stats tab")
         XCTAssertEqual(MoviePageContext.wheelReveal.linksEpisodes, MoviePageContext.moviesTab.linksEpisodes)
         XCTAssertFalse(MoviePageContext.episodeDetail.linksEpisodes, "film card inside an episode page")
-        XCTAssertEqual(MoviePageContext.allCases.filter(\.linksEpisodes).count, 3)
+        XCTAssertEqual(MoviePageContext.allCases.filter(\.linksEpisodes).count, 4)
     }
 
     func testHubHitAreaIsAtLeast44AtMinimumDiameter() {

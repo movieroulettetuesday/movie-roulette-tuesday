@@ -88,7 +88,7 @@ public enum ArtworkSizing {
 /// Where a movie page is shown. Decides whether its Episodes rows push the
 /// episode page, so every entry point behaves the same.
 public enum MoviePageContext: Sendable, CaseIterable {
-    case moviesTab, spinHistory, wheelReveal, episodeDetail
+    case moviesTab, spinHistory, wheelReveal, episodeDetail, stats
     /// Every stack that can show `MoviesRoute.episode` links episodes. The film
     /// card inside an episode page doesn't: it would only loop back to that episode.
     public var linksEpisodes: Bool { self != .episodeDetail }

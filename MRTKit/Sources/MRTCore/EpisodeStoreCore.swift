@@ -120,6 +120,8 @@ public enum StatsCalculator {
         public var distinctMovies: Int
         public var mostSpunMovie: CountedID?
         public var mostSpunCategory: CountedID?
+        /// Ranked most-spun movies (same order as `mostSpunMovie`).
+        public var mostSpunMovies: [CountedID]
         public var categoryBreakdown: [CountedID]
         public var genreBreakdown: [CountedGenre]
         public var recent: [SpinResult]
@@ -159,6 +161,7 @@ public enum StatsCalculator {
             distinctMovies: stats.distinctMoviesSpun,
             mostSpunMovie: movies.first.map { CountedID(id: $0.key, count: $0.count) },
             mostSpunCategory: categories.first.map { CountedID(id: $0.key, count: $0.count) },
+            mostSpunMovies: movies.map { CountedID(id: $0.key, count: $0.count) },
             categoryBreakdown: categories.map { CountedID(id: $0.key, count: $0.count) },
             genreBreakdown: ranked(genreHits).map { CountedGenre(genre: $0.key, count: $0.count) },
             recent: Array(history.suffix(max(0, recentLimit)).reversed())

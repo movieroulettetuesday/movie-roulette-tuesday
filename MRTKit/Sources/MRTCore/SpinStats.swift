@@ -23,4 +23,6 @@ public struct SpinStats: Equatable, Sendable {
     public func hasBeenSpun(movie id: String) -> Bool { spinCount(forMovie: id) > 0 }
     public func spinCount(forCategory id: String) -> Int { categoryCounts[id, default: 0] }
     public var distinctMoviesSpun: Int { movieCounts.count }
+    /// Movie ids that appear in history or the compacted archive.
+    public var spunMovieIDs: Set<String> { Set(movieCounts.keys) }
 }
