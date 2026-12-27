@@ -45,6 +45,11 @@ public enum ShowStats {
         public var stars: Double { HalfStars.stars(halfStars) }
         /// `"0.5"` … `"5"`.
         public var label: String { HalfStars.label(halfStars) }
+
+        public init(halfStars: Int, count: Int) {
+            self.halfStars = halfStars
+            self.count = count
+        }
     }
 
     /// Always ten buckets, half-star 1 through 10, even when nothing is rated.
@@ -66,6 +71,11 @@ public enum ShowStats {
 
         public var id: Int { decade }
         public var label: String { "\(decade)s" }
+
+        public init(decade: Int, count: Int) {
+            self.decade = decade
+            self.count = count
+        }
     }
 
     public static func decade(forYear year: Int) -> Int { (year / 10) * 10 }
@@ -115,6 +125,13 @@ public enum ShowStats {
         public var count: Int
         /// Wheel / Clean Pro hex (`RouletteCategory.displayHex`).
         public var colorHex: String
+
+        public init(id: String, name: String, count: Int, colorHex: String) {
+            self.id = id
+            self.name = name
+            self.count = count
+            self.colorHex = colorHex
+        }
     }
 
     /// Spin-history category slices, keeping the incoming ranked order.
@@ -161,6 +178,22 @@ public enum ShowStats {
         public var listenerCount: Int?
 
         public var id: String { movieId }
+
+        public init(
+            movieId: String,
+            title: String,
+            count: Int? = nil,
+            halfStars: Int? = nil,
+            listenerAverage: Double? = nil,
+            listenerCount: Int? = nil
+        ) {
+            self.movieId = movieId
+            self.title = title
+            self.count = count
+            self.halfStars = halfStars
+            self.listenerAverage = listenerAverage
+            self.listenerCount = listenerCount
+        }
     }
 
     public static func mostSpunMovies(
@@ -182,6 +215,20 @@ public enum ShowStats {
         public var mostCoveredDecade: DecadeCount?
         public var mostCoveredCategory: CategorySlice?
         public var topListenerMovies: [RankedMovie]
+
+        public init(
+            episodeCount: Int,
+            movieCount: Int,
+            mostCoveredDecade: DecadeCount?,
+            mostCoveredCategory: CategorySlice?,
+            topListenerMovies: [RankedMovie]
+        ) {
+            self.episodeCount = episodeCount
+            self.movieCount = movieCount
+            self.mostCoveredDecade = mostCoveredDecade
+            self.mostCoveredCategory = mostCoveredCategory
+            self.topListenerMovies = topListenerMovies
+        }
     }
 
     /// Live episode list when it has loaded; otherwise unique episode ids on catalog movies.
@@ -263,6 +310,38 @@ public enum ShowStats {
         public var pastaDinners: Int
         /// Ready-to-show lines. Empty when the catalog has no records.
         public var facts: [String]
+
+        public init(
+            episodeRecords: Int,
+            visibleDinners: Int,
+            dinnersWithDessert: Int,
+            dinnersWithSides: Int,
+            uniqueDishes: Int,
+            mostCommonMain: String?,
+            mostCommonMainCount: Int,
+            mostCommonSide: String?,
+            mostCommonSideCount: Int,
+            mostCommonDessert: String?,
+            mostCommonDessertCount: Int,
+            chickenDinners: Int,
+            pastaDinners: Int,
+            facts: [String]
+        ) {
+            self.episodeRecords = episodeRecords
+            self.visibleDinners = visibleDinners
+            self.dinnersWithDessert = dinnersWithDessert
+            self.dinnersWithSides = dinnersWithSides
+            self.uniqueDishes = uniqueDishes
+            self.mostCommonMain = mostCommonMain
+            self.mostCommonMainCount = mostCommonMainCount
+            self.mostCommonSide = mostCommonSide
+            self.mostCommonSideCount = mostCommonSideCount
+            self.mostCommonDessert = mostCommonDessert
+            self.mostCommonDessertCount = mostCommonDessertCount
+            self.chickenDinners = chickenDinners
+            self.pastaDinners = pastaDinners
+            self.facts = facts
+        }
     }
 
     /// Facts computed only from `DinnerCatalog` records (bundled or refreshed `dinners.json`).
@@ -384,6 +463,20 @@ public enum ShowStats {
             let listeners = String(format: "%.1f", listenerAverage)
             return "You rated \(title) \(yours)★ · listeners average \(listeners)★"
         }
+
+        public init(
+            movieId: String,
+            title: String,
+            yourHalfStars: Int,
+            listenerAverage: Double,
+            listenerCount: Int
+        ) {
+            self.movieId = movieId
+            self.title = title
+            self.yourHalfStars = yourHalfStars
+            self.listenerAverage = listenerAverage
+            self.listenerCount = listenerCount
+        }
     }
 
     public struct YouVsListeners: Equatable, Sendable {
@@ -396,6 +489,12 @@ public enum ShowStats {
         public var isSingleOverlap: Bool {
             guard let agreement, let hotTake else { return overlapCount <= 1 }
             return agreement.movieId == hotTake.movieId
+        }
+
+        public init(overlapCount: Int, agreement: ListenerComparison?, hotTake: ListenerComparison?) {
+            self.overlapCount = overlapCount
+            self.agreement = agreement
+            self.hotTake = hotTake
         }
     }
 
