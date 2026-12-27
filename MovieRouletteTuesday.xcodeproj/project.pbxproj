@@ -43,6 +43,7 @@
 		C14PB0000000000000000001 /* TVEpisodeAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14PB0000000000000000002 /* TVEpisodeAudioPlayer.swift */; };
 		C14PB0000000000000000003 /* TVEpisodePlaybackControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14PB0000000000000000004 /* TVEpisodePlaybackControls.swift */; };
 		C14PB0000000000000000005 /* TVEpisodePlaybackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14PB0000000000000000006 /* TVEpisodePlaybackTests.swift */; };
+		C14ST0000000000000000002 /* TVStatsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14ST0000000000000000001 /* TVStatsTests.swift */; };
 		C14CF0000000000000000002 /* HTTPCommunityStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14CF0000000000000000001 /* HTTPCommunityStore.swift */; };
 		C14CF0000000000000000004 /* InstallIdentityStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14CF0000000000000000003 /* InstallIdentityStore.swift */; };
 		C14CF0000000000000000006 /* CommunityContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14CF0000000000000000005 /* CommunityContract.swift */; };
@@ -387,6 +388,7 @@
 		C14PB0000000000000000002 /* TVEpisodeAudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVEpisodeAudioPlayer.swift; sourceTree = "<group>"; };
 		C14PB0000000000000000004 /* TVEpisodePlaybackControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVEpisodePlaybackControls.swift; sourceTree = "<group>"; };
 		C14PB0000000000000000006 /* TVEpisodePlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVEpisodePlaybackTests.swift; sourceTree = "<group>"; };
+		C14ST0000000000000000001 /* TVStatsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVStatsTests.swift; sourceTree = "<group>"; };
 		C14CF0000000000000000001 /* HTTPCommunityStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPCommunityStore.swift; sourceTree = "<group>"; };
 		C14CF0000000000000000003 /* InstallIdentityStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallIdentityStore.swift; sourceTree = "<group>"; };
 		C14CF0000000000000000005 /* CommunityContract.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityContract.swift; sourceTree = "<group>"; };
@@ -1071,6 +1073,7 @@
 				E13C0DE0000000000000B005 /* TVSpinOptionsTests.swift */,
 				C6C759A1273C4D4CCC31B861 /* TVHolidayTests.swift */,
 				C14PB0000000000000000006 /* TVEpisodePlaybackTests.swift */,
+				C14ST0000000000000000001 /* TVStatsTests.swift */,
 				C14CF0000000000000000007 /* TVCommunityClientTests.swift */,
 				C14ML0000000000000000003 /* TVListenerMailTests.swift */,
 				A11TVT000000000000000001 /* TVIntentsTests.swift */,
@@ -1737,6 +1740,7 @@
 				E13C0DE0000000000000B004 /* TVSpinOptionsTests.swift in Sources */,
 				1D01B5ED0D6DB323A65CEB20 /* TVHolidayTests.swift in Sources */,
 				C14PB0000000000000000005 /* TVEpisodePlaybackTests.swift in Sources */,
+				C14ST0000000000000000002 /* TVStatsTests.swift in Sources */,
 				C14CF0000000000000000008 /* TVCommunityClientTests.swift in Sources */,
 				C14ML0000000000000000004 /* TVListenerMailTests.swift in Sources */,
 				A11TVT000000000000000009 /* TVIntentsTests.swift in Sources */,

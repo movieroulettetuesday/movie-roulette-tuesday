@@ -14,6 +14,7 @@ iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagg
 - Episode playback speed (1×, 1.25×, 1.5×, 2×) with the choice kept across launches, applied on play and resume, and reported to Now Playing.
 - Per-episode resume: playback position is saved while listening and restored on the next play, then cleared when the episode finishes.
 - Movie pages show a Play Episode button (Playing / Paused / Loading while that episode is active) so the episode can start without opening the Episodes tab.
+- Stats tab overhaul for the 10-foot UI: Total Spins, Show Movies Watched progress ring, Your Avg ★, and Watchlist tiles; Swift Charts for the wheel-colored category donut, half-star rating histogram, and decades; poster rows for Most Spun, Your Top Rated, and Recent Spins that open the movie page; The Show by the Numbers (episodes, movies covered, most-covered decade and category, top listener-rated movies, dinner facts from `dinners.json`) stays visible at 0 spins; You vs. Listeners highlights the biggest agreement and hot take when personal ratings overlap Cloudflare community averages.
 
 ## [1.2] - 2026-12-05
 

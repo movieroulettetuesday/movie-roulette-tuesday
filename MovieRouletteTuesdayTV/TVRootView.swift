@@ -230,6 +230,7 @@ struct TVRootView: View {
         TVStatsView(
             history: roulette.history,
             catalog: roulette.catalog,
+            liveEpisodeCount: episodes.episodes.count,
             onOpenMovie: { openMovie($0, breadcrumb: "Stats") },
             onSettings: { pages.append(.settings) }
         )
