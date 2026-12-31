@@ -3,8 +3,24 @@
   "_example": {
     "episodeGuid": "Buzzsprout-12345678",
     "question": "Best snack for this movie?",
-    "options": ["Popcorn", "Nachos", "Candy"],
+    "options": [
+      "Popcorn",
+      "Nachos",
+      "Candy"
+    ],
     "id": "Buzzsprout-12345678.snack"
   },
-  "polls": []
+  "polls": [
+    {
+      "episodeGuid": "Buzzsprout-20303370",
+      "question": "What was your least favorite or worst movie of Movie Roulette Season 4?",
+      "options": [
+        "SCARLET WARNING 666",
+        "Crash",
+        "Pirates of Penzance",
+        "Home Alone"
+      ],
+      "id": "Buzzsprout-20303370.s4-least-favorite"
+    }
+  ]
 }
