@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Movie Roulette Tuesday — Privacy Policy</title><style>body{font-family:-apple-system,sans-serif;max-width:720px;margin:2em auto;padding:0 1em;line-height:1.5}</style></head><body><h1>Movie Roulette Tuesday — Privacy Policy</h1>
-<p><strong>Effective date:</strong> November 19, 2026
+<p><strong>Effective date:</strong> December 31, 2026
 <strong>Developer:</strong> Matthew Studley
 <strong>Contact:</strong> theMrtPodcast@gmail.com</p>
 <p>Movie Roulette Tuesday is a free companion app for <em>Movie Roulette Tuesday: The Podcast</em>. The app has no ads and no in-app purchases, and it does not sell or share your data.</p>
@@ -15,7 +15,7 @@
 <ul>
 <li><strong>Buzzsprout</strong> (rss.buzzsprout.com, storage.buzzsprout.com): to download the podcast's public RSS feed and episode artwork.</li>
 <li><strong>Apple iTunes Lookup API</strong>: to look up the podcast's public listing. The only thing sent is the show's ID, never anything about you.</li>
-<li><strong>GitHub</strong> (raw.githubusercontent.com): to download the public movie catalog (movies.json), including where each movie is streaming.</li>
+<li><strong>GitHub</strong> (raw.githubusercontent.com): to download static, read-only public files: the movie catalog (movies.json), including where each movie is streaming, and in version 1.3 and later, movie synopses and tags (enrichment.json) and episode dinner details (dinners.json). The app sends no personal data with these requests. If it can't download these files, it uses the copies built into the app.</li>
 <li><strong>TMDB</strong> (image.tmdb.org): to show movie posters and streaming-service logos. The app sends no personal data. TMDB's servers only see your IP address, as with any web request.</li>
 <li><strong>Apple CloudKit (public database)</strong>: for community polls, movie ratings, and movie suggestions.
 <ul>
@@ -31,7 +31,7 @@
 <p>The Android app follows this policy, with these differences:</p>
 <ul>
 <li><strong>Stays on your device:</strong> your spin history, personal ratings, watchlist, watched list, and settings are stored only in the app's private storage. They aren't included in Android cloud backup. We never receive them. Uninstalling the app removes them.</li>
-<li><strong>Network connections:</strong> the same public sources as above: Buzzsprout (podcast feed and episode artwork), the Apple iTunes Lookup API (the show's public listing), GitHub (raw.githubusercontent.com, the public movie catalog), and TMDB (image.tmdb.org, streaming-service logos). The app sends nothing about you; these servers only see your IP address, as with any web request.</li>
+<li><strong>Network connections:</strong> the same public sources as above: Buzzsprout (podcast feed and episode artwork), the Apple iTunes Lookup API (the show's public listing), GitHub (raw.githubusercontent.com, the public movie catalog, movie synopses and tags, and episode dinner details), and TMDB (image.tmdb.org, streaming-service logos). The app sends nothing about you; these servers only see your IP address, as with any web request.</li>
 <li><strong>No community features yet:</strong> polls, shared ratings, and in-app suggestions are turned off in the Android app, so it doesn't connect to Apple CloudKit. Suggest a Movie opens your email app with a draft; nothing is sent until you send it.</li>
 <li><strong>Pick for Me and question search (Gemini Nano):</strong> on supported devices, these use Google's Gemini Nano model, which runs on your device through Android's AICore service. What you type and the model's answers are processed on the device and aren't sent to us or to Google's servers. Google's ML Kit library, which the app uses to reach Gemini Nano, sends Google usage and diagnostic metrics (for example device model, Android version, app version, a per-installation identifier, latency, and error codes) to maintain the feature and detect abuse. It doesn't send what you type. See <a href="https://developers.google.com/ml-kit/terms">ML Kit Terms &amp; Privacy</a>.</li>
 <li><strong>System features, on your device:</strong> home screen shortcuts, the Spin of the Day widget, Android system search (movie titles are added to the on-device search index on Android 12+), spoken answers through your device's text-to-speech, and the optional new-episode alert (a local notification after the app checks the public podcast feed).</li>
