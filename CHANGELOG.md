@@ -3,7 +3,7 @@
 All notable changes to Movie Roulette Tuesday are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagged separately (`v1.0-tvos`, `v1.0.2-tvos`, `v1.1-tvos`, `v1.1.1-tvos`, `v1.2-tvos`); iPhone and iPad tags are `v1.0.2`, `v1.1`, `v1.1.1`, `v1.2` and so on.
+iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagged separately (`v1.0-tvos`, `v1.0.2-tvos`, `v1.1-tvos`, `v1.1.1-tvos`, `v1.2-tvos`, `v1.3-tvos`); iPhone and iPad tags are `v1.0.2`, `v1.1`, `v1.1.1`, `v1.2`, `v1.3` and so on.
 
 ## [Unreleased]
 
@@ -13,6 +13,53 @@ iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagg
 - Episode playback speed (1×, 1.25×, 1.5×, 2×) in the full Now Playing sheet, remembered across launches. Per-episode resume position is saved and restored; finished episodes start again from 0:00.
 - Movie pages include a Play Episode button that starts or toggles the in-app player for that film’s episode.
 - The iPhone and iPad Stats tab now opens with KPI tiles (total spins, show movies watched with a progress ring, your average rating, and watchlist), Swift Charts for category mix, rating spread, and decades, poster rows that open the movie page, The Show by the Numbers (including dinner facts and listener favorites), You vs. Listeners, and a shareable MRT Stats card. The tab stays available with zero spins or ratings.
+
+## [1.3] - 2026-12-31
+
+Apple TV, marketing version 1.3, build 20, live 2026-12-31 (from 5:14 PM ET), tip `3ee67cce` on `release/tvos-1.3-b20` (version bump on top of `fed8cd0f`), tag [`v1.3-tvos`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.3-tvos). iPhone and iPad, marketing version 1.3, build 24, live 2026-12-31 (from 5:14 PM ET), tip `b56ee88a` on `release/1.3-b24` (version bump on top of `d83e1a8e`), tag [`v1.3`](https://github.com/movieroulettetuesday/movie-roulette-tuesday/releases/tag/v1.3).
+
+### iPhone and iPad (build 24)
+
+#### Added
+
+- A new walnut-and-brass wheel with a ball that drops into the winning pocket, with its own ball-drop sound. It appears starting Jan 2, 2027, after the holiday theme ends Jan 1.
+- Spin options on the Roulette tab: turn on Spin for me to land on categories you like, add Include rewatches (your 4- and 5-star movies), or choose Only my services. A classic spin stays the default and stays fair. Spin for me results are marked Picked for you.
+- Add a Spin control to Control Center that opens the app and spins the wheel.
+- Spin of the Day widgets get the new wheel, including the Lock Screen widget.
+- Share a spin as a picture card with the new wheel. The card follows light or dark mode.
+- If You Like This now also shows films the show hasn't covered yet, marked "Not on the show yet". Tap one to see it, or tap Suggest it to suggest it to the show.
+- Movie pages get a Synopsis, with tags you can tap to see other movies with the same tag. Episode pages show the synopsis and tags under Movie Discussed. Search also matches tags.
+- Episode pages get What We Had for Dinner: the main, sides and dessert from that episode, when we have them.
+- Optional Where to Watch alert in Settings > Notifications: get a heads-up when a movie on your watchlist starts streaming on one of your services, at most once a week.
+- The movie catalog, synopsis and tags, dinner details, and polls refresh from read-only JSON files on GitHub, with the bundled copies as an offline fallback.
+
+#### Changed
+
+- The built-in movie list is up to date (188 movies).
+
+#### Fixed
+
+- Tapping a movie under If You Like This could open an incomplete page.
+- The Spin of the Day widget could render blank or show stale data.
+
+### Apple TV (build 20)
+
+#### Added
+
+- A new walnut-and-brass wheel with a ball that drops into the winning pocket, with its own ball-drop sound. It appears starting Jan 2, 2027, after the holiday theme ends Jan 1.
+- Spin options on the Roulette tab: turn on Spin for me to land on categories you like, add Include rewatches (your 4- and 5-star movies), or choose Only my services. A classic spin stays the default and stays fair. Spin for me results are marked Picked for you.
+- If You Like This now also shows films the show hasn't covered yet, marked "Not on the show yet".
+- Movie pages get a Synopsis, with tags. Select a tag to see other movies with the same tag. Episode pages show the synopsis and tags under Movie Discussed. Search also matches tags.
+- Episode pages get What We Had for Dinner: the main, sides and dessert from that episode, when we have them.
+- The movie catalog, synopsis and tags, dinner details, and polls refresh from read-only JSON files on GitHub, with the bundled copies as an offline fallback.
+
+#### Changed
+
+- The built-in movie list is up to date (188 movies).
+
+#### Fixed
+
+- Tapping a movie under If You Like This could open an incomplete page.
 
 ## [1.2] - 2026-12-05
 
@@ -256,7 +303,8 @@ Apple TV 1.0, build 12, live 2026-11-03, tip `033a33d` on `feature/tvos`, tag `v
 - Times Spun no longer shows 0 on the Movie Page after a spin.
 - The About screen correctly identifies the official companion app from the hosts.
 
-[Unreleased]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.2...HEAD
+[Unreleased]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.3...HEAD
+[1.3]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.2...v1.3
 [1.2]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.1.1...v1.2
 [1.1.1]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.1...v1.1.1
 [1.1]: https://github.com/movieroulettetuesday/movie-roulette-tuesday/compare/v1.0.2...v1.1
