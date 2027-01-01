@@ -43,6 +43,10 @@ enum DebugLaunch {
 
     /// `-MRTShowRules`: opens the House Rules sheet on launch (screenshots).
     static var showsRules: Bool { ProcessInfo.processInfo.arguments.contains("-MRTShowRules") }
+    /// `-MRTRunIntent <IntentName>`: runs that intent's `perform()` and shows the result (usability UI tests).
+    static var runIntentName: String? { UsabilityIntentRunner.requestedName }
+    /// `-MRTBrandContrast`: shows light-mode brand text contrast ratios (usability UI tests).
+    static var showsBrandContrast: Bool { ProcessInfo.processInfo.arguments.contains("-MRTBrandContrast") }
 
     /// `-MRTRevealMovie <id>`: presents the wheel reveal sheet for that catalog
     /// movie after the catalog loads (UI tests of long titles at large text).

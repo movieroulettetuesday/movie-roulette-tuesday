@@ -108,6 +108,11 @@
 		E13C0DE00000000000000021 /* EnrichmentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000022 /* EnrichmentTests.swift */; };
 		E13C0DE00000000000000031 /* EnrichmentUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13C0DE00000000000000032 /* EnrichmentUITests.swift */; };
 		E91E00000000000000000031 /* EpisodeRowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91E00000000000000000032 /* EpisodeRowUITests.swift */; };
+		U5AB00000000000000000002 /* UsabilityIntentRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = U5AB00000000000000000001 /* UsabilityIntentRunner.swift */; };
+		U5AB00000000000000000012 /* UsabilitySupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = U5AB00000000000000000011 /* UsabilitySupport.swift */; };
+		U5AB00000000000000000014 /* UsabilityPassUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = U5AB00000000000000000013 /* UsabilityPassUITests.swift */; };
+		U5AB00000000000000000016 /* UsabilityA11yUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = U5AB00000000000000000015 /* UsabilityA11yUITests.swift */; };
+		U5AB00000000000000000018 /* UsabilityIntentsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = U5AB00000000000000000017 /* UsabilityIntentsUITests.swift */; };
 		5836D8C8967D83D7A3B8E4E7 /* SpinFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C8100F899D15A27E769319 /* SpinFeedback.swift */; };
 		5B64184F4370C278BE378B9B /* ListenCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A37804115A7A51647DE324B /* ListenCard.swift */; };
 		A14B1A000000000000000001 /* EpisodeAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14B1A000000000000000002 /* EpisodeAudioPlayer.swift */; };
@@ -425,6 +430,12 @@
 		E13C0DE00000000000000022 /* EnrichmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnrichmentTests.swift; sourceTree = "<group>"; };
 		E13C0DE00000000000000032 /* EnrichmentUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnrichmentUITests.swift; sourceTree = "<group>"; };
 		E91E00000000000000000032 /* EpisodeRowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeRowUITests.swift; sourceTree = "<group>"; };
+		U5AB00000000000000000001 /* UsabilityIntentRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsabilityIntentRunner.swift; sourceTree = "<group>"; };
+		U5AB00000000000000000011 /* UsabilitySupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsabilitySupport.swift; sourceTree = "<group>"; };
+		U5AB00000000000000000013 /* UsabilityPassUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsabilityPassUITests.swift; sourceTree = "<group>"; };
+		U5AB00000000000000000015 /* UsabilityA11yUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsabilityA11yUITests.swift; sourceTree = "<group>"; };
+		U5AB00000000000000000017 /* UsabilityIntentsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsabilityIntentsUITests.swift; sourceTree = "<group>"; };
+		U5AB00000000000000000021 /* Usability.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = Usability.xctestplan; path = Usability.xctestplan; sourceTree = "<group>"; };
 		910226E8C518E795A6FDD73C /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
 		9260DAC1F69FCBC65DE8899D /* ArtworkLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkLoader.swift; sourceTree = "<group>"; };
 		92E4CFC63F379359666F25D5 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -710,6 +721,7 @@
 				BB96EAF36E1683B551858A92 /* CleanPro.swift */,
 				A150C7D509637343B85ECD76 /* Color+Hex.swift */,
 				DE80DAF59B7205B4463F132E /* DebugLaunch.swift */,
+				U5AB00000000000000000001 /* UsabilityIntentRunner.swift */,
 				007576AE0D8D798E5AE8DEC6 /* NLSearchChips.swift */,
 				E13C0DE00000000000000012 /* EnrichmentView.swift */,
 				6E85E607BB402FA5E4E88DEA /* NLSearchParser.swift */,
@@ -810,6 +822,10 @@
 				C1EA11000000000000000001 /* ClearRatingUITests.swift */,
 				7D11DA000000000000000005 /* HolidayUITests.swift */,
 				122C4DDBFD969A9E3E2F3A5D /* WheelAUITests.swift */,
+				U5AB00000000000000000011 /* UsabilitySupport.swift */,
+				U5AB00000000000000000013 /* UsabilityPassUITests.swift */,
+				U5AB00000000000000000015 /* UsabilityA11yUITests.swift */,
+				U5AB00000000000000000017 /* UsabilityIntentsUITests.swift */,
 			);
 			path = MovieRouletteTuesdayUITests;
 			sourceTree = "<group>";
@@ -824,6 +840,7 @@
 				A1A100000000000000000202 /* MovieRouletteTuesdayWatchTests */,
 				881F03B52209C743175B2D8A /* MovieRouletteTuesdayTests */,
 				C1EA1100000000000000000D /* MovieRouletteTuesdayUITests */,
+				U5AB00000000000000000021 /* Usability.xctestplan */,
 				FDBCBD0C3752F92E1102FE92 /* CloudKit */,
 				5151B46607EBC8890D8DFCC2 /* Products */,
 			);
@@ -1428,6 +1445,7 @@
 				B55DDB7B80271A422423D7B2 /* CleanPro.swift in Sources */,
 				11EC08503AF367BF11EFCE7C /* Color+Hex.swift in Sources */,
 				817A894066A0021704D28E08 /* DebugLaunch.swift in Sources */,
+				U5AB00000000000000000002 /* UsabilityIntentRunner.swift in Sources */,
 				32E30C48DEAA93D45361EFD9 /* LaunchSplashView.swift in Sources */,
 				4C8E1F4AECDD48962B025295 /* NewEpisodeAlerts.swift in Sources */,
 				DA3C573DAB1B3058AA861FFC /* WhereToWatchAlerts.swift in Sources */,
@@ -1463,6 +1481,10 @@
 				C1EA11000000000000000002 /* ClearRatingUITests.swift in Sources */,
 				7D11DA000000000000000006 /* HolidayUITests.swift in Sources */,
 				F861CF1D0D348FBB6EE0B9BE /* WheelAUITests.swift in Sources */,
+				U5AB00000000000000000012 /* UsabilitySupport.swift in Sources */,
+				U5AB00000000000000000014 /* UsabilityPassUITests.swift in Sources */,
+				U5AB00000000000000000016 /* UsabilityA11yUITests.swift in Sources */,
+				U5AB00000000000000000018 /* UsabilityIntentsUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
