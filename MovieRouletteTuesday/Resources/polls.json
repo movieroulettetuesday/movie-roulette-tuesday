@@ -1874,6 +1874,46 @@
         "Robin Williams deserved better"
       ],
       "id": "Buzzsprout-18196517.popeye-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12096587",
+      "question": "Did Shimmer Lake's reverse storytelling actually work?",
+      "options": [
+        "Gimmicky — could've gone forward",
+        "Fun — an interesting creative choice",
+        "It earned it with the twist"
+      ],
+      "id": "Buzzsprout-12096587.shimmer-lake-reverse-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12096601",
+      "question": "Did Rolling Thunder live up to Tarantino's love for it?",
+      "options": [
+        "Yes, loved it",
+        "No, fell flat",
+        "On the fence"
+      ],
+      "id": "Buzzsprout-12096601.rolling-thunder-tarantino-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14864193",
+      "question": "Without subtitles, how much of a movie do you actually get?",
+      "options": [
+        "About 60%",
+        "More than halfway",
+        "Not enough to enjoy it"
+      ],
+      "id": "Buzzsprout-14864193.run-lola-run-no-subtitles-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17649126",
+      "question": "The Trial: dreamlike nightmare or just stilted?",
+      "options": [
+        "Dreamlike and bizarre",
+        "Stilted",
+        "Ahead of its time"
+      ],
+      "id": "Buzzsprout-17649126.the-trial-verdict"
     }
   ]
 }
