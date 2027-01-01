@@ -1853,6 +1853,27 @@
         "They're both heroes"
       ],
       "id": "Buzzsprout-17104761.liberty-valance-real-hero"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12096606",
+      "question": "Final verdict on The Banshees of Inisherin?",
+      "options": [
+        "Matt's 5 fingers - loved it",
+        "Carl's 4 stars - really good",
+        "Slower than I expected"
+      ],
+      "id": "Buzzsprout-12096606.banshees-final-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18196517",
+      "question": "Popeye verdict: did the live-action sailor man earn his spinach?",
+      "options": [
+        "Carl's right — 3 out of 5",
+        "Matt's right — not for consumption",
+        "Should've stayed animated",
+        "Robin Williams deserved better"
+      ],
+      "id": "Buzzsprout-18196517.popeye-verdict"
     }
   ]
 }
