@@ -62,6 +62,7 @@
 		E10000000000000000000017 /* ArtworkLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9260DAC1F69FCBC65DE8899D /* ArtworkLoader.swift */; };
 		E10000000000000000000018 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 606D45B78ACF499D53FDEAD9 /* ConfettiView.swift */; };
 		E1000000000000000000000C /* TVScreensUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2000000000000000000000C /* TVScreensUITests.swift */; };
+		E1000000000000000000000D /* TVUsabilityPassUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2000000000000000000000D /* TVUsabilityPassUITests.swift */; };
 		E10000000000000000000019 /* polls.json in Resources */ = {isa = PBXBuildFile; fileRef = 8DB13E25EE3F416E5B9585A5 /* polls.json */; };
 		811388EF1A35B74D0B606059 /* RateAfterWatchingSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD96D600E674F481822130AF /* RateAfterWatchingSheet.swift */; };
 		A13C0DE000000000000000A1 /* ShareCardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13C0DE000000000000000A2 /* ShareCardTests.swift */; };
@@ -401,6 +402,8 @@
 		E2000000000000000000000A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		E2000000000000000000000B /* MovieRouletteTuesdayTV.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MovieRouletteTuesdayTV.entitlements; sourceTree = "<group>"; };
 		E2000000000000000000000C /* TVScreensUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVScreensUITests.swift; sourceTree = "<group>"; };
+		E2000000000000000000000D /* TVUsabilityPassUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVUsabilityPassUITests.swift; sourceTree = "<group>"; };
+		E2000000000000000000000E /* TVUsability.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = TVUsability.xctestplan; sourceTree = "<group>"; };
 		AD96D600E674F481822130AF /* RateAfterWatchingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RateAfterWatchingSheet.swift"; sourceTree = "<group>"; };
 		A13C0DE000000000000000A2 /* ShareCardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareCardTests.swift"; sourceTree = "<group>"; };
 		434F0377400D51790562B74C /* ShareTextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareTextTests.swift"; sourceTree = "<group>"; };
@@ -988,6 +991,8 @@
 				D1A7E3000000000000000046 /* TVDinnersUITests.swift */,
 				E13C0DE0000000000000B007 /* TVSpinOptionsUITests.swift */,
 				E2000000000000000000000C /* TVScreensUITests.swift */,
+				E2000000000000000000000D /* TVUsabilityPassUITests.swift */,
+				E2000000000000000000000E /* TVUsability.xctestplan */,
 				CEC803B0E7D8A8A0470F2A74 /* TVRouletteUITests.swift */,
 			);
 			name = MovieRouletteTuesdayTVUITests;
@@ -1627,6 +1632,7 @@
 				D1A7E3000000000000000047 /* TVDinnersUITests.swift in Sources */,
 				E13C0DE0000000000000B006 /* TVSpinOptionsUITests.swift in Sources */,
 				E1000000000000000000000C /* TVScreensUITests.swift in Sources */,
+				E1000000000000000000000D /* TVUsabilityPassUITests.swift in Sources */,
 				14F5A0A9E5E244300E356896 /* TVRouletteUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

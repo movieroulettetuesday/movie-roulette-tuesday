@@ -1,0 +1,84 @@
+{
+  "configurations" : [
+    {
+      "id" : "A1B2C3D4-0001-4000-8000-000000000001",
+      "name" : "Dark",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "MRT_UITEST_APPEARANCE",
+            "value" : "dark"
+          }
+        ],
+        "uiTestingScreenshotsLifetime" : "keepAlways"
+      }
+    },
+    {
+      "id" : "A1B2C3D4-0001-4000-8000-000000000002",
+      "name" : "Light",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "MRT_UITEST_APPEARANCE",
+            "value" : "light"
+          }
+        ],
+        "uiTestingScreenshotsLifetime" : "keepAlways"
+      },
+      "skippedTests" : [
+        "TVDinnersUITests",
+        "TVEnrichmentUITests",
+        "TVParityUITests",
+        "TVRouletteUITests",
+        "TVScreensUITests",
+        "TVSpinOptionsUITests",
+        "TVUsabilityBrowseUITests",
+        "TVUsabilityChromeUITests",
+        "TVUsabilityPlaybackUITests",
+        "TVUsabilityRouletteUITests"
+      ]
+    },
+    {
+      "id" : "A1B2C3D4-0001-4000-8000-000000000003",
+      "name" : "LargerText",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "MRT_UITEST_APPEARANCE",
+            "value" : "dark"
+          },
+          {
+            "key" : "MRT_UITEST_CONTENT_SIZE",
+            "value" : "accessibility-large"
+          }
+        ],
+        "uiTestingScreenshotsLifetime" : "keepAlways"
+      },
+      "skippedTests" : [
+        "TVDinnersUITests",
+        "TVEnrichmentUITests",
+        "TVParityUITests",
+        "TVRouletteUITests",
+        "TVScreensUITests",
+        "TVSpinOptionsUITests",
+        "TVUsabilityBrowseUITests",
+        "TVUsabilityChromeUITests",
+        "TVUsabilityPlaybackUITests",
+        "TVUsabilityRouletteUITests"
+      ]
+    }
+  ],
+  "defaultOptions" : {
+    "uiTestingScreenshotsLifetime" : "keepAlways"
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:MovieRouletteTuesday.xcodeproj",
+        "identifier" : "FBD9EEA65DA488214544A713",
+        "name" : "MovieRouletteTuesdayTVUITests"
+      }
+    }
+  ],
+  "version" : 1
+}
