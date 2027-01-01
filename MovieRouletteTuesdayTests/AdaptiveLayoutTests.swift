@@ -128,6 +128,46 @@ final class AdaptiveLayoutTests: XCTestCase {
         XCTAssertEqual(StatsGridLayout.columnCount(forWidth: .nan, isRegularWidth: true), 1)
     }
 
+    func testStatsChartGridKeepsEmptyCardsOutOfTallRows() {
+        // No charts: three full-width notes, never a short card beside a tall one.
+        XCTAssertEqual(
+            StatsChartLayout.plan(populated: []),
+            [.emptyNote(.category), .emptyNote(.rating), .emptyNote(.decade)]
+        )
+        // The reported gap: ratings without spins. Category note is full width;
+        // the rating chart is not paired with the empty category card.
+        XCTAssertEqual(
+            StatsChartLayout.plan(populated: [.rating]),
+            [.emptyNote(.category), .row([.rating]), .emptyNote(.decade)]
+        )
+        XCTAssertEqual(
+            StatsChartLayout.plan(populated: [.category]),
+            [.row([.category]), .emptyNote(.rating), .emptyNote(.decade)]
+        )
+        XCTAssertEqual(
+            StatsChartLayout.plan(populated: [.decade]),
+            [.emptyNote(.category), .emptyNote(.rating), .row([.decade])]
+        )
+        // Two populated charts share a balanced row.
+        XCTAssertEqual(
+            StatsChartLayout.plan(populated: [.rating, .decade]),
+            [.emptyNote(.category), .row([.rating, .decade])]
+        )
+        XCTAssertEqual(
+            StatsChartLayout.plan(populated: [.category, .decade]),
+            [.row([.category]), .emptyNote(.rating), .row([.decade])]
+        )
+        XCTAssertEqual(
+            StatsChartLayout.plan(populated: [.category, .rating]),
+            [.row([.category, .rating]), .emptyNote(.decade)]
+        )
+        // All three populated: two on the first row, the leftover chart full width.
+        XCTAssertEqual(
+            StatsChartLayout.plan(populated: [.category, .rating, .decade]),
+            [.row([.category, .rating]), .row([.decade])]
+        )
+    }
+
     func testConfettiScale() {
         XCTAssertEqual(ConfettiScale.particleCount(forWidth: 393), 60)
         XCTAssertEqual(ConfettiScale.particleCount(forWidth: 860), 120)

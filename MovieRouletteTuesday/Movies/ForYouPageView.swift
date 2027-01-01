@@ -118,7 +118,8 @@ struct ForYouPageView: View {
                 Text(movie.title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
-                    .lineLimit(1)
+                    .lineLimit(2, reservesSpace: true)
+                    .multilineTextAlignment(.leading)
                 if rewatch, let halfStars {
                     HStack(spacing: 4) {
                         Text("You rated").font(.caption).foregroundStyle(.secondary)
@@ -133,7 +134,7 @@ struct ForYouPageView: View {
                     }
                 }
                 if let line {
-                    Text(line).font(.caption).foregroundStyle(.secondary).lineLimit(rewatch ? 1 : 2)
+                    Text(line).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
             }
             .frame(width: width, alignment: .leading)

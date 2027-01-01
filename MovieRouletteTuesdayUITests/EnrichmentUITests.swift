@@ -85,6 +85,8 @@ final class EnrichmentUITests: XCTestCase {
         let row = app.descendants(matching: .any)["episode-row"].firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10), "S4E34 The Outsiders episode found")
         row.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["episode-detail"].firstMatch.waitForExistence(timeout: 10),
+                      "tapping the episode row opens the episode page")
 
         let synopsis = app.descendants(matching: .any)["episode-movie-synopsis-text"].firstMatch
         if !synopsis.waitForExistence(timeout: 5) {

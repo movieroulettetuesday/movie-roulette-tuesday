@@ -73,9 +73,10 @@ struct WheelView: View {
                     .font(.system(size: fontSize, weight: .semibold))
                     .foregroundStyle(Color.labelColor(onHex: category.displayHex))
                     .multilineTextAlignment(.center)
-                    // One word never breaks mid-word: it shrinks to fit instead.
-                    .lineLimit(category.name.contains(" ") ? 2 : 1)
-                    .minimumScaleFactor(0.6)
+                    // Every slice stays on one line. Long names such as
+                    // "Dark Comedy" shrink a little; shorter labels keep size.
+                    .lineLimit(1)
+                    .minimumScaleFactor(category.name.contains(" ") ? 0.55 : 0.85)
                     .frame(width: labelWidth(for: segment, at: labelRadius, faceRadius: faceRadius))
                     // Offset first, then rotate about the wheel center.
                     .offset(y: -labelRadius)
