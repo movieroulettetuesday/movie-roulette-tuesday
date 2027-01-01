@@ -1454,6 +1454,261 @@
         "Both are plastic"
       ],
       "id": "Buzzsprout-16122798.red-vines-vs-twizzlers"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12065104",
+      "question": "Matt won't rate movies — Carl and Rachel will. Who's right?",
+      "options": [
+        "Matt — ratings are meaningless",
+        "Carl & Rachel — rate 'em all",
+        "Ratings are useless, but rate anyway"
+      ],
+      "id": "Buzzsprout-12065104.streep-scale-ratings-debate"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12065362",
+      "question": "Best Guillermo del Toro film, per tonight's debate?",
+      "options": [
+        "Guillermo del Toro's Pinocchio",
+        "Nightmare Alley",
+        "The Shape of Water",
+        "Pan's Labyrinth"
+      ],
+      "id": "Buzzsprout-12065362.del-toro-best-film"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12471411",
+      "question": "Saturday Night Fever: dance movie or gritty drama?",
+      "options": [
+        "Dance movie",
+        "Gritty social drama",
+        "Neither — just bizarre"
+      ],
+      "id": "Buzzsprout-12471411.saturday-night-fever-genre"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12711366",
+      "question": "Did The Tough Ones win you over, or was it a nap?",
+      "options": [
+        "Fun chaos, worth watching",
+        "Disjointed hot mess",
+        "I fell asleep too"
+      ],
+      "id": "Buzzsprout-12711366.tough-ones-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12752918",
+      "question": "The Card Counter's ending — was Tell punishing himself or seeking redemption?",
+      "options": [
+        "Self-punishment",
+        "Redemption",
+        "Both at once"
+      ],
+      "id": "Buzzsprout-12752918.card-counter-ending-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12801979",
+      "question": "My Man Godfrey: did the slow start kill it for you too?",
+      "options": [
+        "Nope, funny from the start",
+        "Yeah, I almost fell asleep",
+        "Better as a book, honestly"
+      ],
+      "id": "Buzzsprout-12801979.my-man-godfrey-pacing-poll"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12935199",
+      "question": "Did John Malkovich win you over as Biff Loman?",
+      "options": [
+        "Yes, the play setting worked",
+        "No, still just Malkovich",
+        "He reminded me of Jim Carrey"
+      ],
+      "id": "Buzzsprout-12935199.malkovich-biff-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13240932",
+      "question": "Did Forgetting Sarah Marshall change your mind about romcoms?",
+      "options": [
+        "Yes, it's a gem",
+        "No, still an outlier",
+        "Never liked the genre"
+      ],
+      "id": "Buzzsprout-13240932.fsm-romcom-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13438549",
+      "question": "Did Impulse earn its stripes as a grindhouse film?",
+      "options": [
+        "Yes, total grindhouse",
+        "No, not really",
+        "Depends how broad you get"
+      ],
+      "id": "Buzzsprout-13438549.impulse-grindhouse-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13478928",
+      "question": "The Fast and the Furious vs. White Noise — which won this week's roulette?",
+      "options": [
+        "The Fast and the Furious",
+        "White Noise",
+        "Both equally fine",
+        "Neither — turn it off"
+      ],
+      "id": "Buzzsprout-13478928.fast-furious-vs-white-noise"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13525031",
+      "question": "Cocaine Bear: 4 streps vs 3.5 kilos — what's your rating?",
+      "options": [
+        "4 streps — rewatch it",
+        "3.5 kilos of fun",
+        "Not even a real dog",
+        "Turned it off early"
+      ],
+      "id": "Buzzsprout-13525031.cocaine-bear-rating"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13566082",
+      "question": "Rachel says she'd try human meat if offered; Carl's horrified. Who's right?",
+      "options": [
+        "Rachel - just try it",
+        "Carl - hard no",
+        "Only in survival mode"
+      ],
+      "id": "Buzzsprout-13566082.menu-cannibalism-debate"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13605032",
+      "question": "Rachel's over WWII movies unless they show an untold angle — agree?",
+      "options": [
+        "Agree — niche stories only",
+        "Disagree — war films are great",
+        "Depends on the film"
+      ],
+      "id": "Buzzsprout-13605032.wwii-movie-disagreement"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13785899",
+      "question": "Talk to Me: did the hosts agree it's a great modern horror film?",
+      "options": [
+        "Yes - horror with meaning",
+        "Good but not for me",
+        "Sound mixing ruined it"
+      ],
+      "id": "Buzzsprout-13785899.talk-to-me-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13854120",
+      "question": "Judge Dredd: what's the real problem with the movie?",
+      "options": [
+        "The 'identical' twins",
+        "Rob Schneider",
+        "The boring second half",
+        "It's actually fine"
+      ],
+      "id": "Buzzsprout-13854120.judge-dredd-what-went-wrong"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13952309",
+      "question": "Out of Sight: was Jennifer Lopez the problem?",
+      "options": [
+        "Yes, she tanked the romance",
+        "No, the script was the issue",
+        "Both — it just didn't work"
+      ],
+      "id": "Buzzsprout-13952309.out-of-sight-jlo-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14432388",
+      "question": "Did Harvey actually have a deeper message, or was it just vibes?",
+      "options": [
+        "Yes, it had a hidden message",
+        "No, it was just pleasant vibes",
+        "The painting saved it"
+      ],
+      "id": "Buzzsprout-14432388.harvey-deeper-message"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14632509",
+      "question": "Does a movie musical's soundtrack count for this theme?",
+      "options": [
+        "Yes, musicals count",
+        "No, that's a cheat",
+        "Only if songs stand alone"
+      ],
+      "id": "Buzzsprout-14632509.musical-soundtrack-counts"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14819559",
+      "question": "Peanut Butter Solution: would today's kids actually watch it?",
+      "options": [
+        "Yes, kids would love it",
+        "Only with a warning first",
+        "No, way too scary now"
+      ],
+      "id": "Buzzsprout-14819559.peanut-butter-solution-modern-kids"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15032836",
+      "question": "Cinderella Man or Rocky — which is the better boxing movie?",
+      "options": [
+        "Cinderella Man",
+        "Rocky",
+        "Both are great"
+      ],
+      "id": "Buzzsprout-15032836.cinderella-man-vs-rocky"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15156362",
+      "question": "Antichrist: evil forces or just mental illness?",
+      "options": [
+        "Supernatural evil at work",
+        "Pure mental illness",
+        "Both — it's open-ended"
+      ],
+      "id": "Buzzsprout-15156362.antichrist-evil-or-illness"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15337266",
+      "question": "Ray Croc's handshake deal with the McDonald brothers — genius or dirty?",
+      "options": [
+        "Dirty — a total dick move",
+        "Just business, no harm done",
+        "They should've read the fine print"
+      ],
+      "id": "Buzzsprout-15337266.founder-handshake-deal-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15452203",
+      "question": "The Odd Couple: which version works better?",
+      "options": [
+        "The 1968 movie",
+        "The TV series",
+        "Both are equal"
+      ],
+      "id": "Buzzsprout-15452203.odd-couple-movie-vs-tv"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15710927",
+      "question": "Who won the comfort zone debate: Matt or Carl?",
+      "options": [
+        "Matt - embrace the risk",
+        "Carl - stick with what's known",
+        "Both are right, depends on personality"
+      ],
+      "id": "Buzzsprout-15710927.comfort-zone-debate"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15913744",
+      "question": "The Cooler: great story or just a boring short film?",
+      "options": [
+        "Great story, bad execution",
+        "Bizarro World Lifetime movie",
+        "Should've been a short story",
+        "Two and a quarter trumpets"
+      ],
+      "id": "Buzzsprout-15913744.the-cooler-verdict"
     }
   ]
 }
