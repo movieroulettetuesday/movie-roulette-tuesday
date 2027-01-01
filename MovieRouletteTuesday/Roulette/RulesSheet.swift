@@ -115,7 +115,7 @@ enum HouseRules {
         SiriShortcut(
             intent: "SpinMovieRouletteIntent",
             phrases: ["Spin ${applicationName}", "Spin the wheel in ${applicationName}"],
-            does: "spins the wheel and opens the result.",
+            does: "spins the wheel and says the movie.",
             systemImage: "dial.medium"
         ),
         SiriShortcut(

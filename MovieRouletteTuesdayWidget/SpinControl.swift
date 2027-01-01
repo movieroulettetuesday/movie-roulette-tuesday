@@ -21,6 +21,7 @@ struct SpinControl: ControlWidget {
 }
 
 /// Never runs here: the intent opens the app, and the app's `perform()` does the spin.
+/// This control stays hidden from Shortcuts; "Spin Movie Roulette" is the action Siri exposes.
 extension SpinControlIntent {
     func perform() async throws -> some IntentResult {
         .result()

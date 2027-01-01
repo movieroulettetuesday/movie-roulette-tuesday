@@ -386,6 +386,7 @@ final class AppIntentsTests: XCTestCase {
         XCTAssertEqual(pending.creditedCategoryID, saved.categoryId)
         XCTAssertEqual(pending.resultID, saved.id)
         XCTAssertEqual(router.pendingURL, DeepLink.spin.url)
+        XCTAssertFalse(SpinMovieRouletteIntent.openAppWhenRun)
 
         let data = try JSONEncoder().encode(catalog)
         let model = RouletteViewModel(catalogSource: DataCatalogSource(data: data), history: history)
@@ -402,7 +403,8 @@ final class AppIntentsTests: XCTestCase {
     func testSpinControlIntentOpensTheAppAndSpinsOnce() async throws {
         XCTAssertTrue(SpinControlIntent.openAppWhenRun)
         XCTAssertFalse(SpinControlIntent.isDiscoverable)
-        XCTAssertEqual(String(localized: SpinControlIntent.title), String(localized: SpinMovieRouletteIntent.title))
+        XCTAssertEqual(String(localized: SpinControlIntent.title), "Spin Control")
+        XCTAssertNotEqual(String(localized: SpinControlIntent.title), String(localized: SpinMovieRouletteIntent.title))
         let history = SpinHistoryStore(fileStore: nil)
         IntentRuntime.history = { history }
         let router = AppRouter.shared
@@ -436,6 +438,30 @@ final class AppIntentsTests: XCTestCase {
         XCTAssertEqual(DeepLink(url: try XCTUnwrap(URL(string: "mrt://spin"))), .spin)
         XCTAssertEqual(DeepLink(url: DeepLink.episodes.url), .episodes)
         XCTAssertNil(DeepLink(url: try XCTUnwrap(URL(string: "mrt://nope"))))
+    }
+
+    func testShowWatchlistPerformSpeaksTheListWithoutNavigating() async throws {
+        let store = makeRatingsStore()
+        IntentRuntime.ratings = { store }
+        store.edit { ratings in
+            WatchlistEditing.add(movieID: devil.id, ratings: &ratings)
+        }
+        _ = try await ShowWatchlistIntent().perform()
+        XCTAssertNil(AppRouter.shared.pendingURL)
+        XCTAssertFalse(ShowWatchlistIntent.openAppWhenRun)
+        XCTAssertTrue(WatchlistReading.speech(for: [devil]).contains(devil.title))
+    }
+
+    func testOpenSpunMovieAndEpisodesTabRouteIntoTheApp() async throws {
+        _ = try await OpenSpunMovieIntent(movieID: devil.id).perform()
+        XCTAssertEqual(AppRouter.shared.pendingURL, DeepLink.movie(id: devil.id).url)
+        XCTAssertTrue(OpenSpunMovieIntent.openAppWhenRun)
+
+        AppRouter.shared.pendingURL = nil
+        _ = try await OpenEpisodesTabIntent().perform()
+        XCTAssertEqual(AppRouter.shared.pendingURL, DeepLink.episodes.url)
+        XCTAssertTrue(OpenEpisodesTabIntent.openAppWhenRun)
+        XCTAssertFalse(OpenEpisodesTabIntent.isDiscoverable)
     }
 
     // MARK: Fixtures

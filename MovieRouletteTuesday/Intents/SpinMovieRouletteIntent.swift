@@ -3,18 +3,18 @@ import SwiftUI
 import MRTCore
 
 /// "Hey Siri, spin Movie Roulette": one `QuickSpin`, recorded once, then the
-/// app opens and the wheel plays that same result. The v4 snippet is the
-/// confirmation. App Intents run in this process, so `SpinHistoryStore.shared`
-/// is the history the wheel already shows.
+/// spoken line and snippet. The app is not forced open; if it is already on
+/// screen the wheel plays that same result. App Intents run in this process,
+/// so `SpinHistoryStore.shared` is the history the wheel already shows.
 struct SpinMovieRouletteIntent: AppIntent {
     static let title: LocalizedStringResource = "Spin Movie Roulette"
     static let description = IntentDescription(
-        "Opens Movie Roulette Tuesday, spins the wheel, and saves the movie to your spin history.",
+        "Spins the wheel, picks a movie, and saves it to your spin history.",
         categoryName: "Roulette"
     )
-    static let openAppWhenRun = true
+    static let openAppWhenRun = false
     @available(iOS 26.0, *)
-    static var supportedModes: IntentModes { .foreground(.immediate) }
+    static var supportedModes: IntentModes { .background }
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog & ShowsSnippetView {

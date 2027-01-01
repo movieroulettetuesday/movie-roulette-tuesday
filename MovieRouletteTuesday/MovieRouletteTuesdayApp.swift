@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import UserNotifications
+import AppIntents
 import MRTCore
 
 @main
@@ -23,6 +24,7 @@ struct MovieRouletteTuesdayApp: App {
         let history = SpinHistoryStore.shared
         WatchSyncManager.shared.start(history: history, personal: personalStore)
         UNUserNotificationCenter.current().delegate = NotificationRouter.shared
+        MovieRouletteShortcuts.updateAppShortcutParameters()
         _episodes = State(initialValue: EpisodeStore())
         let community = CommunityService.makeDefault()
         _community = State(initialValue: community)

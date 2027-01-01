@@ -630,6 +630,43 @@ final class HouseRulesTests: XCTestCase {
         XCTAssertFalse(discoverable.contains("What Should I Watch"))
     }
 
+    /// The built app, not the test bundle, must ship every intent Shortcuts and Siri run.
+    func testBuiltAppMetadataListsSpinAndEveryDiscoverableIntent() throws {
+        let meta = try metadata()
+        XCTAssertNotNil(meta["autoShortcutProviderMangledName"], "AppShortcutsProvider must compile into the app")
+        let actions = try XCTUnwrap(meta["actions"] as? [String: [String: Any]])
+        let required = [
+            "SpinMovieRouletteIntent", "OpenMovieIntent", "LatestEpisodeIntent",
+            "ShowWatchlistIntent", "AddToWatchlistIntent", "MarkWatchedIntent",
+            "WhereToWatchIntent", "OpenOnProviderIntent", "FindMovieIntent",
+            "FindEpisodeIntent", "WhatShouldIWatchIntent",
+        ]
+        for id in required {
+            let action = try XCTUnwrap(actions[id], id)
+            XCTAssertEqual(action["isDiscoverable"] as? Bool, true, id)
+        }
+        let spin = try XCTUnwrap(actions["SpinMovieRouletteIntent"])
+        XCTAssertEqual((spin["title"] as? [String: Any])?["key"] as? String, "Spin Movie Roulette")
+        XCTAssertEqual(spin["openAppWhenRun"] as? Bool, false)
+        let control = try XCTUnwrap(actions["SpinControlIntent"])
+        XCTAssertEqual(control["isDiscoverable"] as? Bool, false)
+        XCTAssertEqual((control["title"] as? [String: Any])?["key"] as? String, "Spin Control")
+
+        let shortcuts = try XCTUnwrap(meta["autoShortcuts"] as? [[String: Any]])
+        let spinShortcut = try XCTUnwrap(shortcuts.first { $0["actionIdentifier"] as? String == "SpinMovieRouletteIntent" })
+        let phrases = try XCTUnwrap(spinShortcut["phraseTemplates"] as? [[String: Any]]).compactMap { $0["key"] as? String }
+        XCTAssertEqual(Set(phrases), ["Spin ${applicationName}", "Spin the wheel in ${applicationName}"])
+        XCTAssertEqual((spinShortcut["shortTitle"] as? [String: Any])?["key"] as? String, "Spin the Wheel")
+        XCTAssertEqual(spinShortcut["systemImageName"] as? String, "dial.medium")
+        for shortcut in shortcuts {
+            let templates = try XCTUnwrap(shortcut["phraseTemplates"] as? [[String: Any]])
+            for template in templates {
+                let key = try XCTUnwrap(template["key"] as? String)
+                XCTAssertTrue(key.contains("${applicationName}"), key)
+            }
+        }
+    }
+
     /// ASC 90626: App Intents metadata can't contain "apple".
     func testNoAppleInAnyUserVisibleIntentString() throws {
         var hits: [String] = []
