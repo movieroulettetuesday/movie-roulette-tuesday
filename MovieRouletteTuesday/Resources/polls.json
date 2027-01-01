@@ -530,6 +530,263 @@
         "Both at the same time"
       ],
       "id": "Buzzsprout-14989560.rudy-underdog-or-weirdo"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15115114",
+      "question": "After watching The Iron Claw, is pro wrestling a sport?",
+      "options": [
+        "No — predetermined = not a sport",
+        "Yes — athletic enough to count",
+        "It's sports entertainment",
+        "It's a soap opera with punches"
+      ],
+      "id": "Buzzsprout-15115114.iron-claw-wrestling-sport"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15215848",
+      "question": "The Split: great heist movie or just a good one?",
+      "options": [
+        "Great heist movie",
+        "Good, not great",
+        "A grandpa Saturday TV movie"
+      ],
+      "id": "Buzzsprout-15215848.the-split-heist-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15315559",
+      "question": "The Manchurian Candidate: too long or a slow build that earns it?",
+      "options": [
+        "Too long — trim it to 90 min",
+        "Slow build that earns it",
+        "Perfect length as-is"
+      ],
+      "id": "Buzzsprout-15315559.manchurian-candidate-pacing"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15392121",
+      "question": "Which version of The Killers did you prefer?",
+      "options": [
+        "The 1946 version",
+        "The 1964 version",
+        "The 7-page short story"
+      ],
+      "id": "Buzzsprout-15392121.the-killers-version-poll"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15429316",
+      "question": "Slacker verdict: art film or too long for its own good?",
+      "options": [
+        "Art film — still a win",
+        "Should've been a short film",
+        "It's borderline pretentious"
+      ],
+      "id": "Buzzsprout-15429316.slacker-too-long-or-art"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15487671",
+      "question": "Night Shift verdict: how many stars is it worth?",
+      "options": [
+        "4 stars - Keaton steals it",
+        "3 stars - fun but corny",
+        "Free on YouTube, just watch it"
+      ],
+      "id": "Buzzsprout-15487671.night-shift-star-rating"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15587737",
+      "question": "Unbroken: book or film — which tells Zamperini's story better?",
+      "options": [
+        "The book, every time",
+        "The film holds up",
+        "Both — different strengths"
+      ],
+      "id": "Buzzsprout-15587737.unbroken-book-vs-film"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15595575",
+      "question": "Carl found it overly long in 2003 — where do you land on Master and Commander?",
+      "options": [
+        "Masterpiece — peak naval film",
+        "Good, but a bit too long",
+        "Only for ship & history buffs"
+      ],
+      "id": "Buzzsprout-15595575.master-and-commander-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15637239",
+      "question": "Were the Sundance fainting reports for Frozen legit?",
+      "options": [
+        "Real — that movie is intense",
+        "Nonsense — festival fatigue",
+        "Drunk or hypoglycemic fans"
+      ],
+      "id": "Buzzsprout-15637239.frozen-sundance-fainting"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15710929",
+      "question": "Was Lonesome Rhodes inherently bad, or just a bad fit for power?",
+      "options": [
+        "Inherently bad guy",
+        "Wrong raw material",
+        "Power just magnified flaws",
+        "Everyone shares the blame"
+      ],
+      "id": "Buzzsprout-15710929.lonesome-rhodes-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15770711",
+      "question": "Did Murder Mystery actually expand Carl's comfort zone?",
+      "options": [
+        "Nope - he settled right back in",
+        "Yes - he grew as a person",
+        "It was fine, not great"
+      ],
+      "id": "Buzzsprout-15770711.murder-mystery-comfort-zone"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15852446",
+      "question": "The Ice Storm: did it have a takeaway or just tell a story?",
+      "options": [
+        "It made me think — had a point",
+        "Just a story, no message",
+        "Dysfunction for no reason"
+      ],
+      "id": "Buzzsprout-15852446.ice-storm-takeaway"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15852450",
+      "question": "Snowpiercer: great world-building or full of plot holes?",
+      "options": [
+        "Great world-building",
+        "Plot holes everywhere",
+        "Fun but don't think hard"
+      ],
+      "id": "Buzzsprout-15852450.snowpiercer-plot-holes-or-world-building"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15913772",
+      "question": "Is The Princess Bride a perfect movie, or just a great one?",
+      "options": [
+        "Perfect, five out of five",
+        "Great but not perfect",
+        "Depends how many times you've seen it"
+      ],
+      "id": "Buzzsprout-15913772.princess-bride-perfect-movie"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15999184",
+      "question": "The Bodyguard: what was the movie's best element?",
+      "options": [
+        "The security logistics",
+        "The romance",
+        "Whitney Houston's presence",
+        "The thriller/murder plot"
+      ],
+      "id": "Buzzsprout-15999184.bodyguard-best-element"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15999224",
+      "question": "Cemetery Man: fever dream or pretentious mess?",
+      "options": [
+        "Bizarre fever dream, loved it",
+        "Unclassifiable but intriguing",
+        "Pretentious mess, need answers",
+        "Goofy and jarring, not for me"
+      ],
+      "id": "Buzzsprout-15999224.cemetery-man-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16094340",
+      "question": "Ed Wood (1994): who won — Matt or Carl?",
+      "options": [
+        "Matt: great movie",
+        "Carl: good but too long",
+        "Both: limited audience"
+      ],
+      "id": "Buzzsprout-16094340.ed-wood-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16237235",
+      "question": "Godzilla Minus One: too much human drama or just right?",
+      "options": [
+        "Too slow — needed more Godzilla",
+        "Just right — great balance",
+        "Carl's 4 stars, not Matt's 3"
+      ],
+      "id": "Buzzsprout-16237235.godzilla-minus-one-pacing-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16237241",
+      "question": "Poor Things: did the sex scenes serve the story or feel gratuitous?",
+      "options": [
+        "Served her development",
+        "Gratuitous",
+        "Depends who's watching it"
+      ],
+      "id": "Buzzsprout-16237241.poor-things-sex-scenes"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16237314",
+      "question": "Was Nicolas Cage's Longlegs more scary or more funny?",
+      "options": [
+        "Terrifying",
+        "Unintentionally funny",
+        "Both at once",
+        "Neither — just distracting"
+      ],
+      "id": "Buzzsprout-16237314.longlegs-cage-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16506498",
+      "question": "Does combining horror with comedy automatically count as genre-bending?",
+      "options": [
+        "Yes, mixing genres = bending",
+        "No, it must subvert tropes",
+        "Depends on the movie"
+      ],
+      "id": "Buzzsprout-16506498.genre-bending-horror-comedy"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16506514",
+      "question": "Sister Edith's dying wish — romantic love or holy calling?",
+      "options": [
+        "Romantic love",
+        "Holy brotherly love",
+        "Both at once"
+      ],
+      "id": "Buzzsprout-16506514.sister-edith-love-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16627466",
+      "question": "What We Do in the Shadows: film or TV show — which wins?",
+      "options": [
+        "The movie",
+        "The show",
+        "Both are great",
+        "Neither"
+      ],
+      "id": "Buzzsprout-16627466.wits-movie-vs-show"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16676869",
+      "question": "Hitchcock's Rebecca vs. the 2020 version — which one wins for you?",
+      "options": [
+        "Hitchcock's 1940 Rebecca",
+        "The 2020 Netflix version",
+        "Both — they're apples and oranges"
+      ],
+      "id": "Buzzsprout-16676869.rebecca-remake-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16676872",
+      "question": "Defending Your Life: dark comedy or something else?",
+      "options": [
+        "Dark comedy, no question",
+        "Romantic comedy",
+        "Drama with dark humor",
+        "Neither — it's forgettable"
+      ],
+      "id": "Buzzsprout-16676872.defending-your-life-genre"
     }
   ]
 }
