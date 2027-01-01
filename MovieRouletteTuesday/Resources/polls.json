@@ -1709,6 +1709,150 @@
         "Two and a quarter trumpets"
       ],
       "id": "Buzzsprout-15913744.the-cooler-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16094311",
+      "question": "The Blob (1958): drive-in classic or snoozefest?",
+      "options": [
+        "Classic drive-in schlock",
+        "Boring — needed a shorter runtime",
+        "Campy but not fun",
+        "Fine, just not for me"
+      ],
+      "id": "Buzzsprout-16094311.the-blob-1958-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16506484",
+      "question": "The Hitcher: thriller classic or snoozefest?",
+      "options": [
+        "Thriller classic",
+        "Boring snoozefest",
+        "Ryder was the real star"
+      ],
+      "id": "Buzzsprout-16506484.the-hitcher-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18005853",
+      "question": "Did The Shawshank Redemption's ending work better for you then or now?",
+      "options": [
+        "Wanted to hear that talk",
+        "Perfect as it is",
+        "Still want a part two"
+      ],
+      "id": "Buzzsprout-18005853.shawshank-ending-debate"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18127548",
+      "question": "Did High Fidelity actually qualify as a romance?",
+      "options": [
+        "Yes, it's a rom-com",
+        "No, it's about growing up",
+        "It's a realistic romance",
+        "It's not romantic at all"
+      ],
+      "id": "Buzzsprout-18127548.high-fidelity-romance-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18245345",
+      "question": "The Great Escape: too light for a POW film, or just right?",
+      "options": [
+        "Levity fits, like MASH",
+        "Too cheerful for this story",
+        "Great but could've been shorter"
+      ],
+      "id": "Buzzsprout-18245345.great-escape-levity-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18896087",
+      "question": "Memento vs Tenet — which Nolan film nails its structure better?",
+      "options": [
+        "Memento",
+        "Tenet",
+        "Both work equally",
+        "Neither — see Blade Runner"
+      ],
+      "id": "Buzzsprout-18896087.memento-vs-tenet-structure"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18964572",
+      "question": "Project Hail Mary: hard sci-fi or too soft for you?",
+      "options": [
+        "Hard sci-fi done right",
+        "Too soft for me",
+        "Depends on the story"
+      ],
+      "id": "Buzzsprout-18964572.project-hail-mary-hard-soft"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19521965",
+      "question": "The Alamo (2004) — did it earn your respect?",
+      "options": [
+        "Well made, not a good film",
+        "Needed a miniseries instead",
+        "Only for history buffs"
+      ],
+      "id": "Buzzsprout-19521965.alamo-2004-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19661751",
+      "question": "Pirates of Penzance: stage-to-screen success or doomed?",
+      "options": [
+        "Doomed from the start",
+        "Works better on stage",
+        "Only for superfans"
+      ],
+      "id": "Buzzsprout-19661751.pirates-penzance-stage-to-screen"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19877460",
+      "question": "Agnes feeding Elvira cake & brushing her hair — kindness or cruelty?",
+      "options": [
+        "Cruel mockery",
+        "Genuine pity",
+        "Both at once"
+      ],
+      "id": "Buzzsprout-19877460.ugly-stepsister-agnes-motives"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19913482",
+      "question": "The Outsiders: fair verdict or too harsh?",
+      "options": [
+        "Too harsh — great cast photo",
+        "Fair — boring and forgettable",
+        "Right, but Stand by Me rules"
+      ],
+      "id": "Buzzsprout-19913482.outsiders-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-20195670",
+      "question": "Flight of the Navigator: does the first half hold up better?",
+      "options": [
+        "Yes, first half is better",
+        "No, the adventure is better",
+        "Both halves work fine"
+      ],
+      "id": "Buzzsprout-20195670.navigator-first-half"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19314551",
+      "question": "The Thing's final scene — who's actually the alien?",
+      "options": [
+        "Childs is the thing",
+        "MacReady is the thing",
+        "Neither of them",
+        "Both of them"
+      ],
+      "id": "Buzzsprout-19314551.the-thing-ending-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17104761",
+      "question": "Who's the real hero of The Man Who Shot Liberty Valance?",
+      "options": [
+        "Tom Doniphon",
+        "Ransom Stoddard",
+        "They're both heroes"
+      ],
+      "id": "Buzzsprout-17104761.liberty-valance-real-hero"
     }
   ]
 }
