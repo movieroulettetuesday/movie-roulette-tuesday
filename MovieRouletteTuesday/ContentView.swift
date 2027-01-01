@@ -18,6 +18,9 @@ struct ContentView: View {
     @State private var taste = TasteStore.shared
     /// Movie id from an `mrt://movie/<id>` link, handed to the Movies tab.
     @State private var pendingMovieID: String?
+    /// A Siri / Shortcuts / URL route owns this launch, so onboarding must not
+    /// cover the destination and make the action look like a bare app open.
+    @State private var openedFromRoute = false
     @State private var pendingEpisodeGUID: String?
     /// Movies and Episodes search text and NL chips, shared so a question can
     /// hand off from one list to the other.
@@ -93,7 +96,12 @@ struct ContentView: View {
             await episodes.load()
         }
         .fullScreenCover(isPresented: Binding(
-            get: { TasteStore.onboardingAllowed && TasteInputs.showsOnboardingSheet(taste.local) && roulette.catalog != nil },
+            get: {
+                !openedFromRoute
+                    && TasteStore.onboardingAllowed
+                    && TasteInputs.showsOnboardingSheet(taste.local)
+                    && roulette.catalog != nil
+            },
             // Only OnboardingFlow's own buttons record finished/skipped. A system dismissal (e.g. an
             // alert presented elsewhere) must never mark onboarding as seen; the cover just comes back.
             set: { _ in }
@@ -219,6 +227,7 @@ struct ContentView: View {
         #endif
         // Never land behind the opening animation (widget taps arrive here too).
         splash?.skip()
+        openedFromRoute = true
         guard let link = DeepLink(url: url) else { return }
         // Close the reveal sheet (if any) so the destination is visible.
         if roulette.reveal != nil { roulette.reveal = nil }
