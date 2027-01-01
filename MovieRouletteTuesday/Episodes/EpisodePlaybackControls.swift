@@ -86,6 +86,7 @@ struct EpisodePlayButton: View {
             in: Capsule()
         )
         .dsChipTapTarget()
+        .frame(minWidth: DS.Space.minTap, minHeight: DS.Space.minTap)
     }
 
     private var prominentLabel: some View {

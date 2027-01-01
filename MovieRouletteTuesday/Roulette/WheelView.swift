@@ -69,13 +69,17 @@ struct WheelView: View {
         return ForEach(geometry.segments) { segment in
             if categories.indices.contains(segment.index) {
                 let category = categories[segment.index]
-                Text(category.name)
+                let label = Self.sliceLabelText(category.name)
+                let wraps = label.contains("\n")
+                Text(label)
                     .font(.system(size: fontSize, weight: .semibold))
                     .foregroundStyle(Color.labelColor(onHex: category.displayHex))
                     .multilineTextAlignment(.center)
-                    // One word never breaks mid-word: it shrinks to fit instead.
-                    .lineLimit(category.name.contains(" ") ? 2 : 1)
-                    .minimumScaleFactor(0.6)
+                    // A name with a space wraps onto two full-size lines.
+                    // One-word names, including Sci-Fi, stay on one line.
+                    // Nothing shrinks or ends in an ellipsis.
+                    .lineLimit(wraps ? 2 : 1)
+                    .minimumScaleFactor(1)
                     .frame(width: labelWidth(for: segment, at: labelRadius, faceRadius: faceRadius))
                     // Offset first, then rotate about the wheel center.
                     .offset(y: -labelRadius)
@@ -85,11 +89,31 @@ struct WheelView: View {
         }
     }
 
+    /// Any label with a space wraps onto two lines, split where the lines are closest in length.
+    static func sliceLabelText(_ name: String) -> String {
+        let words = name.split(whereSeparator: \.isWhitespace).map(String.init)
+        guard words.count > 1 else { return name }
+        var split = 1
+        var bestDelta = Int.max
+        for index in 1..<words.count {
+            let first = words[..<index].joined(separator: " ")
+            let second = words[index...].joined(separator: " ")
+            let delta = abs(first.count - second.count)
+            if delta < bestDelta {
+                bestDelta = delta
+                split = index
+            }
+        }
+        return words[..<split].joined(separator: " ") + "\n" + words[split...].joined(separator: " ")
+    }
+
     /// Chord across the slice at the label radius, capped to stay inside the face.
+    /// 0.97 keeps a hair of inset from the separators and still fits "Listeners"
+    /// at full size on iPhone. A tighter inset truncated that one-word label.
     private func labelWidth(for segment: WheelGeometry.Segment, at radius: CGFloat, faceRadius: CGFloat) -> CGFloat {
         let halfSweep = min(segment.sweep, 180) / 2 * .pi / 180
         let chord = 2 * radius * CGFloat(sin(halfSweep))
-        return max(24, min(chord * 0.92, faceRadius * 0.75))
+        return max(24, min(chord * 0.97, faceRadius * 0.75))
     }
 
     /// Film-badge hub: card-colored disc, hairline peach ring, teal reel with a

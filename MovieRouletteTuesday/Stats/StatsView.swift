@@ -219,22 +219,75 @@ struct StatsView: View {
 
     // MARK: - Charts
 
+    private var populatedChartKinds: Set<StatsChartKind> {
+        var kinds: Set<StatsChartKind> = []
+        if !snap.categoryBreakdown.isEmpty { kinds.insert(.category) }
+        if PersonalShowStats.hasAnyRatings(ratingHistogram) { kinds.insert(.rating) }
+        if !personalDecades.isEmpty { kinds.insert(.decade) }
+        return kinds
+    }
+
     @ViewBuilder
     private func chartsSection(columns: Int) -> some View {
         if columns >= 2 {
-            LazyVGrid(
-                columns: Array(repeating: GridItem(.flexible(), spacing: CleanPro.spacing, alignment: .top), count: min(columns, 2)),
-                alignment: .leading,
-                spacing: CleanPro.spacing
-            ) {
-                categoryChart
-                ratingChart
-                decadeChart
+            // Empty charts leave the two-column grid and become full-width
+            // notes, so a short empty card never sits beside a tall chart.
+            ForEach(Array(StatsChartLayout.plan(populated: populatedChartKinds).enumerated()), id: \.offset) { _, block in
+                chartBlock(block)
             }
         } else {
             categoryChart
             ratingChart
             decadeChart
+        }
+    }
+
+    @ViewBuilder
+    private func chartBlock(_ block: StatsChartLayout.Block) -> some View {
+        switch block {
+        case .emptyNote(let kind):
+            emptyChartNote(kind)
+        case .row(let kinds):
+            if kinds.count == 1, let kind = kinds.first {
+                chartView(kind)
+            } else {
+                HStack(alignment: .top, spacing: CleanPro.spacing) {
+                    ForEach(kinds, id: \.self) { kind in
+                        chartView(kind)
+                            .frame(maxWidth: .infinity, alignment: .top)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func chartView(_ kind: StatsChartKind) -> some View {
+        switch kind {
+        case .category: categoryChart
+        case .rating: ratingChart
+        case .decade: decadeChart
+        }
+    }
+
+    @ViewBuilder
+    private func emptyChartNote(_ kind: StatsChartKind) -> some View {
+        switch kind {
+        case .category:
+            CleanProSection("By Category") {
+                chartNote("Spin the wheel to see your category mix.")
+            }
+            .accessibilityIdentifier("stats-category-chart")
+        case .rating:
+            CleanProSection("Rating Distribution") {
+                chartNote("Rate a movie to see your rating spread.")
+            }
+            .accessibilityIdentifier("stats-rating-chart")
+        case .decade:
+            CleanProSection("Decades") {
+                chartNote("Spin, watch, or rate a movie to see your decades.")
+            }
+            .accessibilityIdentifier("stats-decade-chart")
         }
     }
 

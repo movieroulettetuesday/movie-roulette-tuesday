@@ -314,6 +314,54 @@ public enum StatsGridLayout {
     }
 }
 
+/// Which Stats charts sit in the regular-width grid. Empty charts become
+/// full-width notes so a short empty card never pairs with a tall chart and
+/// leaves a hole. Compact width keeps the original stacked cards.
+public enum StatsChartKind: String, Equatable, Hashable, Sendable, CaseIterable {
+    case category
+    case rating
+    case decade
+}
+
+public enum StatsChartLayout {
+    public enum Block: Equatable, Sendable {
+        /// Compact full-width empty-state note for a chart with no data.
+        case emptyNote(StatsChartKind)
+        /// One populated chart (full width) or two side by side.
+        case row([StatsChartKind])
+    }
+
+    /// Regular-width layout. Consecutive populated charts share a row of two;
+    /// a leftover chart spans the full width. Empty charts stay in catalog
+    /// order as notes and break a run so they never sit beside a tall chart.
+    public static func plan(populated: Set<StatsChartKind>) -> [Block] {
+        var blocks: [Block] = []
+        var run: [StatsChartKind] = []
+
+        func flush() {
+            while run.count >= 2 {
+                blocks.append(.row(Array(run.prefix(2))))
+                run.removeFirst(2)
+            }
+            if run.count == 1 {
+                blocks.append(.row(run))
+                run.removeAll()
+            }
+        }
+
+        for kind in StatsChartKind.allCases {
+            if populated.contains(kind) {
+                run.append(kind)
+            } else {
+                flush()
+                blocks.append(.emptyNote(kind))
+            }
+        }
+        flush()
+        return blocks
+    }
+}
+
 /// Confetti density / piece size scaled to the presenting width, so a big
 /// iPad sheet isn't sparse and an iPhone stays light.
 public enum ConfettiScale {

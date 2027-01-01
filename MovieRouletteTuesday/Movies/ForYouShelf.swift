@@ -96,9 +96,13 @@ struct ForYouShelf: View {
                                 .accessibilityHidden(true)
                         }
                     }
-                Text(movie.title).font(.subheadline.weight(.semibold)).lineLimit(1).foregroundStyle(.primary)
+                Text(movie.title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(2, reservesSpace: true)
+                    .multilineTextAlignment(.leading)
                 if let caption {
-                    Text(caption).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                    Text(caption).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
             }
             .frame(width: tileWidth, alignment: .leading)

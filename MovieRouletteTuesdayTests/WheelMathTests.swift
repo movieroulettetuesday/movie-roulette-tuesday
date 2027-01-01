@@ -185,4 +185,12 @@ final class WheelGeometryTests: XCTestCase {
         }
         XCTAssertTrue(hits.allSatisfy { (850...1150).contains($0) }, "\(hits)")
     }
+
+    func testSpacedWheelLabelsWrapOnTheMostBalancedLine() {
+        XCTAssertEqual(WheelView.sliceLabelText("Dark Comedy"), "Dark\nComedy")
+        XCTAssertEqual(WheelView.sliceLabelText("Love Hurts"), "Love\nHurts")
+        XCTAssertEqual(WheelView.sliceLabelText("Sci-Fi"), "Sci-Fi")
+        XCTAssertEqual(WheelView.sliceLabelText("Listeners"), "Listeners")
+        XCTAssertEqual(WheelView.sliceLabelText("New Summer Pick"), "New Summer\nPick")
+    }
 }

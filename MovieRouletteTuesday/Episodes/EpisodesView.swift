@@ -217,15 +217,23 @@ struct EpisodesView: View {
     }
 
     private func row(_ episode: PodcastEpisode) -> some View {
-        NavigationLink(value: episode.guid) {
-            EpisodeRow(
-                episode: episode,
-                movie: catalog?.movie(forEpisodeGuid: episode.guid),
-                catalog: catalog,
-                showArtworkURL: store.showArtworkURL
-            )
+        // Play sits at the bottom-trailing corner, outside the row link, so its
+        // 44 pt target cannot cover the title, poster, middle of the row, or chevron.
+        VStack(alignment: .trailing, spacing: 4) {
+            NavigationLink(value: episode.guid) {
+                EpisodeRow(
+                    episode: episode,
+                    movie: catalog?.movie(forEpisodeGuid: episode.guid),
+                    catalog: catalog,
+                    showArtworkURL: store.showArtworkURL
+                )
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .accessibilityIdentifier("episode-row")
+
+            EpisodePlayButton(episode: episode, showArtworkURL: store.showArtworkURL, style: .compact)
         }
-        .accessibilityIdentifier("episode-row")
     }
 
     private func groupHeader(_ group: EpisodeGroup, expanded: Bool, isNewest: Bool) -> some View {
@@ -420,8 +428,6 @@ private struct EpisodeRow: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            EpisodePlayButton(episode: episode, showArtworkURL: showArtworkURL, style: .compact)
-                .padding(.top, DS.Space.xs)
         }
         .padding(.vertical, 4)
     }
