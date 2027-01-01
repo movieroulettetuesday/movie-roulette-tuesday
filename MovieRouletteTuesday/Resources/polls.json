@@ -1924,6 +1924,56 @@
         "Died naturally, he was old"
       ],
       "id": "Buzzsprout-20267688.the-gate-angus-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13019769",
+      "question": "Would you recommend There Will Be Blood to your mom?",
+      "options": [
+        "Yes — I'd recommend it",
+        "No — she wouldn't enjoy it",
+        "Maybe — she might like it"
+      ],
+      "id": "Buzzsprout-13019769.twbb-recommend-to-mom"
+    },
+    {
+      "episodeGuid": "Buzzsprout-15174751",
+      "question": "Gigli: was it really that bad?",
+      "options": [
+        "No — it wasn't that bad",
+        "Yes — it's still a bad movie",
+        "Mid — not that bad, not that good"
+      ],
+      "id": "Buzzsprout-15174751.gigli-was-it-really-that-bad"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17104719",
+      "question": "Red Dawn: did you shut your brain off and love it?",
+      "options": [
+        "Yes — at the drive-in I love it",
+        "No — easy to poke holes",
+        "Too long — it bored me"
+      ],
+      "id": "Buzzsprout-17104719.red-dawn-shut-your-brain-off"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17426236",
+      "question": "Three Billboards: were the characters too extreme?",
+      "options": [
+        "Yes — over the top, hard to buy",
+        "No — you see everyone's side",
+        "The acting makes it work"
+      ],
+      "id": "Buzzsprout-17426236.three-billboards-characters-extreme"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19010105",
+      "question": "Strawberry Mansion: what did you take away?",
+      "options": [
+        "Charming — worth a rewatch",
+        "A great little indie film",
+        "It stayed with me"
+      ],
+      "id": "Buzzsprout-19010105.strawberry-mansion-takeaway"
     }
   ]
 }
