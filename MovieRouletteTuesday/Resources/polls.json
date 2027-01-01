@@ -1045,6 +1045,259 @@
         "Only works if you were 10"
       ],
       "id": "Buzzsprout-18045076.rock-and-rule-cult-classic-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18065167",
+      "question": "Barbara shoots Cooper at the end — justified or a monster moment?",
+      "options": [
+        "Justified — he's a killer",
+        "She became the monster",
+        "Both — that's the point"
+      ],
+      "id": "Buzzsprout-18065167.barbara-shoots-cooper-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18167152",
+      "question": "Equilibrium: too much gunfu, not enough story?",
+      "options": [
+        "Yes, cut the cruff",
+        "No, gunfu is the point",
+        "Needs a remake, less action"
+      ],
+      "id": "Buzzsprout-18167152.equilibrium-gunfu-vs-story"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18282017",
+      "question": "Did the Count of Monte Cristo actually win with his revenge?",
+      "options": [
+        "Yes, he earned every bit",
+        "No, revenge consumed him",
+        "Only because Mercedes lived"
+      ],
+      "id": "Buzzsprout-18282017.monte-cristo-revenge-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18319575",
+      "question": "Was Prometheus a god or just a mortal man in Malpertuis?",
+      "options": [
+        "A mortal man, like Carl says",
+        "A god, like Rachel says",
+        "The film never makes it clear"
+      ],
+      "id": "Buzzsprout-18319575.prometheus-malpertuis-debate"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18359033",
+      "question": "Enter the Void: genius boundary-pushing or just gratuitous?",
+      "options": [
+        "Genius - push the medium",
+        "Too long & gratuitous",
+        "Should've been a short film"
+      ],
+      "id": "Buzzsprout-18359033.enter-the-void-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18399363",
+      "question": "Was Jan Švankmajer's Wonderland a dream or a nightmare?",
+      "options": [
+        "A dream",
+        "A nightmare",
+        "Just unsettling"
+      ],
+      "id": "Buzzsprout-18399363.alice-dream-or-nightmare"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18399671",
+      "question": "Is The Fall a family movie or a 9-and-up film?",
+      "options": [
+        "Family movie for all ages",
+        "Nine and up only",
+        "Too intense for kids"
+      ],
+      "id": "Buzzsprout-18399671.the-fall-family-or-nine-up"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18565875",
+      "question": "Who would've been better as Sonny in Dog Day Afternoon?",
+      "options": [
+        "Al Pacino, no contest",
+        "Dustin Hoffman could've nailed it",
+        "Stevie — he bailed for a reason"
+      ],
+      "id": "Buzzsprout-18565875.sonny-pacino-vs-hoffman"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18566038",
+      "question": "Arsenic and Old Lace: who nailed the verdict?",
+      "options": [
+        "Rachel - not funny at all",
+        "Matt - all right, 3/5",
+        "Carl - fine, 2.5 stars",
+        "Should've been a play"
+      ],
+      "id": "Buzzsprout-18566038.arsenic-and-old-lace-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18566102",
+      "question": "Did Don't Look Now stick the landing for you?",
+      "options": [
+        "Yes, it stuck the landing",
+        "No, the 70s stuff dragged",
+        "Better after we discussed it"
+      ],
+      "id": "Buzzsprout-18566102.dont-look-now-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18601263",
+      "question": "Where does Inglourious Basterds land in the Tarantino pantheon?",
+      "options": [
+        "Peak Tarantino",
+        "Bottom of the list",
+        "Funniest Tarantino film",
+        "Turning point for him"
+      ],
+      "id": "Buzzsprout-18601263.basterds-tarantino-ranking"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18732681",
+      "question": "Kon-Tiki: inspiring obsession or reckless lunacy?",
+      "options": [
+        "Inspiring explorer spirit",
+        "Reckless and borderline stupid",
+        "Borderline stupid, but cool"
+      ],
+      "id": "Buzzsprout-18732681.kon-tiki-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18777983",
+      "question": "In The Poseidon Adventure, who would you follow in a crisis?",
+      "options": [
+        "Father Scott - act now",
+        "The purser - wait for help",
+        "Depends on the moment"
+      ],
+      "id": "Buzzsprout-18777983.poseidon-adventure-who-to-follow"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18810737",
+      "question": "Who called Leviathan's doctor's motives correctly?",
+      "options": [
+        "Carl — he was altruistic",
+        "Matt — he was in on it",
+        "Rachel — he was just shady"
+      ],
+      "id": "Buzzsprout-18810737.leviathan-doctor-motives"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18849516",
+      "question": "Mirror Mask: stunning visuals or just a thin story?",
+      "options": [
+        "Art > Story",
+        "Story > Art",
+        "Both fell short"
+      ],
+      "id": "Buzzsprout-18849516.mirrormask-art-vs-story"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18927300",
+      "question": "Was Dr. Kik the hero of The Snake Pit, or just the only decent one?",
+      "options": [
+        "Hero — he fought for her",
+        "Just the only decent one",
+        "The system failed him too"
+      ],
+      "id": "Buzzsprout-18927300.snake-pit-dr-kik-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19048530",
+      "question": "Who gave Russell Crowe's better leading-man performance?",
+      "options": [
+        "Master and Commander",
+        "Gladiator"
+      ],
+      "id": "Buzzsprout-19048530.crowe-leading-man-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19086009",
+      "question": "How long was Phil stuck in that Groundhog Day loop?",
+      "options": [
+        "Months",
+        "~10 years",
+        "30-40 years",
+        "It doesn't matter"
+      ],
+      "id": "Buzzsprout-19086009.groundhog-day-loop-length"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19122238",
+      "question": "Who won the Giallo or Gial No game?",
+      "options": [
+        "Rachel",
+        "Carl",
+        "Nobody's counting"
+      ],
+      "id": "Buzzsprout-19122238.giallo-or-gial-no-winner"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19160310",
+      "question": "Taxi Driver's ending: real hero moment or Travis's dying fantasy?",
+      "options": [
+        "It really happened",
+        "Dying fantasy",
+        "Deliberately ambiguous"
+      ],
+      "id": "Buzzsprout-19160310.taxi-driver-ending-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19196596",
+      "question": "Could a modern remake of Excalibur capture its magic?",
+      "options": [
+        "No — too polished and clean",
+        "Yes — A24 could pull it off",
+        "A limited series would work"
+      ],
+      "id": "Buzzsprout-19196596.excalibur-remake-magic"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19234558",
+      "question": "Black Narcissus: what's the real reason Sister Clodagh became a nun?",
+      "options": [
+        "Pride after a humiliating rejection",
+        "She wanted to escape her family first",
+        "A genuine calling to serve God"
+      ],
+      "id": "Buzzsprout-19234558.black-narcissus-clodagh-reason"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19276702",
+      "question": "Tiptoes verdict: so bad it's good, or just bad?",
+      "options": [
+        "Just bad — not even fun",
+        "So bad it's good",
+        "Worse than The Room",
+        "Free on Tubi, skip it"
+      ],
+      "id": "Buzzsprout-19276702.tiptoes-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19350784",
+      "question": "Lord of Illusions: who's it really for?",
+      "options": [
+        "A 15-year-old in 1995",
+        "Clive Barker completists",
+        "Noir fans, not horror fans"
+      ],
+      "id": "Buzzsprout-19350784.lord-of-illusions-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19386499",
+      "question": "Willow verdict: fun fantasy or just inoffensive?",
+      "options": [
+        "Fun fantasy adventure",
+        "Just inoffensive",
+        "Nostalgia did the work"
+      ],
+      "id": "Buzzsprout-19386499.willow-verdict"
     }
   ]
 }
