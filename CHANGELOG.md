@@ -9,7 +9,7 @@ iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagg
 
 ### Apple TV
 
-- For You titles wrap to two lines, and Roulette slice labels stay on one line.
+- For You titles wrap to two lines, and Roulette slice labels stay on one line except Dark Comedy on two full-size lines.
 
 #### Added
 

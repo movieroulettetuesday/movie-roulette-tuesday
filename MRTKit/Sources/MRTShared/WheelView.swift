@@ -82,14 +82,15 @@ public struct WheelView: View {
         return ForEach(geometry.segments) { segment in
             if categories.indices.contains(segment.index) {
                 let category = categories[segment.index]
-                Text(category.name)
+                let isDarkComedy = category.name == "Dark Comedy"
+                Text(isDarkComedy ? "Dark\nComedy" : category.name)
                     .font(.system(size: fontSize, weight: .semibold))
                     .foregroundStyle(Color.labelColor(onHex: category.displayHex))
                     .multilineTextAlignment(.center)
-                    // Every slice stays on one line. Long names such as
-                    // "Dark Comedy" shrink a little; shorter labels keep size.
-                    .lineLimit(1)
-                    .minimumScaleFactor(scaleFloor)
+                    // Dark Comedy is two full-size lines. Every other slice
+                    // stays on one line at the same size.
+                    .lineLimit(isDarkComedy ? 2 : 1)
+                    .minimumScaleFactor(isDarkComedy ? 1 : scaleFloor)
                     .frame(width: labelWidth(for: segment, at: labelRadius, faceRadius: faceRadius))
                     // Offset first, then rotate about the wheel center.
                     .offset(y: -labelRadius)
