@@ -21,6 +21,262 @@
         "Home Alone"
       ],
       "id": "Buzzsprout-20303370.s4-least-favorite"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14165892",
+      "question": "What was your “what the hell did I just watch?” of Season 1?",
+      "options": [
+        "Possession",
+        "White Noise"
+      ],
+      "id": "Buzzsprout-14165892.s1-what-the-hell"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16348128",
+      "question": "What was your most WTF movie of Season 2?",
+      "options": [
+        "Antichrist",
+        "Poor Things",
+        "Deadly Friend"
+      ],
+      "id": "Buzzsprout-16348128.s2-most-wtf"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18399712",
+      "question": "What was your least favorite movie of Season 3?",
+      "options": [
+        "Rock & Rule",
+        "Popeye",
+        "Enter The Void",
+        "Beau Is Afraid"
+      ],
+      "id": "Buzzsprout-18399712.s3-least-favorite"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19833129",
+      "question": "So which is the better mess: Scarlet Warning 666 or The Room?",
+      "options": [
+        "Scarlet Warning 666",
+        "The Room",
+        "Neither — both unwatchable"
+      ],
+      "id": "Buzzsprout-19833129.scarlet-warning-vs-the-room"
+    },
+    {
+      "episodeGuid": "Buzzsprout-20230242",
+      "question": "Is Kevin actually a likable kid in Home Alone?",
+      "options": [
+        "Yes, he grows and learns",
+        "No, he's a little jerk",
+        "Only the Marley subplot works"
+      ],
+      "id": "Buzzsprout-20230242.home-alone-kevin-likability"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12065131",
+      "question": "Would you recommend this movie to your mom?",
+      "options": [
+        "Yes, any Cage fan's mom",
+        "Only if she loves Nicolas Cage",
+        "No, moms won't get the meta"
+      ],
+      "id": "Buzzsprout-12065131.uwmt-mom-recommendation"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12096558",
+      "question": "So — is Die Hard actually a Christmas movie?",
+      "options": [
+        "Yes, it's a Christmas movie",
+        "No, Christmas isn't essential",
+        "Only if Santa appears in it"
+      ],
+      "id": "Buzzsprout-12096558.die-hard-christmas-movie-debate"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12096595",
+      "question": "Time After Time: fun time-travel romp or overlong and boring?",
+      "options": [
+        "Fun 70s time-travel romp",
+        "Overstayed its welcome",
+        "Fine but forgettable"
+      ],
+      "id": "Buzzsprout-12096595.time-after-time-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12157952",
+      "question": "Marathon Man verdict: worth your $3.99 rental or skip it?",
+      "options": [
+        "Worth it for the dental scene",
+        "Skip it — slug through it",
+        "Only if you love 70s movies",
+        "Watch the novel instead"
+      ],
+      "id": "Buzzsprout-12157952.marathon-man-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12189108",
+      "question": "Three O'Clock High: peak 80s nostalgia or just a solid deep cut?",
+      "options": [
+        "Peak 80s nostalgia",
+        "Solid deep cut",
+        "Not up to John Hughes"
+      ],
+      "id": "Buzzsprout-12189108.three-oclock-high-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12237842",
+      "question": "Matt hated The Vanishing, Carl thought it was fine — where do you land?",
+      "options": [
+        "Boring — didn't like it",
+        "Just okay, 2.5 beards",
+        "Better than Matt's saying"
+      ],
+      "id": "Buzzsprout-12237842.the-vanishing-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12419790",
+      "question": "Blanch never screams for help — why didn't she just yell out the window?",
+      "options": [
+        "Guilt over the car accident",
+        "Carl's nitpick, not a plot hole",
+        "She was too afraid of Jane"
+      ],
+      "id": "Buzzsprout-12419790.baby-jane-blanch-screaming"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12419803",
+      "question": "The Grave: black comedy that lands, or drama that should've been?",
+      "options": [
+        "Failed black comedy",
+        "Better as straight thriller",
+        "Goofy but fun",
+        "Never recommend it"
+      ],
+      "id": "Buzzsprout-12419803.the-grave-tone-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12519009",
+      "question": "Thailand cave rescue: which story deserved more screen time?",
+      "options": [
+        "The rescue operation",
+        "The kids' 13 days inside",
+        "Both equally"
+      ],
+      "id": "Buzzsprout-12519009.thai-cave-rescue-focus"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12569882",
+      "question": "Was Edward's final move in Nocturnal Animals real revenge or just petty?",
+      "options": [
+        "Petty — it fizzled out",
+        "Warranted — she gets no closure",
+        "The book WAS the revenge"
+      ],
+      "id": "Buzzsprout-12569882.nocturnal-animals-ending-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12624218",
+      "question": "Rachel never liked Aronofsky films — did The Whale change her mind?",
+      "options": [
+        "Yes — her new favorite",
+        "Good, but not a favorite",
+        "No — still not for her"
+      ],
+      "id": "Buzzsprout-12624218.whale-aronofsky-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12670073",
+      "question": "Cry-Baby verdict: did it land for you?",
+      "options": [
+        "Garish, goofy, and funny",
+        "Totally fine, no regrets",
+        "Too weird for my mom",
+        "Better than Grease"
+      ],
+      "id": "Buzzsprout-12670073.cry-baby-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12847169",
+      "question": "Is Dream a Little Dream actually a body swap movie?",
+      "options": [
+        "Yes, it's a body swap movie",
+        "No, it's body stealing",
+        "It's more of a dream movie",
+        "Needs an asterisk"
+      ],
+      "id": "Buzzsprout-12847169.dream-a-little-dream-body-swap-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12890914",
+      "question": "Was Purple Rain the worst film on the pod so far?",
+      "options": [
+        "Yes, worst yet",
+        "No, others were worse",
+        "Worst since the last pick"
+      ],
+      "id": "Buzzsprout-12890914.purple-rain-worst-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-12979985",
+      "question": "Did Tarantulas: The Deadly Cargo actually help Carl's spider phobia?",
+      "options": [
+        "Exposure therapy worked",
+        "Nope, still terrified",
+        "It made it worse"
+      ],
+      "id": "Buzzsprout-12979985.tarantulas-exposure-therapy-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13062114",
+      "question": "Animal House: classic comedy or just stupid slapstick?",
+      "options": [
+        "Iconic comedy classic",
+        "Stupid slapstick",
+        "Smarter: Airplane!",
+        "Couldn't be made today"
+      ],
+      "id": "Buzzsprout-13062114.animal-house-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13112614",
+      "question": "D&D: Honor Among Thieves — did it earn a sequel with the same crew?",
+      "options": [
+        "Same cast, new quest",
+        "New characters only",
+        "Leave it standalone"
+      ],
+      "id": "Buzzsprout-13112614.dnd-honor-among-thieves-sequel"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13152941",
+      "question": "Who's the real protagonist of No Country for Old Men?",
+      "options": [
+        "Llewelyn Moss",
+        "Sheriff Ed Tom Bell",
+        "All three share it"
+      ],
+      "id": "Buzzsprout-13152941.ncfom-protagonist-poll"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13189895",
+      "question": "Hereditary: family drama or horror movie?",
+      "options": [
+        "Family drama at its heart",
+        "It's a horror movie",
+        "Both — it works as both"
+      ],
+      "id": "Buzzsprout-13189895.hereditary-genre-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13312849",
+      "question": "Sisu verdict: pulpy fun or just junk food?",
+      "options": [
+        "Fun pulpy drive-in flick",
+        "Junk food, forgettable",
+        "Way too unrealistic",
+        "Better than John Wick"
+      ],
+      "id": "Buzzsprout-13312849.sisu-verdict"
     }
   ]
 }
