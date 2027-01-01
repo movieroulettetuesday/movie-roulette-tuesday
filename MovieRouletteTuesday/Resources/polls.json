@@ -787,6 +787,264 @@
         "Neither — it's forgettable"
       ],
       "id": "Buzzsprout-16676872.defending-your-life-genre"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16760541",
+      "question": "Was The Pursuit of Happyness uplifting or just a downer?",
+      "options": [
+        "Uplifting triumph over adversity",
+        "Mostly a downer",
+        "Good but not feel-good"
+      ],
+      "id": "Buzzsprout-16760541.pursuit-of-happiness-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16760559",
+      "question": "Who's right about the hobo behind Winky's?",
+      "options": [
+        "He's the ugly truth",
+        "He's a persona of Diane",
+        "He's reality itself"
+      ],
+      "id": "Buzzsprout-16760559.mulholland-drive-hobo-meaning"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16843680",
+      "question": "Do film awards actually influence what you watch?",
+      "options": [
+        "Yes, awards carry weight",
+        "Zero relevance to me",
+        "Only if someone I trust recommends it"
+      ],
+      "id": "Buzzsprout-16843680.shine-awards-relevance"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16843681",
+      "question": "Matt's mom flopped on The Usual Suspects — is it actually convoluted?",
+      "options": [
+        "Not convoluted, just pay attention",
+        "Yeah, it's convoluted",
+        "Depends — Memento is harder"
+      ],
+      "id": "Buzzsprout-16843681.usual-suspects-convoluted"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16926675",
+      "question": "Old Boy: Carl loved it, Matt couldn't get into it — where do you land?",
+      "options": [
+        "Love it — Carl's right",
+        "Not for me — Matt's right",
+        "Loved it the first time too",
+        "Never seen it"
+      ],
+      "id": "Buzzsprout-16926675.old-boy-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16969331",
+      "question": "Brewster's Millions: take the sure $1M or risk it all for $300M?",
+      "options": [
+        "Take the $1 million",
+        "Spend $30M in 30 days",
+        "Pay off everyone's mortgage"
+      ],
+      "id": "Buzzsprout-16969331.brewsters-millions-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17015660",
+      "question": "House of the Devil: slow-burn masterpiece or padded snoozer?",
+      "options": [
+        "Slow burn, loved it",
+        "Boring middle, great ending",
+        "Not my genre, skip it"
+      ],
+      "id": "Buzzsprout-17015660.house-of-the-devil-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17060047",
+      "question": "Falling Down: rebellion or breakdown in the end?",
+      "options": [
+        "Rebellion",
+        "Breakdown",
+        "Both — it shifts",
+        "Depends on the scene"
+      ],
+      "id": "Buzzsprout-17060047.falling-down-rebellion-or-breakdown"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17095433",
+      "question": "Is Scream actually a horror movie or a whodunit?",
+      "options": [
+        "Horror movie, no question",
+        "It's a whodunit thriller",
+        "Horror-thriller-comedy hybrid"
+      ],
+      "id": "Buzzsprout-17095433.scream-horror-or-whodunit"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17223832",
+      "question": "The Red Shoes: was Victoria right to choose the stage over love?",
+      "options": [
+        "She chose right — dance first",
+        "She chose wrong — love first",
+        "Both men were unreasonable",
+        "The ending was unclear"
+      ],
+      "id": "Buzzsprout-17223832.red-shoes-victoria-choice"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17223861",
+      "question": "Who won the Nope debate — Carl or Rachel?",
+      "options": [
+        "Carl: cool alien concept",
+        "Rachel: flawed execution",
+        "Both: interesting but messy",
+        "The alien design settles it"
+      ],
+      "id": "Buzzsprout-17223861.nope-verdict-poll"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17308512",
+      "question": "Did Beau Is Afraid earn its 3-hour runtime?",
+      "options": [
+        "Yes, every minute counted",
+        "No, it needed serious trimming",
+        "It felt even longer than 3 hours"
+      ],
+      "id": "Buzzsprout-17308512.beau-is-afraid-runtime-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17308611",
+      "question": "Buckaroo Banzai: cult classic or just a bad movie?",
+      "options": [
+        "True cult classic",
+        "Objectively bad",
+        "Nostalgia is doing the work"
+      ],
+      "id": "Buzzsprout-17308611.buckaroo-banzai-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17308620",
+      "question": "Who's the better actor: Schwarzenegger or Stallone?",
+      "options": [
+        "Stallone, easily",
+        "Arnold's a great personality",
+        "Neither — they're both bad",
+        "True Lies proves Arnold"
+      ],
+      "id": "Buzzsprout-17308620.arnold-vs-stallone-acting"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17426229",
+      "question": "Did you buy Hanna's super-soldier skills as believable?",
+      "options": [
+        "Yes, the DNA backstory sells it",
+        "Mostly, but the search engine broke it",
+        "No, physics still apply",
+        "Mixed - needed more training shown"
+      ],
+      "id": "Buzzsprout-17426229.hannah-believable-skills"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17541598",
+      "question": "The Substance: great first half, but what about that ending?",
+      "options": [
+        "Went off the rails",
+        "Loved the chaos",
+        "Ruined a good film"
+      ],
+      "id": "Buzzsprout-17541598.substance-ending-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17547293",
+      "question": "Were the organizers of Squid Game's death game actually evil?",
+      "options": [
+        "Yes, they're evil",
+        "No, it's morally ambiguous",
+        "Lawful neutral at best"
+      ],
+      "id": "Buzzsprout-17547293.squid-game-organizers-alignment"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17547320",
+      "question": "Fright Night verdict: camp classic or just okay?",
+      "options": [
+        "80s camp classic",
+        "Just okay, no magic",
+        "Better on VHS in a den",
+        "2.5 steaks, exactly"
+      ],
+      "id": "Buzzsprout-17547320.fright-night-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17649113",
+      "question": "Is time an illusion, or is time real and measurable?",
+      "options": [
+        "Time is real and measurable",
+        "Time is a mental construct",
+        "It's both — subjective but real"
+      ],
+      "id": "Buzzsprout-17649113.time-is-an-illusion-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17724765",
+      "question": "Source Code ending: Colter should have stayed dead?",
+      "options": [
+        "Yes — he should have died",
+        "No — alternate timeline wins",
+        "It's a stupid title either way"
+      ],
+      "id": "Buzzsprout-17724765.source-code-ending-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17724842",
+      "question": "Weapons vs. Barbarian — which came out on top?",
+      "options": [
+        "Weapons: better film",
+        "Barbarian: tighter story",
+        "Weapons: more polished",
+        "Need a rewatch to decide"
+      ],
+      "id": "Buzzsprout-17724842.weapons-vs-barbarian-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17880678",
+      "question": "Enemy (2013): were Adam and Anthony two people or one?",
+      "options": [
+        "Two separate men",
+        "One man, two sides",
+        "Still not sure"
+      ],
+      "id": "Buzzsprout-17880678.enemy-doppelganger-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17880691",
+      "question": "Phyllis in Double Indemnity — sympathetic victim or pure sociopath?",
+      "options": [
+        "Pure sociopath, no question",
+        "Helpless but manipulative",
+        "She genuinely loved Walter"
+      ],
+      "id": "Buzzsprout-17880691.phyllis-femme-fatale-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-17960166",
+      "question": "Who's the better actor: Stallone or Schwarzenegger?",
+      "options": [
+        "Stallone",
+        "Schwarzenegger",
+        "Neither, they're both fine"
+      ],
+      "id": "Buzzsprout-17960166.stallone-vs-schwarzenegger"
+    },
+    {
+      "episodeGuid": "Buzzsprout-18045076",
+      "question": "Is Rock & Rule a true cult classic or just a weird one-off?",
+      "options": [
+        "True cult classic",
+        "Not a cult classic",
+        "Only works if you were 10"
+      ],
+      "id": "Buzzsprout-18045076.rock-and-rule-cult-classic-verdict"
     }
   ]
 }
