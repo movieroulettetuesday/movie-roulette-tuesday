@@ -1914,6 +1914,16 @@
         "Ahead of its time"
       ],
       "id": "Buzzsprout-17649126.the-trial-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-20267688",
+      "question": "The Gate: did the demons kill old Angus the dog?",
+      "options": [
+        "Demons killed him",
+        "He was already dead",
+        "Died naturally, he was old"
+      ],
+      "id": "Buzzsprout-20267688.the-gate-angus-verdict"
     }
   ]
 }
