@@ -119,10 +119,12 @@ public struct WheelView: View {
     }
 
     /// Chord across the slice at the label radius, capped to stay inside the face.
+    /// 0.97 keeps a hair of inset from the separators and still fits "Listeners"
+    /// at full size on iPhone. A tighter inset truncated that one-word label.
     private func labelWidth(for segment: WheelGeometry.Segment, at radius: CGFloat, faceRadius: CGFloat) -> CGFloat {
         let halfSweep = min(segment.sweep, 180) / 2 * .pi / 180
         let chord = 2 * radius * CGFloat(sin(halfSweep))
-        return max(24, min(chord * 0.92, faceRadius * 0.75))
+        return max(24, min(chord * 0.97, faceRadius * 0.75))
     }
 
     /// Film-badge hub: card-colored disc, hairline peach ring, teal reel with a
