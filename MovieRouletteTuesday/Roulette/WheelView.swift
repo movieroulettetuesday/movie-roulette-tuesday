@@ -75,9 +75,10 @@ struct WheelView: View {
                     .foregroundStyle(Color.labelColor(onHex: category.displayHex))
                     .multilineTextAlignment(.center)
                     // Dark Comedy is two full-size lines. Every other slice
-                    // stays on one line at the same size.
+                    // stays on one line. Love Hurts is wider than the iPhone
+                    // chord, so it may shrink just enough to show the full name.
                     .lineLimit(isDarkComedy ? 2 : 1)
-                    .minimumScaleFactor(isDarkComedy ? 1 : 0.85)
+                    .minimumScaleFactor(isDarkComedy ? 1 : 0.75)
                     .frame(width: labelWidth(for: segment, at: labelRadius, faceRadius: faceRadius))
                     // Offset first, then rotate about the wheel center.
                     .offset(y: -labelRadius)
