@@ -9,12 +9,12 @@ public enum DesignSpec {
         public let dark: String
     }
 
-    public static let primary = Role(light: "#2B7F88", dark: "#5BC2CC")
+    public static let primary = Role(light: "#297881", dark: "#5BC2CC")
     public static let onPrimary = Role(light: "#FFFFFF", dark: "#0E1214")
     public static let primaryStrong = Role(light: "#24646B", dark: "#3A9CA6")
     public static let primaryContainer = Role(light: "#D6ECEE", dark: "#1F4A50")
     public static let onPrimaryContainer = Role(light: "#0F3E44", dark: "#D6ECEE")
-    public static let secondary = Role(light: "#B86A22", dark: "#F7C08A")
+    public static let secondary = Role(light: "#A25D1E", dark: "#F7C08A")
     public static let secondaryContainer = Role(light: "#FBE6D2", dark: "#4A3524")
     public static let onSecondaryContainer = Role(light: "#5A3412", dark: "#FBE6D2")
     public static let background = Role(light: "#F8F8F8", dark: "#0E1214")

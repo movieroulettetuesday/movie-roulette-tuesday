@@ -7,6 +7,7 @@ iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagg
 
 ## [Unreleased]
 
+- Light-mode brand teal and peach are slightly darker so small text meets WCAG 4.5:1 on the light backgrounds. Dark-mode values are unchanged.
 - iPad Stats no longer leaves a gap beside empty chart cards, For You titles wrap to two lines, Roulette labels with a space wrap onto two full-size lines while one-word labels stay on one line, and Episodes rows open the episode when tapped outside Play.
 - iPhone and iPad community polls, listener ratings, and suggestions now use the show’s server instead of iCloud. Settings can delete this install’s community data.
 - In-app Listener Mail (“Write to the Show”) on iPhone and iPad: optional subject, a message up to 2,000 characters, and an optional credit name, posted to the show’s server.
