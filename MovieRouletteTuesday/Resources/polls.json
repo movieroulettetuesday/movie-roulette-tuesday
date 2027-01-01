@@ -1298,6 +1298,162 @@
         "Nostalgia did the work"
       ],
       "id": "Buzzsprout-19386499.willow-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19420540",
+      "question": "Was Gregory actually using real magic in Harley Quinn?",
+      "options": [
+        "Real magic, no doubt",
+        "Tricks and hypnosis",
+        "Still ambiguous on purpose"
+      ],
+      "id": "Buzzsprout-19420540.harley-quinn-real-magic"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19455167",
+      "question": "Did Manny actually redeem himself by the end of Runaway Train?",
+      "options": [
+        "Yes, he saved Buck and Sarah",
+        "No, he was desperate the whole time",
+        "He was a legend, not a real hero"
+      ],
+      "id": "Buzzsprout-19455167.manny-redemption-runaway-train"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19488667",
+      "question": "TCM: Matt's 'perfect horror movie' or Rachel's 'too much screaming'?",
+      "options": [
+        "Perfect horror movie",
+        "Appreciate it, don't enjoy it",
+        "Progenitor of torture porn",
+        "Needs space between viewings"
+      ],
+      "id": "Buzzsprout-19488667.tcm-perfect-or-overrated"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19627877",
+      "question": "Race with the Devil: should the group have just kept driving?",
+      "options": [
+        "Yes, they'd be skiing now",
+        "No, the cult was too big",
+        "The sheriff gave them out",
+        "They never should've stopped"
+      ],
+      "id": "Buzzsprout-19627877.race-with-the-devil-should-the-group-hav"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19696022",
+      "question": "Crash vs Enter the Void — which Cronenberg is less enjoyable?",
+      "options": [
+        "Crash",
+        "Enter the Void",
+        "Both equally awful"
+      ],
+      "id": "Buzzsprout-19696022.crash-vs-enter-the-void"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19732008",
+      "question": "The Notebook: earned tears or just sappy?",
+      "options": [
+        "Earns its emotion",
+        "Too sappy",
+        "It's fine, not more"
+      ],
+      "id": "Buzzsprout-19732008.notebook-sappy-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19766374",
+      "question": "Was the exoskeleton lady actually right about full containment?",
+      "options": [
+        "Yes, she was right",
+        "No, dad was right",
+        "Everyone's a bad guy"
+      ],
+      "id": "Buzzsprout-19766374.exoskeleton-lady-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19950553",
+      "question": "Who did you want behind Laura's murder more than Waldo?",
+      "options": [
+        "Waldo — it made the most sense",
+        "Laura herself would've been better",
+        "Shelby Carpenter",
+        "Betsy the maid"
+      ],
+      "id": "Buzzsprout-19950553.laura-murder-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-19980357",
+      "question": "Piranha 2: better than you expected, or just fine?",
+      "options": [
+        "Fun — better than expected",
+        "Just fine, wouldn't rewatch",
+        "Total mess"
+      ],
+      "id": "Buzzsprout-19980357.piranha-2-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-20022081",
+      "question": "Did Passengers lean into its moral dilemma or soft-pedal it for romance?",
+      "options": [
+        "Leaned in — it's the whole point",
+        "Soft-pedaled it for the romance",
+        "The dilemma was never resolved",
+        "The dilemma wasn't that serious"
+      ],
+      "id": "Buzzsprout-20022081.passengers-moral-dilemma-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-20062540",
+      "question": "Prince of Darkness: great concept or great concept poorly executed?",
+      "options": [
+        "Cool ideas, weak execution",
+        "Thoughtful and worth it",
+        "Too slow to land"
+      ],
+      "id": "Buzzsprout-20062540.prince-of-darkness-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-20099500",
+      "question": "The Devil's Rain: campy drive-in fun or just boring?",
+      "options": [
+        "Campy drive-in fun",
+        "Boring with no charm",
+        "Only the melting saves it"
+      ],
+      "id": "Buzzsprout-20099500.devils-rain-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-20135133",
+      "question": "In The Day of the Beast, did the priest actually stop the Antichrist?",
+      "options": [
+        "Yes, the world was saved",
+        "No, the devil tricked him",
+        "The priest IS the Antichrist"
+      ],
+      "id": "Buzzsprout-20135133.day-of-the-beast-ending-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-20171090",
+      "question": "What was the ONE false move in One False Move?",
+      "options": [
+        "Dale's affair with Lyla",
+        "Lyla sparing the little boy",
+        "Lyla shooting the cop",
+        "Ray's impulsiveness"
+      ],
+      "id": "Buzzsprout-20171090.one-false-move-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-16122798",
+      "question": "Red Vines vs. Twizzlers — who wins the drive-in snack war?",
+      "options": [
+        "Red Vines, easily",
+        "Twizzlers forever",
+        "Depends on the era",
+        "Both are plastic"
+      ],
+      "id": "Buzzsprout-16122798.red-vines-vs-twizzlers"
     }
   ]
 }
