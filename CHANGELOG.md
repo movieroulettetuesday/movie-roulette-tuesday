@@ -7,7 +7,7 @@ iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagg
 
 ## [Unreleased]
 
-- iPad Stats no longer leaves a gap beside empty chart cards, For You titles wrap to two lines, Roulette slice labels stay on one line, and Episodes rows open the episode when tapped outside Play.
+- iPad Stats no longer leaves a gap beside empty chart cards, For You titles wrap to two lines, Roulette slice labels stay on one line except Dark Comedy on two full-size lines, and Episodes rows open the episode when tapped outside Play.
 - iPhone and iPad community polls, listener ratings, and suggestions now use the show’s server instead of iCloud. Settings can delete this install’s community data.
 - In-app Listener Mail (“Write to the Show”) on iPhone and iPad: optional subject, a message up to 2,000 characters, and an optional credit name, posted to the show’s server.
 - The iOS 26/27 docked episode mini-player sits centered in the tab accessory glass with artwork, title and time, Play/Pause, and Close. Skip ±15 and the scrubber are in the full player sheet.
