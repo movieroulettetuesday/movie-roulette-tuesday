@@ -66,7 +66,7 @@ final class TVSpinOptionsUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Adds your 4- and 5-star movies"].exists)
         XCTAssertTrue(app.staticTexts["A classic spin stays the default and stays fair. These options are remembered until you turn them off."].exists)
         // Fresh UI-test launch: no services picked, so Only my services is off with the hint.
-        XCTAssertTrue(app.staticTexts["Pick your services in Settings › My services first"].exists)
+        XCTAssertTrue(app.staticTexts["Pick your services in Settings › Personalization first"].exists)
         XCTAssertEqual(services.value as? String, "Off")
         attachScreenshot("tv-spin-options-panel-default")
 

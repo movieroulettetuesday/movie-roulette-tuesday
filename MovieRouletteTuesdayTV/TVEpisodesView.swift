@@ -145,10 +145,6 @@ struct TVEpisodesView: View {
                         .font(.system(size: 26, weight: .medium))
                         .lineLimit(1)
                     Spacer(minLength: DS.Space.s)
-                    if let runtime = TVFormat.runtime(episode.duration) {
-                        Text(runtime)
-                            .font(.system(size: 26))
-                    }
                 }
                 Text(episode.title)
                     .font(.system(size: 36, weight: .bold))

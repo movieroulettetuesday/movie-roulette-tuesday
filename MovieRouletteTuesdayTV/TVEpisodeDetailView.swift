@@ -46,6 +46,7 @@ struct TVEpisodeDetailView: View {
                     .frame(width: 520, height: 520)
                     .shadow(color: .black.opacity(0.35), radius: 24, y: 14)
                     details
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 // 1.3 Dinners (Option A): between the episode description and Movie Discussed.
                 // Hidden entirely (no heading, card or gap) for not_found, empty, or unmatched episodes.
@@ -64,11 +65,10 @@ struct TVEpisodeDetailView: View {
                     .foregroundStyle(theme.secondary)
                     .frame(maxWidth: .infinity)
             }
-            .padding(.horizontal, 80)
-            .padding(.top, DS.Space.xxl)
-            .padding(.bottom, DS.Space.xxl)
+            .padding(.horizontal, 90)
+            .padding(.top, 64)
+            .padding(.bottom, 180)
         }
-        .scrollClipDisabled()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.screen.episode")
         .defaultFocus($focus, initialControl)
@@ -102,7 +102,7 @@ struct TVEpisodeDetailView: View {
                 HStack(spacing: DS.Space.l) {
                     ForEach(movie.categories, id: \.self) { id in
                         if let category = catalog?.category(withId: id) {
-                            TVCategoryChip(category: category, text: category.displayName, size: 28)
+                            TVCategoryChip(category: category, text: category.name, size: 28)
                         }
                     }
                 }
@@ -111,19 +111,21 @@ struct TVEpisodeDetailView: View {
                 .font(.system(size: 32))
                 .foregroundStyle(theme.secondary)
                 .lineLimit(6)
-            HStack(spacing: DS.Space.xxl) {
-                TVEpisodePlayButton(episode: episode, showArtworkURL: showArtworkURL, style: .prominent)
-                    .focused($focus, equals: .play)
-                if EpisodePlaybackCore.audioURL(for: episode) != nil {
-                    TVEpisodePlaybackSpeedButton(style: .detail)
-                        .focused($focus, equals: .speed)
+            VStack(alignment: .leading, spacing: DS.Space.l) {
+                HStack(spacing: DS.Space.xxl) {
+                    TVEpisodePlayButton(episode: episode, showArtworkURL: showArtworkURL, style: .prominent)
+                        .focused($focus, equals: .play)
+                    if EpisodePlaybackCore.audioURL(for: episode) != nil {
+                        TVEpisodePlaybackSpeedButton(style: .detail)
+                            .focused($focus, equals: .speed)
+                    }
+                    Button(action: listen) {
+                        Label("Listen", systemImage: "play.fill")
+                    }
+                    .buttonStyle(TVPillButtonStyle(width: 420, height: 112))
+                    .focused($focus, equals: .listen)
+                    .accessibilityIdentifier("tv.episode.listen")
                 }
-                Button(action: listen) {
-                    Label("Listen", systemImage: "play.fill")
-                }
-                .buttonStyle(TVPillButtonStyle(width: 420, height: 112))
-                .focused($focus, equals: .listen)
-                .accessibilityIdentifier("tv.episode.listen")
                 if let movie {
                     Button { onOpenMovie(movie) } label: { Text("Movie Page") }
                         .buttonStyle(TVPillButtonStyle(primary: false, width: 380, height: 112))

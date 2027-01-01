@@ -215,6 +215,7 @@ struct TVMoviesView: View {
                 .frame(height: 84)
                 .background(Capsule().fill(theme.card))
             }
+            .accessibilityLabel("Sort, \(sort.label)")
             .accessibilityIdentifier("tv.movies.sort")
         }
     }
@@ -236,16 +237,6 @@ struct TVMoviesView: View {
                 }
             }
             .padding(.trailing, DS.Space.xxxl)
-        }
-        .mask {
-            LinearGradient(
-                stops: [
-                    .init(color: .black, location: 0),
-                    .init(color: .black, location: 0.9),
-                    .init(color: .clear, location: 1),
-                ],
-                startPoint: .leading, endPoint: .trailing
-            )
         }
     }
 

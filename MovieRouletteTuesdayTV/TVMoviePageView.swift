@@ -117,7 +117,7 @@ struct TVMoviePageView: View {
                     .accessibilityIdentifier("tv.movie.yearGenre")
                 ForEach(movie.categories, id: \.self) { id in
                     if let category = catalog?.category(withId: id) {
-                        TVCategoryChip(category: category, text: category.displayName, size: 26)
+                        TVCategoryChip(category: category, text: category.name, size: 26)
                     }
                 }
             }

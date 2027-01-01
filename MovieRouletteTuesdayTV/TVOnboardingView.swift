@@ -31,6 +31,7 @@ struct TVOnboardingView: View {
         }
         .onAppear { if startAtPicks { step = .picks } }
         .onExitCommand { done(personalized: step == .services) }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.onboarding")
     }
 
