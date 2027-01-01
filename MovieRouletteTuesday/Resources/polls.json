@@ -277,6 +277,259 @@
         "Better than John Wick"
       ],
       "id": "Buzzsprout-13312849.sisu-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13358721",
+      "question": "Does a celebrity's death actually affect you, or not?",
+      "options": [
+        "No, I only care about the art",
+        "Yeah, it's the end of an era",
+        "Depends on the person",
+        "I follow celebrity stuff"
+      ],
+      "id": "Buzzsprout-13358721.celebrity-death-attachment"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13438555",
+      "question": "White Noise: should they have adapted the book at all?",
+      "options": [
+        "Never adaptable - skip it",
+        "Adaptable but botched",
+        "Only for film school fans"
+      ],
+      "id": "Buzzsprout-13438555.white-noise-adaptation-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13649527",
+      "question": "The Black Phone's 70s soundtrack: immersive or cheap?",
+      "options": [
+        "Immersive, loved it",
+        "Cheap and shoehorned",
+        "Split the difference"
+      ],
+      "id": "Buzzsprout-13649527.black-phone-soundtrack-debate"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13715413",
+      "question": "Possession: horror movie or something else entirely?",
+      "options": [
+        "Psychological horror",
+        "Divorce drama",
+        "Other miscellaneous"
+      ],
+      "id": "Buzzsprout-13715413.possession-genre-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13715466",
+      "question": "Is Martin actually a vampire — or just a disturbed serial killer?",
+      "options": [
+        "Real vampire",
+        "Delusional serial killer",
+        "Ambiguous on purpose"
+      ],
+      "id": "Buzzsprout-13715466.martin-vampire-or-killer"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13854139",
+      "question": "In Infinity Pool, are the masks just props or deeper symbolism?",
+      "options": [
+        "Just ugly faces for ugly acts",
+        "They ARE the failed clones",
+        "Both — they represent decay"
+      ],
+      "id": "Buzzsprout-13854139.infinity-pool-masks-meaning"
+    },
+    {
+      "episodeGuid": "Buzzsprout-13952253",
+      "question": "Did Shaft (1971) deserve the hype, or is it a product of its time?",
+      "options": [
+        "Iconic — cultural landmark",
+        "Boring — all style, no substance",
+        "Great soundtrack, weak film"
+      ],
+      "id": "Buzzsprout-13952253.shaft-1971-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14003870",
+      "question": "Was the near-silence in No One Will Save You artistry or gimmick?",
+      "options": [
+        "Artistry — it pulled me in",
+        "Gimmick — it felt forced",
+        "Fine, but distracting in spots"
+      ],
+      "id": "Buzzsprout-14003870.no-one-will-save-you-silence-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14083886",
+      "question": "Were the hostages in Violent Night actually kidnapped?",
+      "options": [
+        "Yes, clearly kidnapped",
+        "No, just held hostage",
+        "Words matter, Carl's right"
+      ],
+      "id": "Buzzsprout-14083886.violent-night-kidnapping-debate"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14083893",
+      "question": "Christmas Evil ending: did Harry die or become Santa?",
+      "options": [
+        "He died — spirit to heaven",
+        "He IS Santa now",
+        "Left to interpretation"
+      ],
+      "id": "Buzzsprout-14083893.christmas-evil-ending-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14308484",
+      "question": "Is Come and See really one of the greatest films ever made?",
+      "options": [
+        "Yes, it belongs on those lists",
+        "Important but not greatest ever",
+        "No, best-film lists are meaningless"
+      ],
+      "id": "Buzzsprout-14308484.come-and-see-greatest-film"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14308518",
+      "question": "Who's most at fault in The War of the Roses?",
+      "options": [
+        "Barbara",
+        "Oliver",
+        "They're equally awful",
+        "Nobody — Danny DeVito"
+      ],
+      "id": "Buzzsprout-14308518.war-of-roses-fault"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14308533",
+      "question": "Threads is bleak — would a nuclear war movie be worse today than in 1984?",
+      "options": [
+        "Worse — no survival skills",
+        "Same — it's all still real",
+        "Better — we'll never use nukes"
+      ],
+      "id": "Buzzsprout-14308533.threads-then-vs-now"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14308587",
+      "question": "Did Her work for you, or leave you bored?",
+      "options": [
+        "Loved it - thought-provoking",
+        "Liked it, but could be shorter",
+        "Bored - not for me"
+      ],
+      "id": "Buzzsprout-14308587.her-verdict-poll"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14432460",
+      "question": "Deadly Friend: should it have ended when Sam gets shot?",
+      "options": [
+        "Yes - cut the tacked-on ending",
+        "No - the BB reveal is the point",
+        "End it earlier, before the dad dies"
+      ],
+      "id": "Buzzsprout-14432460.deadly-friend-ending-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14531313",
+      "question": "Was Fletcher's brutal coaching necessary to make Andrew great?",
+      "options": [
+        "Yes, he pushed him to greatness",
+        "No, the collateral damage is too high",
+        "It worked, but I hate that it did"
+      ],
+      "id": "Buzzsprout-14531313.whiplash-fletcher-methods"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14531394",
+      "question": "Fury Road verdict: visual spectacle or exhausting?",
+      "options": [
+        "Visual spectacle, love it",
+        "Exhausting, not for me",
+        "Great but thin story"
+      ],
+      "id": "Buzzsprout-14531394.mad-max-fury-road-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14632496",
+      "question": "Was the cut hitchhiker scene too heavy-handed, or a highlight?",
+      "options": [
+        "Too heavy-handed",
+        "Best scene in the movie",
+        "Should've cut more scenes"
+      ],
+      "id": "Buzzsprout-14632496.vanishing-point-hitchhiker-scene"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14646384",
+      "question": "Who's right about Baz Luhrmann's Romeo + Juliet?",
+      "options": [
+        "Matt - it's a dumpster fire",
+        "Rachel - fun, stylized rewatch",
+        "Nostalgia is doing the work",
+        "Soundtrack > the movie"
+      ],
+      "id": "Buzzsprout-14646384.romeo-plus-juliet-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14704555",
+      "question": "The Crow: awesome soundtrack or just 90s nostalgia?",
+      "options": [
+        "Perfect goth scripture",
+        "Fine, but I missed the window",
+        "Way better than Romeo + Juliet"
+      ],
+      "id": "Buzzsprout-14704555.the-crow-soundtrack-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14815516",
+      "question": "Did Pi hold up for you on a rewatch?",
+      "options": [
+        "Yes, it's still great",
+        "First half yes, second half no",
+        "Nope, couldn't wait for it to end"
+      ],
+      "id": "Buzzsprout-14815516.pi-rewatch-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14815571",
+      "question": "What Dreams May Come: great story, weak execution?",
+      "options": [
+        "Great story, weak execution",
+        "Solid film all around",
+        "Would've been a great book"
+      ],
+      "id": "Buzzsprout-14815571.wdmc-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14947845",
+      "question": "Diabolique: too long or a classic suspense thriller?",
+      "options": [
+        "Too long, dragged in the end",
+        "A classic — I dug it",
+        "Hitchcock should've made it"
+      ],
+      "id": "Buzzsprout-14947845.diabolique-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14947956",
+      "question": "Night Watch: great world-building or too many plot threads?",
+      "options": [
+        "Great world-building",
+        "Too many plot threads",
+        "Should've been a TV show"
+      ],
+      "id": "Buzzsprout-14947956.night-watch-verdict"
+    },
+    {
+      "episodeGuid": "Buzzsprout-14989560",
+      "question": "Is Rudy a relatable underdog or a creepy weirdo?",
+      "options": [
+        "Inspiring underdog story",
+        "Borderline creepy weirdo",
+        "Both at the same time"
+      ],
+      "id": "Buzzsprout-14989560.rudy-underdog-or-weirdo"
     }
   ]
 }
