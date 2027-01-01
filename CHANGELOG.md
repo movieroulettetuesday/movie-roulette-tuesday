@@ -9,6 +9,8 @@ iPhone and iPad ship from `main`. Apple TV ships from `feature/tvos` and is tagg
 
 ### Apple TV
 
+- For You titles wrap to two lines, and Roulette labels with a space wrap onto two full-size lines while one-word labels stay on one line.
+
 #### Added
 
 - Episode playback speed (1×, 1.25×, 1.5×, 2×) with the choice kept across launches, applied on play and resume, and reported to Now Playing.

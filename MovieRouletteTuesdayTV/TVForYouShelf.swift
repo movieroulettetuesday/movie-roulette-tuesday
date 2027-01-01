@@ -363,7 +363,8 @@ struct TVOffCatalogTile: View {
             Text(film.title)
                 .font(.system(size: 24, weight: .semibold))
                 .foregroundStyle(theme.text)
-                .lineLimit(1)
+                .lineLimit(2, reservesSpace: true)
+                .multilineTextAlignment(.leading)
             Text(verbatim: String(film.year))
                 .font(.system(size: 23))
                 .foregroundStyle(theme.secondary)
@@ -454,7 +455,8 @@ struct TVPosterTile: View {
             Text(movie.title)
                 .font(.system(size: 24, weight: .semibold))
                 .foregroundStyle(theme.text)
-                .lineLimit(1)
+                .lineLimit(2, reservesSpace: true)
+                .multilineTextAlignment(.leading)
             if let half = rewatchHalfStars, half > 0 {
                 VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text("You rated").font(.system(size: 23)).foregroundStyle(theme.secondary)
