@@ -99,6 +99,7 @@ struct TVSuggestView: View {
                     .font(.system(size: 24))
                     .foregroundStyle(theme.secondary)
                     .lineLimit(1)
+                    .accessibilityLabel("Fan mail form, \(displayHost)")
                     .accessibilityIdentifier("tv.suggest.url")
                 Spacer()
                 Button(sending ? "Sending…" : "Send") {

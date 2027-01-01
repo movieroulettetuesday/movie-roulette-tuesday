@@ -113,7 +113,7 @@ struct TVSpinOptionsView: View {
                         flip(\.onlyMyServices)
                     }
                 } else {
-                    row(SpinOptions.Copy.onlyMyServices, SpinOptions.Copy.onlyMyServicesNoServices,
+                    row(SpinOptions.Copy.onlyMyServices, "Pick your services in Settings › Personalization first",
                         on: false, enabled: false, id: "tv.spinOptions.services", row: .services) {}
                 }
                 Text(SpinOptions.Copy.footer)
@@ -164,7 +164,7 @@ struct TVSpinOptionsView: View {
                 Spacer()
                 TVToggleMark(on: on)
             }
-            .opacity(enabled ? 1 : 0.45)
+            .opacity(enabled ? 1 : 0.72)
         }
         .buttonStyle(TVRowButtonStyle())
         .disabled(!enabled)

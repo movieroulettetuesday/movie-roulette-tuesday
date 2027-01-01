@@ -37,6 +37,7 @@ struct TVSearchView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 .searchable(text: $query, prompt: Text("Movies and episodes"))
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.screen.search")
     }
 

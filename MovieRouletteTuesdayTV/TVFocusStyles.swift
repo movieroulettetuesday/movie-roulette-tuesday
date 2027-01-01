@@ -136,6 +136,7 @@ struct TVCategoryChip: View {
                 .font(.system(size: size, weight: .semibold))
                 .foregroundStyle(Color.labelColor(onHex: category.displayHex))
                 .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
         }
         .padding(.horizontal, size * 0.75)
         .padding(.vertical, size * 0.3)
@@ -164,9 +165,9 @@ struct TVEpisodesTabDot: View {
         }
         .font(.system(size: 38, weight: .semibold))
         .padding(.top, 38)
+        // Nudge the fake tab row so the dot sits on Episodes, not Movies.
+        .offset(x: -78)
         .allowsHitTesting(false)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("New episode")
-        .accessibilityIdentifier("tv.episodes.tabDot")
+        .accessibilityHidden(true)
     }
 }

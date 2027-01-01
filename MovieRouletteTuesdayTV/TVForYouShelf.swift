@@ -440,6 +440,7 @@ struct TVPosterTile: View {
                         Text(rewatchHalfStars != nil ? "Rewatch" : "On the show")
                             .font(.system(size: 23, weight: .semibold))
                             .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                             .padding(.horizontal, DS.Space.s).padding(.vertical, DS.Space.xs)
                             .background(.black.opacity(0.6), in: Capsule())
                             .foregroundStyle(.white)
@@ -455,8 +456,9 @@ struct TVPosterTile: View {
             Text(movie.title)
                 .font(.system(size: 24, weight: .semibold))
                 .foregroundStyle(theme.text)
-                .lineLimit(2, reservesSpace: true)
+                .lineLimit(3, reservesSpace: true)
                 .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
             if let half = rewatchHalfStars, half > 0 {
                 VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text("You rated").font(.system(size: 23)).foregroundStyle(theme.secondary)
@@ -533,6 +535,7 @@ private struct TVWhyThisView: View {
         }
         .padding(80)
         .onExitCommand(perform: close)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tv.why")
     }
 }

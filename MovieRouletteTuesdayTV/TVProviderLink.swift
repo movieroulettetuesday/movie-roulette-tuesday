@@ -138,7 +138,14 @@ enum TVProviderLaunching {
         case .pluto: return "Pluto"
         case .shudder: return "Shudder"
         case .tcm: return "TCM"
-        case .other: return provider.name
+        case .other:
+            let name = provider.name
+            if name.localizedCaseInsensitiveContains("Sony Pictures Core") { return "Sony Core" }
+            if name.count > 16 {
+                let words = name.split(separator: " ")
+                if words.count >= 2 { return words.prefix(2).joined(separator: " ") }
+            }
+            return name
         }
     }
 
@@ -196,11 +203,12 @@ struct TVProviderButton: View {
         let launch = TVProviderLaunching.launch(for: provider, movie: movie)
         Button { onOpen(launch) } label: {
             Text(launch.shortName)
-                .font(.system(size: launch.shortName.count > 8 ? 23 : 28, weight: .heavy))
+                .font(.system(size: launch.shortName.count > 8 ? 22 : 28, weight: .heavy))
                 .foregroundStyle(launch.foreground)
                 .multilineTextAlignment(.center)
-                .minimumScaleFactor(launch.shortName.count > 8 ? 1 : 23 / 28)
-                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+                .lineLimit(3)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(DS.Space.s)
                 .frame(width: side, height: max(side, 120))
                 .background(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous).fill(launch.background))
