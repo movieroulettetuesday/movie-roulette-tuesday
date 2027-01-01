@@ -1,0 +1,72 @@
+{
+  "configurations" : [
+    {
+      "id" : "A1B2C3D4-0001-4000-8000-000000000001",
+      "name" : "Light-Default",
+      "options" : {
+        "environmentVariableEntries" : [
+          { "key" : "MRT_USABILITY_APPEARANCE", "value" : "light" },
+          { "key" : "MRT_USABILITY_TEXT", "value" : "default" }
+        ],
+        "uiTestingScreenshotsLifetime" : "keepAlways"
+      }
+    },
+    {
+      "id" : "A1B2C3D4-0001-4000-8000-000000000002",
+      "name" : "Dark-Default",
+      "options" : {
+        "environmentVariableEntries" : [
+          { "key" : "MRT_USABILITY_APPEARANCE", "value" : "dark" },
+          { "key" : "MRT_USABILITY_TEXT", "value" : "default" }
+        ],
+        "uiTestingScreenshotsLifetime" : "keepAlways"
+      }
+    },
+    {
+      "id" : "A1B2C3D4-0001-4000-8000-000000000003",
+      "name" : "Light-XXXL",
+      "options" : {
+        "environmentVariableEntries" : [
+          { "key" : "MRT_USABILITY_APPEARANCE", "value" : "light" },
+          { "key" : "MRT_USABILITY_TEXT", "value" : "xxxl" }
+        ],
+        "uiTestingScreenshotsLifetime" : "keepAlways"
+      }
+    },
+    {
+      "id" : "A1B2C3D4-0001-4000-8000-000000000004",
+      "name" : "Light-AX5",
+      "options" : {
+        "environmentVariableEntries" : [
+          { "key" : "MRT_USABILITY_APPEARANCE", "value" : "light" },
+          { "key" : "MRT_USABILITY_TEXT", "value" : "ax5" }
+        ],
+        "uiTestingScreenshotsLifetime" : "keepAlways"
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:MovieRouletteTuesday.xcodeproj",
+      "identifier" : "29C7B681C8D62CBAC94D51C0",
+      "name" : "MovieRouletteTuesday"
+    },
+    "uiTestingScreenshotsLifetime" : "keepAlways"
+  },
+  "testTargets" : [
+    {
+      "selectedTests" : [
+        "UsabilityPassUITests",
+        "UsabilityA11yUITests",
+        "UsabilityA11yUITests/testBrandColoredTextMeetsContrast",
+        "UsabilityIntentsUITests"
+      ],
+      "target" : {
+        "containerPath" : "container:MovieRouletteTuesday.xcodeproj",
+        "identifier" : "C1EA11000000000000000007",
+        "name" : "MovieRouletteTuesdayUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

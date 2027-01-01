@@ -30,6 +30,9 @@ struct ContentView: View {
     @Environment(CommunityService.self) private var community
     @Environment(EpisodeAudioPlayer.self) private var audioPlayer: EpisodeAudioPlayer?
     @State private var showsNowPlaying = false
+    #if DEBUG
+    @State private var intentOutcome: UsabilityIntentRunner.Outcome?
+    #endif
 
     /// Holiday accents tint tab content. The tab bar stays monochrome so
     /// colorful seasonal palettes never wash out the labels.
@@ -39,6 +42,27 @@ struct ContentView: View {
 
     var body: some View {
         tabRoot
+        #if DEBUG
+        .overlay {
+            if let intentOutcome {
+                UsabilityIntentResultView(outcome: intentOutcome)
+            }
+        }
+        .task {
+            guard let name = DebugLaunch.runIntentName else { return }
+            splash?.skip()
+            // Episodes may still be loading on a cold launch.
+            for _ in 0..<20 where IntentRuntime.episodes().isEmpty {
+                try? await Task.sleep(for: .milliseconds(250))
+            }
+            intentOutcome = await UsabilityIntentRunner.run(name)
+        }
+        .overlay {
+            if DebugLaunch.showsBrandContrast {
+                UsabilityBrandContrastView()
+            }
+        }
+        #endif
         .environment(\.seasonalTheme, seasonalActive)
         .environment(\.openEpisodeNowPlaying) { showsNowPlaying = true }
         .sheet(isPresented: $showsNowPlaying) {
