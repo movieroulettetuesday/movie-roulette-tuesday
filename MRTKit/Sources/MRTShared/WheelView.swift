@@ -73,24 +73,24 @@ public struct WheelView: View {
         // slice and never changes while spinning.
         #if os(tvOS)
         let fontSize = max(23, diameter * 0.04)
-        let scaleFloor = 23 / fontSize
         #else
         let fontSize = max(10, diameter * 0.04)
-        let scaleFloor: CGFloat = 0.6
         #endif
 
         return ForEach(geometry.segments) { segment in
             if categories.indices.contains(segment.index) {
                 let category = categories[segment.index]
-                let isDarkComedy = category.name == "Dark Comedy"
-                Text(isDarkComedy ? "Dark\nComedy" : category.name)
+                let label = Self.sliceLabelText(category.name)
+                let wraps = label.contains("\n")
+                Text(label)
                     .font(.system(size: fontSize, weight: .semibold))
                     .foregroundStyle(Color.labelColor(onHex: category.displayHex))
                     .multilineTextAlignment(.center)
-                    // Dark Comedy is two full-size lines. Every other slice
-                    // stays on one line at the same size.
-                    .lineLimit(isDarkComedy ? 2 : 1)
-                    .minimumScaleFactor(isDarkComedy ? 1 : scaleFloor)
+                    // A name with a space wraps onto two full-size lines.
+                    // One-word names, including Sci-Fi, stay on one line.
+                    // Nothing shrinks or ends in an ellipsis.
+                    .lineLimit(wraps ? 2 : 1)
+                    .minimumScaleFactor(1)
                     .frame(width: labelWidth(for: segment, at: labelRadius, faceRadius: faceRadius))
                     // Offset first, then rotate about the wheel center.
                     .offset(y: -labelRadius)
@@ -98,6 +98,24 @@ public struct WheelView: View {
                     .accessibilityHidden(true)
             }
         }
+    }
+
+    /// Any label with a space wraps onto two lines, split where the lines are closest in length.
+    static func sliceLabelText(_ name: String) -> String {
+        let words = name.split(whereSeparator: \.isWhitespace).map(String.init)
+        guard words.count > 1 else { return name }
+        var split = 1
+        var bestDelta = Int.max
+        for index in 1..<words.count {
+            let first = words[..<index].joined(separator: " ")
+            let second = words[index...].joined(separator: " ")
+            let delta = abs(first.count - second.count)
+            if delta < bestDelta {
+                bestDelta = delta
+                split = index
+            }
+        }
+        return words[..<split].joined(separator: " ") + "\n" + words[split...].joined(separator: " ")
     }
 
     /// Chord across the slice at the label radius, capped to stay inside the face.
